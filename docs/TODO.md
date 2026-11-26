@@ -163,8 +163,7 @@ Fontes de 2014: [Combate](https://www.dndbeyond.com/sources/dnd/basic-rules-2014
 
 ##### 5.1. Fluxo proposto
 
-- [ ] Disponibilizar **Descanso curto** na aba **Combate**, junto aos controles de PV e recursos. Conferir o posicionamento na versão mobile.
-- [ ] Ao clicar, abrir um modal com os dados de vida disponíveis, PV atuais e máximos, e recursos elegíveis para recuperação.
+
 - [x] Permitir descansar sem gastar Dados de Vida. Decisão do responsável (25/11/2026): quando quiser usar dados, o jogador rola ou informa um resultado por vez e clica **Usar dado** para adicioná-lo à prévia; a ficha só consome os dados ao confirmar o descanso. A ficha atual usa um tipo de Dado de Vida por vez; não há escolha de tipos múltiplos neste modelo.
 - [x] Se houver rolagem, entrada manual ou dado adicionado à prévia, pedir confirmação antes de cancelar e explicar que a saída descarta os resultados, mas não gasta Dados de Vida. Recusar o descarte mantém o descanso aberto. Não exibir aviso redundante de confirmação no rodapé. Usar ícones SVG acessíveis para informação e fechamento. Validado em Chromium e regressões em 26/11/2026.
 - [x] Aceitar rolagem no app e resultado manual individual. Reutilizar o padrão visual de rolagem, incluindo animação e histórico clicável dos resultados. Mostrar a conta por dado com Constituição (por exemplo, `8 (5+3)`), a cura acumulada e o custo antes da confirmação. Testes de regressão no modal e validação visual Chromium do alinhamento com o modal de ataque concluídos em 25/11/2026; refinamento da hierarquia do resumo validado em 26/11/2026.
@@ -337,16 +336,16 @@ Na seção **Outras Proficiências — Idiomas**:
 - [x] Impedir duplicações, inclusive quando houver diferenças de maiúsculas e minúsculas.
 
 - [x] Exibir como tags os idiomas de fichas antigas, mantendo o campo CSV persistido.
-- [ ] Executar o teste automatizado de idiomas.
-- [ ] Importar uma ficha existente, editar os idiomas, exportar e reimportar para conferir tags, idiomas personalizados e remoções.
+- [x] Executar o teste automatizado de idiomas.
+- [x] Importar uma ficha existente, editar os idiomas, exportar e reimportar para conferir tags, idiomas personalizados e remoções.
 
 ##### 12.2. Armas, armaduras e ferramentas — Evolução futura
 
 Aplicar posteriormente o mesmo modelo de seleção por modal e exibição por tags às proficiências com:
 
-- [ ] Armas.
-- [ ] Armaduras.
-- [ ] Ferramentas.
+- [x] Armas.
+- [x] Armaduras.
+- [x] Ferramentas.
 
 Essas categorias deverão considerar a futura integração com os catálogos de equipamentos e itens da ficha.
 
@@ -413,6 +412,12 @@ As informações deverão respeitar a classe e a subclasse selecionadas.
 
 ### Concluído
 
+#### Combate — Armas arremessadas na aba Itens
+
+- [x] Armas com a propriedade **Arremesso** oferecem ações específicas de ataque; ao arremessar, a arma deixa os espaços de mão e seletores de equipamento e passa a aparecer na lista **Armas arremessadas**.
+- [x] Exibir as armas arremessadas também na aba **Itens**, com ícone e nome; permitir iniciar a recuperação por essa lista e registrar a recuperação no histórico de combate.
+- [x] Manter a arma arremessada nesse estado quando a recuperação for cancelada. A recuperação durante o combate é explícita e individual.
+
 #### Magias — Visualização de espaços por nível
 
 - [x] Indicador visual existente, confirmado nas capturas. Em **Combate → Magias**, o cabeçalho do nível mostra a contagem compacta (por exemplo, **2/2**). Na aba **Magias**, os campos **Espaço Restante** e **Total de Espaço** exibem os valores por nível.
@@ -446,3 +451,5 @@ A auditoria da tela Combate de 19/11/2026 manteve as ideias abaixo em avaliaçã
 
 - [ ] **Combate e magias — interação de arrastar e soltar (adiada):** avaliar se arrastar uma magia preparada para a subaba de combate melhoraria o fluxo. A integração atual já lista magias preparadas e tem uso com consumo de espaço; arrastar/soltar seria uma alternativa de interação.
   - [ ] Comparar o benefício com o fluxo atual de uso de magias e avaliar interação por toque e teclado.
+
+- [ ] **Combate — recuperar armas arremessadas e munições ao encerrar combate (somente anotado):** ao clicar em **Encerrar combate**, oferecer uma etapa para revisar e recuperar armas arremessadas e munições usadas ou não recuperadas, com opções claras de confirmação/cancelamento e registro do resultado. Definir o comportamento e a integração com inventário antes de implementar; nenhuma mecânica dessa etapa está autorizada agora.

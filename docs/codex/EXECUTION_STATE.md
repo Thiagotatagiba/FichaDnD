@@ -1235,6 +1235,12 @@ Por solicitação explícita do responsável, remover também o campo “Distân
 
 **Extensão da regressão:** agora o teste chama diretamente `atualizarUIEmpunhadura` com estado secundário inicialmente vazio e verifica a seleção de ícone tanto para arma quanto para escudo. A execução desta extensão ficou pendente porque o executor de comandos deixou até comandos curtos sem saída durante a sessão; não declaro essa validação como aprovada.
 
+### Armas arremessadas visíveis na aba Itens — 2026-11-26
+
+Por aprovação explícita do responsável, a aba **Itens** recebeu no topo um espaço compacto para listar armas arremessadas. Cada etiqueta reaproveita o ícone/nome, mostra o estado **Arremessada** e abre o mesmo modal de recuperação da aba Combate; a seção some quando não há registros. Os cartões correspondentes no inventário ficam esmaecidos, marcados como **Arremessada** e com seus controles desabilitados; ao recuperar, os controles voltam ao estado anterior. O modal passou para `document.body` para continuar visível com a aba Combate oculta. A recuperação continua sendo uma única alteração no estado compartilhado: registra no histórico e atualiza as duas abas. Nenhuma cópia ou alteração do JSON de inventário foi criada.
+
+**Verificação:** testes de seletores `node --test tests/seletor-equipamentos.test.cjs` — **11/11 aprovados**, incluindo o teste de marcar/desabilitar/restaurar o cartão; teste de integração direcionado `node --test --test-name-pattern="aba Itens apresenta armas arremessadas" tests/combate-2.0-integracao.test.cjs` — **1/1 aprovado**. `node --check` nos módulos `combate.js` e `equipamentos.js` e `git diff --check` nos arquivos desta tarefa passaram (apenas avisos LF/CRLF). A suíte completa de integração de Combate ficou em **20/23** por três falhas preexistentes/localizadas fora deste escopo: fallback SVG do card de ataque, política de cor do SVG de proficiência e versão esperada do script `combate-layout-v2.js` no teste de manifesto. Não fiz validação visual no navegador.
+
 ### TODO 4 — Camadas e gerenciamento de PV temporários — 2026-11-26
 
 Após o responsável confirmar o commit `7df70a4`, `git status --short` e `git diff` estavam limpos. A mudança atual implementa cinco corações proporcionais, três faixas temporárias sobrepostas (azul, ouro e branco), indicador de excedente acima de 3× PV máximos, contador TEMP e diálogo para conceder/substituir/remover PV temporários. O campo canônico `pvTemporario` e os fluxos existentes de dano e persistência foram mantidos.

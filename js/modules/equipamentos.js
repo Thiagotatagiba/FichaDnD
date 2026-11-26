@@ -433,6 +433,7 @@ function atualizarListaArmasEquipamento() {
   }
 
   renderizarArmasEquipamento(armasAtuais);
+  atualizarEstadoVisualArmasArremessadas();
   if (typeof atualizarResumosArmas === "function")
     atualizarResumosArmas(armasAtuais);
   renderizarArmadurasEquipamento(coletarArmaduras());
@@ -1279,6 +1280,44 @@ function armaEstaArremessada(arma) {
   return (estadoCombateIniciativa.armasArremessadas || []).some(
     (item) => String(item?.instanciaId || "") === instanciaId,
   );
+}
+
+function atualizarEstadoVisualArmasArremessadas() {
+  document
+    .querySelectorAll('#listaArmas .item-card[data-tipo="arma"]:not(#armaModelo)')
+    .forEach((card) => {
+      const arremessada = armaEstaArremessada({ instanciaId: card.dataset.instanciaId });
+      const controles = card.querySelectorAll("input, select, textarea, button");
+      card.classList.toggle("arma-arremessada", arremessada);
+      card.setAttribute("aria-disabled", String(arremessada));
+
+      if (arremessada) {
+        controles.forEach((controle) => {
+          if (controle.dataset.disabledAntesArremessada === undefined) {
+            controle.dataset.disabledAntesArremessada = String(controle.disabled);
+          }
+          controle.disabled = true;
+        });
+        if (!card.querySelector(".arma-arremessada-status")) {
+          const linhaTitulo = card.querySelector(".item-linha-1");
+          if (!linhaTitulo) return;
+          const estado = document.createElement("span");
+          estado.className = "arma-arremessada-status";
+          estado.textContent = "Arremessada";
+          const toggle = linhaTitulo.querySelector(".item-toggle");
+          linhaTitulo.insertBefore(estado, toggle || null);
+        }
+        return;
+      }
+
+      card.querySelector(".arma-arremessada-status")?.remove();
+      controles.forEach((controle) => {
+        const disabledOriginal = controle.dataset.disabledAntesArremessada;
+        if (disabledOriginal === undefined) return;
+        controle.disabled = disabledOriginal === "true";
+        delete controle.dataset.disabledAntesArremessada;
+      });
+    });
 }
 
 function atualizarSelectNomeArmaEquipada(

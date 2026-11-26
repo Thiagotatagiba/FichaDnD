@@ -1260,15 +1260,20 @@ function formatarAlcanceBotaoAtaque(alcance) {
   return ` (${fmt(alcance.inicial)}/${fmt(alcance.final)} m)`;
 }
 
-function renderizarArmasArremessadas(container) {
+function renderizarArmasArremessadas(container, { mostrarEstado = false } = {}) {
+  if (!container) return;
   const armas = estadoCombateIniciativa.armasArremessadas || [];
   if (!armas.length) return;
   const linha = document.createElement("section");
-  linha.className = "combate-armas-arremessadas";
+  linha.className = mostrarEstado
+    ? "combate-armas-arremessadas itens-armas-arremessadas"
+    : "combate-armas-arremessadas";
   const titulo = document.createElement("strong");
   titulo.textContent = "Armas arremessadas:";
   const tags = document.createElement("div");
-  tags.className = "combate-armas-arremessadas-tags";
+  tags.className = mostrarEstado
+    ? "combate-armas-arremessadas-tags itens-armas-arremessadas-tags"
+    : "combate-armas-arremessadas-tags";
   armas.forEach((arma) => {
     const tag = document.createElement("button");
     tag.type = "button";
@@ -1282,12 +1287,29 @@ function renderizarArmasArremessadas(container) {
     const nome = document.createElement("span");
     nome.textContent = arma.nome || "Arma";
     tag.append(icone, nome);
+    if (mostrarEstado) {
+      const estado = document.createElement("span");
+      estado.className = "combate-arma-arremessada-estado";
+      estado.textContent = "Arremessada";
+      tag.appendChild(estado);
+      tag.title = `${arma.nome || "Arma"} está arremessada. Ative para recuperá-la.`;
+      tag.setAttribute("aria-label", `${arma.nome || "Arma"}, arremessada. Ativar para recuperar.`);
+    }
     tag.addEventListener("click", (evento) => { evento.stopPropagation(); abrirModalRecuperarArma(arma); });
     tags.appendChild(tag);
   });
   linha.append(titulo, tags);
   container.appendChild(linha);
 }
+
+function atualizarArmasArremessadasNaAbaItens() {
+  const container = document.getElementById("itensArmasArremessadas");
+  if (!container) return;
+  container.replaceChildren();
+  renderizarArmasArremessadas(container, { mostrarEstado: true });
+}
+
+document.addEventListener("DOMContentLoaded", atualizarArmasArremessadasNaAbaItens);
 
 function abrirModalRecuperarArma(arma) {
   let dialog = document.getElementById("modalRecuperarArmaArremessada");
@@ -1327,7 +1349,7 @@ function abrirModalRecuperarArma(arma) {
     cancelar.addEventListener("click", () => dialog.close());
     acoes.append(recuperar, cancelar);
     dialog.append(titulo, texto, acoes);
-    (document.getElementById("combate") || document.body).appendChild(dialog);
+    document.body.appendChild(dialog);
   }
   dialog.dataset.instanciaId = arma.instanciaId;
   const texto = dialog.querySelector("#modalRecuperarArmaTexto");
@@ -2668,6 +2690,7 @@ function atualizarSubAbaArmas() {
 
   container.appendChild(lista);
   renderizarArmasArremessadas(container);
+  atualizarArmasArremessadasNaAbaItens();
   window.FichaDnDCombateLayoutV2?.atualizar();
 }
 

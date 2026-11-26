@@ -187,6 +187,26 @@ test("mãos livres, ocupadas, arma e escudo recebem apresentação apropriada", 
   );
 });
 
+test("aba Itens apresenta armas arremessadas e reutiliza a recuperação compartilhada", () => {
+  const html = ler("ficha/Ficha_DnD_-_Tatagiba_1.0.html");
+  const combate = ler("js/modules/combate.js");
+  const css = ler("css/card-itens.css");
+  const inicioAbaItens = html.indexOf('<div id="itens"');
+  const fimAbaItens = html.indexOf('<div id="magias"', inicioAbaItens);
+  const htmlItens = html.slice(inicioAbaItens, fimAbaItens > inicioAbaItens ? fimAbaItens : undefined);
+
+  assert.ok(inicioAbaItens >= 0);
+  assert.match(htmlItens, /id="itensArmasArremessadas"/);
+  assert.match(htmlItens, /id="itensArmasArremessadas"[\s\S]*class="itens-topo"/);
+  assert.match(combate, /function atualizarArmasArremessadasNaAbaItens\(\)[\s\S]*renderizarArmasArremessadas\(container, \{ mostrarEstado: true \}\)/);
+  assert.match(combate, /tag\.addEventListener\("click", \(evento\) => \{ evento\.stopPropagation\(\); abrirModalRecuperarArma\(arma\); \}\)/);
+  assert.match(combate, /document\.body\.appendChild\(dialog\)/);
+  assert.match(combate, /estado\.textContent = "Arremessada"/);
+  assert.match(css, /#itens #itensArmasArremessadas:empty\s*\{\s*display:\s*none/);
+  assert.match(css, /#itens \.combate-arma-arremessada-estado/);
+  assert.match(ler("css/combate-2.0.css"), /dialog\.combate-modal-recuperar-arma::backdrop/);
+});
+
 test("falha ao carregar o SVG específico cai para mão ocupada", () => {
   const icons = carregarIcones();
   const documento = documentoSimulado();
@@ -812,13 +832,14 @@ test("integração reutiliza controles canônicos no interior de #combate", () =
   assert.match(combate, /abrirModalVida\('cura'\)/);
 });
 
-test("estilos novos ficam limitados à aba Combate", () => {
+test("estilos novos ficam no escopo de Combate, exceto o modal compartilhado de recuperação", () => {
   const css = ler("css/combate-2.0.css");
   const seletores = obterRegrasCss(css).flatMap((regra) => regra.seletores);
   assert.ok(seletores.length > 0);
   for (const seletor of seletores) {
     assert.ok(
-      seletor.startsWith("#combate"),
+      seletor.startsWith("#combate") ||
+        seletor.startsWith("dialog.combate-modal-recuperar-arma"),
       `seletor fora do escopo: ${seletor}`,
     );
   }

@@ -127,6 +127,61 @@ test('Mão secundária exibe ícone da arma ou escudo quando a mão principal es
   });
 });
 
+test('Inventário sinaliza a arma arremessada, bloqueia ações e restaura controles ao recuperar', () => {
+  const controles = [
+    { disabled: false, dataset: {} },
+    { disabled: true, dataset: {} },
+  ];
+  const classes = new Set();
+  let selo = null;
+  const linhaTitulo = {
+    querySelector: () => null,
+    insertBefore: (elemento) => { selo = elemento; },
+  };
+  const card = {
+    dataset: { instanciaId: 'adaga-1' },
+    classList: {
+      toggle(classe, ativo) {
+        if (ativo) classes.add(classe);
+        else classes.delete(classe);
+      },
+    },
+    atributos: {},
+    querySelectorAll: () => controles,
+    querySelector: (seletor) => seletor === '.item-linha-1' ? linhaTitulo : selo,
+    setAttribute: (nome, valor) => { card.atributos[nome] = valor; },
+  };
+  const contexto = {
+    document: {
+      querySelectorAll: () => [card],
+      createElement: () => ({ className: '', textContent: '', remove: () => { selo = null; } }),
+    },
+    estadoCombateIniciativa: { armasArremessadas: [{ instanciaId: 'adaga-1' }] },
+  };
+  vm.createContext(contexto);
+  vm.runInContext(
+    extract('function armaEstaArremessada(', '\nfunction atualizarEstadoVisualArmasArremessadas'),
+    contexto,
+  );
+  vm.runInContext(
+    extract('function atualizarEstadoVisualArmasArremessadas(', '\nfunction atualizarSelectNomeArmaEquipada'),
+    contexto,
+  );
+
+  contexto.atualizarEstadoVisualArmasArremessadas();
+  assert.equal(classes.has('arma-arremessada'), true);
+  assert.equal(card.atributos['aria-disabled'], 'true');
+  assert.equal(selo.textContent, 'Arremessada');
+  assert.deepEqual(controles.map((controle) => controle.disabled), [true, true]);
+
+  contexto.estadoCombateIniciativa.armasArremessadas = [];
+  contexto.atualizarEstadoVisualArmasArremessadas();
+  assert.equal(classes.has('arma-arremessada'), false);
+  assert.equal(card.atributos['aria-disabled'], 'false');
+  assert.equal(selo, null);
+  assert.deepEqual(controles.map((controle) => controle.disabled), [false, true]);
+});
+
 test('coletor exclui o template oculto para manter índice legado do escudo equipado', () => {
   const cardModel = criarCardEscudo('', '');
   cardModel.id = 'escudoModelo';
@@ -312,6 +367,7 @@ test('atualizar inventário preenche os seletores de combate em ficha sem armas 
     document: {
       getElementById: (id) => ({ arma1Nome: principal, arma2Nome: secundaria })[id] || null,
       querySelector: () => null,
+      querySelectorAll: () => [],
       createElement: createOption,
     },
     personagemEhProficienteComArma: () => true,
