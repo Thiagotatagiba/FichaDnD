@@ -155,8 +155,8 @@ const RegrasCombate = Object.freeze({
     if (!ehEscudo && exigeDuasMaos) {
       return { valido: false, motivo: "Esta arma exige as duas mãos." };
     }
-    // Dual Wielder altera a elegibilidade do ataque com duas armas, não permite
-    // empunhar uma arma de duas mãos com apenas uma mão.
+    // Leveza e modo corpo a corpo afetam Two-Weapon Fighting, não a ocupação
+    // da mão. Aqui só se valida espaço disponível e exigência de duas mãos.
     return { valido: true, motivo: "" };
   },
 
@@ -169,16 +169,29 @@ const RegrasCombate = Object.freeze({
     if (!recursosTurno?.ataqueDuasArmasElegivel || !recursosTurno?.ataqueAcaoIniciado) {
       return { estado: "bloqueado", motivo: "Falta realizar a ação Atacar qualificante." };
     }
-    if (!armaSecundaria) return { estado: "bloqueado", motivo: "Nenhuma arma elegível na mão secundária." };
-    const modoSecundaria = String(armaSecundaria.modo || armaSecundaria.arma_modo || armaSecundaria.arma_tipo || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
-    if (modoSecundaria.includes("distancia")) return { estado: "bloqueado", motivo: "A arma secundária precisa ser corpo a corpo." };
-    if (!this.ehArmaElegivelDuasArmas({ armaPrincipal, armaSecundaria, permiteArmasNaoLeves })) {
-      return { estado: "bloqueado", motivo: "As armas não atendem aos requisitos de Two-Weapon Fighting." };
-    }
     const maos = Array.isArray(recursosTurno.maosAtaqueQualificadoras) ? recursosTurno.maosAtaqueQualificadoras : [recursosTurno.maoAtaqueQualificador].filter(Boolean);
-    const slotSecundario = armaSecundaria.slot;
-    if (!maos.some((mao) => mao !== slotSecundario)) return { estado: "bloqueado", motivo: "O ataque bônus deve usar a arma da outra mão." };
+    const candidatas = [
+      armaPrincipal && { arma: armaPrincipal, slot: armaPrincipal.slot || 1 },
+      armaSecundaria && { arma: armaSecundaria, slot: armaSecundaria.slot || 2 },
+    ].filter(Boolean);
+    const elegivelNaOutraMao = candidatas.some(({ arma, slot }) => {
+      if (!maos.some((mao) => mao !== slot)) return false;
+      if (slot === 2 && (!armaSecundariaEquipavel || escudoNaSecundaria)) return false;
+      return this.ehArmaElegivelMaoDuasArmas(arma, permiteArmasNaoLeves);
+    });
+    if (!elegivelNaOutraMao) return { estado: "bloqueado", motivo: "O ataque bônus exige uma arma corpo a corpo elegível na mão oposta ao ataque qualificante." };
     return { estado: "disponivel", motivo: "" };
+  },
+
+  ehArmaElegivelMaoDuasArmas(arma, permiteArmasNaoLeves = false) {
+    const propriedades = arma?.propriedades || {};
+    const modo = String(arma?.modo || arma?.arma_modo || arma?.arma_tipo || "")
+      .normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+    const descricao = String(arma?.descricaoEspecial || arma?.descricao_especial || "")
+      .normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+    const exigeDuasMaos = !!propriedades.duas_maos || /(?:precisa|deve|requer).{0,70}(?:empunhar|usar).{0,45}duas maos/.test(descricao);
+    if (!arma || !modo.includes("corpo") || modo.includes("distancia") || exigeDuasMaos) return false;
+    return !!propriedades.leve || permiteArmasNaoLeves;
   },
 
   ehArmaElegivelDuasArmas({ armaPrincipal, armaSecundaria, permiteArmasNaoLeves = false } = {}) {

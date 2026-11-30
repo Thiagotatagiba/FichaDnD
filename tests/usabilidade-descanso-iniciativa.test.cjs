@@ -84,8 +84,10 @@ test("fechamentos dos cabeçalhos de modal usam o controle XP compartilhado", ()
 test("tipo de dano aparece apenas no modo de dano do modal de vida", () => {
   const html = read("ficha/Ficha_DnD_-_Tatagiba_1.0.html");
   const js = read("js/modules/combate.js");
+  const css = read("css/base.css");
   assert.match(html, /id="modalDanoTipoContainer" class="modal-dano-tipo" hidden/);
   assert.match(js, /if \(tipoDanoContainer\) tipoDanoContainer\.hidden = !ehDano/);
+  assert.match(css, /\.modal-dano-tipo\[hidden\]\s*\{\s*display:\s*none/);
 });
 
 test("notificações importantes usam apresentação flutuante fora da ficha", () => {

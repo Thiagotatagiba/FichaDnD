@@ -254,6 +254,15 @@ function validarEstruturaImportacao(dados) {
     }
   }
 
+  if (Object.prototype.hasOwnProperty.call(dados.estadoCombate || {}, "preparacaoPendente")) {
+    const preparada = dados.estadoCombate.preparacaoPendente;
+    const valida = preparada === null || (preparada && typeof preparada === "object" && !Array.isArray(preparada) &&
+      typeof preparada.gatilho === "string" && preparada.gatilho.trim() &&
+      typeof preparada.resposta === "string" && preparada.resposta.trim() &&
+      (preparada.rodada === null || Number.isInteger(preparada.rodada) && preparada.rodada >= 1));
+    if (!valida) throw erroValidacaoImportacao('O campo "estadoCombate.preparacaoPendente" é inválido.', "INVALID_CHARACTER_SHEET_FIELD");
+  }
+
   if (dados.estadoCombate && Object.prototype.hasOwnProperty.call(dados.estadoCombate, "configuracaoRecursosTurno")) {
     const configuracao = dados.estadoCombate.configuracaoRecursosTurno;
     if (!configuracao || typeof configuracao !== "object" || Array.isArray(configuracao) ||

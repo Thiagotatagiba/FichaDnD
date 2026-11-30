@@ -366,7 +366,7 @@ test("todos os SVGs do catálogo usam glifos pretos e fundo transparente", () =>
   }
 });
 
-test("histórico permanece fora das subabas e existe a aba Outras ações sem mecânicas inventadas", () => {
+test("histórico permanece fora das subabas e ações rápidas usam fluxos específicos", () => {
   const layout = ler("js/modules/combate-layout-v2.js");
   const combat = ler("js/modules/combate.js");
   const magic = ler("js/modules/magias.js");
@@ -391,13 +391,10 @@ test("histórico permanece fora das subabas e existe a aba Outras ações sem me
   assert.match(layout, /Apoiar um aliado/);
   assert.match(layout, /Buscar cobertura/);
   assert.match(layout, /Definir um gatilho/);
-  assert.match(layout, /registrarAcaoVisual\(label, icon\)/);
-  assert.match(layout, /\[\["Esquivar", "◇"\], \["Desengajar", "↗"\]\]/);
+  assert.match(layout, /window\.abrirAcaoCombate\?\.\(label\)/);
+  assert.match(layout, /Ataque de Oportunidade · Reação/);
+  assert.match(layout, /window\.abrirModalTestePericiaCombate/);
   assert.match(layout, /Fazer teste de resistência/);
-  assert.match(
-    layout,
-    /Ação", `\$\{label\} — registrada; sem resolução automática`, icon/,
-  );
   assert.match(layout, /historyButton\?\.remove\(\)/);
   assert.match(
     layout,
@@ -839,6 +836,7 @@ test("estilos novos ficam no escopo de Combate, exceto o modal compartilhado de 
   for (const seletor of seletores) {
     assert.ok(
       seletor.startsWith("#combate") ||
+        seletor.startsWith("body:has(#combate.combate-v2)") ||
         seletor.startsWith("dialog.combate-modal-recuperar-arma"),
       `seletor fora do escopo: ${seletor}`,
     );
@@ -958,5 +956,5 @@ test("manifest visual carrega antes dos módulos que atualizam mãos e ataques",
     /js\/modules\/equipamentos\.js\?v=outros-catalogo-2&combate-v2-3/,
   );
   assert.match(html, /js\/modules\/combate\.js\?v=municoes-3&combate-v2-2/);
-  assert.match(html, /js\/modules\/combate-layout-v2\.js\?v=combate-v2-14/);
+  assert.match(html, /js\/modules\/combate-layout-v2\.js\?v=combate-v2-15/);
 });

@@ -857,6 +857,7 @@ test("E2.1: elegibilidade de duas armas exige armas corpo a corpo leves e de uma
   assert.equal(rules.ehArmaElegivelDuasArmas({ armaPrincipal: versatil, armaSecundaria: leve }), false);
   assert.equal(rules.ehArmaElegivelDuasArmas({ armaPrincipal: duasMaos, armaSecundaria: leve }), false);
   assert.equal(rules.ehArmaElegivelDuasArmas({ armaPrincipal: distanciaLeve, armaSecundaria: leve }), false);
+  assert.equal(rules.ehArmaElegivelDuasArmas({ armaPrincipal: leve, armaSecundaria: naoLeve }), false, "arma não leve pode ser empunhada, mas não habilita TWF sem o talento");
   assert.equal(rules.ehArmaElegivelDuasArmas({ armaPrincipal: naoLeve, armaSecundaria: leve, permiteArmasNaoLeves: true }), true);
   assert.equal(rules.ehArmaElegivelDuasArmas({ armaPrincipal: duasMaos, armaSecundaria: leve, permiteArmasNaoLeves: true }), false);
   assert.equal(rules.ehArmaElegivelDuasArmas({ armaPrincipal: lancas, armaSecundaria: leve, permiteArmasNaoLeves: true }), false, "regra especial que exige duas mãos continua prevalecendo sobre o talento");
@@ -872,18 +873,262 @@ test("equipabilidade da offHand é independente da elegibilidade de Two-Weapon F
     armaPrincipal: mainHand,
     modoMaoPrincipal: modo,
     equipamentoSecundario: item ? { tipo: item === shield ? "escudo" : "arma", item } : null,
-    dualWielderFeat: false,
   });
 
-  assert.equal(avaliar(rapier).valido, true, "arma de uma mão não leve continua equipável sem o talento");
+  assert.equal(avaliar(rapier).valido, true, "arma de uma mão não leve pode ser empunhada sem Dual Wielder");
+  assert.equal(avaliar({ id: "hand-crossbow", modo: "distancia", propriedades: { leve: true } }).valido, true, "arma à distância de uma mão pode ser empunhada");
   assert.equal(rapier.proficiente, false, "a arma de teste permanece sem proficiência, que não bloqueia equipar");
-  assert.equal(avaliar(rapier).valido, rules.avaliarEquipamentoMaoSecundaria({
-    armaPrincipal: mainHand, equipamentoSecundario: { tipo: "arma", item: rapier },
-  }).valido, "flag do talento não altera equipabilidade geral");
   assert.equal(avaliar(crossbow).valido, false, "arma que exige duas mãos não ocupa offHand");
   assert.equal(avaliar(shield).valido, true, "escudo é compatível com arma principal de uma mão");
   assert.equal(avaliar(rapier, "duas_maos").valido, false, "empunhadura principal a duas mãos bloqueia a secundária");
   assert.equal(rules.avaliarEquipamentoMaoSecundaria({ armaPrincipal: mainHand, equipamentoSecundario: null }).valido, true, "mão vazia sempre é válida");
+});
+
+test("Two-Weapon Fighting reconhece armas legadas sem modo explícito", () => {
+  const combat = source("js/modules/combate.js");
+  const rules = rulesInContext();
+  const fields = { arma1Nome: { value: "0" }, arma2Nome: { value: "1" } };
+  const armas = [
+    { nome: "Adaga", catalogoId: "dagger", propriedades: { leve: true, arremesso: true } },
+    { nome: "Clava", catalogoId: "club", propriedades: { leve: true } },
+  ];
+  const context = {
+    RegrasCombate: rules,
+    document: { getElementById: (id) => fields[id] || null },
+    coletarArmas: () => armas,
+    obterDadosModoAtaqueArma: () => ({ modo: "corpo-a-corpo" }),
+  };
+  vm.createContext(context);
+  vm.runInContext(
+    extractFunction(combat, "function obterArmaSelecionadaParaDuasArmas(slot)", "\nfunction ehAtaqueSecundarioComDuasArmas") +
+      extractFunction(combat, "function parArmasElegivelDuasArmas() {", "\nfunction permiteModificadorPositivoAtaqueSecundario()"),
+    context,
+  );
+  assert.equal(context.parArmasElegivelDuasArmas(), true, "o modo corpo a corpo inferido permite registrar a ação qualificadora antes do arremesso");
+});
+
+test("brilha apenas o botão da outra arma leve enquanto o ataque bônus está disponível", () => {
+  const combat = source("js/modules/combate.js");
+  const rules = rulesInContext();
+  const armas = [
+    { nome: "Adaga", propriedades: { leve: true }, modo: "corpo-a-corpo" },
+    { nome: "Clava", propriedades: { leve: true }, modo: "corpo-a-corpo" },
+  ];
+  const fields = {
+    arma1Nome: { value: "0" },
+    arma2Nome: { value: "1" },
+    combateAtaqueBonusDuasArmas: { hidden: false, dataset: {}, textContent: "" },
+  };
+  const criarBotao = (slot) => {
+    const classes = new Set();
+    return {
+      dataset: { armaSlot: String(slot) },
+      disabled: false,
+      removeAttribute() {},
+      classList: {
+        toggle(nome, ativo) { ativo ? classes.add(nome) : classes.delete(nome); },
+        remove(nome) { classes.delete(nome); },
+        contains(nome) { return classes.has(nome); },
+      },
+    };
+  };
+  const botoes = [criarBotao(1), criarBotao(2)];
+  const context = {
+    RegrasCombate: rules,
+    document: {
+      getElementById: (id) => fields[id] || null,
+      querySelectorAll: () => botoes,
+    },
+    estadoCombateIniciativa: {
+      ativo: true,
+      recursosTurno: {
+        ...rules.criarRecursosTurno(),
+        acaoUsada: true,
+        ataqueDuasArmasElegivel: true,
+        ataqueAcaoIniciado: true,
+        maoAtaqueQualificador: 1,
+        maosAtaqueQualificadoras: [1],
+      },
+    },
+    coletarArmas: () => armas,
+    possuiCaracteristicaDuasArmas: () => false,
+    obterMotivoIndisponibilidadeBotaoAtaque: () => "",
+    avaliarSelecaoSecundaria: () => ({ valido: true }),
+    estadoCombate: { maoPrincipal: { item: armas[0], modo: "uma_mao" } },
+  };
+  vm.createContext(context);
+  vm.runInContext(
+    extractFunction(combat, "function obterArmaSelecionadaParaDuasArmas(slot)", "\nfunction obterNomesCaracteristicasDuasArmas()") +
+      extractFunction(combat, "function atualizarStatusAtaqueBonusDuasArmas()", "\nfunction atualizarDetalheBonusDanoModal()"),
+    context,
+  );
+
+  context.atualizarStatusAtaqueBonusDuasArmas();
+  assert.equal(fields.combateAtaqueBonusDuasArmas.dataset.estado, "disponivel");
+  assert.equal(botoes[0].classList.contains("arma-resumo-acao-destaque"), false, "a arma qualificadora não recebe brilho");
+  assert.equal(botoes[1].classList.contains("arma-resumo-acao-destaque"), true, "a outra arma leve recebe brilho");
+
+  context.estadoCombateIniciativa.recursosTurno.acaoBonusUsada = true;
+  context.estadoCombateIniciativa.recursosTurno.gastos.acaoBonus = 1;
+  context.atualizarStatusAtaqueBonusDuasArmas();
+  assert.equal(botoes[1].classList.contains("arma-resumo-acao-destaque"), false, "o brilho some quando a Ação bônus foi gasta");
+
+  context.estadoCombateIniciativa.ativo = false;
+  context.atualizarStatusAtaqueBonusDuasArmas();
+  assert.equal(fields.combateAtaqueBonusDuasArmas.hidden, true);
+  assert.equal(botoes.every((botao) => !botao.classList.contains("arma-resumo-acao-destaque")), true, "fim do combate limpa o destaque");
+});
+
+test("botões de ataque só ficam ativos se o equipamento, munição e recursos permitirem atacar", () => {
+  const combat = source("js/modules/combate.js");
+  const rules = rulesInContext();
+  const resources = rules.criarRecursosTurno();
+  Object.assign(resources, {
+    acaoUsada: true,
+    acaoBonusUsada: true,
+    reacaoUsada: true,
+    ataqueAcaoIniciado: true,
+    gastos: { acao: 1, acaoBonus: 1, reacao: 1 },
+  });
+  const fields = { arma2Nome: { value: "1" } };
+  const context = {
+    RegrasCombate: rules,
+    estadoCombateIniciativa: { ativo: true, recursosTurno: resources },
+    estadoCombate: { maoPrincipal: { item: { nome: "Espada Longa" }, modo: "duas_maos" } },
+    document: { getElementById: (id) => fields[id] || null },
+    window: {},
+    obterArmaSelecionadaParaDuasArmas: () => null,
+    avaliarSelecaoSecundaria: () => ({ valido: true, motivo: "" }),
+    possuiCaracteristicaDuasArmas: () => false,
+  };
+  vm.createContext(context);
+  vm.runInContext(
+    extractFunction(combat, "function obterMotivoIndisponibilidadeBotaoAtaque(", "\nfunction atualizarStatusAtaqueBonusDuasArmas()"),
+    context,
+  );
+
+  const arma = { usaMunicao: false, propriedades: {} };
+  assert.match(context.obterMotivoIndisponibilidadeBotaoAtaque(arma, 1), /Ação, Ataque Extra e Ação bônus/);
+  resources.reacaoUsada = false;
+  resources.gastos.reacao = 0;
+  assert.match(context.obterMotivoIndisponibilidadeBotaoAtaque(arma, 1), /Ação, Ataque Extra e Ação bônus/, "reação isolada não mantém o botão de ataque comum ativo");
+
+  resources.reacaoUsada = true;
+  resources.gastos.reacao = 1;
+  resources.ataquesAcaoRestantes = 1;
+  assert.equal(context.obterMotivoIndisponibilidadeBotaoAtaque(arma, 1), "", "Ataque Extra mantém uma nova tentativa de Ação disponível");
+
+  const armaPrincipal = { slot: 1, modo: "corpo-a-corpo", propriedades: { leve: true } };
+  const armaSecundaria = { slot: 2, modo: "corpo-a-corpo", propriedades: { leve: true } };
+  context.obterArmaSelecionadaParaDuasArmas = (slot) => slot === 1 ? armaPrincipal : armaSecundaria;
+  resources.ataquesAcaoRestantes = 0;
+  resources.acaoBonusUsada = false;
+  resources.ataqueAcaoIniciado = true;
+  resources.ataqueDuasArmasElegivel = true;
+  resources.maoAtaqueQualificador = 1;
+  resources.maosAtaqueQualificadoras = [1];
+  resources.gastos = { acao: 1, acaoBonus: 0, reacao: 1 };
+  assert.equal(context.obterMotivoIndisponibilidadeBotaoAtaque(armaSecundaria, 2), "", "ataque bônus TWF continua disponível depois de gastar a Ação");
+
+  context.avaliarSelecaoSecundaria = () => ({ valido: false, motivo: "A arma principal ocupa as duas mãos." });
+  assert.match(context.obterMotivoIndisponibilidadeBotaoAtaque(arma, 2), /incompatível/);
+
+  context.avaliarSelecaoSecundaria = () => ({ valido: true, motivo: "" });
+  context.buscarDadosMunicao = () => null;
+  assert.match(context.obterMotivoIndisponibilidadeBotaoAtaque({ usaMunicao: true, arma_municao_id: "setas" }, 1), /Selecione uma munição/);
+});
+
+test("arma legada sem ID usa o modo do catálogo pelo nome e mantém Adaga corpo a corpo", () => {
+  const combat = source("js/modules/combate.js");
+  const rules = rulesInContext();
+  const catalogo = [
+    { id: "dagger", idLegado: "adaga", nome: "Adaga", modo: "corpo-a-corpo", alcance: { normalM: 6, longoM: 18 } },
+    { id: "club", idLegado: "clava", nome: "Clava", modo: "corpo-a-corpo" },
+    { id: "dart", idLegado: "dardo", nome: "Dardo", modo: "distancia", alcance: { normalM: 6, longoM: 18 } },
+  ];
+  const armas = [
+    { nome: "Adaga", propriedade: "Simples, Acuidade, Arremesso, Leve, Distância (6/18)", propriedades: { acuidade: true, leve: true, arremesso: true } },
+    { nome: "Clava", propriedade: "Simples, Leve", propriedades: { leve: true } },
+  ];
+  const fields = { arma1Nome: { value: "0" }, arma2Nome: { value: "1" } };
+  const context = {
+    RegrasCombate: rules,
+    estadoCatalogoArmas: { dados: { itens: catalogo } },
+    estadoCombateIniciativa: { ativo: true, recursosTurno: rules.criarRecursosTurno() },
+    estadoAtaqueArma: { origem: "arma", arma: { slot: 1 } },
+    normalizarContextoAcaoAtaque: (tipoAcao) => tipoAcao === "Ação" ? "action" : "bonusAction",
+    avaliarSelecaoSecundaria: () => ({ valido: true }),
+    document: { getElementById: (id) => fields[id] || null },
+    coletarArmas: () => armas,
+  };
+  vm.createContext(context);
+  vm.runInContext(
+    extractFunction(combat, "function obterDefinicaoCatalogoAtaque(arma)", "function formatarAlcanceBotaoAtaque") +
+      extractFunction(combat, "function obterArmaSelecionadaParaDuasArmas(slot)", "\nfunction ehAtaqueSecundarioComDuasArmas") +
+      extractFunction(combat, "function ehAtaqueSecundarioComDuasArmas(", "\nfunction parArmasElegivelDuasArmas()") +
+      extractFunction(combat, "function parArmasElegivelDuasArmas() {", "\nfunction permiteModificadorPositivoAtaqueSecundario()") +
+      extractFunction(combat, "function obterParametrosConsumoTentativaAtaque(", "function validarRecursosTentativaAtaque()"),
+    context,
+  );
+
+  const modosAdaga = context.obterDadosModoAtaqueArma(armas[0]).modos;
+  const modosDardo = context.obterDadosModoAtaqueArma({
+    nome: "Dardo",
+    propriedade: "Simples, Acuidade, Arremesso, Distância (6/18)",
+    propriedades: { acuidade: true, arremesso: true },
+  }).modos;
+  assert.deepEqual(Array.from(modosAdaga), ["corpo-a-corpo", "arremesso"]);
+  assert.deepEqual(Array.from(modosDardo), ["arremesso"], "Dardo continua sendo arma à distância com arremesso");
+  assert.equal(context.parArmasElegivelDuasArmas(), true, "Adaga + Clava leves qualificam a ação Ataque mesmo sem ID na ficha antiga");
+  const parametrosAtaquePrincipal = context.obterParametrosConsumoTentativaAtaque("Ação", true);
+  assert.equal(parametrosAtaquePrincipal.ataqueQualificadorDuasArmas, true, "o adaptador passa ao motor o qualificador da Ação Ataque");
+  const recursosAposAdaga = rules.consumirAcaoTurno(context.estadoCombateIniciativa.recursosTurno, parametrosAtaquePrincipal.contextoAcao, {
+    ataqueQualificadorDuasArmas: parametrosAtaquePrincipal.ataqueQualificadorDuasArmas,
+    maoAtaqueQualificador: parametrosAtaquePrincipal.maoAtaqueQualificador,
+    ataqueDeArma: parametrosAtaquePrincipal.ataqueDeArma,
+  });
+  assert.equal(recursosAposAdaga.ataqueDuasArmasElegivel, true, "após confirmar a Adaga, a Ação bônus fica qualificada");
+  assert.deepEqual(Array.from(recursosAposAdaga.maosAtaqueQualificadoras), [1]);
+
+  context.estadoCombateIniciativa.recursosTurno = recursosAposAdaga;
+  context.estadoAtaqueArma.arma = { slot: 2 };
+  const parametrosAtaqueBonus = context.obterParametrosConsumoTentativaAtaque("Ação bônus", true);
+  assert.equal(parametrosAtaqueBonus.ataqueQualificadorDuasArmas, true, "o ataque com a Clava usa a outra mão como ação bônus de TWF");
+  const recursosAposClava = rules.consumirAcaoTurno(recursosAposAdaga, parametrosAtaqueBonus.contextoAcao, {
+    ataqueQualificadorDuasArmas: parametrosAtaqueBonus.ataqueQualificadorDuasArmas,
+    maoAtaqueBonus: 2,
+    ataqueDeArma: parametrosAtaqueBonus.ataqueDeArma,
+  });
+  assert.equal(recursosAposClava.acaoBonusUsada, true, "o ataque da Clava consome a Ação bônus somente ao ser confirmado");
+});
+
+test("ataque bônus continua elegível após arremessar a arma que qualificou a ação Ataque", () => {
+  const rules = rulesInContext();
+  const aposArremessarAdaga = rules.consumirAcaoTurno(rules.criarRecursosTurno(), "action", {
+    ataqueQualificadorDuasArmas: true,
+    maoAtaqueQualificador: 1,
+    ataqueDeArma: true,
+  });
+  assert.equal(aposArremessarAdaga.ataqueDuasArmasElegivel, true);
+
+  const avaliar = (armaSecundaria) => rules.avaliarAtaqueBonusDuasArmas({
+    recursosTurno: aposArremessarAdaga,
+    armaPrincipal: null,
+    armaSecundaria,
+  });
+  const clava = { slot: 2, modo: "corpo-a-corpo", propriedades: { leve: true } };
+  assert.equal(avaliar(clava).estado, "disponivel", "a arma da outra mão continua elegível mesmo após a adaga deixar o seletor");
+  assert.equal(avaliar({ ...clava, modoAtaque: "arremesso", propriedades: { leve: true, arremesso: true } }).estado, "disponivel", "a arma secundária leve também pode usar o modo Arremesso");
+
+  const aposAtaqueBonus = rules.consumirAcaoTurno(aposArremessarAdaga, "bonusAction", {
+    ataqueQualificadorDuasArmas: true,
+    maoAtaqueBonus: 2,
+  });
+  assert.equal(aposAtaqueBonus.acaoBonusUsada, true);
+  assert.equal(rules.consumirAcaoTurno(aposAtaqueBonus, "bonusAction", {
+    ataqueQualificadorDuasArmas: true,
+    maoAtaqueBonus: 2,
+  }), null, "uma única ação bônus pode ser consumida no turno");
 });
 
 test("ataque qualificante de duas armas não depende de acertar o alvo", () => {
@@ -916,6 +1161,8 @@ test("estado do ataque bônus consulta recursos, sequência, escudo e elegibilid
   assert.equal(avaliar().estado, "disponivel");
   assert.match(avaliar({ escudoNaSecundaria: true }).motivo, /escudo/i);
   assert.equal(avaliar({ armaSecundaria: { modo: "corpo-a-corpo", propriedades: {}, slot: 2 } }).estado, "bloqueado");
+  assert.equal(avaliar({ armaSecundaria: { modo: "corpo-a-corpo", propriedades: {}, slot: 2 }, permiteArmasNaoLeves: true }).estado, "disponivel", "Dual Wielder permite o ataque bônus com arma corpo a corpo não leve");
+  assert.equal(avaliar({ armaSecundaria: { modo: "distancia", propriedades: { leve: true }, slot: 2 } }).estado, "bloqueado", "arma à distância sem a propriedade corpo a corpo não qualifica para Two-Weapon Fighting");
   assert.match(rules.avaliarAtaqueBonusDuasArmas({ armaPrincipal: dagger, armaSecundaria: dagger, recursosTurno: rules.criarRecursosTurno() }).motivo, /Atacar qualificante/);
   const usado = { ...resources, acaoBonusUsada: true, gastos: { ...resources.gastos, acaoBonus: 1 } };
   assert.equal(avaliar({ recursosTurno: usado }).estado, "utilizado");

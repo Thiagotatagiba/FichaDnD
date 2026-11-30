@@ -1595,10 +1595,90 @@
     Arial,
     sans-serif;
 }
+#combate.combate-v2 .combat-v2-other-action-cost {
+  margin-top: 2px;
+  color: var(--v2-bronze);
+  font: 10px "Segoe UI", Arial, sans-serif;
+}
+#combate.combate-v2 .combat-v2-manual-actions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--v2-line);
+}
+#combate.combate-v2 .combat-v2-manual-action { width: 100%; min-width: 0; }
 #combate.combate-v2 .combat-v2-other-action:hover,
 #combate.combate-v2 .combat-v2-other-action:focus-visible {
   border-color: var(--v2-bronze);
   background: var(--v2-wash);
+}
+body:has(#combate.combate-v2) > .combate-acao-overlay,
+body:has(#combate.combate-v2) > .combate-pericia-overlay {
+  position: fixed;
+  z-index: 13000;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgb(27 19 13 / 58%);
+}
+body:has(#combate.combate-v2) > .combate-acao-overlay.oculto,
+body:has(#combate.combate-v2) > .combate-pericia-overlay.oculto { display: none; }
+body:has(#combate.combate-v2) > .combate-acao-overlay .combate-acao-modal,
+body:has(#combate.combate-v2) > .combate-pericia-overlay .combate-pericia-modal {
+  width: min(560px, 100%);
+  max-height: min(86vh, 760px);
+  overflow: auto;
+  padding: 18px;
+  color: var(--v2-ink, #352b24);
+}
+body:has(#combate.combate-v2) .combate-acao-header,
+body:has(#combate.combate-v2) .combate-pericia-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+body:has(#combate.combate-v2) .combate-acao-header h2,
+body:has(#combate.combate-v2) .combate-pericia-header h2 { margin: 2px 0 0; font: 20px Palatino, Georgia, serif; }
+body:has(#combate.combate-v2) .combate-acao-custo { color: var(--v2-bronze, #9b4e16); font: 11px "Segoe UI", Arial, sans-serif; }
+body:has(#combate.combate-v2) .combate-acao-form,
+body:has(#combate.combate-v2) .combate-pericia-modal form { display: grid; gap: 12px; }
+body:has(#combate.combate-v2) .combate-acao-corpo { display: grid; gap: 7px; }
+body:has(#combate.combate-v2) .combate-acao-descricao,
+body:has(#combate.combate-v2) .combate-acao-aviso { margin: 0; font: 13px/1.5 "Segoe UI", Arial, sans-serif; }
+body:has(#combate.combate-v2) .combate-acao-aviso { padding: 10px; border-left: 3px solid var(--v2-bronze, #9b4e16); background: #f8f0e1; }
+body:has(#combate.combate-v2) .combate-acao-campo,
+body:has(#combate.combate-v2) .combate-pericia-form-grid label { display: grid; gap: 5px; font: 12px "Segoe UI", Arial, sans-serif; }
+body:has(#combate.combate-v2) .combate-acao-campo input,
+body:has(#combate.combate-v2) .combate-acao-campo textarea,
+body:has(#combate.combate-v2) .combate-acao-campo select,
+body:has(#combate.combate-v2) .combate-pericia-form-grid input,
+body:has(#combate.combate-v2) .combate-pericia-form-grid select { width: 100%; min-height: 36px; padding: 7px 9px; }
+body:has(#combate.combate-v2) .combate-acao-campo textarea { min-height: 72px; resize: vertical; }
+body:has(#combate.combate-v2) .combate-acao-saldo { margin: 0; color: var(--v2-muted, #766b60); font: 12px/1.4 "Segoe UI", Arial, sans-serif; }
+body:has(#combate.combate-v2) .combate-acao-acoes,
+body:has(#combate.combate-v2) .combate-pericia-acoes { display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
+body:has(#combate.combate-v2) .combate-acao-acoes button:disabled { opacity: .55; cursor: not-allowed; }
+body:has(#combate.combate-v2) .combate-pericia-form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+body:has(#combate.combate-v2) .combate-pericia-dado { grid-column: 1; }
+body:has(#combate.combate-v2) .combate-pericia-roll { display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end; gap: 5px; font: 11px/1.4 "Segoe UI", Arial, sans-serif; }
+body:has(#combate.combate-v2) .combate-pericia-proficiencia,
+body:has(#combate.combate-v2) .combate-pericia-total,
+body:has(#combate.combate-v2) .combate-pericia-sem-custo { margin: 0; font: 12px/1.45 "Segoe UI", Arial, sans-serif; }
+body:has(#combate.combate-v2) .combate-pericia-total { font-weight: 700; }
+@media (max-width: 520px) {
+  body:has(#combate.combate-v2) > .combate-acao-overlay,
+  body:has(#combate.combate-v2) > .combate-pericia-overlay { padding: 8px; }
+  body:has(#combate.combate-v2) .combate-acao-modal,
+  body:has(#combate.combate-v2) .combate-pericia-modal { max-height: 94vh; padding: 14px; }
+  body:has(#combate.combate-v2) .combate-pericia-form-grid { grid-template-columns: minmax(0, 1fr); }
+  body:has(#combate.combate-v2) .combate-pericia-dado { grid-column: auto; }
+  #combate.combate-v2 .combat-v2-manual-actions { gap: 5px; }
+  #combate.combate-v2 .combat-v2-manual-action { padding-inline: 4px; font-size: 11px; }
 }
 #combate.combate-v2 .combat-v2-actions .arma-resumo-item {
   display: grid;
@@ -1645,6 +1725,28 @@
     12px "Segoe UI",
     Arial,
     sans-serif;
+}
+#combate.combate-v2 .arma-resumo-acao.arma-resumo-acao-destaque {
+  border-color: #a44b12;
+  box-shadow: 0 0 0 2px rgb(164 75 18 / 18%), 0 0 13px rgb(224 151 43 / 72%);
+  animation: combate-arma-bonus-brilho 1.6s ease-in-out infinite alternate;
+}
+#combate.combate-v2 .arma-resumo-acao:disabled {
+  cursor: not-allowed;
+  opacity: 0.52;
+  filter: saturate(0.55);
+  box-shadow: none;
+  animation: none;
+}
+@keyframes combate-arma-bonus-brilho {
+  from { box-shadow: 0 0 0 2px rgb(164 75 18 / 14%), 0 0 7px rgb(224 151 43 / 48%); }
+  to { box-shadow: 0 0 0 3px rgb(164 75 18 / 28%), 0 0 15px rgb(224 151 43 / 82%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #combate.combate-v2 .arma-resumo-acao.arma-resumo-acao-destaque {
+    animation: none;
+    box-shadow: 0 0 0 2px rgb(164 75 18 / 22%), 0 0 11px rgb(224 151 43 / 68%);
+  }
 }
 #combate.combate-v2 .combat-v2-quick-wrap {
   margin-top: 11px;

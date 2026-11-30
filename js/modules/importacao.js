@@ -1656,6 +1656,9 @@ async function aplicarDadosFichaSemTransacao(dados, opcoes = {}) {
       estadoCombateIniciativa.historicoEventos = Array.isArray(dados.estadoCombate.historicoEventos)
         ? JSON.parse(JSON.stringify(dados.estadoCombate.historicoEventos))
         : [];
+      estadoCombateIniciativa.preparacaoPendente = dados.estadoCombate.preparacaoPendente
+        ? JSON.parse(JSON.stringify(dados.estadoCombate.preparacaoPendente))
+        : null;
       if (typeof restaurarHistoricoEventosEstruturados === "function") restaurarHistoricoEventosEstruturados(estadoCombateIniciativa.historicoEventos);
       if (typeof restaurarInstanciasAtivasMagia === "function") {
         restaurarInstanciasAtivasMagia(estadoCombateIniciativa);
@@ -1684,6 +1687,7 @@ async function aplicarDadosFichaSemTransacao(dados, opcoes = {}) {
         : [];
       estadoCombateIniciativa.caracteristicasAtivas = [];
       estadoCombateIniciativa.historicoEventos = [];
+      estadoCombateIniciativa.preparacaoPendente = null;
       if (typeof restaurarHistoricoEventosEstruturados === "function") restaurarHistoricoEventosEstruturados([]);
       delete estadoCombateIniciativa.recursosTurno;
       if (typeof restaurarInstanciasAtivasMagia === "function") {

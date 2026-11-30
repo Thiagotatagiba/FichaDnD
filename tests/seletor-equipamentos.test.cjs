@@ -425,12 +425,13 @@ test('atualizar inventário preenche os seletores de combate em ficha sem armas 
 });
 
 test('Mão secundária: valida ocupação compartilhada sem confundir leveza com equipabilidade', () => {
+  const talento = { ambidestro: false };
   const context = {
     extrairIndiceSlotEscudo: (value) => {
       const match = /^__escudo__(\d+)$/.exec(value || '');
       return match ? Number(match[1]) : null;
     },
-    possuiTalentoAmbidestro: () => false,
+    possuiTalentoAmbidestro: () => talento.ambidestro,
   };
   vm.createContext(context);
   const rules = fs.readFileSync(path.join(__dirname, '..', 'js/domain/regras-combate.js'), 'utf8');
@@ -450,6 +451,7 @@ test('Mão secundária: valida ocupação compartilhada sem confundir leveza com
   ];
   const armas = [
     { modo: 'corpo-a-corpo', propriedades: { leve: true } },
+    { modo: 'distancia', propriedades: { leve: true } },
     { modo: 'corpo-a-corpo', propriedades: { duas_maos: true } },
     { modo: 'corpo-a-corpo', propriedades: { finesse: true } },
   ];
@@ -459,13 +461,18 @@ test('Mão secundária: valida ocupação compartilhada sem confundir leveza com
   assert.equal(context.obterEscudoEquipadoPorValor('__escudo__1', escudos), escudos[1]);
   assert.equal(context.obterEscudoEquipadoPorValor('__escudo__7', escudos), null);
   assert.equal(context.obterTipoItemSecundarioPorValor('0', armas, escudos), 'leve');
-  assert.equal(context.obterTipoItemSecundarioPorValor('1', armas, escudos), 'duas_maos');
+  assert.equal(context.obterTipoItemSecundarioPorValor('1', armas, escudos), 'leve');
+  assert.equal(context.obterTipoItemSecundarioPorValor('2', armas, escudos), 'duas_maos');
   const armaUmaMao = { tipo: 'uma_mao', propriedades: {} };
   assert.equal(context.valorSecundarioEhValido('__escudo__0', armaUmaMao, 'uma_mao', armas, escudos), false);
   assert.equal(context.valorSecundarioEhValido('__escudo__1', armaUmaMao, 'uma_mao', armas, escudos), true);
   assert.equal(context.valorSecundarioEhValido('0', armaUmaMao, 'uma_mao', armas, escudos), true);
-  assert.equal(context.valorSecundarioEhValido('1', armaUmaMao, 'uma_mao', armas, escudos), false);
-  assert.equal(context.valorSecundarioEhValido('2', armaUmaMao, 'uma_mao', armas, escudos), true, 'arma de uma mão não leve é equipável mesmo sem talento');
+  assert.equal(context.valorSecundarioEhValido('1', armaUmaMao, 'uma_mao', armas, escudos), true, 'arma leve à distância de uma mão pode ser empunhada');
+  assert.equal(context.valorSecundarioEhValido('2', armaUmaMao, 'uma_mao', armas, escudos), false, 'arma que exige duas mãos não pode ser empunhada');
+  assert.equal(context.valorSecundarioEhValido('3', armaUmaMao, 'uma_mao', armas, escudos), true, 'arma corpo a corpo não leve pode ser empunhada sem Dual Wielder');
+  talento.ambidestro = true;
+  assert.equal(context.valorSecundarioEhValido('3', armaUmaMao, 'uma_mao', armas, escudos), true, 'Dual Wielder também pode habilitar o ataque bônus com arma não leve');
+  talento.ambidestro = false;
   assert.equal(context.valorSecundarioEhValido('__escudo__1', armaUmaMao, 'duas_maos', armas, escudos), false);
   assert.equal(context.valorSecundarioEhValido('', { tipo: 'duas_maos' }, 'duas_maos', armas, escudos), true, 'mão vazia continua válida');
 });
@@ -480,7 +487,7 @@ test('Mão secundária: Dual Wielder não permite arma que exige duas mãos', ()
   assert.equal(context.podeEquiparNaSecundaria({ tipo: 'uma_mao', propriedades: {} }, 'duas_maos', { tipo: 'arma', item: { propriedades: {} } }).valido, false);
 });
 
-test('offHand filtra apenas itens impossíveis de empunhar e preserva seleção antiga incompatível', () => {
+test('offHand permite armas de uma mão independentemente da propriedade Leve e rejeita armas de duas mãos', () => {
   const principal = createSelect();
   const secundaria = createSelect();
   principal.value = '0';
@@ -516,6 +523,12 @@ test('offHand filtra apenas itens impossíveis de empunhar e preserva seleção 
   assert.equal(incompatibilidade.dataset.incompativel, 'true');
   assert.match(incompatibilidade.dataset.motivo, /duas mãos/i);
   assert.equal(secundaria.value, '3');
+
+  context.possuiTalentoAmbidestro = () => true;
+  context.atualizarSelectNomeArmaEquipada(2, armas, '', []);
+  assert.ok(secundaria.options.some((option) => option.value === '2'), 'arma de uma mão não leve é selecionável sem depender do talento');
+  assert.ok(secundaria.options.some((option) => option.value === '1'), 'arma à distância de uma mão também pode ser empunhada');
+  assert.ok(!secundaria.options.some((option) => option.value === '3'), 'arma que exige duas mãos continua incompatível mesmo com Dual Wielder');
 });
 
 test('Ambidestro é reconhecido somente como talento nomeado explicitamente', () => {

@@ -268,13 +268,6 @@
   optionsPanel.setAttribute("aria-label", "Outras ações de combate");
   optionsPanel.append(criar("p", "combat-v2-note", "Ações registradas no histórico; não aplicam efeitos automaticamente."));
   const optionsGrid = criar("div", "combat-v2-other-actions-grid");
-  const registrarAcaoVisual = (label, icon) => {
-    if (window.__fichaImportacaoTransacaoAtiva) return;
-    if (typeof consumirAcaoManualTurno === "function" && !consumirAcaoManualTurno("Ação")) return;
-    if (typeof window.adicionarRegistroHistoricoCombate === "function") {
-      window.adicionarRegistroHistoricoCombate("Ação", `${label} — registrada; sem resolução automática`, icon);
-    }
-  };
   [
     ["Esquivar", "Priorizar sua defesa"],
     ["Desengajar", "Mover sem provocar ataques"],
@@ -286,11 +279,27 @@
     const actionButton = criar("button", "combat-v2-other-action");
     actionButton.type = "button";
     actionButton.setAttribute("aria-label", `${label}: ${description}`);
-    actionButton.append(criar("strong", "combat-v2-other-action-title", label), criar("span", "combat-v2-other-action-description", description));
-    actionButton.addEventListener("click", () => registrarAcaoVisual(label, "◇"));
+    actionButton.append(criar("strong", "combat-v2-other-action-title", label), criar("span", "combat-v2-other-action-description", description), criar("span", "combat-v2-other-action-cost", label === "Preparar" ? "1 Ação · Reação para executar" : "1 Ação"));
+    actionButton.addEventListener("click", () => window.abrirAcaoCombate?.(label));
     optionsGrid.append(actionButton);
   });
   optionsPanel.append(optionsGrid);
+  optionsPanel.append(movementControl);
+  const manualActions = criar("div", "combat-v2-manual-actions");
+  manualActions.setAttribute("role", "group");
+  manualActions.setAttribute("aria-label", "Registro manual de recurso do turno");
+  ["Ação", "Ação bônus", "Reação"].forEach((label) => {
+    const button = criar("button", "ataque-botao combat-v2-manual-action", label);
+    button.type = "button";
+    button.addEventListener("click", () => window.abrirRegistroManualAcaoCombate?.(label));
+    manualActions.append(button);
+  });
+  optionsPanel.append(manualActions);
+  const executePreparation = criar("button", "ataque-botao combat-v2-preparation-execute", "Executar preparação · Reação");
+  executePreparation.type = "button";
+  executePreparation.hidden = true;
+  executePreparation.addEventListener("click", () => window.executarPreparacaoPendente?.());
+  optionsPanel.append(executePreparation);
   tabs.append(optionsPanel);
 
   quickActions.classList.add("combat-v2-quick-actions");
@@ -301,12 +310,14 @@
     const quickTitle = criar("h3", "combat-v2-subtitle", "Ações rápidas");
     const quickWrap = criar("div", "combat-v2-quick-wrap");
     const quickButtons = criar("div", "combat-v2-quick-actions");
-    [["Esquivar", "◇"], ["Desengajar", "↗"]].forEach(([label, icon]) => {
-      const button = criar("button", "combat-v2-quick-action", `${icon} ${label}`);
-      button.type = "button";
-      button.addEventListener("click", () => registrarAcaoVisual(label, icon));
-      quickButtons.append(button);
-    });
+    const opportunity = criar("button", "combat-v2-quick-action", "⚔ Ataque de Oportunidade · Reação");
+    opportunity.type = "button";
+    opportunity.title = "Fluxo ainda pendente; não consome Reação nem registra ataque.";
+    opportunity.addEventListener("click", () => window.avisarAtaqueOportunidadePendente?.());
+    const skill = criar("button", "combat-v2-quick-action", "🎲 Teste de Perícia");
+    skill.type = "button";
+    skill.addEventListener("click", () => window.abrirModalTestePericiaCombate?.());
+    quickButtons.append(opportunity, skill);
     quickButtons.append(resistance);
     quickWrap.append(quickTitle, quickButtons);
     actionsPanel.append(quickWrap);
@@ -390,6 +401,7 @@
       initiativeResultBlock.hidden = !active;
       initiativeSummary.hidden = active;
       turnPanel.classList.toggle("combat-v2-in-combat", active);
+      executePreparation.hidden = !combatState?.preparacaoPendente;
       displacementValue.textContent = displacement?.value || "—";
       const accessory = document.getElementById("outroEquipadoTipo")?.value?.trim();
       accessoryValue.textContent = accessory || "Nenhum acessório equipado";

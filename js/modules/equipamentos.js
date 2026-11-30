@@ -1587,7 +1587,6 @@ function podeEquiparNaSecundaria(itemPrincipal, modo) {
     armaPrincipal: itemPrincipal,
     modoMaoPrincipal: modo,
     equipamentoSecundario,
-    dualWielderFeat: possuiTalentoAmbidestro(),
   });
 }
 

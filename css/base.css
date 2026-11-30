@@ -2907,6 +2907,10 @@ body.tema-escuro #descansoCurtoDialogo input {
   font-size: 0.9rem;
 }
 
+.modal-dano-tipo[hidden] {
+  display: none;
+}
+
 .modal-dano-tipo label {
   margin: 0;
   font-weight: 600;

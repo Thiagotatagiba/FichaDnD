@@ -406,7 +406,14 @@ const estadoCombateIniciativa = {
   condicoesAtivas: [],
   caracteristicasAtivas: [],
   historicoEventos: [],
+  preparacaoPendente: null,
   configuracaoRecursosTurno: { acao: 1, acaoBonus: 1, reacao: 1, ataquesPorAcao: 1 },
+};
+
+window.FichaDnDCombateAPI = {
+  obterEstado: () => estadoCombateIniciativa,
+  consumir: (tipo) => consumirAcaoManualTurno(tipo),
+  atualizar: () => atualizarInterfaceRecursosTurno(),
 };
 
 function normalizarContextoAcaoAtaque(contexto) {
@@ -812,6 +819,10 @@ function abrirModalTesteResistencia(opcoes = {}) {
 }
 
 function abrirTestePericia(linha) {
+  const opcoes = arguments[1] || {};
+  if (typeof window.abrirModalTestePericiaCombate === "function") {
+    return window.abrirModalTestePericiaCombate({ linha, ...opcoes });
+  }
   if (!linha || window.__fichaImportacaoTransacaoAtiva) return false;
   const campo = linha.querySelector(".pericia-valor");
   const id = campo?.id?.replace(/^pericia/i, "").replace(/Valor$/, "").toLowerCase();
@@ -1225,7 +1236,28 @@ function obterSubtituloModalAtaque(arma) {
 function obterDefinicaoCatalogoAtaque(arma) {
   const origem = arma?.bruto || arma || {};
   const id = arma?.catalogoId || origem.catalogoId || origem.arma_catalogo_id || "";
-  return (typeof estadoCatalogoArmas !== "undefined" ? estadoCatalogoArmas : null)?.dados?.itens?.find((item) => item.id === id || item.idLegado === id) || null;
+  const itens = (typeof estadoCatalogoArmas !== "undefined" ? estadoCatalogoArmas : null)?.dados?.itens;
+  if (!Array.isArray(itens)) return null;
+  const porId = itens.find((item) => item.id === id || item.idLegado === id);
+  if (porId) return porId;
+
+  // Fichas legadas podem não guardar o ID do catálogo. Resolver pelo nome
+  // exato preserva o modo normativo (ex.: Adaga corpo a corpo e arremessável)
+  // sem interpretar o alcance impresso como prova de que a arma é à distância.
+  const normalizarNome = (valor) => String(valor || "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]/g, "");
+  const nomesArma = [arma?.nome, origem.nome, origem.arma_nome]
+    .map(normalizarNome)
+    .filter(Boolean);
+  if (!nomesArma.length) return null;
+  return itens.find((item) =>
+    [item.nome, item.nomeOriginal, item.id, item.idLegado]
+      .map(normalizarNome)
+      .some((nome) => nome && nomesArma.includes(nome)),
+  ) || null;
 }
 
 function obterDadosModoAtaqueArma(arma) {
@@ -1459,7 +1491,10 @@ function obterArmaSelecionadaParaDuasArmas(slot) {
   return {
     ...arma,
     slot,
-    modo: arma.modo || arma.arma_modo || definicao?.modo || "",
+    modo: arma.modo || arma.arma_modo || definicao?.modo ||
+      (typeof obterDadosModoAtaqueArma === "function"
+        ? obterDadosModoAtaqueArma(arma).modo
+        : /dist[aâ]ncia/i.test(arma.propriedade || "") ? "distancia" : "corpo-a-corpo"),
     descricaoEspecial:
       arma.descricaoEspecial ||
       arma.descricao_especial ||
@@ -1519,8 +1554,8 @@ function possuiCaracteristicaDuasArmas(tipo) {
   return possuiFlag || nomes.some((nome) => aliases.includes(nome));
 }
 
-function ehAtaqueSecundarioComDuasArmas() {
-  if (normalizarContextoAcaoAtaque(estadoAtaqueArma.contextoAcao || estadoAtaqueArma.tipoAcao) !== "bonusAction") return false;
+function ehAtaqueSecundarioComDuasArmas(exigirContextoBonus = true) {
+  if (exigirContextoBonus && normalizarContextoAcaoAtaque(estadoAtaqueArma.contextoAcao || estadoAtaqueArma.tipoAcao) !== "bonusAction") return false;
   const slotAtual = estadoAtaqueArma.arma?.slot;
   if (estadoAtaqueArma.origem !== "arma" || ![1, 2].includes(slotAtual))
     return false;
@@ -1528,20 +1563,30 @@ function ehAtaqueSecundarioComDuasArmas() {
     ? estadoCombateIniciativa.recursosTurno
     : null;
   const maosQualificadoras = recursosTurno?.maosAtaqueQualificadoras?.length ? recursosTurno.maosAtaqueQualificadoras : (recursosTurno?.maoAtaqueQualificador ? [recursosTurno.maoAtaqueQualificador] : []);
-  if (maosQualificadoras.length ? !maosQualificadoras.some((mao) => mao !== slotAtual) : slotAtual !== 2) return false;
-  const valorPrincipal = document.getElementById("arma1Nome")?.value ?? "";
-  const valorSecundario = document.getElementById("arma2Nome")?.value ?? "";
-  if (
-    !/^\d+$/.test(valorPrincipal) ||
-    !/^\d+$/.test(valorSecundario) ||
-    valorPrincipal === valorSecundario
-  )
-    return false;
-  return RegrasCombate.ehArmaElegivelDuasArmas({
-    armaPrincipal: obterArmaSelecionadaParaDuasArmas(1),
-    armaSecundaria: obterArmaSelecionadaParaDuasArmas(2),
-    permiteArmasNaoLeves: possuiCaracteristicaDuasArmas("ambidestro"),
-  });
+  if (!maosQualificadoras.length) {
+    return RegrasCombate.ehArmaElegivelDuasArmas({
+      armaPrincipal: obterArmaSelecionadaParaDuasArmas(1),
+      armaSecundaria: obterArmaSelecionadaParaDuasArmas(2),
+      permiteArmasNaoLeves: possuiCaracteristicaDuasArmas("ambidestro"),
+    });
+  }
+  if (!maosQualificadoras.some((mao) => mao !== slotAtual)) return false;
+  const armaAtual = obterArmaSelecionadaParaDuasArmas(slotAtual);
+  if (!armaAtual) return false;
+  if (slotAtual === 2 && typeof avaliarSelecaoSecundaria === "function") {
+    const valorSecundario = document.getElementById("arma2Nome")?.value ?? "";
+    const estadoMaoPrincipal = typeof estadoCombate !== "undefined" ? estadoCombate.maoPrincipal : null;
+    const avaliacao = avaliarSelecaoSecundaria(
+      valorSecundario,
+      estadoMaoPrincipal?.item || null,
+      estadoMaoPrincipal?.modo || "uma_mao",
+    );
+    if (!avaliacao.valido) return false;
+  }
+  return RegrasCombate.ehArmaElegivelMaoDuasArmas(
+    armaAtual,
+    possuiCaracteristicaDuasArmas("ambidestro"),
+  );
 }
 
 function parArmasElegivelDuasArmas() {
@@ -1572,11 +1617,85 @@ function obterBonusDanoEfetivoModalAtaque() {
   );
 }
 
+function obterMotivoIndisponibilidadeBotaoAtaque(arma, slot) {
+  if (!arma) return "Esta arma não está mais equipada.";
+  if (slot === 2) {
+    const estadoMaoPrincipal = typeof estadoCombate !== "undefined" ? estadoCombate.maoPrincipal : null;
+    const avaliacao = typeof avaliarSelecaoSecundaria === "function"
+      ? avaliarSelecaoSecundaria(
+          document.getElementById("arma2Nome")?.value || "",
+          estadoMaoPrincipal?.item || null,
+          estadoMaoPrincipal?.modo || "uma_mao",
+        )
+      : { valido: true };
+    if (!avaliacao.valido) return `Equipamento secundário incompatível: ${avaliacao.motivo}`;
+  }
+  if (arma.usaMunicao || arma.propriedades?.municao) {
+    const municao = typeof buscarDadosMunicao === "function"
+      ? buscarDadosMunicao(arma.arma_municao_id)
+      : null;
+    if (!municao) return "Selecione uma munição para esta arma.";
+    if (Number(municao.municao_quantidade) <= 0) return `Sem munição: ${municao.municao_nome || "a munição vinculada"} está com quantidade zero.`;
+  }
+  if (!estadoCombateIniciativa.ativo) return "";
+  if (typeof window !== "undefined" && window.__fichaImportacaoTransacaoAtiva) {
+    return "O ataque fica indisponível durante a importação da ficha.";
+  }
+
+  const recursos = estadoCombateIniciativa.recursosTurno;
+  if (!recursos) return "Os recursos do turno ainda não estão disponíveis.";
+  const slotArma = slot === 1 || slot === 2 ? slot : null;
+  const armaPrincipal = obterArmaSelecionadaParaDuasArmas(1);
+  const armaSecundaria = obterArmaSelecionadaParaDuasArmas(2);
+  const acaoPossivel = RegrasCombate.consumirAcaoTurno(
+    recursos,
+    "action",
+    {
+      ataqueDeArma: true,
+      ataqueAdicional: recursos.ataqueAcaoIniciado && recursos.ataquesAcaoRestantes > 0,
+    },
+  );
+  let bonusDuasArmasPossivel = false;
+  if (slotArma && armaPrincipal && armaSecundaria) {
+    const valorSecundario = document.getElementById("arma2Nome")?.value || "";
+    const escudoNaSecundaria = typeof extrairIndiceSlotEscudo === "function" && extrairIndiceSlotEscudo(valorSecundario) !== null;
+    const estadoMaoPrincipal = typeof estadoCombate !== "undefined" ? estadoCombate.maoPrincipal : null;
+    const secundariaValida = typeof avaliarSelecaoSecundaria === "function"
+      ? avaliarSelecaoSecundaria(valorSecundario, estadoMaoPrincipal?.item || null, estadoMaoPrincipal?.modo || "uma_mao").valido
+      : true;
+    const permiteNaoLeves = possuiCaracteristicaDuasArmas("ambidestro");
+    const parElegivel = !escudoNaSecundaria && secundariaValida && RegrasCombate.ehArmaElegivelDuasArmas({
+      armaPrincipal,
+      armaSecundaria,
+      permiteArmasNaoLeves: permiteNaoLeves,
+    });
+    const maosQualificadoras = Array.isArray(recursos.maosAtaqueQualificadoras)
+      ? recursos.maosAtaqueQualificadoras
+      : recursos.maoAtaqueQualificador == null ? [] : [recursos.maoAtaqueQualificador];
+    const armaCandidata = slotArma === 1 ? armaPrincipal : armaSecundaria;
+    const qualificadoraNaOutraMao = maosQualificadoras.some((mao) => mao !== slotArma);
+    if (parElegivel && qualificadoraNaOutraMao &&
+        RegrasCombate.ehArmaElegivelMaoDuasArmas(armaCandidata, permiteNaoLeves)) {
+      bonusDuasArmasPossivel = !!RegrasCombate.consumirAcaoTurno(recursos, "bonusAction", {
+        ataqueQualificadorDuasArmas: true,
+        maoAtaqueBonus: slotArma,
+        ataqueDeArma: true,
+      });
+    }
+  }
+
+  return acaoPossivel || bonusDuasArmasPossivel
+    ? ""
+    : "Ação, Ataque Extra e Ação bônus de Two-Weapon Fighting não estão disponíveis neste turno.";
+}
+
 function atualizarStatusAtaqueBonusDuasArmas() {
   const output = document.getElementById("combateAtaqueBonusDuasArmas");
-  if (!output) return;
-  output.hidden = !estadoCombateIniciativa.ativo;
-  if (!estadoCombateIniciativa.ativo) return;
+  if (output) output.hidden = !estadoCombateIniciativa.ativo;
+  const botoesAtaque = document.querySelectorAll(
+    "#subabaCombateArma .arma-resumo-acao[data-arma-slot]",
+  );
+  if (!estadoCombateIniciativa.ativo && output) delete output.dataset.estado;
   const armaPrincipal = obterArmaSelecionadaParaDuasArmas(1);
   const armaSecundaria = obterArmaSelecionadaParaDuasArmas(2);
   const valorSecundario = document.getElementById("arma2Nome")?.value || "";
@@ -1593,12 +1712,39 @@ function atualizarStatusAtaqueBonusDuasArmas() {
     armaSecundariaEquipavel: avaliacaoEquipamento.valido,
     permiteArmasNaoLeves: possuiCaracteristicaDuasArmas("ambidestro"),
   });
-  output.dataset.estado = resultado.estado;
-  output.textContent = resultado.estado === "disponivel"
-    ? "Ataque bônus com a arma secundária: disponível."
-    : resultado.estado === "utilizado"
-      ? "Ataque bônus com a arma secundária: utilizado."
-      : `Ataque bônus com a arma secundária: bloqueado. ${resultado.motivo}`;
+  if (output) {
+    output.dataset.estado = resultado.estado;
+    output.textContent = resultado.estado === "disponivel"
+      ? "Ataque bônus com a arma secundária: disponível."
+      : resultado.estado === "utilizado"
+        ? "Ataque bônus com a arma secundária: utilizado."
+        : `Ataque bônus com a arma secundária: bloqueado. ${resultado.motivo}`;
+  }
+
+  const recursosTurno = estadoCombateIniciativa.recursosTurno;
+  const maosQualificadoras = Array.isArray(recursosTurno?.maosAtaqueQualificadoras)
+    ? recursosTurno.maosAtaqueQualificadoras
+    : recursosTurno?.maoAtaqueQualificador == null
+      ? []
+      : [recursosTurno.maoAtaqueQualificador];
+  botoesAtaque.forEach((botao) => {
+    const slotBotao = Number(botao.dataset.armaSlot);
+    const armaDoBotao = botao.dataset.armaSlot === "desarmado"
+      ? { nome: "Ataque desarmado", propriedades: {} }
+      : slotBotao === 1 ? armaPrincipal : slotBotao === 2 ? armaSecundaria : null;
+    const motivoIndisponibilidade = obterMotivoIndisponibilidadeBotaoAtaque(armaDoBotao, slotBotao);
+    botao.disabled = !!motivoIndisponibilidade;
+    if (motivoIndisponibilidade) botao.title = motivoIndisponibilidade;
+    else botao.removeAttribute("title");
+    const elegivelNaOutraMao = maosQualificadoras.some((mao) => mao !== slotBotao);
+    const equipamentoCompativel = slotBotao !== 2 || (avaliacaoEquipamento.valido && !escudoNaSecundaria);
+    const destacar = !botao.disabled && resultado.estado === "disponivel" && elegivelNaOutraMao && equipamentoCompativel &&
+      RegrasCombate.ehArmaElegivelMaoDuasArmas(
+        armaDoBotao,
+        possuiCaracteristicaDuasArmas("ambidestro"),
+      );
+    botao.classList.toggle("arma-resumo-acao-destaque", destacar);
+  });
 }
 
 function atualizarDetalheBonusDanoModal() {
@@ -1962,6 +2108,7 @@ function confirmarIniciativa() {
 
 function avancarRodadaCombate() {
   if (!estadoCombateIniciativa.ativo) return;
+  estadoCombateIniciativa.preparacaoPendente = null;
   estadoCombateIniciativa.rodada =
     Math.max(1, parseInt(estadoCombateIniciativa.rodada, 10) || 1) + 1;
   estadoCombateIniciativa.recursosTurno = criarRecursosTurnoCombate(estadoCombateIniciativa.rodada);
@@ -1969,6 +2116,7 @@ function avancarRodadaCombate() {
 }
 
 function encerrarCombate(opcoes = {}) {
+  estadoCombateIniciativa.preparacaoPendente = null;
   estadoCombateIniciativa.ativo = false;
   estadoCombateIniciativa.rodada = 0;
   estadoCombateIniciativa.posicao = null;
@@ -2124,7 +2272,7 @@ function obterParametrosConsumoTentativaAtaque(tipoAcao = obterTipoAcaoSeleciona
   }
   const parElegivel = estadoAtaqueArma.origem === "arma" && parArmasElegivelDuasArmas();
   const qualificaAtaquePrincipal = tipoAcao === "Ação" && parElegivel;
-  const tentativaBonusDuasArmas = tipoAcao === "Ação bônus" && estadoAtaqueArma.origem === "arma" && ehAtaqueSecundarioComDuasArmas();
+  const tentativaBonusDuasArmas = tipoAcao === "Ação bônus" && estadoAtaqueArma.origem === "arma" && ehAtaqueSecundarioComDuasArmas(false);
   if (estadoCombateIniciativa.ativo && tentativaBonusDuasArmas) {
     const recursos = estadoCombateIniciativa.recursosTurno;
     const maosQualificadoras = recursos?.maosAtaqueQualificadoras?.length ? recursos.maosAtaqueQualificadoras : (recursos?.maoAtaqueQualificador ? [recursos.maoAtaqueQualificador] : []);
@@ -2154,7 +2302,7 @@ function obterParametrosConsumoTentativaAtaque(tipoAcao = obterTipoAcaoSeleciona
   return {
     tipoAcao,
     contextoAcao: normalizarContextoAcaoAtaque(tipoAcao),
-    ataqueQualificadorDuasArmas: tentativaBonusDuasArmas,
+    ataqueQualificadorDuasArmas: qualificaAtaquePrincipal || tentativaBonusDuasArmas,
     maoAtaqueQualificador: qualificaAtaquePrincipal ? estadoAtaqueArma.arma?.slot : null,
     ataqueDeArma: estadoAtaqueArma.origem === "arma",
   };
@@ -2673,6 +2821,7 @@ function atualizarSubAbaArmas() {
       const atacar = document.createElement("button");
       atacar.type = "button";
       atacar.className = "arma-resumo-acao";
+      atacar.dataset.armaSlot = arma.origemDesarmada ? "desarmado" : String(arma.slot);
       const texto = modoAtaque === "corpo-a-corpo"
         ? "Atacar: Corpo a Corpo"
         : modoAtaque === "distancia"
@@ -2692,6 +2841,7 @@ function atualizarSubAbaArmas() {
   renderizarArmasArremessadas(container);
   atualizarArmasArremessadasNaAbaItens();
   window.FichaDnDCombateLayoutV2?.atualizar();
+  atualizarStatusAtaqueBonusDuasArmas();
 }
 
 // ===== Combate, historico e contra a morte =====
@@ -4001,6 +4151,8 @@ function trocarSubAbaCombate(tipo, botao) {
 
   if (alvo) alvo.classList.add("ativa");
 }
+
+window.adicionarRegistroHistoricoCombate = adicionarRegistroHistoricoCombate;
 
 function atualizarModificadoresSalvaguarda() {
   const bonusProf = getBonusProf();

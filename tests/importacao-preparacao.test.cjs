@@ -523,6 +523,22 @@ test('E2.1: estado de recursos do turno opcional é preservado e validado na imp
   assert.equal(legado.estadoCombate.recursosTurno, undefined, 'preparação deixa a decisão de default ao aplicador sem reescrever JSON legado');
 });
 
+test('Projeto 3: preparação pronta é validada, exportada e restaurada sem perder gatilho', async () => {
+  const preparada = { gatilho: 'O inimigo entrar no corredor', resposta: 'Mover até a porta', rodada: 2 };
+  const harness = createHarness();
+  assert.deepEqual(prepare(harness, { estadoCombate: { preparacaoPendente: preparada } }).estadoCombate.preparacaoPendente, preparada);
+  assert.equal(preparationErrorCode(harness, { estadoCombate: { preparacaoPendente: { ...preparada, resposta: ' ' } } }), 'INVALID_CHARACTER_SHEET_FIELD');
+  const apply = createApplyHarness();
+  observeRealApplier(apply);
+  await importThroughRealApplier(apply, { estadoCombate: { ativo: true, rodada: 2, posicao: 1, iniciativa: 12, preparacaoPendente: preparada } });
+  assert.equal(apply.run('lastImportResult.tipo'), 'sucesso', apply.errors.join('\\n'));
+  assert.deepEqual(readContextJson(apply, 'estadoCombateIniciativa.preparacaoPendente'), preparada);
+  const exportado = readContextJson(apply, 'coletarDadosFicha()');
+  assert.deepEqual(exportado.estadoCombate.preparacaoPendente, preparada);
+  await importThroughRealApplier(apply, exportado);
+  assert.deepEqual(readContextJson(apply, 'estadoCombateIniciativa.preparacaoPendente'), preparada);
+});
+
 test('E3.1: efeitos ativos e concentração são aditivos, validados e preservam metadados desconhecidos', () => {
   const harness = createHarness();
   const efeito = {

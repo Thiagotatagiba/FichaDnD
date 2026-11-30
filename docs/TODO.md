@@ -453,3 +453,5 @@ A auditoria da tela Combate de 19/11/2026 manteve as ideias abaixo em avaliaçã
   - [ ] Comparar o benefício com o fluxo atual de uso de magias e avaliar interação por toque e teclado.
 
 - [ ] **Combate — recuperar armas arremessadas e munições ao encerrar combate (somente anotado):** ao clicar em **Encerrar combate**, oferecer uma etapa para revisar e recuperar armas arremessadas e munições usadas ou não recuperadas, com opções claras de confirmação/cancelamento e registro do resultado. Definir o comportamento e a integração com inventário antes de implementar; nenhuma mecânica dessa etapa está autorizada agora.
+
+**Projeto 3 — Outras ações e atalhos de combate (2026-11-26):** checkpoint parcial registrado em `ROADMAP.md` e `docs/codex/EXECUTION_STATE.md`. As caixas de aceite no `TODO.md` permanecem abertas até a validação funcional e visual completa.
