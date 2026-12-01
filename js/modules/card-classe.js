@@ -19,7 +19,52 @@ const CARD_CLASSE_HTML = `
 
           <select id="selectSubclasse" onchange="aplicarSubclasse()"></select>
 
-          <table>
+          <nav class="classe-navegacao-niveis" aria-label="Navegar pelos níveis da classe">
+            <div class="classe-navegacao-cabecalho">
+              <strong>Consultar progressão</strong>
+              <span>Todos os níveis de 1 a 20</span>
+            </div>
+            <div class="classe-navegacao-controles">
+              <button type="button" class="classe-nivel-anterior" aria-label="Nível anterior">‹</button>
+              <div id="listaNiveisClasse" class="classe-lista-niveis"></div>
+              <button type="button" class="classe-nivel-proximo" aria-label="Próximo nível">›</button>
+            </div>
+            <div class="classe-legenda-niveis" aria-label="Legenda dos níveis">
+              <span><i class="classe-legenda-consultado" aria-hidden="true"></i>Nível consultado</span>
+              <span><i class="classe-legenda-atual" aria-hidden="true"></i>Nível real do personagem</span>
+            </div>
+          </nav>
+
+          <article id="cardNivelClasse" class="classe-card-nivel" aria-live="polite">
+            <header class="classe-card-nivel-cabecalho">
+              <div>
+                <p class="classe-card-nivel-etiqueta">Progressão da classe</p>
+                <h3 id="tituloCardNivelClasse">Nível 1</h3>
+                <p id="subtituloCardNivelClasse" class="classe-card-nivel-subtitulo"></p>
+              </div>
+              <div class="classe-card-nivel-selo" aria-label="Nível consultado">
+                <span>nível</span><strong id="seloNivelClasse">1</strong>
+              </div>
+            </header>
+            <div id="avisoNivelFuturoClasse" class="classe-aviso-nivel-futuro" hidden>
+              <span aria-hidden="true">✦</span>
+              <div><strong>Um novo capítulo aguarda sua jornada.</strong>
+                <span>Você ainda não alcançou este nível. Suas características e progressão estão aqui para consulta; sua ficha só muda no Level Up.</span>
+              </div>
+            </div>
+            <div class="classe-card-nivel-corpo">
+              <section aria-labelledby="tituloCaracteristicasNivelClasse">
+                <h4 id="tituloCaracteristicasNivelClasse" class="classe-card-secao-titulo">Características deste nível</h4>
+                <div id="listaCaracteristicasNivelClasse" class="classe-lista-caracteristicas"></div>
+              </section>
+              <section aria-labelledby="tituloProgressaoNivelClasse">
+                <h4 id="tituloProgressaoNivelClasse" class="classe-card-secao-titulo">Progressão</h4>
+                <div id="dadosProgressaoNivelClasse" class="classe-dados-progressao"></div>
+              </section>
+            </div>
+          </article>
+
+          <table class="classe-tabela-legada" hidden aria-hidden="true">
             <thead>
               <tr>
                 <th rowspan="2">Nível</th>
@@ -56,6 +101,11 @@ const CARD_CLASSE_HTML = `
 let dadosClasse = null;
 let subclasseAtual = "";
 let geracaoCardClasseLocal = 0;
+let nivelConsultadoClasse = null;
+let nivelRealAnteriorCardClasse = null;
+let dadosClasseAnteriorCardClasse = null;
+let nivelConsultaRapidaClasse = null;
+let botaoConsultaRapidaAnterior = null;
 
 function iniciarGeracaoCarregamentoCardClasse() {
   if (typeof window.__iniciarCarregamentoCardClasse === "function") {
@@ -194,21 +244,57 @@ function atualizarAtalhoConsultaCaracteristicaClasse() {
 function abrirConsultaCaracteristicaClasse() {
   if (!dadosClasse) return;
   montarTabela();
-
-  const tabela = document.querySelector("#cardClasseContainer table");
   const conteudo = document.getElementById(
     "consultaCaracteristicaClasseConteudo",
   );
   const overlay = document.getElementById(
     "consultaCaracteristicaClasseOverlay",
   );
-  if (!tabela || !conteudo || !overlay) return;
+  if (!conteudo || !overlay) return;
 
-  const tabelaConsulta = tabela.cloneNode(true);
-  tabelaConsulta.querySelector("tbody")?.removeAttribute("id");
-  conteudo.replaceChildren(tabelaConsulta);
+  botaoConsultaRapidaAnterior = document.activeElement;
+  nivelConsultaRapidaClasse = obterNivelAtualClasseCard();
+  atualizarConteudoConsultaRapidaClasse();
   overlay.classList.add("ativo");
   overlay.setAttribute("aria-hidden", "false");
+  document.getElementById("fecharConsultaCaracteristicaClasse")?.focus();
+}
+
+function atualizarConteudoConsultaRapidaClasse() {
+  const conteudo = document.getElementById(
+    "consultaCaracteristicaClasseConteudo",
+  );
+  const navegacao = document.querySelector(
+    "#cardClasseContainer .classe-navegacao-niveis",
+  );
+  const card = document.querySelector("#cardClasseContainer .classe-card-nivel");
+  if (!conteudo || !navegacao || !card || !dadosClasse) return;
+
+  const nivelFicha = nivelConsultadoClasse;
+  nivelConsultadoClasse = nivelConsultaRapidaClasse || obterNivelAtualClasseCard();
+  montarTabela();
+  const navegacaoConsulta = navegacao.cloneNode(true);
+  const cardConsulta = card.cloneNode(true);
+  nivelConsultaRapidaClasse = nivelConsultadoClasse;
+  nivelConsultadoClasse = nivelFicha;
+  montarTabela();
+
+  const conteudoConsulta = document.createElement("div");
+  conteudoConsulta.className = "consulta-caracteristica-cards";
+  [navegacaoConsulta, cardConsulta].forEach((elemento, indice) => {
+    elemento.querySelectorAll("[id]").forEach((alvo) => {
+      alvo.id = `consulta-${indice}-${alvo.id}`;
+    });
+    elemento.querySelectorAll("[aria-labelledby]").forEach((alvo) => {
+      alvo.setAttribute(
+        "aria-labelledby",
+        alvo.getAttribute("aria-labelledby").split(/\s+/)
+          .map((id) => `consulta-${indice}-${id}`).join(" "),
+      );
+    });
+    conteudoConsulta.appendChild(elemento);
+  });
+  conteudo.replaceChildren(conteudoConsulta);
 }
 
 function fecharConsultaCaracteristicaClasse() {
@@ -218,6 +304,8 @@ function fecharConsultaCaracteristicaClasse() {
   if (!overlay) return;
   overlay.classList.remove("ativo");
   overlay.setAttribute("aria-hidden", "true");
+  botaoConsultaRapidaAnterior?.focus?.();
+  botaoConsultaRapidaAnterior = null;
 }
 
 function nomeArquivoAtual() {
@@ -380,6 +468,34 @@ document.addEventListener("DOMContentLoaded", function () {
         fecharConsultaCaracteristicaClasse();
       }
     });
+  document
+    .getElementById("consultaCaracteristicaClasseConteudo")
+    ?.addEventListener("click", (event) => {
+      const botaoNivel = event.target.closest(".classe-nivel-botao");
+      const anterior = event.target.closest(".classe-nivel-anterior");
+      const proximo = event.target.closest(".classe-nivel-proximo");
+      const caracteristica = event.target.closest(".classe-caracteristica-nome");
+
+      if (botaoNivel) {
+        nivelConsultaRapidaClasse = Number(botaoNivel.dataset.nivel);
+        atualizarConteudoConsultaRapidaClasse();
+        document.querySelector(
+          `#consultaCaracteristicaClasseConteudo .classe-nivel-botao[data-nivel="${nivelConsultaRapidaClasse}"]`,
+        )?.focus();
+      } else if (anterior || proximo) {
+        const incremento = anterior ? -1 : 1;
+        nivelConsultaRapidaClasse = Math.min(
+          20,
+          Math.max(1, (nivelConsultaRapidaClasse || obterNivelAtualClasseCard()) + incremento),
+        );
+        atualizarConteudoConsultaRapidaClasse();
+        document.querySelector(
+          `#consultaCaracteristicaClasseConteudo .classe-nivel-botao[data-nivel="${nivelConsultaRapidaClasse}"]`,
+        )?.focus();
+      } else if (caracteristica) {
+        abrirModal(caracteristica.textContent.trim());
+      }
+    });
 });
 
 function obterNivelAtualClasseCard() {
@@ -414,32 +530,43 @@ function montarTabela(
   subclasse = document.getElementById("selectSubclasse")?.value,
 ) {
   const tbody = document.getElementById("tbodyClasse");
-  if (!tbody || !dadosClasse) return;
+  if (!dadosClasse) return;
 
-  document.getElementById("tituloClasse").textContent = dadosClasse.nome;
+  const tituloClasse = document.getElementById("tituloClasse");
+  if (tituloClasse) tituloClasse.textContent = dadosClasse.nome;
   atualizarNivelClasseCard();
-  tbody.innerHTML = "";
-
   const nivelAtual = obterNivelAtualClasseCard();
+  if (
+    !Number.isInteger(nivelConsultadoClasse) ||
+    nivelRealAnteriorCardClasse !== nivelAtual ||
+    dadosClasseAnteriorCardClasse !== dadosClasse
+  ) {
+    nivelConsultadoClasse = nivelAtual;
+  }
+  nivelRealAnteriorCardClasse = nivelAtual;
+  dadosClasseAnteriorCardClasse = dadosClasse;
+
   const regrasSubclasse = subclasse && dadosClasse.subclasses?.[subclasse];
-  dadosClasse.niveis.forEach((n) => {
-    const tr = document.createElement("tr");
-    tr.classList.add(classeLinhaNivelCard(n.nivel, nivelAtual));
+  if (tbody) {
+    tbody.innerHTML = "";
+    dadosClasse.niveis.forEach((n) => {
+      const tr = document.createElement("tr");
+      tr.classList.add(classeLinhaNivelCard(n.nivel, nivelAtual));
 
-    let texto = n.caracteristicas || "";
-    if (regrasSubclasse) {
-      texto = texto.replace(dadosClasse.TP_Subclasse, subclasse);
-      const regra = regrasSubclasse[parseInt(n.nivel)];
-      if (regra?.replace && texto.includes(regra.replace)) {
-        texto = texto.replace(regra.replace, regra.value);
+      let texto = n.caracteristicas || "";
+      if (regrasSubclasse) {
+        texto = texto.replace(dadosClasse.TP_Subclasse, subclasse);
+        const regra = regrasSubclasse[parseInt(n.nivel, 10)];
+        if (regra?.replace && texto.includes(regra.replace)) {
+          texto = texto.replace(regra.replace, regra.value);
+        }
+        if (regra?.add) {
+          const adicoes = regra.add.join(", ");
+          texto = texto ? `${texto}, ${adicoes}` : adicoes;
+        }
       }
-      if (regra?.add) {
-        const adicoes = regra.add.join(", ");
-        texto = texto ? `${texto}, ${adicoes}` : adicoes;
-      }
-    }
 
-    tr.innerHTML = `
+      tr.innerHTML = `
             <td>${n.nivel}</td>
             <td>${n.proficiencia}</td>
             <td>${renderTags(texto)}</td>
@@ -447,8 +574,191 @@ function montarTabela(
             ${renderSlots(n.magias)}
           `;
 
-    tbody.appendChild(tr);
+      tbody.appendChild(tr);
+    });
+  }
+
+  montarCardNivelClasse(nivelAtual, subclasse, regrasSubclasse);
+}
+
+function caracteristicasDoNivelClasse(nivel, subclasse, regrasSubclasse) {
+  const numeroNivel = nivelCaracteristicaValor(nivel.nivel);
+  const regra = regrasSubclasse?.[numeroNivel];
+  const itens = String(nivel.caracteristicas || "")
+    .split(",")
+    .map((nome) => nome.trim())
+    .filter(Boolean)
+    .map((nome) => {
+      if (subclasse && dadosClasse.TP_Subclasse && nome === dadosClasse.TP_Subclasse) {
+        return { nome: subclasse, origem: "Subclasse" };
+      }
+      if (regra?.replace && nome.includes(regra.replace) && regra.value) {
+        return {
+          nome: nome.replace(regra.replace, regra.value),
+          origem: "Subclasse",
+        };
+      }
+      return { nome, origem: "Classe" };
+    });
+
+  (regra?.add || []).forEach((nome) => {
+    if (!itens.some((item) => item.nome === nome)) {
+      itens.push({ nome, origem: "Subclasse" });
+    }
   });
+
+  return itens;
+}
+
+function adicionarLinhaProgressaoClasse(container, rotulo, valor) {
+  const linha = document.createElement("div");
+  linha.className = "classe-progressao-linha";
+  const nome = document.createElement("span");
+  nome.textContent = rotulo;
+  const conteudo = document.createElement("strong");
+  conteudo.textContent = valor;
+  linha.append(nome, conteudo);
+  container.appendChild(linha);
+}
+
+function renderizarProgressaoNivelClasse(nivel, container) {
+  container.replaceChildren();
+  if (nivel.proficiencia != null && nivel.proficiencia !== "") {
+    adicionarLinhaProgressaoClasse(
+      container,
+      "Bônus de proficiência",
+      String(nivel.proficiencia),
+    );
+  }
+  if (Number(nivel.truques) > 0) {
+    adicionarLinhaProgressaoClasse(
+      container,
+      "Truques conhecidos",
+      String(nivel.truques),
+    );
+  }
+  if (
+    Array.isArray(nivel.magias) &&
+    nivel.magias.some((quantidade) => Number(quantidade) > 0)
+  ) {
+    const linha = document.createElement("div");
+    linha.className = "classe-progressao-linha classe-progressao-espacos";
+    const rotulo = document.createElement("span");
+    rotulo.textContent = "Espaços de magia por nível";
+    const espacos = document.createElement("strong");
+    espacos.className = "classe-espacos-lista";
+    nivel.magias.forEach((quantidade, indice) => {
+      const item = document.createElement("span");
+      item.className = "classe-espaco-item";
+      item.textContent = `${indice + 1}º · ${quantidade || "–"}`;
+      espacos.appendChild(item);
+    });
+    linha.append(rotulo, espacos);
+    container.appendChild(linha);
+  }
+}
+
+function montarCardNivelClasse(nivelAtual, subclasse, regrasSubclasse) {
+  const containerNiveis = document.getElementById("listaNiveisClasse");
+  const card = document.getElementById("cardNivelClasse");
+  if (!containerNiveis || !card) return;
+
+  const nivelSelecionado = Math.min(20, Math.max(1, nivelConsultadoClasse || nivelAtual));
+  nivelConsultadoClasse = nivelSelecionado;
+  const registroNivel = dadosClasse.niveis.find(
+    (item) => nivelCaracteristicaValor(item.nivel) === nivelSelecionado,
+  );
+
+  containerNiveis.replaceChildren();
+  for (let nivel = 1; nivel <= 20; nivel += 1) {
+    const botao = document.createElement("button");
+    botao.type = "button";
+    botao.className = "classe-nivel-botao";
+    botao.textContent = String(nivel);
+    botao.dataset.nivel = String(nivel);
+    botao.setAttribute("aria-pressed", String(nivel === nivelSelecionado));
+    botao.setAttribute(
+      "aria-label",
+      `Consultar nível ${nivel}${nivel === nivelAtual ? ", nível atual do personagem" : nivel > nivelAtual ? ", nível futuro ainda não alcançado" : ", nível já alcançado"}`,
+    );
+    if (nivel === nivelSelecionado) botao.classList.add("selecionado");
+    if (nivel === nivelAtual) botao.classList.add("atual");
+    if (nivel < nivelAtual) botao.classList.add("passado");
+    if (nivel > nivelAtual) botao.classList.add("futuro");
+    botao.addEventListener("click", () => {
+      nivelConsultadoClasse = nivel;
+      montarTabela(subclasse);
+      document
+        .querySelector(`#listaNiveisClasse button[data-nivel="${nivel}"]`)
+        ?.focus();
+    });
+    containerNiveis.appendChild(botao);
+  }
+
+  card.classList.toggle("nivel-futuro", nivelSelecionado > nivelAtual);
+  const anterior = document.querySelector(".classe-nivel-anterior");
+  const proximo = document.querySelector(".classe-nivel-proximo");
+  if (anterior) anterior.disabled = nivelSelecionado <= 1;
+  if (proximo) proximo.disabled = nivelSelecionado >= 20;
+  const avisoFuturo = document.getElementById("avisoNivelFuturoClasse");
+  if (avisoFuturo) avisoFuturo.hidden = nivelSelecionado <= nivelAtual;
+  const titulo = document.getElementById("tituloCardNivelClasse");
+  if (titulo) titulo.textContent = `Nível ${nivelSelecionado}`;
+  const selo = document.getElementById("seloNivelClasse");
+  if (selo) selo.textContent = String(nivelSelecionado);
+  const subtitulo = document.getElementById("subtituloCardNivelClasse");
+  if (subtitulo) {
+    subtitulo.textContent = [dadosClasse.nome, subclasse].filter(Boolean).join(" · ");
+  }
+
+  const listaCaracteristicas = document.getElementById("listaCaracteristicasNivelClasse");
+  const dadosProgressao = document.getElementById("dadosProgressaoNivelClasse");
+  if (!registroNivel) {
+    listaCaracteristicas?.replaceChildren();
+    dadosProgressao?.replaceChildren();
+    return;
+  }
+
+  if (listaCaracteristicas) {
+    listaCaracteristicas.replaceChildren();
+    const caracteristicas = caracteristicasDoNivelClasse(
+      registroNivel,
+      subclasse,
+      regrasSubclasse,
+    );
+    if (!caracteristicas.length) {
+      const vazio = document.createElement("p");
+      vazio.className = "classe-caracteristicas-vazias";
+      vazio.textContent = "Nenhuma característica nova de classe ou subclasse neste nível.";
+      listaCaracteristicas.appendChild(vazio);
+    } else {
+      caracteristicas.forEach((item) => {
+        const bloco = document.createElement("article");
+        bloco.className = "classe-caracteristica-item";
+        const topo = document.createElement("div");
+        topo.className = "classe-caracteristica-topo";
+        const nome = document.createElement("button");
+        nome.type = "button";
+        nome.className = "classe-caracteristica-nome";
+        nome.textContent = item.nome;
+        nome.addEventListener("click", () => abrirModal(item.nome));
+        const origem = document.createElement("span");
+        origem.className = "classe-caracteristica-origem";
+        origem.textContent = item.origem;
+        topo.append(nome, origem);
+        bloco.appendChild(topo);
+        const descricao = dadosClasse.descricoes?.[item.nome];
+        if (descricao) {
+          const texto = document.createElement("p");
+          texto.className = "classe-caracteristica-descricao";
+          texto.textContent = descricao;
+          bloco.appendChild(texto);
+        }
+        listaCaracteristicas.appendChild(bloco);
+      });
+    }
+  }
+  if (dadosProgressao) renderizarProgressaoNivelClasse(registroNivel, dadosProgressao);
 }
 
 function renderTags(texto) {
@@ -535,6 +845,17 @@ function fecharModal() {
 document.addEventListener("DOMContentLoaded", function () {
   inicializarCardClasse();
   preencherSelectArquivosCaracteristica();
+
+  document.querySelector(".classe-nivel-anterior")?.addEventListener("click", () => {
+    nivelConsultadoClasse = Math.max(1, (nivelConsultadoClasse || obterNivelAtualClasseCard()) - 1);
+    montarTabela();
+    document.querySelector(`#listaNiveisClasse button[data-nivel="${nivelConsultadoClasse}"]`)?.focus();
+  });
+  document.querySelector(".classe-nivel-proximo")?.addEventListener("click", () => {
+    nivelConsultadoClasse = Math.min(20, (nivelConsultadoClasse || obterNivelAtualClasseCard()) + 1);
+    montarTabela();
+    document.querySelector(`#listaNiveisClasse button[data-nivel="${nivelConsultadoClasse}"]`)?.focus();
+  });
 
   const urlParams = new URLSearchParams(window.location.search);
   const classe = urlParams.get("classe");

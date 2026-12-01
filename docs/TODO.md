@@ -129,7 +129,7 @@ Fontes de 2014: [Combate](https://www.dndbeyond.com/sources/dnd/basic-rules-2014
 
 ##### Modal — Teste de Perícia
 
-- [ ] Abrir um modal compacto com seletor pesquisável das perícias da ficha, atributo padrão, modificador já calculado e opção de trocar o atributo quando a mesa pedir. Reutilizar o cálculo da ficha, incluindo proficiência, meia proficiência e especialização quando aplicáveis.
+- [ ] Abrir um modal compacto com seletor simples das perícias da ficha em ordem alfabética, atributo padrão, modificador já calculado e opção de trocar o atributo quando a mesa pedir. Reutilizar o cálculo da ficha, incluindo proficiência, meia proficiência e especialização quando aplicáveis.
 - [ ] Oferecer rolagem normal com entrada manual ou automática, mostrando dado, modificador e total. Oferecer CD opcional e comparar o total à CD quando informada. Tratar 1 e 20 como valores do dado em testes de perícia.
 - [ ] Oferecer **Registrar teste** e **Cancelar**. Registrar perícia, atributo, modo de rolagem, dados, bônus, total e CD quando informada. No atalho avulso, o teste não tem custo automático. Quando chamado de **Esconder**, manter o custo e o vínculo da ação de origem.
 - [ ] Testar no desktop e no celular. Conferir cancelamento, saldo insuficiente, tipo alternativo de ação, Esconder com teste vinculado, Preparar seguido de reação e teste avulso sem consumo.
@@ -375,20 +375,20 @@ Essas categorias deverão considerar a futura integração com os catálogos de 
 
 ##### 15.1. Visualização
 
-- [ ] Exibir um card correspondente ao nível selecionado.
-- [ ] Iniciar a visualização no nível atual do personagem.
-- [ ] Disponibilizar controles para avançar ou retroceder entre os níveis.
-- [ ] Permitir navegar por **todos os níveis de 1 a 20**, independentemente do nível atual do personagem.
-- [ ] Destacar visualmente quando o usuário estiver consultando um nível diferente do nível real do personagem.
+- [x] Exibir um card correspondente ao nível selecionado.
+- [x] Iniciar a visualização no nível atual do personagem.
+- [x] Disponibilizar controles para avançar ou retroceder entre os níveis.
+- [x] Permitir navegar por **todos os níveis de 1 a 20**, independentemente do nível atual do personagem.
+- [x] Destacar visualmente quando o usuário estiver consultando um nível diferente do nível real do personagem.
 
 ##### 15.2. Conteúdo dos cards
 
 Cada card deverá apresentar as informações correspondentes ao nível consultado, incluindo:
 
-- [ ] Características de classe.
-- [ ] Características de subclasse, quando aplicáveis.
-- [ ] Progressão dos espaços de magia, quando aplicável.
-- [ ] Outras informações relevantes da progressão da classe.
+- [x] Características de classe.
+- [x] Características de subclasse, quando aplicáveis.
+- [x] Progressão dos espaços de magia, quando aplicável.
+- [x] Outras informações relevantes da progressão da classe.
 
 As informações deverão respeitar a classe e a subclasse selecionadas.
 
@@ -396,12 +396,12 @@ As informações deverão respeitar a classe e a subclasse selecionadas.
 
 **Exemplo:** um Clérigo de nível 3 abrirá inicialmente o card do nível 3, mas poderá navegar até o nível 20 para consultar suas futuras características.
 
-- [ ] A navegação terá finalidade exclusivamente informativa.
-- [ ] Consultar outro nível não alterará o nível real do personagem.
-- [ ] Não serão concedidas automaticamente características, magias, recursos ou espaços de magia de níveis futuros.
-- [ ] A evolução efetiva do personagem continuará vinculada ao sistema de **Level Up**.
-- [ ] Ao mudar de classe ou subclasse, o conteúdo exibido deverá ser atualizado conforme a nova seleção.
-- [ ] Verificar os limites dos níveis 1 e 20, a consulta de um nível futuro e a troca de classe ou subclasse. Conferir que navegar não altera o personagem salvo.
+- [x] A navegação terá finalidade exclusivamente informativa.
+- [x] Consultar outro nível não alterará o nível real do personagem.
+- [x] Não serão concedidas automaticamente características, magias, recursos ou espaços de magia de níveis futuros.
+- [x] A evolução efetiva do personagem continuará vinculada ao sistema de **Level Up**.
+- [x] Ao mudar de classe ou subclasse, o conteúdo exibido deverá ser atualizado conforme a nova seleção.
+- [ ] Validar os limites dos níveis 1 e 20, níveis futuros, troca de classe/subclasse e que a navegação não altera o personagem salvo. Cobrir as 12 classes e suas subclasses existentes, progressões sem magia, teclado e telas estreitas.
 
 #### 16. Vestimentas comuns — Conferir implementação e testes
 

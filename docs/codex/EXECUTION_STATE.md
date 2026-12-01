@@ -1284,3 +1284,78 @@ Os botões comuns de ataque ficam desabilitados quando a arma deixou de estar eq
 **Verificações:** `node --test --test-name-pattern="brilha apenas|botões de ataque só ficam ativos|Two-Weapon Fighting reconhece armas legadas" tests/regras-combate.test.cjs` — **3/3 aprovadas**, cobrindo recursos gastos, reação sozinha, Ataque Extra, Ação bônus TWF, incompatibilidade de equipamento e munição ausente. `node --check` passou para `combate.js` e `regras-combate.test.cjs`; `git diff --check` passou, com aviso LF/CRLF. Não foi feita validação visual no navegador para preservar a ficha aberta.
 
 **Arquivos alterados nesta etapa:** `js/modules/combate.js`, `css/combate-2.0.css`, `tests/regras-combate.test.cjs` e este registro.
+
+### Apresentação unificada de armas de duas mãos — 2026-12-01
+
+Quando a arma principal exige duas mãos ou uma arma versátil está no modo de duas mãos, os cards de Mão Principal e Mão Secundária passam a aparecer como um único card largo identificado como “Duas mãos”. A mão secundária fica oculta visualmente e semanticamente; seus controles canônicos permanecem no DOM para a sincronização existente. O card principal continua exibindo a arma, proficiência, seletor e linha de munição. Ao voltar ao modo de uma mão ou liberar a mão principal, os dois cards reaparecem.
+
+**Verificações:** regressões focadas `node --test --test-name-pattern="DUAS MÃOS|ícone da mão secundária é espelhado|manifest visual carrega" tests/combate-2.0-integracao.test.cjs` — **3/3 aprovadas**. `node --check js/modules/combate-layout-v2.js` e `git diff --check` passaram. A integração completa foi **21/24**; três falhas preexistentes e fora desta mudança: teste de fallback do ícone de ataque; expectativa de fill preto no `proficiency-expertise.svg` (usa `#1f1f1f`); e parser de escopo CSS que considera `from` de `@keyframes` um seletor. Não foi feita validação visual no Chromium nem recarregada a ficha ativa; conferir a apresentação após atualizar a página.
+
+**Arquivos desta etapa:** `js/modules/combate-layout-v2.js`, `css/combate-2.0.css`, `ficha/Ficha_DnD_-_Tatagiba_1.0.html`, `tests/combate-2.0-integracao.test.cjs` e este registro. Alterações locais preexistentes nos mesmos arquivos foram preservadas.
+
+### Seletor visível de empunhadura Versátil e restauração de ataques arremessáveis — 2026-12-01
+
+O card da mão principal agora mostra, apenas para armas Versáteis, a seletora segmentada “Uma mão” / “Duas mãos” logo abaixo do nome. O modo atual é indicado por `aria-pressed`; os botões operam a sincronização existente, incluindo liberar a outra mão ao escolher duas mãos. O menu antigo continua disponível para as demais ações da mão.
+
+Corrigida a montagem dos ataques ao carregar uma ficha com armas de Arremesso sem modo explícito salvo. Como o resumo de propriedades traz “Distância” tanto para arma à distância quanto para alcance de Arremesso, a ficha agora carrega o catálogo uma vez quando necessário e reconstrói os botões após a carga. Assim, Adaga e Lança mantêm “Atacar: Corpo a Corpo” e “Arremessar”, enquanto Dardo continua somente “Arremessar”. Se o catálogo não puder ser carregado, o fallback antigo permanece; validar o comportamento em modo offline continua pendente.
+
+**Verificações:** casos focados de interface — **4/4 aprovados**; regressões de modo legado/carga do catálogo e TWF após arremesso — **3/3 aprovadas**; `node --check` em `combate.js` e `combate-layout-v2.js` e `git diff --check` passaram. Integração completa `node --test tests/combate-2.0-integracao.test.cjs` — **22/25**, com três falhas preexistentes sem relação: fallback do ícone de ataque, `proficiency-expertise.svg` usa fill `#1f1f1f`, e o parser de escopo CSS interpreta `from` dentro de `@keyframes` como seletor. A página compartilhada não foi recarregada, para preservar o estado aberto; validação visual no Chromium continua pendente.
+
+**Arquivos desta etapa:** `js/modules/combate-layout-v2.js`, `js/modules/combate.js`, `css/combate-2.0.css`, `ficha/Ficha_DnD_-_Tatagiba_1.0.html`, `tests/combate-2.0-integracao.test.cjs`, `tests/regras-combate.test.cjs` e este registro. Alterações locais simultâneas foram preservadas.
+
+### Arma de duas mãos libera a mão secundária — 2026-11-30
+
+Ao equipar na mão principal uma arma que exige duas mãos, a seleção da mão secundária é limpa automaticamente. A mesma regra vale para uma arma versátil quando seu modo de empunhadura muda para duas mãos. A sincronização também desmarca do inventário a arma ou o escudo que estava na outra mão, preservando a marcação da arma principal. Armas de uma mão não alteram a seleção secundária.
+
+**Verificações:** `node --test tests/seletor-equipamentos.test.cjs` — **12/12 aprovados**, incluindo arma de duas mãos, arma versátil em modo de duas mãos e preservação do comportamento para arma de uma mão. `node --check js/modules/equipamentos.js` passou. A ficha aberta não foi recarregada, preservando o estado atual; recarregue a página para usar a mudança.
+
+**Arquivos alterados nesta etapa:** `js/modules/equipamentos.js`, `tests/seletor-equipamentos.test.cjs` e este registro. As outras alterações locais listadas no inventário Git foram preservadas.
+
+### Correção do modal Teste de Perícia — 30/11/2026
+
+**Mudanças:** o seletor pesquisável foi substituído por lista nativa simples em ordem alfabética, mantendo perícia, atributo padrão/alterável e cálculo do modificador. A rolagem agora reutiliza `animarRolagemNoCampo(campo, 1, 20, 1000, 60)`, botão padrão `.botao-dado`, campo manual e botões de histórico criados por `criarBotaoHistoricoDado`. O histórico selecionável preserva o resultado e identifica a origem do teste (`automática`, `manual` ou `histórico`); d20 natural 1/20 continua sem sucesso/falha automática. O total e a comparação com CD aparecem no componente de dado padrão.
+
+**Evidência:** `node --check js/modules/combate-outras-acoes.js`; `node --test tests/acoes-combate-2014.test.cjs` — 3/3; `git diff --check` — aprovado, somente avisos de normalização LF/CRLF. `readPage` e reload/Playwright na página local não responderam nesta sessão; nenhum registro ou salvamento de personagem foi feito. Validação visual e interação no navegador continuam pendentes; TODO e gates gerais permanecem abertos.
+
+### Ajuste visual do seletor Versátil — 2026-12-01
+
+As opções de empunhadura agora usam rótulos compactos ‘1 mão’ e ‘2 mãos’, preenchem igualmente a largura do card e mantêm nomes acessíveis completos. O selo sobreposto ao ícone da arma versátil foi ocultado por ser redundante com o seletor; clicar no ícone ainda abre as ações da mão.
+
+**Verificações:** `node --test --test-name-pattern="empunhadura Versátil tem seletor visível|DUAS MÃOS" tests/combate-2.0-integracao.test.cjs` — **2/2 aprovados**; `node --check js/modules/combate-layout-v2.js` e `git diff --check` passaram. A página compartilhada não foi recarregada para preservar o estado atual.
+
+**Arquivos alterados nesta etapa:** `js/modules/combate-layout-v2.js`, `css/combate-2.0.css`, `ficha/Ficha_DnD_-_Tatagiba_1.0.html`, `tests/combate-2.0-integracao.test.cjs` e este registro.### Menu de empunhadura sem ação Versátil por emoji — 2026-12-01
+
+A ação antiga de alternar empunhadura com os emojis 👏/✊ foi removida do menu flutuante. A troca de modo permanece no seletor visível “1 mão / 2 mãos” do card. O menu flutuante conserva somente “Desequipar”, em texto para não depender de emoji.
+
+**Verificações:** `node --test tests/seletor-equipamentos.test.cjs` — **13/13 aprovados**; testes focados do seletor e do manifest visual — **2/2 aprovados**; `node --check js/modules/equipamentos.js` e `git diff --check` passaram (avisos somente sobre LF/CRLF preexistente).
+
+**Arquivos alterados nesta etapa:** `js/modules/equipamentos.js`, `css/combate-2.0.css`, `ficha/Ficha_DnD_-_Tatagiba_1.0.html`, `tests/seletor-equipamentos.test.cjs`, `tests/combate-2.0-integracao.test.cjs` e este registro.
+### Ocultar selo emoji da arma versátil com seletor CSS específico — 2026-12-01
+
+A regra anterior não ocultava o selo 👏/✊ porque o seletor CSS legado para `data-indicador` tinha maior especificidade. A regra da interface de combate agora alcança o pseudo-elemento com especificidade superior e `!important`, enquanto o indicador funcional pode continuar no DOM para lógicas antigas.
+
+**Verificações:** `node --test --test-name-pattern="empunhadura Versátil tem seletor visível" tests/combate-2.0-integracao.test.cjs` — **1/1 aprovado**; `node --check js/modules/combate-layout-v2.js` e `git diff --check` passaram. O seletor CSS corrigido foi acrescentado à regressão de interface.
+
+### Item 15 do TODO — Características de Classe em cards por nível (2026-12-01)
+
+**Autorização e prioridade:** o responsável aprovou o protótipo `docs/prototipo_card.html` e autorizou a integração na área **Configurações → Característica de Classe**. A prioridade foi registrada em `ROADMAP.md`; os critérios do item 15 no `docs/TODO.md` permanecem abertos até a validação completa.
+
+**Implementação local:** `js/modules/card-classe.js` agora monta uma navegação pelos níveis 1–20 e um card do nível selecionado. A visualização inicia no nível atual; os dados de características, subclasse, proficiência, truques e espaços vêm do catálogo ativo. Níveis futuros recebem aviso/estilo próprio, sem escrita no nível real, recursos ou JSON. O seletor de subclasse atualiza o card. A tabela antiga permanece escondida na área de configuração e continua sendo a fonte do atalho de consulta legado. `css/base.css` fornece o desenho e os estados responsivos usando as cores/variáveis da ficha.
+
+**Verificações executadas:** `node --check js/modules/card-classe.js` passou; `git diff --check` nos arquivos desta entrega passou, apenas com avisos de normalização LF/CRLF em documentos existentes. Não executei a suíte automatizada. Uma ficha local recém-aberta e sem personagem exibiu a nova navegação e a estrutura do card dentro de Configurações; não selecionei classe nem salvei dados. JSONs de personagem não foram alterados.
+
+**Pendências:** conferir o conteúdo real com as 12 classes e subclasses, progressões sem magia, níveis 1/20, teclado e telas estreitas; manter os critérios do item 15 sem marcação até essa validação. Nenhum gate G3/G4 foi alterado ou aprovado; sem commit, push, merge ou deploy.
+
+#### Consulta rápida também usa os cards — 2026-12-01
+
+O atalho ℹ️ na ficha agora reaproveita o card de progressão em um modal de consulta, com navegação 1–20 própria. A navegação do modal mantém o nível consultado em Configurações separado e não grava alterações no personagem. Características continuam abrindo suas descrições no modal existente. O modal mantém foco inicial no botão Fechar e devolve o foco ao atalho ao fechar.
+
+**Verificações:** `node --test tests/consulta-rapida-clerigo.test.cjs` — **7/7 aprovados** após atualizar as expectativas para a interface de cards; `node --check js/modules/card-classe.js` e `git diff --check` passaram. A suíte completa `node --test tests/*.test.cjs` ficou em **447/452**, com cinco falhas em testes de associação de SVGs, fallback de ícone de ataque, transparência de SVG, escopo CSS da tela Combate e evento de dano E2.3, todos fora do item 15. Não recarreguei a ficha com personagem carregado; confirmação visual e navegação de teclado no modal permanecem pendentes.
+
+#### Legibilidade dos espaços de magia — 2026-12-01
+
+Aumentei a fonte dos selos de espaços de magia de 10px para 12px, com mais largura e respiro interno para facilitar a leitura em cards e na consulta rápida. `git diff --check` passou; validação visual no navegador permanece pendente.
+
+#### Revisão dos critérios do item 15 — 2026-12-01
+
+Marquei como feitos no `docs/TODO.md` os critérios de interface, dados exibidos e comportamento informativo que já foram implementados: card por nível, níveis 1–20, características de classe/subclasse, espaços e demais progressões, seleção sincronizada e ausência de concessão/mutação automática. Mantive pendente a validação ponta a ponta dos limites, todas as 12 classes/subclasses, progressões sem magia, teclado, telas estreitas e preservação do personagem salvo. O teste focado da consulta passou 7/7; a suíte completa ficou em 447/452, pelas cinco falhas registradas acima.

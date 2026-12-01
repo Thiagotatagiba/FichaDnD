@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#e7e1d5" />
+    <title>Protótipo — características de classe por nível</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --page: #e7e1d5;
+        --panel: #f6f2ea;
+        --panel-raised: #fffaf2;
+        --line: #bda68c;
+        --text: #3f2712;
+        --muted: #7b664f;
+        --gold: #8b4513;
+        --gold-soft: #f3e3c5;
+        --blue: #6f3610;
+        --green: #54704a;
+      }
+
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background:
+          radial-gradient(ellipse at 50% -10%, #fff9ef 0, transparent 58%),
+          var(--page);
+        color: var(--text);
+        font: 15px/1.5 "Segoe UI", system-ui, sans-serif;
+      }
+      button { font: inherit; }
+      .page { width: min(100% - 32px, 1040px); margin: 0 auto; padding: 32px 0 48px; }
+      .eyebrow { margin: 0 0 5px; color: var(--gold); font-size: .75rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+      h1 { margin: 0; font-family: Georgia, serif; font-size: clamp(1.65rem, 4vw, 2.35rem); font-weight: 600; letter-spacing: -.025em; }
+      .intro { max-width: 650px; margin: 8px 0 24px; color: var(--muted); }
+
+      .character-bar, .level-nav, .card, .info-note { border: 1px solid var(--line); background: color-mix(in srgb, var(--panel) 94%, transparent); }
+      .character-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 14px; padding: 14px 18px; border-radius: 14px; }
+      .character-name { font-weight: 750; }
+      .character-meta { color: var(--muted); font-size: .9rem; }
+      .real-level { flex: 0 0 auto; padding: 7px 11px; border: 1px solid #bda68c; border-radius: 999px; background: var(--gold-soft); color: #6f3610; font-size: .82rem; font-weight: 750; }
+
+      .level-nav { margin-bottom: 16px; padding: 15px; border-radius: 14px; }
+      .nav-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+      .nav-heading strong { font-size: .92rem; }
+      .nav-hint { color: var(--muted); font-size: .8rem; }
+      .level-controls { display: grid; grid-template-columns: 42px minmax(0, 1fr) 42px; align-items: center; gap: 10px; }
+      .arrow, .level-button { min-height: 40px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel-raised); color: var(--text); cursor: pointer; transition: border-color .15s, background .15s, transform .15s; }
+      .arrow { font-size: 1.25rem; }
+      .arrow:hover:not(:disabled), .level-button:hover { border-color: var(--gold); }
+      .arrow:active:not(:disabled), .level-button:active { transform: translateY(1px); }
+      .arrow:disabled { cursor: not-allowed; opacity: .38; }
+      .level-list { display: grid; grid-template-columns: repeat(20, minmax(30px, 1fr)); gap: 5px; }
+      .level-button { min-width: 0; padding: 5px 2px; font-size: .83rem; }
+      .level-button.selected { border-color: var(--gold); background: var(--gold); color: #fff8ef; font-weight: 850; }
+      .level-button.future { border-color: #d0c4b4; background: #ebe5da; color: #928675; }
+      .level-button.future:hover { border-color: #9b8870; color: #5b4936; }
+      .level-button.future.selected { border-color: #9b8870; background: #d8cbbb; color: #3f2712; box-shadow: inset 0 -3px 0 #9b8870; }
+      .level-button.actual { box-shadow: inset 0 -3px 0 var(--blue); }
+      .level-button.selected.actual { box-shadow: inset 0 -3px 0 #f6ead2; }
+      .legend { display: flex; flex-wrap: wrap; gap: 14px; margin: 11px 0 0 2px; color: var(--muted); font-size: .76rem; }
+      .legend span { display: inline-flex; align-items: center; gap: 7px; }
+      .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--gold); }
+      .dot.actual { border: 2px solid var(--blue); background: transparent; }
+
+      .card { overflow: hidden; border-radius: 18px; box-shadow: 0 14px 34px rgba(33, 19, 10, .16); }
+      .card.future { border-color: #b9aa96; box-shadow: 0 12px 28px rgba(33, 19, 10, .11); }
+      .card-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 18px; padding: 24px 26px 20px; border-bottom: 1px solid var(--line); background: linear-gradient(115deg, #fff9ef, #f6ead2 82%); }
+      .card.future .card-header { background: linear-gradient(115deg, #f2ece2, #e8dfd1 82%); }
+      .card.future .card-kicker { color: #7b664f; }
+      .card.future .level-badge { border-color: #bda68c; background: #e6ddcf; color: #5b4936; }
+      .card.future .level-badge span { color: #7b664f; }
+      .card.future .feature, .card.future .progression { border-color: #c7b9a6; background: #f2ece2; }
+      .card.future .section-title { color: #6f5840; }
+      .card.future .source { color: #6f3610; }
+      .card.future .slot { border-color: #c0ae98; color: #4f3924; }
+      .card-kicker { margin: 0 0 3px; color: var(--gold); font-size: .76rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+      .card h2 { margin: 0; font-family: Georgia, serif; font-size: clamp(1.6rem, 3.7vw, 2.15rem); font-weight: 600; }
+      .card-subtitle { margin: 5px 0 0; color: var(--muted); }
+      .level-badge { flex: 0 0 auto; display: grid; place-items: center; width: 66px; height: 66px; border: 1px solid var(--gold); border-radius: 18px; background: var(--gold); color: #fff8ef; }
+      .level-badge span { margin-bottom: -12px; color: #f3e3c5; font-size: .65rem; letter-spacing: .1em; text-transform: uppercase; }
+      .level-badge strong { font: 700 1.7rem Georgia, serif; }
+      .preview-banner { display: flex; gap: 10px; align-items: flex-start; padding: 12px 26px; border-bottom: 1px solid #c7b391; background: #f3e3c5; color: #5b4936; font-size: .88rem; }
+      .preview-banner[hidden] { display: none; }
+      .preview-banner b { color: #6f3610; }
+      .card-body { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(250px, .85fr); gap: 20px; padding: 22px 26px 26px; }
+      .section-title { display: flex; align-items: center; gap: 9px; margin: 0 0 12px; color: #6f3610; font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; }
+      .section-title::after { height: 1px; flex: 1; background: var(--line); content: ""; }
+      .feature-list { display: grid; gap: 9px; }
+      .feature { padding: 13px 15px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel-raised); }
+      .feature-top { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+      .feature h3 { margin: 0; font-size: .96rem; }
+      .feature p { margin: 5px 0 0; color: var(--muted); font-size: .87rem; }
+      .source { flex: 0 0 auto; color: var(--blue); font-size: .7rem; font-weight: 750; letter-spacing: .07em; text-transform: uppercase; }
+      .empty-feature { padding: 16px; border: 1px dashed #bda68c; border-radius: 12px; color: var(--muted); }
+      .progression { padding: 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel-raised); }
+      .progression-row { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 8px 0; border-bottom: 1px solid #e3d8c8; }
+      .progression-row:last-child { border-bottom: 0; }
+      .progression-row span { color: var(--muted); font-size: .86rem; }
+      .progression-row strong { text-align: right; font-size: .9rem; }
+      .slots { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; }
+      .slot { min-width: 34px; padding: 4px 6px; border: 1px solid #bda68c; border-radius: 7px; color: #3f2712; font-size: .78rem; text-align: center; }
+      .info-note { display: flex; gap: 9px; margin-top: 16px; padding: 13px 16px; border-radius: 12px; color: var(--muted); font-size: .85rem; }
+      .info-note strong { color: var(--text); }
+      .info-icon { color: var(--green); }
+      :focus-visible { outline: 3px solid #6f3610; outline-offset: 3px; }
+
+      @media (max-width: 760px) {
+        .page { width: min(100% - 22px, 600px); padding-top: 22px; }
+        .character-bar { align-items: flex-start; padding: 12px 14px; }
+        .level-nav { padding: 12px; }
+        .nav-heading { display: block; }
+        .nav-hint { display: block; margin-top: 3px; }
+        .level-controls { grid-template-columns: 38px minmax(0, 1fr) 38px; gap: 6px; }
+        .level-list { grid-template-columns: repeat(10, minmax(26px, 1fr)); gap: 5px; }
+        .level-button { min-height: 36px; }
+        .card-header { padding: 19px 17px 16px; }
+        .level-badge { width: 57px; height: 57px; border-radius: 15px; }
+        .preview-banner { padding: 11px 17px; }
+        .card-body { grid-template-columns: 1fr; gap: 21px; padding: 19px 17px 20px; }
+      }
+      @media (max-width: 390px) {
+        .page { width: min(100% - 16px, 360px); }
+        .character-meta { font-size: .8rem; }
+        .real-level { padding: 6px 8px; font-size: .74rem; }
+        .level-list { gap: 4px; }
+        .level-button { font-size: .76rem; }
+        .feature-top { display: block; }
+        .source { display: inline-block; margin-top: 5px; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <p class="eyebrow">Ficha D&amp;D · protótipo navegável</p>
+      <h1>Características por nível</h1>
+      <p class="intro">Uma consulta rápida da progressão da classe e da subclasse, com o nível do personagem sempre identificado.</p>
+
+      <section class="character-bar" aria-label="Personagem selecionado">
+        <div>
+          <div class="character-name">Waldo Malaphael</div>
+          <div class="character-meta">Clérigo · Domínio da Enganação</div>
+        </div>
+        <div class="real-level">Nível atual · 3</div>
+      </section>
+
+      <nav class="level-nav" aria-label="Navegar pelos níveis da classe">
+        <div class="nav-heading">
+          <strong>Consultar progressão</strong>
+          <span class="nav-hint">Selecione um nível de 1 a 20</span>
+        </div>
+        <div class="level-controls">
+          <button class="arrow" id="previous" type="button" aria-label="Nível anterior">‹</button>
+          <div class="level-list" id="levelList"></div>
+          <button class="arrow" id="next" type="button" aria-label="Próximo nível">›</button>
+        </div>
+        <div class="legend" aria-label="Legenda dos níveis">
+          <span><i class="dot" aria-hidden="true"></i> Nível consultado</span>
+          <span><i class="dot actual" aria-hidden="true"></i> Nível real do personagem</span>
+        </div>
+      </nav>
+
+      <article class="card" id="classCard" aria-live="polite">
+        <header class="card-header">
+          <div>
+            <p class="card-kicker">Progressão do Clérigo</p>
+            <h2 id="cardTitle">Nível 3</h2>
+            <p class="card-subtitle">Clérigo · Domínio da Enganação</p>
+          </div>
+          <div class="level-badge" aria-label="Nível consultado">
+            <span>nível</span><strong id="badgeLevel">3</strong>
+          </div>
+        </header>
+
+        <div class="preview-banner" id="previewBanner" hidden>
+          <span id="previewIcon" aria-hidden="true">◉</span>
+          <div><b id="previewTitle">Consulta informativa.</b> <span id="previewMessage">Este nível difere do nível atual do personagem. Navegar pela progressão não altera a ficha.</span></div>
+        </div>
+
+        <div class="card-body">
+          <section aria-labelledby="featuresTitle">
+            <h3 class="section-title" id="featuresTitle">Características deste nível</h3>
+            <div class="feature-list" id="features"></div>
+          </section>
+          <section aria-labelledby="progressTitle">
+            <h3 class="section-title" id="progressTitle">Progressão</h3>
+            <div class="progression" id="progression"></div>
+          </section>
+        </div>
+      </article>
+
+      <aside class="info-note">
+        <span class="info-icon" aria-hidden="true">✦</span>
+        <div><strong>Somente consulta.</strong> Para evoluir o personagem, use o fluxo de Level Up.</div>
+      </aside>
+    </main>
+
+    <script>
+      const realLevel = 3;
+      let selectedLevel = realLevel;
+      const cleric = [
+        { prof: 2, features: ["Conjuração", "Domínio Divino"], slots: [2] },
+        { prof: 2, features: ["Canalizar Divindade", "Invocar Duplicidade · Domínio da Enganação"], slots: [3] },
+        { prof: 2, features: [], slots: [4, 2] },
+        { prof: 2, features: ["Incremento no Valor de Habilidade"], slots: [4, 3] },
+        { prof: 3, features: ["Destruir Mortos-Vivos (ND 1/2)"], slots: [4, 3, 2] },
+        { prof: 3, features: ["Canalizar Divindade (2/descanso)", "Manto de Sombras · Domínio da Enganação"], slots: [4, 3, 3] },
+        { prof: 3, features: [], slots: [4, 3, 3, 1] },
+        { prof: 3, features: ["Incremento no Valor de Habilidade", "Destruir Mortos-Vivos (ND 1)", "Golpe Divino (Enganação)"], slots: [4, 3, 3, 2] },
+        { prof: 4, features: [], slots: [4, 3, 3, 3, 1] },
+        { prof: 4, features: ["Intervenção Divina"], slots: [4, 3, 3, 3, 2] },
+        { prof: 4, features: ["Destruir Mortos-Vivos (ND 2)"], slots: [4, 3, 3, 3, 2, 1] },
+        { prof: 4, features: ["Incremento no Valor de Habilidade"], slots: [4, 3, 3, 3, 2, 1] },
+        { prof: 5, features: [], slots: [4, 3, 3, 3, 2, 1, 1] },
+        { prof: 5, features: ["Destruir Mortos-Vivos (ND 3)"], slots: [4, 3, 3, 3, 2, 1, 1] },
+        { prof: 5, features: [], slots: [4, 3, 3, 3, 2, 1, 1, 1] },
+        { prof: 5, features: ["Incremento no Valor de Habilidade"], slots: [4, 3, 3, 3, 2, 1, 1, 1] },
+        { prof: 6, features: ["Destruir Mortos-Vivos (ND 4)", "Duplicidade Aprimorada · Domínio da Enganação"], slots: [4, 3, 3, 3, 2, 1, 1, 1, 1] },
+        { prof: 6, features: ["Canalizar Divindade (3/descanso)"], slots: [4, 3, 3, 3, 3, 1, 1, 1, 1] },
+        { prof: 6, features: ["Incremento no Valor de Habilidade"], slots: [4, 3, 3, 3, 3, 2, 1, 1, 1] },
+        { prof: 6, features: ["Aprimoramento de Intervenção Divina"], slots: [4, 3, 3, 3, 3, 2, 2, 1, 1] },
+      ];
+
+      const featureDescription = (name) => name.includes("·")
+        ? "Característica concedida pela subclasse selecionada."
+        : name === "Conjuração"
+          ? "A progressão de espaços de magia acompanha este nível de classe."
+          : "Característica de classe conforme a progressão do Clérigo.";
+
+      function render() {
+        const list = document.getElementById("levelList");
+        list.replaceChildren();
+        for (let level = 1; level <= 20; level += 1) {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "level-button";
+          button.textContent = level;
+          button.setAttribute("aria-label", `Consultar nível ${level}${level === realLevel ? ", nível atual do personagem" : ""}`);
+          button.setAttribute("aria-pressed", String(level === selectedLevel));
+          if (level === selectedLevel) button.classList.add("selected");
+          if (level === realLevel) button.classList.add("actual");
+          if (level > realLevel) button.classList.add("future");
+          button.addEventListener("click", () => { selectedLevel = level; render(); });
+          list.append(button);
+        }
+
+        const entry = cleric[selectedLevel - 1];
+        const isFuture = selectedLevel > realLevel;
+        document.getElementById("cardTitle").textContent = `Nível ${selectedLevel}`;
+        document.getElementById("badgeLevel").textContent = selectedLevel;
+        document.getElementById("previewBanner").hidden = selectedLevel === realLevel;
+        document.getElementById("classCard").classList.toggle("future", isFuture);
+        document.getElementById("previewIcon").textContent = isFuture ? "▣" : "◉";
+        document.getElementById("previewTitle").textContent = isFuture ? "Um novo capítulo aguarda sua jornada." : "Consulta informativa.";
+        document.getElementById("previewMessage").textContent = isFuture
+          ? "Você ainda não alcançou este nível. Suas características e progressão estão aqui para consulta; sua ficha só muda no Level Up."
+          : "Este nível difere do nível atual do personagem. Navegar pela progressão não altera a ficha.";
+        document.getElementById("previous").disabled = selectedLevel === 1;
+        document.getElementById("next").disabled = selectedLevel === 20;
+
+        const features = document.getElementById("features");
+        features.replaceChildren();
+        if (!entry.features.length) {
+          const empty = document.createElement("div");
+          empty.className = "empty-feature";
+          empty.textContent = "Nenhuma característica nova de classe ou subclasse neste nível.";
+          features.append(empty);
+        } else {
+          for (const name of entry.features) {
+            const item = document.createElement("article");
+            item.className = "feature";
+            const top = document.createElement("div");
+            top.className = "feature-top";
+            const title = document.createElement("h3");
+            title.textContent = name.replace(" · Domínio da Enganação", "");
+            const source = document.createElement("span");
+            source.className = "source";
+            source.textContent = name.includes("·") ? "Subclasse" : "Classe";
+            top.append(title, source);
+            const description = document.createElement("p");
+            description.textContent = featureDescription(name);
+            item.append(top, description);
+            features.append(item);
+          }
+        }
+
+        const progression = document.getElementById("progression");
+        progression.replaceChildren();
+        const profRow = document.createElement("div");
+        profRow.className = "progression-row";
+        profRow.innerHTML = `<span>Bônus de proficiência</span><strong>+${entry.prof}</strong>`;
+        const slotsRow = document.createElement("div");
+        slotsRow.className = "progression-row";
+        const slotsLabel = document.createElement("span");
+        slotsLabel.textContent = "Espaços de magia por nível";
+        const slots = document.createElement("strong");
+        slots.className = "slots";
+        entry.slots.forEach((count, index) => {
+          const slot = document.createElement("span");
+          slot.className = "slot";
+          slot.textContent = `${index + 1}º · ${count}`;
+          slots.append(slot);
+        });
+        slotsRow.append(slotsLabel, slots);
+        progression.append(profRow, slotsRow);
+      }
+
+      document.getElementById("previous").addEventListener("click", () => { if (selectedLevel > 1) { selectedLevel -= 1; render(); } });
+      document.getElementById("next").addEventListener("click", () => { if (selectedLevel < 20) { selectedLevel += 1; render(); } });
+      render();
+    </script>
+  </body>
+</html>

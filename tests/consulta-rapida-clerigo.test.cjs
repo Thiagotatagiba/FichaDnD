@@ -37,6 +37,11 @@ function listaDeClasses() {
     remove: (name) => names.delete(name),
     contains: (name) => names.has(name),
     values: () => [...names],
+    toggle(name, force = !names.has(name)) {
+      if (force) names.add(name);
+      else names.delete(name);
+      return force;
+    },
   };
 }
 
@@ -52,6 +57,53 @@ function linhaTabela() {
       const copia = linhaTabela();
       copia.children = this.children.map((cell) => ({ ...cell }));
       this.classList.values().forEach((name) => copia.classList.add(name));
+      return copia;
+    },
+  };
+}
+
+function elemento(tag = 'div') {
+  const atributos = {};
+  const filhos = [];
+  const classes = listaDeClasses();
+  return {
+    tagName: tag.toUpperCase(),
+    classList: classes,
+    className: '',
+    dataset: {},
+    children: filhos,
+    style: {},
+    hidden: false,
+    textContent: '',
+    id: '',
+    appendChild(filho) { filhos.push(filho); return filho; },
+    append(...novos) { filhos.push(...novos); },
+    replaceChildren(...novos) { filhos.splice(0, filhos.length, ...novos); },
+    setAttribute(nome, valor) { atributos[nome] = String(valor); },
+    getAttribute(nome) { return atributos[nome] ?? null; },
+    addEventListener() {},
+    focus() {},
+    querySelectorAll(seletor) {
+      const encontrados = [];
+      const visitar = (alvo) => {
+        if ((seletor === '[id]' && alvo.id) ||
+            (seletor === '[aria-labelledby]' && alvo.getAttribute('aria-labelledby'))) {
+          encontrados.push(alvo);
+        }
+        alvo.children?.forEach(visitar);
+      };
+      filhos.forEach(visitar);
+      return encontrados;
+    },
+    cloneNode() {
+      const copia = elemento(tag);
+      copia.className = this.className;
+      copia.id = this.id;
+      copia.textContent = this.textContent;
+      copia.hidden = this.hidden;
+      copia.dataset = { ...this.dataset };
+      Object.entries(atributos).forEach(([nome, valor]) => copia.setAttribute(nome, valor));
+      filhos.forEach((filho) => copia.appendChild(filho.cloneNode(true)));
       return copia;
     },
   };
@@ -122,6 +174,16 @@ function montarCard() {
     tituloClasse: {},
     nivelClasseAtualCard: {},
     nomeSubclasse: {},
+    listaNiveisClasse: elemento(),
+    cardNivelClasse: elemento(),
+    tituloCardNivelClasse: elemento(),
+    subtituloCardNivelClasse: elemento(),
+    seloNivelClasse: elemento(),
+    avisoNivelFuturoClasse: elemento(),
+    listaCaracteristicasNivelClasse: elemento(),
+    dadosProgressaoNivelClasse: elemento(),
+    anterior: elemento('button'),
+    proximo: elemento('button'),
     classeNivelID: { value: '6' },
     selectSubclasse: { value: '' },
     subclasse: { value: 'Escolha original do personagem' },
@@ -135,6 +197,34 @@ function montarCard() {
     modalTexto: {},
     modal: { style: {} },
   };
+  const navegacao = elemento('nav');
+  navegacao.className = 'classe-navegacao-niveis';
+  campos.listaNiveisClasse.id = 'listaNiveisClasse';
+  navegacao.appendChild(campos.anterior);
+  navegacao.appendChild(campos.listaNiveisClasse);
+  navegacao.appendChild(campos.proximo);
+  const tituloCard = elemento('h3');
+  tituloCard.id = 'tituloCardNivelClasse';
+  const subtituloCard = elemento('p');
+  subtituloCard.id = 'subtituloCardNivelClasse';
+  const seloCard = elemento('strong');
+  seloCard.id = 'seloNivelClasse';
+  const avisoCard = elemento('div');
+  avisoCard.id = 'avisoNivelFuturoClasse';
+  const caracteristicasCard = elemento('div');
+  caracteristicasCard.id = 'listaCaracteristicasNivelClasse';
+  const progressaoCard = elemento('div');
+  progressaoCard.id = 'dadosProgressaoNivelClasse';
+  const cardNivel = elemento('article');
+  cardNivel.className = 'classe-card-nivel';
+  [tituloCard, subtituloCard, seloCard, avisoCard, caracteristicasCard, progressaoCard]
+    .forEach((filho) => cardNivel.appendChild(filho));
+  campos.tituloCardNivelClasse = tituloCard;
+  campos.subtituloCardNivelClasse = subtituloCard;
+  campos.seloNivelClasse = seloCard;
+  campos.avisoNivelFuturoClasse = avisoCard;
+  campos.listaCaracteristicasNivelClasse = caracteristicasCard;
+  campos.dadosProgressaoNivelClasse = progressaoCard;
   const personagem = { subclasse: campos.subclasse.value, xp: 15000, pvAtual: 24 };
   const context = vm.createContext({
     catalogo,
@@ -144,14 +234,17 @@ function montarCard() {
       addEventListener() {},
       createElement(tag) {
         if (tag === 'dialog') return criarDialogo();
-        assert.equal(tag, 'tr');
-        return linhaTabela();
+        if (tag === 'tr') return linhaTabela();
+        return elemento(tag);
       },
       body: { appendChild: abrirNaConsulta },
       getElementById: (id) => campos[id] ?? null,
       querySelector(selector) {
-        assert.equal(selector, '#cardClasseContainer table');
-        return tabela;
+        if (selector === '#cardClasseContainer .classe-navegacao-niveis') return navegacao;
+        if (selector === '#cardClasseContainer .classe-card-nivel') return cardNivel;
+        if (selector === '.classe-nivel-anterior') return campos.anterior;
+        if (selector === '.classe-nivel-proximo') return campos.proximo;
+        return null;
       },
       querySelectorAll(selector) {
         assert.equal(selector, '#tbodyClasse tr');
@@ -185,7 +278,7 @@ function montarCard() {
       context.abrirConsultaCaracteristicaClasse();
       assert.equal(overlay.attributes['aria-hidden'], 'false');
       assert.equal(consulta.tabelas.length, 1);
-      return consulta.tabelas[0].linhas;
+      return consulta.tabelas[0];
     },
     fechar() { context.fecharConsultaCaracteristicaClasse(); },
     descrever(linha, titulo) {
@@ -230,9 +323,12 @@ for (const [dominio, esperadas] of Object.entries(caracteristicasEsperadas)) {
     const tabelaPrincipal = nomesDaTabela(card.linhas);
     const consulta = card.abrir();
 
-    assert.equal(consulta.length, 20);
+    assert.equal(consulta.children.length, 2);
+    assert.equal(consulta.children[0].className, 'classe-navegacao-niveis');
+    assert.equal(consulta.children[0].children[1].children.length, 20);
+    assert.equal(consulta.children[1].className, 'classe-card-nivel');
     for (const [index, nivel] of niveisDeDominio.entries()) {
-      const nomes = nomesDaLinha(consulta[nivel - 1]);
+      const nomes = nomesDaLinha(card.linhas[nivel - 1]);
       const preservadas = base[nivel - 1].filter(
         (nome) => nome !== catalogo.TP_Subclasse && nome !== catalogo.Car_Subclasse,
       );
@@ -242,14 +338,12 @@ for (const [dominio, esperadas] of Object.entries(caracteristicasEsperadas)) {
         ...esperadas[index],
       ].sort(), `características no nível ${nivel}`);
       for (const nome of esperadas[index]) {
-        assert.equal(card.descrever(consulta[nivel - 1], nome), catalogo.descricoes[nome]);
+        assert.equal(card.descrever(card.linhas[nivel - 1], nome), catalogo.descricoes[nome]);
       }
     }
-    assert.deepEqual(nomesDaTabela(consulta), tabelaPrincipal);
     assert.deepEqual(nomesDaTabela(card.linhas), tabelaPrincipal);
-    assert.equal(card.descrever(consulta[0], dominio), catalogo.descricoes[dominio]);
+    assert.equal(card.descrever(card.linhas[0], dominio), catalogo.descricoes[dominio]);
     assert.match(catalogo.descricoes[dominio], /\nNível 9 —/);
-    assert.equal(card.consulta.tabelas[0].querySelector('tbody').id, undefined);
   });
 }
 
@@ -258,10 +352,11 @@ test('consulta sem domínio conserva a tabela-base e não grava seleção', () =
   const tabelaPrincipal = nomesDaTabela(card.linhas);
   const consulta = card.abrir();
 
-  assert.deepEqual(nomesDaTabela(consulta), tabelaPrincipal);
+  assert.equal(consulta.children[0].className, 'classe-navegacao-niveis');
+  assert.equal(consulta.children[1].className, 'classe-card-nivel');
   assert.deepEqual(nomesDaTabela(card.linhas), tabelaPrincipal);
-  assert.deepEqual(nomesDaLinha(consulta[0]), ['Conjuração', 'Domínio Divino']);
-  assert.ok(nomesDaLinha(consulta[1]).includes('Característica de Domínio'));
+  assert.deepEqual(nomesDaLinha(card.linhas[0]), ['Conjuração', 'Domínio Divino']);
+  assert.ok(nomesDaLinha(card.linhas[1]).includes('Característica de Domínio'));
   assert.deepEqual(card.escritasPersistentes, []);
 });
 
@@ -286,14 +381,15 @@ test('reabrir consulta após troca de domínio e nível conserva seleção e est
   ];
 
   assert.equal(card.campos.nivelClasseAtualCard.textContent, 'Nível 17');
-  assert.deepEqual(recentes.map((linha) => linha.classList.values().at(0)),
+  assert.equal(recentes.children[1].className, 'classe-card-nivel');
+  assert.deepEqual(card.linhas.map((linha) => linha.classList.values().at(0)),
     Array.from({ length: 20 }, (_, index) => index < 16 ? 'linha-passada'
       : index === 16 ? 'linha-atual' : 'linha-futura'),
   );
-  assert.deepEqual(nomesDaLinha(recentes[7]), esperado);
-  assert.deepEqual(nomesDaTabela(recentes), nomesDaTabela(card.linhas));
+  assert.deepEqual(nomesDaLinha(card.linhas[7]), esperado);
   card.fechar();
-  assert.deepEqual(nomesDaLinha(card.abrir()[7]), esperado);
+  card.abrir();
+  assert.deepEqual(nomesDaLinha(card.linhas[7]), esperado);
   assert.equal(card.campos.selectSubclasse.value, novoDominio);
   assert.equal(card.campos.nomeSubclasse.textContent, novoDominio);
   assert.equal(card.campos.caracteristicaClasseSubclasse.value, novoDominio);
@@ -306,8 +402,8 @@ test('fechar a consulta mantém acessível a descrição pelo modal do card prin
   const card = montarCard();
   const caracteristica = 'Visões do Passado';
   card.escolher('Domínio do Conhecimento');
-  const consulta = card.abrir();
-  const texto = card.descrever(consulta[16], caracteristica);
+  card.abrir();
+  const texto = card.descrever(card.linhas[16], caracteristica);
   card.fechar();
 
   assert.match(texto, /\n\nObjeto\./);
