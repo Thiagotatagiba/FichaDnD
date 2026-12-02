@@ -372,6 +372,17 @@ body.tema-padrao :is(.escudo-modal, .inventario-modal-padrao) .magia-modal-topo 
   border-bottom: 1px solid #9e754b;
   background: linear-gradient(180deg, #fff9ec, #f2e3ca);
 }
+.armadura-modal .magia-modal-topo {
+  position: relative;
+  padding-right: 50px;
+}
+.armadura-modal .magia-modal-acoes {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: auto;
+  flex-wrap: nowrap;
+}
 .escudo-modal .magia-modal-topo-info {
   flex: 1 1 0;
 }
@@ -1484,13 +1495,34 @@ body.tema-classico
     width: 100%;
   }
   .armadura-modal .magia-modal-topo {
-    gap: 12px;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 0;
   }
-  .armadura-modal-titulo-linha {
-    flex-wrap: wrap;
+  .armadura-modal .magia-modal-topo-info {
+    flex: 1 1 auto;
+    width: 100%;
+    min-width: 0;
   }
-  .armadura-modal-equipar {
-    margin-left: auto;
+  .armadura-modal .armadura-modal-titulo-linha {
+    display: flex;
+    align-items: flex-start;
+    flex-wrap: nowrap;
+    width: 100%;
+    max-width: 100%;
+    gap: 8px;
+  }
+  .armadura-modal .armadura-modal-titulo-linha .magia-modal-titulo {
+    flex: 0 1 auto;
+    align-self: flex-end;
+    min-width: 0;
+    font-size: clamp(18px, 5vw, 23px);
+    line-height: 1.2;
+  }
+  .armadura-modal .armadura-modal-titulo-linha .armadura-modal-equipar {
+    flex: 0 0 auto;
+    align-self: flex-end;
+    margin-left: 0;
   }
   .armadura-editor-campos {
     grid-template-columns: minmax(0, 1fr);

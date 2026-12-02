@@ -10578,7 +10578,7 @@ button.magia-selecao-fechar {
 
 button.modal-fechar-xp::before,
 button.magia-selecao-fechar::before {
-  content: "✕";
+  content: "\2715";
   font: 700 18px/1 "Segoe UI", Arial, sans-serif;
   text-shadow: 0 1px 1px #78180f;
 }
