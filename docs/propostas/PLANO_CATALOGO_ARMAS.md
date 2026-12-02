@@ -1,5 +1,7 @@
 # Plano de catálogo e reformulação de armas
 
+> **Escopo legado:** este plano registra o catálogo inicial de armas baseado em 2014. A ficha está migrando pouco a pouco para D&D 5e 2024; esta proposta não define a edição-alvo global. Ao revisar/migrar armas, confirmar as regras 2024 e seguir a política de fontes e IDs em inglês do [README](../../README.md#política-de-edição-e-identificadores).
+
 Estado: catálogo, seletor, card e modal implementados. Falta validar a experiência no navegador e fechar a regressão de importação/combate.
 
 ## Objetivo

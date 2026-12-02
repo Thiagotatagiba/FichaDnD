@@ -195,6 +195,9 @@ document
   .getElementById("antecedenteID")
   .addEventListener("input", () => sincronizarResumoCaracteristicas());
 document
+  .getElementById("antecedenteID")
+  .addEventListener("change", () => sincronizarResumoCaracteristicas());
+document
   .getElementById("subclasse")
   ?.addEventListener("input", () => sincronizarResumoCaracteristicas(true));
 document

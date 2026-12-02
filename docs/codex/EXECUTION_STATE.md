@@ -1,5 +1,7 @@
 # Estado de execução — Codex FichaDnD
 
+> **Diretriz atual (2026-12-02):** a ficha está migrando pouco a pouco de D&D 5e 2014 para D&D 5e 2024. Esta trilha e seus checkpoints preservam o escopo histórico de 2014; novos escopos migrados devem seguir as fontes oficiais [Basic Rules 2024](https://www.dndbeyond.com/sources/dnd/br-2024), [Character Origins](https://www.dndbeyond.com/sources/dnd/br-2024/character-origins), [Feats](https://www.dndbeyond.com/sources/dnd/br-2024/feats) e [Equipment](https://www.dndbeyond.com/sources/dnd/br-2024/equipment). IDs estáveis de entidades usam o nome original em inglês (`kebab-case`); traduções são rótulos de apresentação.
+
 **Status:** E1.1–E1.8 concluídas conforme registros; G1 aprovado formalmente com ressalvas; E2 encerrada para governança e G2 aprovado formalmente com ressalvas em 2026-11-24; E3 em execução autorizada<br>
 **Etapa atual:** E3.1–E3.6 — execução autônoma autorizada pelo responsável após aprovação formal de G2; G3 permanece pendente de avaliação humana<br>
 **Última subetapa aprovada:** E2.1–E2.6 — E2 aceita para encerramento de G2 pelo responsável em 2026-11-24, com ressalvas registradas na decisão formal abaixo<br>
@@ -1359,3 +1361,139 @@ Aumentei a fonte dos selos de espaços de magia de 10px para 12px, com mais larg
 #### Revisão dos critérios do item 15 — 2026-12-01
 
 Marquei como feitos no `docs/TODO.md` os critérios de interface, dados exibidos e comportamento informativo que já foram implementados: card por nível, níveis 1–20, características de classe/subclasse, espaços e demais progressões, seleção sincronizada e ausência de concessão/mutação automática. Mantive pendente a validação ponta a ponta dos limites, todas as 12 classes/subclasses, progressões sem magia, teclado, telas estreitas e preservação do personagem salvo. O teste focado da consulta passou 7/7; a suíte completa ficou em 447/452, pelas cinco falhas registradas acima.
+
+#### Catálogo inicial de antecedentes 2024 — 2026-12-01
+
+Criado `assets/data/antecedentes-2024.json` com os 16 antecedentes do *Player’s Handbook* 2024, IDs em slug minúsculo a partir do nome original em inglês, nomes localizados, atributos sugeridos, talentos de Origem, perícias, ferramentas e pacote inicial de equipamento. A estrutura separa os dados para integração futura e mantém a alternativa de 50 PO. A página oficial do D&D Beyond foi usada para conferir nomes, talentos e perícias; a referência complementar do usuário ajudou a preencher atributos e equipamentos. O artigo complementar diverge em Hermit e Wayfarer; os valores foram ajustados para os dados de 2024. O catálogo está marcado `em-revisao` até a conferência de atributos e equipamentos com o *Player’s Handbook* antes da integração na ficha. Não houve alteração do carregamento da ficha nem dos JSONs de personagens; nenhum teste foi executado para esta entrega. G3/G4 permanecem sem alteração.
+
+#### Descrições de munição nos pacotes dos antecedentes — 2026-12-01
+
+Nos antecedentes 2024, o recipiente foi unido à descrição do pacote de projéteis, sem entrada separada: Guard usa “Estojo com 20 Virotes”; Guide e Soldier usam “Aljava com 20 Flechas”. O catálogo e a mecânica de munições não foram alterados. `node -e` confirmou JSON válido com 16 antecedentes e ausência de “Aljava” como item isolado; `git diff --check -- assets/data/antecedentes-2024.json` passou. Nenhum teste automatizado foi executado. G3/G4 permanecem sem alteração.
+
+#### Itens e referências de equipamento dos antecedentes 2024 — 2026-12-01
+
+Adicionados ao catálogo o item `robe` (1 PO, 2 kg) e `rope-50-feet` (Corda genérica (15 m), 1 PO, 2,5 kg), mantendo as entradas específicas de corda de cânhamo e seda do catálogo 2014. Em `antecedentes-2024.json`, cada antecedente agora mantém intacta a lista textual `equipamento.itens` e inclui `itensCatalogo` com `catalogoId`, `itemId` e quantidade; opções variáveis foram registradas em `escolhasCatalogo` com IDs de opção. Isso deixa as descrições existentes disponíveis para exibição e dá referências estáveis para futura concessão automática na ficha. Nenhuma lógica da ficha nem esquema de munições foi alterado. Verificação estática: parse JSON e conferência cruzada de 73 referências diretas e 7 grupos de escolha nos catálogos — todos os IDs resolvem; `git diff --check` passou. Nenhum teste automatizado foi executado. G3/G4 permanecem sem alteração.
+
+#### Seletor de antecedentes 2024 — 2026-12-01
+
+Substituído o campo de texto de antecedente por um seletor com os 16 antecedentes do catálogo 2024. Os valores em português continuam no campo `antecedenteID` existente para salvar/carregar pelo fluxo atual; cada opção também traz o ID estável em inglês no atributo `data-antecedente-id`, para uso em etapas posteriores. O resumo de características exibe o nome localizado da opção. O catálogo passou de `em-revisao` para `ativo` conforme autorização do responsável. A opção de antecedentes personalizados foi dispensada, assim como sua preservação em fichas antigas, por decisão explícita do responsável. Atualizei os critérios correspondentes do TODO. `git diff --check` passou; testes automatizados e validação visual não foram executados. Integração/importação de características e concessão de itens permanecem pendentes; G3/G4 continuam sem alteração.
+
+#### Seletor de antecedentes na criação de personagem — 2026-12-01
+
+O formulário `criar-personagem.html` também passou a usar o seletor dos 16 antecedentes 2024, com os mesmos valores localizados e `data-antecedente-id` da ficha. O módulo de criação continua enviando `antecedenteID` pelo transporte existente; não foi alterado o contrato do payload. `git diff --check` passou. Não executei testes automatizados nem validei a tela visualmente.
+
+#### Protótipo do modal de características de antecedente — 2026-12-02
+
+Criado `pr_modal_preview_antecedente.html` como protótipo independente, carregando os antecedentes do JSON atual. A prévia demonstra o ícone ℹ️ após a seleção, o modal com atributos informativos e checkboxes por talento, perícia, ferramenta e equipamento textual; oferece escolher o pacote ou 50 PO como alternativa. Importar atualiza somente uma lista de demonstração, substituindo a prévia do antecedente anterior, sem persistência nem concessão ao inventário. Validação manual no navegador local: catálogo carregou 16 opções; modal do Acólito mostrou as características; importar somente o talento atualizou a prévia e fechou o modal; selecionar Artesão e importar a alternativa exibiu “50 PO (alternativa)”. Nenhum teste automatizado foi criado ou executado. O protótipo não altera os fluxos da ficha.
+
+#### Iteração visual dos cards do modal de antecedentes — 2026-12-02
+
+Ajustado `pr_modal_preview_antecedente.html` após feedback do responsável: removidos os checkboxes e o botão global de importação; cada característica agora aparece em card no padrão visual dos cards de Classe, com título, descrição, categoria e botão próprio. Clicar em “Importar” adiciona aquela característica à prévia e troca o botão por “Importado” desativado; características subsequentes do mesmo antecedente podem ser importadas individualmente. Atributos e equipamento também usam cards; equipamento continua sendo somente texto/opção demonstrativa, sem alteração do inventário. Verificação manual no navegador local: 5 cards do Acólito renderizaram; importar Aumento de atributo deixou o botão “Importado” desativado e adicionou uma entrada à prévia. Nenhum teste automatizado foi executado.
+
+#### Ícone vetorial de informação — 2026-12-02
+
+Criado `assets/icons/interface/info-circle.svg` como SVG local simples, em marrom compatível com a paleta da ficha, sem dependência externa. O emoji foi substituído pelo ícone no atalho informativo de Classe e no botão do protótipo de antecedentes; textos acessíveis e tooltips foram mantidos. Verificação manual no navegador local confirmou que a imagem carregou (150 px naturais) e que o botão do antecedente manteve o nome acessível e abriu o modal com os cinco cards do Acólito. `git diff --check` passou para os arquivos rastreados alterados; nenhum teste automatizado foi executado.
+
+#### Acabamento do botão de características — 2026-12-02
+
+No protótipo, o botão de informação deixou de ser apenas o símbolo circular: agora combina o SVG com o rótulo “Características”, fundo em tom claro, contorno e sombra leve, alinhado ao campo de seleção. A descrição auxiliar também passou a instruir pelo rótulo do botão. Verificação manual no navegador: botão renderizado com 149 × 44 px, abre o modal do Acólito e mantém os cinco cards. `git diff --check` passou no registro; nenhum teste automatizado foi executado.
+
+#### Ajuste de discrição do botão de características — 2026-12-02
+
+Após feedback, removi o rótulo visível do botão no protótipo e reduzi-o para 32 × 32 px, mantendo o SVG `i` no centro de uma superfície circular sutil. O nome acessível e o tooltip continuam como “Ver características do antecedente”. A validação manual no navegador confirmou que o ícone carrega, o botão permanece sem texto visível e abre o modal com os cinco cards do Acólito. Nenhum teste automatizado foi executado.
+
+#### Botão discreto com SVG circular — 2026-12-02
+
+Após nova orientação, o botão do protótipo voltou a usar somente o SVG circular de informação (sem texto), agora dentro de uma superfície própria de 36 × 36 px, com borda fina, fundo claro e sombra leve. A validação manual no navegador confirmou o SVG carregado, botão sem texto visível, rótulo acessível mantido e abertura do modal do Acólito. Nenhum teste automatizado foi executado.
+
+#### SVG com relevo sem contorno externo — 2026-12-02
+
+Removidos a borda e o fundo quadrado do botão de informação no protótipo. O controle mantém apenas o SVG circular original, com sombra aplicada ao próprio ícone para sugerir relevo de botão; a área clicável de 36 × 36 px, foco de teclado, tooltip e nome acessível permanecem. Validação manual no navegador confirmou SVG carregado, estilos sem contorno externo e abertura do modal. Nenhum teste automatizado foi executado.
+
+#### Distribuição de atributos no card do antecedente — 2026-12-02
+
+No card “Aumento de atributo” do protótipo, incluí a escolha entre distribuir +2 em um atributo e +1 em outro, ou aplicar +1 nos três atributos do antecedente. No modo +2/+1, dois seletores usam apenas os atributos daquele antecedente e impedem a mesma escolha nos dois campos; o botão Importar começa desabilitado e só habilita com duas escolhas distintas. No modo +1 em cada atributo, Importar habilita imediatamente. A importação simulada registra a distribuição escolhida e o botão muda para “Importado”. Validação manual no navegador: seleção duplicada manteve o botão desabilitado; +2 Inteligência/+1 Sabedoria e +1 FOR/DES/CON foram exibidos corretamente na prévia. Nenhum teste automatizado foi executado.
+
+#### Controles compactos do aumento de atributo — 2026-12-02
+
+Substituí as opções de modo e seletores duplos por steppers compactos dentro do card, no formato de sigla, menos, valor e mais. Cada antecedente exibe apenas seus três atributos; os aumentos ficam entre 0 e 2, o total não ultrapassa 3 e Importar permanece desabilitado até completar uma distribuição válida. A prévia registra o resultado com os valores escolhidos, e o estado permanece visível após reabrir o card. Validação manual no navegador: início 0/0/0 desabilitado; +2/+1 em dois atributos distintos habilitou Importar; impedir +3 em um atributo e passar do total funcionou; +1/+1/+1 também habilitou e foi exibido corretamente. Nenhum teste automatizado foi executado.
+
+#### Correção visual e restauração da descrição — 2026-12-02
+
+Restaurada literalmente a descrição anterior do aumento de atributo. Os controles foram reduzidos para grupos compactos no formato `SIGLA: − 0 +`, alinhados à esquerda e sem esticar pela largura do card. Validação manual no protótipo local: modal do Soldado abriu e exibiu a descrição restaurada; cada grupo mediu aproximadamente 97–101 px de largura dentro de 669 px disponíveis. Nenhum teste automatizado foi executado.
+
+#### Controles em caixinhas verticais — 2026-12-02
+
+Após feedback, cada aumento de atributo passou a aparecer numa caixinha vertical com sigla no topo, divisória e controles −/valor/+ abaixo. Validação manual no modal do Soldado confirmou as três caixas com 58 × 55 px cada; descrição preservada. Nenhum teste automatizado foi executado.
+
+#### Botão de importação junto aos controles — 2026-12-02
+
+Reposicionei o botão “Importar” do aumento de atributo para a mesma linha das caixinhas, alinhado à direita, eliminando a linha de ação separada e o espaço vertical correspondente. Validação manual no modal do Charlatão: botão renderizado na linha dos controles; altura do card reduziu de cerca de 205 px para 168 px no viewport conferido; descrição permaneceu intacta. Nenhum teste automatizado foi executado.
+
+#### Seletores de instrumento no antecedente Artista — 2026-12-02
+
+No protótipo, os seletores de proficiência e equipamento do Artista carregam opções de `assets/data/itens/outros/instrumentos-musicais.json` e respeitam os IDs permitidos por `escolhasCatalogo` no JSON de antecedentes. As duas escolhas são independentes; o pacote exige a escolha do item e a alternativa de 50 PO desativa esse seletor. A prévia apresenta nomes localizados e mantém os `itemId` selecionados no estado da importação. Validação manual no navegador confirmou listas com 10 instrumentos, seleção diferente para proficiência/equipamento, bloqueio inicial até escolher, alternativa de 50 PO e restauração das escolhas ao reabrir o modal. Nenhum teste automatizado foi executado.
+
+#### Compactação dos cards com seletores de instrumento — 2026-12-02
+
+Nos cards de proficiência e equipamento, movi “Importar” para a linha dos seletores, alinhado à direita, removendo a linha de ação isolada e sua margem inferior. Validação manual no navegador confirmou alinhamento vertical do botão e seletor nos dois cards do Artista; escolhas, estado importado e alternativa de 50 PO continuam funcionais. Nenhum teste automatizado foi executado.
+
+#### Refinamento das opções do pacote de equipamento — 2026-12-02
+
+As opções de pacote e 50 PO deixaram de esticar na altura dos controles vizinhos; agora são tags compactas de 36 px, com cantos arredondados menores, alinhamento central e realce discreto da opção selecionada. Validação manual no navegador confirmou altura uniforme e estilo selecionado/normal. Nenhum teste automatizado foi executado.
+
+#### Formatação das alternativas de equipamento — 2026-12-02
+
+No card “Equipamento do antecedente”, separei visualmente pacote inicial e alternativa de 50 PO em linhas diferentes, com os rótulos em negrito. Validação manual no navegador confirmou uma quebra de linha e ambos os rótulos renderizados em `<strong>`. Nenhum teste automatizado foi executado.
+
+#### IDs e estado rastreável das importações de antecedentes — 2026-12-02
+
+Atualizei `assets/data/antecedentes-2024.json` para o schema 2. As perícias dos 16 antecedentes passaram a objetos `{id, nome}`; os IDs usam os nomes originais em inglês em kebab-case e o nome localizado é preservado para apresentação. O Artista declara a escolha de proficiência de instrumento separadamente do item físico, com opções referenciando `catalogoId` e `itemId` existentes no catálogo de instrumentos. No protótipo, `personagem.statusAntecedente` registra cada característica importada com status, origem (ID do antecedente e da característica) e estado estruturado: perícias por ID, proficiências pelo ID do instrumento, itens por catálogo/ID/quantidade e aumentos de atributo mapeados para `for`, `des`, `con`, `int`, `sab`, `car`. Esse registro evita duplicação por característica dentro do antecedente e restaura as escolhas ao reabrir o modal; permanece apenas no estado em memória do protótipo, sem persistência em arquivo/personagem real.
+
+Validação estrutural PowerShell: schema 2, perícias com ID/nome e todas as opções de proficiência do instrumento resolvendo no JSON do catálogo. Validação manual no navegador: importei aumento +2 FOR/+1 DES, as duas perícias, Flauta como proficiência e Alaúde como item; o campo de status preservou IDs, quantidades e origem, e os estados reapareceram ao reabrir o modal. `git diff --check` foi executado; nenhum teste automatizado foi executado. A ficha real e arquivos de personagem não foram alterados.
+
+#### Ligação das proficiências de ferramenta ao catálogo e investigação da lista de talentos — 2026-12-02
+
+O JSON de antecedentes agora mapeia as proficiências de ferramenta dos 16 antecedentes para IDs de `ferramentas-kits.json` ou `instrumentos-musicais.json`. Proficiências fixas usam `itemId`; escolhas de ferramenta de artesão e conjunto de jogo usam `opcoes` filtradas por IDs do catálogo. O protótipo carrega ambos os catálogos, apresenta seletor quando a regra exige escolha, registra `{ catalogoId, itemId }` no estado de importação e resolve o nome localizado pelo catálogo. Verificação estrutural PowerShell: 16/16 antecedentes têm proficiência e todos os IDs/opções apontam para itens existentes. Validação manual no navegador: o Sábio importou Suprimentos de Calígrafo como proficiência fixa; o Artesão mostrou apenas os 17 itens do grupo de ferramentas de artesão e importou Ferramentas de Carpinteiro pelo ID `carpenters-tools`. `git diff --check` não apontou erros; nenhum teste automatizado foi executado.
+
+Inspecionei o controlador de `div#talentoAntecedenteLista`: `js/CharacteristicSystemIntegration.js` cria um `CharacteristicRenderer` para a categoria Antecedente, e `js/modules/magias.js` configura o mesmo `listaId`; porém `_renderAll()` atualmente renderiza apenas o renderer `classe`. Portanto, há infraestrutura de renderização para o destino, mas ainda não há fluxo integrado que escreva as importações do antecedente nessa lista. A integração com a ficha real não foi feita neste escopo.
+
+Fontes oficiais: a seção pública Character Origins descreve as cinco partes e detalha Acólito, Criminoso, Sábio e Soldado; o artigo oficial D&D Beyond descreve a estrutura e enumera os 16 antecedentes, mas não disponibiliza em texto os cinco campos completos dos outros 12. Mantida a observação no catálogo para validar atributos e equipamentos restantes contra o Player’s Handbook antes da integração; essa parte não pode ser certificada só com as referências públicas consultadas.
+
+#### Catálogo-base de talentos do Player’s Handbook 2024 — 2026-12-02
+
+Criado `assets/data/talentos-2024.json` com os 75 talentos da edição 2024 listados pela fonte oficial, sem incluir linhas Legacy de 2014 nem conteúdo de suplementos. Categorias: 10 Origem, 43 Geral, 10 Estilo de Luta e 12 Dádivas Épicas. IDs preservam o slug inglês; nomes PT-BR são traduções de trabalho com nome original registrado. Incluídos links oficiais individuais e aliases para `magic-initiate-cleric`, `magic-initiate-druid` e `magic-initiate-wizard`, para que os talentos de origem já usados por antecedentes resolvam para o ID canônico `magic-initiate`.
+
+Escopo deliberadamente limitado a identificação/categoria/fonte: o JSON não contém descrição integral de benefícios ou pré-requisitos e não automatiza regras. Validação PowerShell: JSON parseável, 75 IDs únicos, categorias e URLs válidas, e todas as referências `talentoOrigem.id` dos 16 antecedentes resolvem por ID ou alias. `git diff --check` no registro não apontou erros (aviso de conversão LF/CRLF do Git). Nenhum teste automatizado executado; nenhuma integração à ficha foi feita.
+
+#### Diretriz documental de migração gradual e IDs — 2026-12-02
+
+Atualizadas as diretrizes centrais em `AGENTS.md`, `README.md`, `ROADMAP.md`, `DECISOES_DE_ARQUITETURA.md`, `docs/ARQUITETURA_SISTEMA.md`, `docs/CONTRIBUICAO.md` e `docs/TODO.md`: a ficha migra pouco a pouco de D&D 5e 2014 para 2024; áreas não migradas preservam temporariamente seu escopo; novos escopos migrados devem usar referências oficiais; IDs estáveis devem derivar do nome original em inglês, com traduções somente para apresentação e aliases/migrações explícitas para compatibilidade. Incluídas referências oficiais 2024 (Basic Rules, Character Origins, Feats e Equipment). Auditoria e plano de implementação de 10/11/2026, propostas de catálogos/inventário/combate, registro de bugs, projeto de ataques por modo, perfil e skill de combate 2014 receberam notas de escopo histórico/legado, sem apagar decisões, mecânicas nem resultados de validação registrados. A varredura por declarações de 2014 como regra global não encontrou uma diretriz vigente restante; ocorrências remanescentes descrevem escopo específico, histórico ou tarefas legadas e estão contextualizadas pelas notas/política central. `git diff --check` executado após as edições: sem erros; apenas avisos Git de normalização LF/CRLF. Nenhum teste automatizado executado (alteração documental).
+
+#### Texto explicativo do Talento de Origem no protótipo — 2026-12-02
+
+No card “Talento de Origem” do protótipo, a descrição agora informa que a importação concede o talento e que ele ficará disponível para consulta no campo **Talento** da aba **Status**. Alteração restrita ao texto de apresentação; fluxo de importação e integração com a ficha não foram modificados. Verificação estática por leitura do trecho e `git diff --check`; nenhum teste automatizado executado.
+
+#### Remoção do link de consulta no card de Talento de Origem — 2026-12-02
+
+Removido do card o link visível “Consultar fonte oficial”, conforme preferência do responsável. A URL e a fonte oficial continuam no estado estruturado do talento para referência interna; apenas a apresentação do link foi retirada. `git diff --check` executado; nenhum teste automatizado executado.
+
+#### Descrição voltada ao jogador para Talento de Origem — 2026-12-02
+
+O texto principal do card agora explica em linguagem direcionada ao jogador que, ao importar, ele adquire o talento Músico e resume seus benefícios (proficiência em três instrumentos e Inspiração Heroica após descanso curto ou longo). Nome original/categoria e instrução para consulta na aba Status foram movidos para um rodapé visualmente separado. Resumo conferido com a apresentação oficial 2024 do talento; alteração apenas no protótipo e sem implementação do talento na ficha real. `git diff --check` executado; nenhum teste automatizado executado.
+
+#### Compactação do rodapé no card de Talento de Origem — 2026-12-02
+
+Rodapé movido para a mesma linha do botão Importar, reduzindo o espaço vertical. A categoria técnica `origin` passa a ser exibida ao usuário como “Talento de Origem”, mantendo o nome original `Musician`. `git diff --check` executado; nenhum teste automatizado executado.
+
+#### Simplificação do rodapé de talento nos antecedentes — 2026-12-02
+
+Removido o rótulo “Talento de Origem” redundante do rodapé, pois o card já está dentro do modal de antecedentes. O nome original e a indicação de consulta em Status permanecem. `git diff --check` executado; nenhum teste automatizado executado.
+
+#### Ajuste da instrução do rodapé do talento — 2026-12-02
+
+A orientação no rodapé foi ajustada para “Consulte esse Talento em Status após importar.”, conforme redação solicitada. `git diff --check` executado; nenhum teste automatizado executado.
+
+#### Ligação dos talentos de origem ao catálogo 2024 no protótipo — 2026-12-02
+
+`pr_modal_preview_antecedente.html` agora carrega `assets/data/talentos-2024.json` junto dos demais catálogos e resolve `antecedente.talentoOrigem.id` pelo ID ou por aliases. O card usa nome/categoria do catálogo, apresenta a referência oficial e impede importação se não houver correspondência. Ao importar, `statusAntecedente` grava o ID canônico do talento, nome original, categoria, livro-fonte e URL oficial. A validação manual no navegador com Acólito confirmou resolução de `magic-initiate-cleric` para `magic-initiate`, abertura do link oficial e persistência do ID canônico no estado; o botão passou a “Importado”. A ligação permanece no protótipo, sem escrita na ficha real; o catálogo não inclui o texto completo das regras. Nenhum teste automatizado executado.

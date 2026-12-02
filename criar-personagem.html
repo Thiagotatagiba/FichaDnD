@@ -30,7 +30,27 @@
         <label id="grupoSubraca">Sub-raça<select id="subraca" disabled><option value="">Selecione uma sub-raça</option></select></label>
         <label>Classe<select id="classeNomeID"><option value="">Selecione uma classe</option></select></label>
         <label>Subclasse<select id="subclasse" disabled><option value="">Selecione uma subclasse</option></select></label>
-        <label>Antecedente<input id="antecedenteID" type="text" autocomplete="off" /></label>
+        <label>Antecedente
+          <select id="antecedenteID" aria-label="Antecedente">
+            <option value="">Selecione um antecedente</option>
+            <option value="Acólito" data-antecedente-id="acolyte">Acólito</option>
+            <option value="Artesão" data-antecedente-id="artisan">Artesão</option>
+            <option value="Charlatão" data-antecedente-id="charlatan">Charlatão</option>
+            <option value="Criminoso" data-antecedente-id="criminal">Criminoso</option>
+            <option value="Artista" data-antecedente-id="entertainer">Artista</option>
+            <option value="Fazendeiro" data-antecedente-id="farmer">Fazendeiro</option>
+            <option value="Guarda" data-antecedente-id="guard">Guarda</option>
+            <option value="Guia" data-antecedente-id="guide">Guia</option>
+            <option value="Eremita" data-antecedente-id="hermit">Eremita</option>
+            <option value="Mercante" data-antecedente-id="merchant">Mercante</option>
+            <option value="Nobre" data-antecedente-id="noble">Nobre</option>
+            <option value="Sábio" data-antecedente-id="sage">Sábio</option>
+            <option value="Marinheiro" data-antecedente-id="sailor">Marinheiro</option>
+            <option value="Escriba" data-antecedente-id="scribe">Escriba</option>
+            <option value="Soldado" data-antecedente-id="soldier">Soldado</option>
+            <option value="Andarilho" data-antecedente-id="wayfarer">Andarilho</option>
+          </select>
+        </label>
         <label>Alinhamento<select id="alinhamentoID"><option value="">Selecione um alinhamento</option></select></label>
       </div>
 

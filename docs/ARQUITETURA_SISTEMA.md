@@ -4,6 +4,8 @@
 
 O projeto Ficha D&D é uma aplicação web front-end estática, voltada para a criação e gerenciamento de fichas de personagem para D&D 5e. A arquitetura atual combina interface, regras de negócio e persistência em um conjunto de páginas HTML, arquivos CSS e módulos JavaScript.
 
+**Estado da edição:** a ficha está migrando pouco a pouco de 2014 para D&D 5e 2024; módulos e catálogos ainda não migrados podem continuar na edição anterior. Novos contratos devem declarar a edição e usar referências oficiais [Basic Rules 2024](https://www.dndbeyond.com/sources/dnd/br-2024), [Character Origins](https://www.dndbeyond.com/sources/dnd/br-2024/character-origins), [Feats](https://www.dndbeyond.com/sources/dnd/br-2024/feats) e [Equipment](https://www.dndbeyond.com/sources/dnd/br-2024/equipment). IDs estáveis devem derivar do nome original em inglês (`kebab-case`); traduções pertencem aos campos de apresentação e IDs legados exigem aliases/migração explícita.
+
 ## Estrutura funcional
 
 ```text

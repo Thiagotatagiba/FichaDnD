@@ -1,0 +1,671 @@
+{
+  "versaoSchema": 1,
+  "versaoCatalogo": 1,
+  "sistema": "dnd5e-2024",
+  "status": "catalogo-base",
+  "escopo": {
+    "livro": "Player’s Handbook (2024)",
+    "quantidadeEsperada": 75,
+    "categorias": [
+      "origin",
+      "general",
+      "fighting-style",
+      "epic-boon"
+    ],
+    "exclui": [
+      "talentos de 2014 marcados como legados",
+      "suplementos e conteúdo de terceiros"
+    ]
+  },
+  "observacoes": [
+    "Catálogo de identificação e categorização. Não contém o texto integral dos benefícios nem pré-requisitos detalhados; consulte a referência oficial antes de aplicar regras.",
+    "Os nomes em português são traduções de trabalho; nomeOriginal e ID preservam a nomenclatura inglesa da edição.",
+    "As variações de Magic Initiate concedidas por antecedentes são aliases do ID canônico magic-initiate."
+  ],
+  "fontes": [
+    {
+      "id": "players-handbook-2024",
+      "nome": "Player’s Handbook (2024) — listagem de talentos",
+      "url": "https://www.dndbeyond.com/feats"
+    },
+    {
+      "id": "basic-rules-2024",
+      "nome": "D&D Beyond Basic Rules 2024 — Feats",
+      "url": "https://www.dndbeyond.com/sources/dnd/br-2024/feats"
+    },
+    {
+      "id": "phb-2024-errata",
+      "nome": "Errata oficial do Player’s Handbook (2024)",
+      "url": "https://media.dndbeyond.com/compendium-images/errata/PHB-24/PHB-2024_v1.pdf"
+    }
+  ],
+  "categorias": [
+    {
+      "id": "origin",
+      "nome": "Origem",
+      "nomeOriginal": "Origin"
+    },
+    {
+      "id": "general",
+      "nome": "Geral",
+      "nomeOriginal": "General"
+    },
+    {
+      "id": "fighting-style",
+      "nome": "Estilo de Luta",
+      "nomeOriginal": "Fighting Style"
+    },
+    {
+      "id": "epic-boon",
+      "nome": "Dádiva Épica",
+      "nomeOriginal": "Epic Boon"
+    }
+  ],
+  "talentos": [
+    {
+      "id": "ability-score-improvement",
+      "nome": "Aprimoramento de Atributo",
+      "nomeOriginal": "Ability Score Improvement",
+      "categoria": "general",
+      "fonteId": "players-handbook-2024",
+      "fonteOficial": "https://www.dndbeyond.com/feats/1789092-ability-score-improvement"
+    },
+    {
+      "id": "actor",
+      "nome": "Ator",
+      "nomeOriginal": "Actor",
+      "categoria": "general",
+      "fonteId": "players-handbook-2024",
+      "fonteOficial": "https://www.dndbeyond.com/feats/1789100-actor"
+    },
+    {
+      "id": "alert",
+      "nome": "Alerta",
+      "nomeOriginal": "Alert",
+      "categoria": "origin",
+      "fonteId": "players-handbook-2024",
+      "fonteOficial": "https://www.dndbeyond.com/feats/1789101-alert"
+    },
+    {
+      "id": "archery",
+      "nome": "Arquearia",
+      "nomeOriginal": "Archery",
+      "categoria": "fighting-style",
+      "fonteId": "players-handbook-2024",
+      "fonteOficial": "https://www.dndbeyond.com/feats/1789102-archery"
+    },
+    {
+      "id": "athlete",
+      "nome": "Atleta",
+      "nomeOriginal": "Athlete",
+      "categoria": "general",
+      "fonteId": "players-handbook-2024",
+      "fonteOficial": "https://www.dndbeyond.com/feats/1789104-athlete"
+    },
+    {
+      "id": "blind-fighting",
+      "nome": "Luta às Cegas",
+      "nomeOriginal": "Blind Fighting",
+      "categoria": "fighting-style",
+      "fonteId": "players-handbook-2024",
+      "fonteOficial": "https://www.dndbeyond.com/feats/1789108-blind-fighting"
+    },
+    {
+      "id": "boon-of-combat-prowess",
+      "nome": "Dádiva da Maestria em Combate",
+      "nomeOriginal": "Boon of Combat Prowess",
+      "categoria": "epic-boon",
+      "fonteId": "players-handbook-2024",
+      "fonteOficial": "https://www.dndbeyond.com/feats/1789109-boon-of-combat-prowess"
+    },
+    {
+      "id": "boon-of-dimensional-travel",
+      "nome": "Dádiva da Viagem Dimensional",
+      "nomeOriginal": "Boon of Dimensional Travel",
+      "categoria": "epic-boon",
+      "fonteId": "players-handbook-2024",
+      "fonteOficial": "https://www.dndbeyond.com/feats/1789110-boon-of-dimensional-travel"
+    },
+    {
+      "id": "boon-of-energy-resistance",
+      "nome": "Dádiva da Resistência à Energia",
+      "nomeOriginal": "Boon of Energy Resistance",
+      "categoria": "epic-boon",
+      "fonteId": "players-handbook-2024",
+      "fonteOficial": "https://www.dndbeyond.com/feats/1789111-boon-of-energy-resistance"
+    },
+    {
+      "id": "boon-of-fate",
+      "nome": "Dádiva do Destino",
+      "nomeOriginal": "Boon of Fate",
+      "categoria": "epic-boon",
+      "fonteId": "players-handbook-2024",
+      "fonteOficial": "https://www.dndbeyond.com/feats/1789112-boon-of-fate"
+    },
+    {
+      "id": "boon-of-fortitude",
+      "nome": "Dádiva da Fortitude",
+      "nomeOriginal": "Boon of Fortitude",
+      "categoria": "epic-boon",
+      "fonteId": "players-handbook-2024",
+      "fonteOficial": "https://www.dndbeyond.com/feats/1789113-boon-of-fortitude"
+    },
+    {
+      "id": "boon-of-irresistible-offense",
+      "nome": "Dádiva do Ataque Irresistível",
+      "nomeOriginal": "Boon of Irresistible Offense",
+      "categoria": "epic-boon",
+      "fonteId": "players-handbook-2024",
+      "fonteOficial": "https://www.dndbeyond.com/feats/1789114-boon-of-irresistible-offense"
+    },
+    {
+      "id": "boon-of-recovery",
+      "nome": "Dádiva da Recuperação",
+      "nomeOriginal": "Boon of Recovery",
+      "categoria": "epic-boon",
+      "fonteId": "players-handbook-2024",
+      "fonteOficial": "https://www.dndbeyond.com/feats/1789115-boon-of-recovery"
+    },
+    {
+      "id": "boon-of-skill",
+      "nome": "Dádiva da Perícia",
+      "nomeOriginal": "Boon of Skill",
+      "categoria": "epic-boon",
+      "fonteId": "players-handbook-2024",
+      "fonteOficial": "https://www.dndbeyond.com/feats/1789116-boon-of-skill"
+    },
+    {
+      "id": "boon-of-speed",
+      "nome": "Dádiva da Velocidade",
+      "nomeOriginal": "Boon of Speed",
+      "categoria": "epic-boon",
+      "fonteId": "players-handbook-2024",
+      "fonteOficial": "https://www.dndbeyond.com/feats/1789117-boon-of-speed"
+    },
+    {
+      "id": "boon-of-spell-recall",
+      "nome": "Dádiva da Memória Mágica",
+      "nomeOriginal": "Boon of Spell Recall",
+      "categoria": "epic-boon",
+      "fonteId": "players-handbook-2024",
+      "fonteOficial": "https://www.dndbeyond.com/feats/1789118-boon-of-spell-recall"
+    },
+    {
+      "id": "boon-of-the-night-spirit",
+      "nome": "Dádiva do Espírito Noturno",
+      "nomeOriginal": "Boon of the Night Spirit",
+      "categoria": "epic-boon",
+      "fonteId": "players-handbook-2024",
+      "fonteOficial": "https://www.dndbeyond.com/feats/1789119-boon-of-the-night-spirit"
+    },
+    {
+      "id": "boon-of-truesight",
+      "nome": "Dádiva da Visão Verdadeira",
+      "nomeOriginal": "Boon of Truesight",
+      "categoria": "epic-boon",
+      "fonteId": "players-handbook-2024",
+      "fonteOficial": "https://www.dndbeyond.com/feats/1789120-boon-of-truesight"
+    },
+    {
+      "id": "charger",
+      "nome": "Investida",
+      "nomeOriginal": "Charger",
+      "categoria": "general",
+      "fonteId": "players-handbook-2024",
+      "fonteOficial": "https://www.dndbeyond.com/feats/1789121-charger"
+    },
+    {
+      "id": "chef",
+      "nome": "Chef",
+      "nomeOriginal": "Chef",
+      "categoria": "general",
+      "fonteId": "players-handbook-2024",
+      "fonteOficial": "https://www.dndbeyond.com/feats/1789123-chef"
+    },
+    {
+      "id": "crafter",
+      "nome": "Artesão",
+      "nomeOriginal": "Crafter",
+      "categoria": "origin",
+      "fonteId": "players-handbook-2024",
+      "fonteOficial": "https://www.dndbeyond.com/feats/1789124-crafter"
+    },
+    {
+      "id": "crossbow-expert",
+      "nome": "Especialista em Besta",
+      "nomeOriginal": "Crossbow Expert",
+      "categoria": "general",
+      "fonteId": "players-handbook-2024",
+      "fonteOficial": "https://www.dndbeyond.com/feats/1789126-crossbow-expert"
+    },
+    {
+      "id": "crusher",
+      "nome": "Esmagador",
+      "nomeOriginal": "Crusher",
+      "categoria": "general",
+      "fonteId": "players-handbook-2024",
+      "fonteOficial": "https://www.dndbeyond.com/feats/1789127-crusher"
+    },
+    {
+      "id": "defense",
+      "nome": "Defesa",
+      "nomeOriginal": "Defense",
+      "categoria": "fighting-style",
+      "fonteId": "players-handbook-2024",
+      "fonteOficial": "https://www.dndbeyond.com/feats/1789128-defense"
+    },
+    {
+      "id": "defensive-duelist",
+      "nome": "Duelista Defensivo",
+      "nomeOriginal": "Defensive Duelist",
+      "categoria": "general",
+      "fonteId": "players-handbook-2024",
+      "fonteOficial": "https://www.dndbeyond.com/feats/1789129-defensive-duelist"
+    },
+    {
+      "id": "dual-wielder",
+      "nome": "Ambidestro",
+      "nomeOriginal": "Dual Wielder",
+      "categoria": "general",
+      "fonteId": "players-handbook-2024",
+      "fonteOficial": "https://www.dndbeyond.com/feats/1789130-dual-wielder"
+    },
+    {
+      "id": "dueling",
+      "nome": "Duelo",
+      "nomeOriginal": "Dueling",
+      "categoria": "fighting-style",
+      "fonteId": "players-handbook-2024",
+      "fonteOficial": "https://www.dndbeyond.com/feats/1789131-dueling"
+    },
+    {
+      "id": "durable",
+      "nome": "Resistente",
+      "nomeOriginal": "Durable",
+      "categoria": "general",
+      "fonteId": "players-handbook-2024",
+      "fonteOficial": "https://www.dndbeyond.com/feats/1789132-durable"
+    },
+    {
+      "id": "elemental-adept",
+      "nome": "Adepto Elemental",
+      "nomeOriginal": "Elemental Adept",
+      "categoria": "general",
+      "fonteId": "players-handbook-2024",
+      "fonteOficial": "https://www.dndbeyond.com/feats/1789133-elemental-adept"
+    },
+    {
+      "id": "fey-touched",
+      "nome": "Tocado pelas Fadas",
+      "nomeOriginal": "Fey Touched",
+      "categoria": "general",
+      "fonteId": "players-handbook-2024",
+      "fonteOficial": "https://www.dndbeyond.com/feats/1874753-fey-touched"
+    },
+    {
+      "id": "grappler",
+      "nome": "Agarrador",
+      "nomeOriginal": "Grappler",
+      "categoria": "general",
+      "fonteId": "players-handbook-2024",
+      "fonteOficial": "https://www.dndbeyond.com/feats/1789147-grappler"
+    },
+    {
+      "id": "great-weapon-fighting",
+      "nome": "Luta com Arma Grande",
+      "nomeOriginal": "Great Weapon Fighting",
+      "categoria": "fighting-style",
+      "fonteId": "players-handbook-2024",
+      "fonteOficial": "https://www.dndbeyond.com/feats/1789148-great-weapon-fighting"
+    },
+    {
+      "id": "great-weapon-master",
+      "nome": "Mestre em Armas Grandes",
+      "nomeOriginal": "Great Weapon Master",
+      "categoria": "general",
+      "fonteId": "players-handbook-2024",
+      "fonteOficial": "https://www.dndbeyond.com/feats/1789149-great-weapon-master"
+    },
+    {
+      "id": "healer",
+      "nome": "Curandeiro",
+      "nomeOriginal": "Healer",
+      "categoria": "origin",
+      "fonteId": "players-handbook-2024",
+      "fonteOficial": "https://www.dndbeyond.com/feats/1789152-healer"
+    },
+    {
+      "id": "heavily-armored",
+      "nome": "Fortemente Blindado",
+      "nomeOriginal": "Heavily Armored",
+      "categoria": "general",
+      "fonteId": "players-handbook-2024",
+      "fonteOficial": "https://www.dndbeyond.com/feats/1789153-heavily-armored"
+    },
+    {
+      "id": "heavy-armor-master",
+      "nome": "Mestre em Armadura Pesada",
+      "nomeOriginal": "Heavy Armor Master",
+      "categoria": "general",
+      "fonteId": "players-handbook-2024",
+      "fonteOficial": "https://www.dndbeyond.com/feats/1789154-heavy-armor-master"
+    },
+    {
+      "id": "inspiring-leader",
+      "nome": "Líder Inspirador",
+      "nomeOriginal": "Inspiring Leader",
+      "categoria": "general",
+      "fonteId": "players-handbook-2024",
+      "fonteOficial": "https://www.dndbeyond.com/feats/1789156-inspiring-leader"
+    },
+    {
+      "id": "interception",
+      "nome": "Intercepção",
+      "nomeOriginal": "Interception",
+      "categoria": "fighting-style",
+      "fonteId": "players-handbook-2024",
+      "fonteOficial": "https://www.dndbeyond.com/feats/1789157-interception"
+    },
+    {
+      "id": "keen-mind",
+      "nome": "Mente Aguçada",
+      "nomeOriginal": "Keen Mind",
+      "categoria": "general",
+      "fonteId": "players-handbook-2024",
+      "fonteOficial": "https://www.dndbeyond.com/feats/1789158-keen-mind"
+    },
+    {
+      "id": "lightly-armored",
+      "nome": "Levemente Blindado",
+      "nomeOriginal": "Lightly Armored",
+      "categoria": "general",
+      "fonteId": "players-handbook-2024",
+      "fonteOficial": "https://www.dndbeyond.com/feats/1789159-lightly-armored"
+    },
+    {
+      "id": "lucky",
+      "nome": "Sortudo",
+      "nomeOriginal": "Lucky",
+      "categoria": "origin",
+      "fonteId": "players-handbook-2024",
+      "fonteOficial": "https://www.dndbeyond.com/feats/1789160-lucky"
+    },
+    {
+      "id": "mage-slayer",
+      "nome": "Matador de Magos",
+      "nomeOriginal": "Mage Slayer",
+      "categoria": "general",
+      "fonteId": "players-handbook-2024",
+      "fonteOficial": "https://www.dndbeyond.com/feats/1789161-mage-slayer"
+    },
+    {
+      "id": "magic-initiate",
+      "nome": "Iniciado Mágico",
+      "nomeOriginal": "Magic Initiate",
+      "categoria": "origin",
+      "fonteId": "players-handbook-2024",
+      "fonteOficial": "https://www.dndbeyond.com/feats/1789162-magic-initiate",
+      "aliases": [
+        "magic-initiate-cleric",
+        "magic-initiate-druid",
+        "magic-initiate-wizard"
+      ]
+    },
+    {
+      "id": "martial-weapon-training",
+      "nome": "Treinamento com Armas Marciais",
+      "nomeOriginal": "Martial Weapon Training",
+      "categoria": "general",
+      "fonteId": "players-handbook-2024",
+      "fonteOficial": "https://www.dndbeyond.com/feats/1789166-martial-weapon-training"
+    },
+    {
+      "id": "medium-armor-master",
+      "nome": "Mestre em Armadura Média",
+      "nomeOriginal": "Medium Armor Master",
+      "categoria": "general",
+      "fonteId": "players-handbook-2024",
+      "fonteOficial": "https://www.dndbeyond.com/feats/1789168-medium-armor-master"
+    },
+    {
+      "id": "moderately-armored",
+      "nome": "Moderadamente Blindado",
+      "nomeOriginal": "Moderately Armored",
+      "categoria": "general",
+      "fonteId": "players-handbook-2024",
+      "fonteOficial": "https://www.dndbeyond.com/feats/1789170-moderately-armored"
+    },
+    {
+      "id": "mounted-combatant",
+      "nome": "Combatente Montado",
+      "nomeOriginal": "Mounted Combatant",
+      "categoria": "general",
+      "fonteId": "players-handbook-2024",
+      "fonteOficial": "https://www.dndbeyond.com/feats/1789171-mounted-combatant"
+    },
+    {
+      "id": "musician",
+      "nome": "Músico",
+      "nomeOriginal": "Musician",
+      "categoria": "origin",
+      "fonteId": "players-handbook-2024",
+      "fonteOficial": "https://www.dndbeyond.com/feats/1789172-musician"
+    },
+    {
+      "id": "observant",
+      "nome": "Observador",
+      "nomeOriginal": "Observant",
+      "categoria": "general",
+      "fonteId": "players-handbook-2024",
+      "fonteOficial": "https://www.dndbeyond.com/feats/1789174-observant"
+    },
+    {
+      "id": "piercer",
+      "nome": "Perfurador",
+      "nomeOriginal": "Piercer",
+      "categoria": "general",
+      "fonteId": "players-handbook-2024",
+      "fonteOficial": "https://www.dndbeyond.com/feats/1789175-piercer"
+    },
+    {
+      "id": "poisoner",
+      "nome": "Envenenador",
+      "nomeOriginal": "Poisoner",
+      "categoria": "general",
+      "fonteId": "players-handbook-2024",
+      "fonteOficial": "https://www.dndbeyond.com/feats/1878699-poisoner"
+    },
+    {
+      "id": "polearm-master",
+      "nome": "Mestre em Armas de Haste",
+      "nomeOriginal": "Polearm Master",
+      "categoria": "general",
+      "fonteId": "players-handbook-2024",
+      "fonteOficial": "https://www.dndbeyond.com/feats/1789177-polearm-master"
+    },
+    {
+      "id": "protection",
+      "nome": "Proteção",
+      "nomeOriginal": "Protection",
+      "categoria": "fighting-style",
+      "fonteId": "players-handbook-2024",
+      "fonteOficial": "https://www.dndbeyond.com/feats/1789178-protection"
+    },
+    {
+      "id": "resilient",
+      "nome": "Resiliente",
+      "nomeOriginal": "Resilient",
+      "categoria": "general",
+      "fonteId": "players-handbook-2024",
+      "fonteOficial": "https://www.dndbeyond.com/feats/1878696-resilient"
+    },
+    {
+      "id": "ritual-caster",
+      "nome": "Conjurador Ritualístico",
+      "nomeOriginal": "Ritual Caster",
+      "categoria": "general",
+      "fonteId": "players-handbook-2024",
+      "fonteOficial": "https://www.dndbeyond.com/feats/1789180-ritual-caster"
+    },
+    {
+      "id": "savage-attacker",
+      "nome": "Atacante Selvagem",
+      "nomeOriginal": "Savage Attacker",
+      "categoria": "origin",
+      "fonteId": "players-handbook-2024",
+      "fonteOficial": "https://www.dndbeyond.com/feats/1789183-savage-attacker"
+    },
+    {
+      "id": "sentinel",
+      "nome": "Sentinela",
+      "nomeOriginal": "Sentinel",
+      "categoria": "general",
+      "fonteId": "players-handbook-2024",
+      "fonteOficial": "https://www.dndbeyond.com/feats/1789185-sentinel"
+    },
+    {
+      "id": "shadow-touched",
+      "nome": "Tocado pelas Sombras",
+      "nomeOriginal": "Shadow Touched",
+      "categoria": "general",
+      "fonteId": "players-handbook-2024",
+      "fonteOficial": "https://www.dndbeyond.com/feats/1874732-shadow-touched"
+    },
+    {
+      "id": "sharpshooter",
+      "nome": "Atirador de Elite",
+      "nomeOriginal": "Sharpshooter",
+      "categoria": "general",
+      "fonteId": "players-handbook-2024",
+      "fonteOficial": "https://www.dndbeyond.com/feats/1789187-sharpshooter"
+    },
+    {
+      "id": "shield-master",
+      "nome": "Mestre do Escudo",
+      "nomeOriginal": "Shield Master",
+      "categoria": "general",
+      "fonteId": "players-handbook-2024",
+      "fonteOficial": "https://www.dndbeyond.com/feats/1789188-shield-master"
+    },
+    {
+      "id": "skill-expert",
+      "nome": "Especialista em Perícias",
+      "nomeOriginal": "Skill Expert",
+      "categoria": "general",
+      "fonteId": "players-handbook-2024",
+      "fonteOficial": "https://www.dndbeyond.com/feats/1789196-skill-expert"
+    },
+    {
+      "id": "skilled",
+      "nome": "Habilidoso",
+      "nomeOriginal": "Skilled",
+      "categoria": "origin",
+      "fonteId": "players-handbook-2024",
+      "fonteOficial": "https://www.dndbeyond.com/feats/1789189-skilled"
+    },
+    {
+      "id": "skulker",
+      "nome": "Esgueirador",
+      "nomeOriginal": "Skulker",
+      "categoria": "general",
+      "fonteId": "players-handbook-2024",
+      "fonteOficial": "https://www.dndbeyond.com/feats/1789197-skulker"
+    },
+    {
+      "id": "slasher",
+      "nome": "Cortante",
+      "nomeOriginal": "Slasher",
+      "categoria": "general",
+      "fonteId": "players-handbook-2024",
+      "fonteOficial": "https://www.dndbeyond.com/feats/1789198-slasher"
+    },
+    {
+      "id": "speedy",
+      "nome": "Veloz",
+      "nomeOriginal": "Speedy",
+      "categoria": "general",
+      "fonteId": "players-handbook-2024",
+      "fonteOficial": "https://www.dndbeyond.com/feats/1789200-speedy"
+    },
+    {
+      "id": "spell-sniper",
+      "nome": "Atirador de Magia",
+      "nomeOriginal": "Spell Sniper",
+      "categoria": "general",
+      "fonteId": "players-handbook-2024",
+      "fonteOficial": "https://www.dndbeyond.com/feats/1789201-spell-sniper"
+    },
+    {
+      "id": "tavern-brawler",
+      "nome": "Brigão de Taverna",
+      "nomeOriginal": "Tavern Brawler",
+      "categoria": "origin",
+      "fonteId": "players-handbook-2024",
+      "fonteOficial": "https://www.dndbeyond.com/feats/1789202-tavern-brawler"
+    },
+    {
+      "id": "telekinetic",
+      "nome": "Telecinético",
+      "nomeOriginal": "Telekinetic",
+      "categoria": "general",
+      "fonteId": "players-handbook-2024",
+      "fonteOficial": "https://www.dndbeyond.com/feats/1789203-telekinetic"
+    },
+    {
+      "id": "telepathic",
+      "nome": "Telepata",
+      "nomeOriginal": "Telepathic",
+      "categoria": "general",
+      "fonteId": "players-handbook-2024",
+      "fonteOficial": "https://www.dndbeyond.com/feats/1789204-telepathic"
+    },
+    {
+      "id": "thrown-weapon-fighting",
+      "nome": "Luta com Armas Arremessadas",
+      "nomeOriginal": "Thrown Weapon Fighting",
+      "categoria": "fighting-style",
+      "fonteId": "players-handbook-2024",
+      "fonteOficial": "https://www.dndbeyond.com/feats/1789205-thrown-weapon-fighting"
+    },
+    {
+      "id": "tough",
+      "nome": "Robusto",
+      "nomeOriginal": "Tough",
+      "categoria": "origin",
+      "fonteId": "players-handbook-2024",
+      "fonteOficial": "https://www.dndbeyond.com/feats/1789206-tough"
+    },
+    {
+      "id": "two-weapon-fighting",
+      "nome": "Luta com Duas Armas",
+      "nomeOriginal": "Two-Weapon Fighting",
+      "categoria": "fighting-style",
+      "fonteId": "players-handbook-2024",
+      "fonteOficial": "https://www.dndbeyond.com/feats/1789207-two-weapon-fighting"
+    },
+    {
+      "id": "unarmed-fighting",
+      "nome": "Luta Desarmada",
+      "nomeOriginal": "Unarmed Fighting",
+      "categoria": "fighting-style",
+      "fonteId": "players-handbook-2024",
+      "fonteOficial": "https://www.dndbeyond.com/feats/1789208-unarmed-fighting"
+    },
+    {
+      "id": "war-caster",
+      "nome": "Conjurador de Guerra",
+      "nomeOriginal": "War Caster",
+      "categoria": "general",
+      "fonteId": "players-handbook-2024",
+      "fonteOficial": "https://www.dndbeyond.com/feats/1789209-war-caster"
+    },
+    {
+      "id": "weapon-master",
+      "nome": "Mestre de Armas",
+      "nomeOriginal": "Weapon Master",
+      "categoria": "general",
+      "fonteId": "players-handbook-2024",
+      "fonteOficial": "https://www.dndbeyond.com/feats/1789211-weapon-master"
+    }
+  ]
+}

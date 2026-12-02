@@ -173,6 +173,8 @@
       "nomeOriginal": "Book of lore","raridade":"comum","categoria":"Equipamento","descricao":"Livro de conteúdo informativo, incluído no Pacote de Estudioso. O equipamento básico não fornece preço e peso específicos para esse livro do pacote.","quantidadeInicial":1,"quantidadeMaxima":null,"consumivel":false,"custo":{"valor":null,"moeda":null},"pesoKg":null},
     {"id":"string-10-feet",
       "idLegado": "barbante-3m","tipo":"equipamento-geral","nome":"Barbante (3 m)",
-      "nomeOriginal": "String (10 feet)","raridade":"comum","categoria":"Equipamento","descricao":"Trecho de barbante incluído no Pacote de Assaltante; preço e peso avulsos não informados na lista básica.","quantidadeInicial":1,"quantidadeMaxima":null,"consumivel":false,"custo":{"valor":null,"moeda":null},"pesoKg":null}
+      "nomeOriginal": "String (10 feet)","raridade":"comum","categoria":"Equipamento","descricao":"Trecho de barbante incluído no Pacote de Assaltante; preço e peso avulsos não informados na lista básica.","quantidadeInicial":1,"quantidadeMaxima":null,"consumivel":false,"custo":{"valor":null,"moeda":null},"pesoKg":null},
+    {"id":"rope-50-feet","tipo":"equipamento-geral","nome":"Corda (15 m)",
+      "nomeOriginal":"Rope (50 feet)","raridade":"comum","categoria":"Equipamento","descricao":"Corda genérica conforme a lista de equipamento de 2024. Item distinto das cordas de cânhamo e seda do catálogo de 2014.","quantidadeInicial":1,"quantidadeMaxima":null,"consumivel":false,"custo":{"valor":1,"moeda":"po"},"pesoKg":2.5}
   ]
 }

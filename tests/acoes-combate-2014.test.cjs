@@ -52,8 +52,15 @@ test("Projeto 3: estrutura implementa registro manual, preparação, perícia e 
   assert.match(module, /consumir\?\.\(dados\.custo\)/);
   assert.match(module, /Gatilho perceptível/);
   assert.match(module, /Registrar teste/);
-  assert.match(module, /Resultado automático/);
-  assert.match(module, /não determinam sucesso\/falha em perícias/);
+  assert.doesNotMatch(module, /Rolagem automática:|1 e 20 são apenas faces do dado/);
+  assert.doesNotMatch(module, /<label>Atributo|<label>CD \(opcional\)/);
+  assert.match(module, /animarRolagemNoCampo\(campo, 1, 20, 1000, 60\)/);
+  assert.match(module, /class="botao-dado"/);
+  assert.match(module, /criarBotaoHistoricoDado/);
+  assert.match(module, /localeCompare\([^\n]*"pt-BR"/);
+  assert.match(module, /<select name="pericia"/);
+  assert.match(module, /option\.textContent\s*=\s*nome\.replace/);
+  assert.doesNotMatch(module, /<input name="pericia"|<datalist/);
   assert.doesNotMatch(layout, /Movimento gasto \(pés\)|combat-v2-movement-control/);
   assert.doesNotMatch(css, /combat-v2-movement-control|combat-v2-movement-remaining/);
   const resistance = ler("js/modules/combate.js").match(/function confirmarTesteResistencia\([\s\S]*?(?=\nfunction abrirItemCard)/)?.[0] || "";

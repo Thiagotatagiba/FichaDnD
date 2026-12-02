@@ -1,5 +1,7 @@
 # Projeto: catálogo e seção própria de munições
 
+> **Escopo legado:** este documento registra o catálogo inicial de munições baseado em 2014. A ficha está migrando pouco a pouco para D&D 5e 2024; o conteúdo abaixo não significa que toda a ficha use 2014. Ao revisar/migrar esta área, confirme as regras 2024 e siga a política de fontes e IDs em inglês do [README](../../README.md#política-de-edição-e-identificadores).
+
 **Estado:** implementação em andamento; direção e regra de peso aprovadas pelo usuário.
 
 ## Objetivo

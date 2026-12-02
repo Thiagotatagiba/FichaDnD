@@ -1,5 +1,7 @@
 # Relatório de Auditoria Técnica — Ficha D&D 5e (2014)
 
+> **Nota de contexto (2026-12-02):** este relatório é uma fotografia histórica da auditoria de 10/11/2026 e preserva seus achados no escopo de 2014. A ficha está migrando pouco a pouco para D&D 5e 2024; ele não significa que toda a ficha permaneça nessa edição. Para novos escopos, consulte a política de edição, referências oficiais e IDs no [README](../../README.md#política-de-edição-e-identificadores).
+
 **Projeto:** Ficha de RPG — HTML<br>
 **Repositório:** [Thiagotatagiba/FichaDnD](https://github.com/Thiagotatagiba/FichaDnD)<br>
 **Data de encerramento:** 10/11/2026<br>

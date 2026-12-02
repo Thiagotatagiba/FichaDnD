@@ -1,5 +1,7 @@
 # Plano Geral e Detalhado de Implementação — Ficha D&D 5e (2014)
 
+> **Nota de contexto (2026-12-02):** este plano foi elaborado para a fotografia do projeto em 10/11/2026 e mantém referências de 2014 como escopo histórico. A ficha está migrando pouco a pouco para D&D 5e 2024; não se deve tratar todo o sistema como já migrado nem aplicar o plano de modo a sobrescrever essa direção. Novos escopos devem seguir as referências oficiais e a regra de IDs do [README](../../README.md#política-de-edição-e-identificadores).
+
 **Projeto:** Ficha de RPG — HTML<br>
 **Repositório:** [Thiagotatagiba/FichaDnD](https://github.com/Thiagotatagiba/FichaDnD)<br>
 **Data:** 10/11/2026<br>

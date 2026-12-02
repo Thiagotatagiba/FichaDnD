@@ -1,5 +1,7 @@
 # Projeto — Ataques por modo da arma
 
+> **Escopo legado:** esta especificação foi escrita para regras de combate 2014. A ficha está migrando pouco a pouco para D&D 5e 2024; use-a apenas onde esse escopo ainda se aplica e reavalie as regras ao migrar. IDs devem seguir o nome original em inglês, conforme a política no [README](../../README.md#política-de-edição-e-identificadores).
+
 **Status:** especificação funcional para revisão
 **Escopo:** botões de ataque nos cartões de armas da aba Combate
 **Regra-base:** D&D 5e (2014)

@@ -3,6 +3,13 @@
 ## Missão
 Executar **autonomamente dentro dos limites autorizados** o plano `docs/codex/Plano_Geral_Detalhado_Implementacao_FichaDnD_2026-11-10.md`, usando `docs/codex/Auditoria_Final_FichaDnD_2026-11-10.md` como registro de achados. Responder em português brasileiro. A auditoria é uma fotografia histórica; confirmar código atual antes de atuar.
 
+## Diretriz de edição e identificadores
+A ficha está **migrando pouco a pouco** de D&D 5e (2014) para D&D 5e (2024); não presuma que todos os módulos e catálogos já usam 2024. Preserve a edição de cada área ainda não migrada e use as regras oficiais de 2024 em conteúdo novo ou em escopos explicitamente migrados. Registre edição e fontes no catálogo/documentação; não misture versões silenciosamente.
+
+IDs estáveis de regras, talentos, perícias, itens, ferramentas e demais entidades devem derivar do **nome original em inglês**, normalizado (por exemplo, `magic-initiate`), nunca do rótulo traduzido. Guarde o nome localizado separadamente para exibição. Ao migrar dados existentes, mantenha compatibilidade com IDs legados por aliases/mapeamento explícito; não troque IDs persistidos sem migração documentada.
+
+Referências oficiais para os escopos 2024: [D&D Beyond Basic Rules 2024](https://www.dndbeyond.com/sources/dnd/br-2024), [Character Origins](https://www.dndbeyond.com/sources/dnd/br-2024/character-origins), [Feats](https://www.dndbeyond.com/sources/dnd/br-2024/feats) e [Equipment](https://www.dndbeyond.com/sources/dnd/br-2024/equipment). Confira a seção específica antes de alterar regras.
+
 ## Hierarquia e limites
 1. Instruções explícitas atuais do usuário e regras de segurança prevalecem sobre este arquivo.
 2. `AGENTS.md` e o plano definem execução; `docs/codex/EXECUTION_STATE.md` registra progresso verificável.
@@ -10,7 +17,7 @@ Executar **autonomamente dentro dos limites autorizados** o plano `docs/codex/Pl
 4. **Não fazer push, merge, deploy, publicar releases, apagar dados, reescrever histórico ou alterar produção sem autorização explícita.** Pode editar localmente somente após o usuário autorizar a execução. Nunca interpretar a entrega deste pacote como autorização para alterar o projeto.
 5. Preservar alterações existentes do usuário; antes de editar, executar `git status --short` e inspecionar diffs. Não usar `git reset --hard`, `git clean -fd` ou comandos destrutivos. Se houver conflito com trabalho não commitado, parar naquela área e pedir decisão.
 6. **Munições em reestruturação; JSON exclusivo de poções pendente.** Não definir, migrar ou reescrever seus esquemas sem autorização e contrato final. Pode testar interfaces independentes com adaptadores temporários claramente isolados.
-7. **Nunca alterar a lógica de expiração intencional.** Não adicionar regras caseiras D&D; usar D&D 5e (2014) e a referência normativa existente no projeto.
+7. **Nunca alterar a lógica de expiração intencional.** Não adicionar regras caseiras de D&D; seguir a diretriz de migração gradual acima e consultar a edição explicitamente adotada pelo escopo. Áreas ainda não migradas continuam com seu comportamento atual até uma migração autorizada.
 8. Nunca sobrescrever descrições, características e metadados personalizados. JSONs originais de personagens são somente leitura; testes usam cópias.
 9. Nunca fechar modal clicando no backdrop. Respeitar cancelamento, confirmação e foco.
 10. Não afirmar que testes passaram sem executá-los; registrar comando, ambiente e saída. Não declarar download concluído apenas porque `a.click()` foi chamado.

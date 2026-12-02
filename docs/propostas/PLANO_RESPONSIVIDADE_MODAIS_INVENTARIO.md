@@ -1,5 +1,7 @@
 # Plano de verificação responsiva dos modais do inventário
 
+> **Contexto de versão:** a menção a regras de 2014 neste roteiro descreve a compatibilidade do inventário no momento em que foi escrito. A ficha está migrando pouco a pouco para D&D 5e 2024; ao alterar regras desta área, confirme a edição efetivamente adotada e siga a política de referências e IDs em inglês do [README](../../README.md#política-de-edição-e-identificadores).
+
 Data: 2026-11-07
 Estado: execução iniciada; prévias de cadastro e formulários manuais receberam ajustes para celular. Validação em aparelho físico e conferência final desktop ainda pendentes.
 

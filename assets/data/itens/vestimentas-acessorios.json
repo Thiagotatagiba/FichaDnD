@@ -225,6 +225,18 @@
       "descricao": "Par de luvas simples e personalizável. O livro não fixa modelo, preço ou peso para este item genérico.",
       "valorPO": 0,
       "pesoKg": 0
+    },
+    {
+      "id": "robe",
+      "nome": "Robe",
+      "nomeOriginal": "Robe",
+      "categoria": "Vestuário",
+      "raridade": "comum",
+      "caBonus": 0,
+      "vantagensPericias": [],
+      "descricao": "Vestuário de significado vocacional ou cerimonial; pode ser exigido em determinados eventos ou locais.",
+      "valorPO": 1,
+      "pesoKg": 2
     }
   ]
 }

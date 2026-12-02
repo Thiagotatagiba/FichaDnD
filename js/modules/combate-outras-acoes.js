@@ -189,10 +189,12 @@
   window.registrarTestePericiaCombate = registrarTestePericia;
   window.avisarAtaqueOportunidadePendente = avisarAtaqueOportunidadePendente;
 
-  const atributos = ["for", "des", "con", "int", "sab", "car"];
   const nomesAtributos = { for: "Força", des: "Destreza", con: "Constituição", int: "Inteligência", sab: "Sabedoria", car: "Carisma" };
   let skillOverlay = null;
   let skillSubmit = false;
+  let skillRolling = false;
+  let skillProgrammaticRoll = false;
+  let skillHistory = [];
   let modoRolagemPericia = "manual";
   let focoAnteriorPericia = null;
   function garantirModalPericia() {
@@ -200,12 +202,49 @@
     skillOverlay = document.createElement("div");
     skillOverlay.className = "modal-overlay-base combate-pericia-overlay oculto";
     skillOverlay.setAttribute("aria-hidden", "true");
-    skillOverlay.innerHTML = '<section class="modal-base combate-pericia-modal" role="dialog" aria-modal="true" aria-labelledby="combatePericiaTitulo"><header class="modal-header-base combate-pericia-header"><h2 id="combatePericiaTitulo">Teste de Perícia</h2><button type="button" class="modal-fechar-xp" aria-label="Fechar janela">×</button></header><form><div class="combate-pericia-form-grid"><label>Pesquisar perícia<input name="pericia" list="combatePericiasLista" autocomplete="off" required><datalist id="combatePericiasLista"></datalist></label><label>Atributo<select name="atributo"></select></label><label>Modificador<input name="modificador" type="number" step="1" readonly></label><label>CD (opcional)<input name="cd" type="number" step="1"></label><label class="combate-pericia-dado">Dado d20<input name="dado" type="number" min="1" max="20" step="1" inputmode="numeric" required></label><div class="combate-pericia-roll"><button type="button" class="ataque-botao">Rolar automaticamente</button><span aria-live="polite"></span></div></div><p class="combate-pericia-proficiencia" aria-live="polite"></p><p class="combate-pericia-total" aria-live="polite">Total: —</p><div class="combate-pericia-acoes"><button type="button" class="ataque-botao" data-cancelar>Cancelar</button><button type="submit" class="ataque-botao">Registrar teste</button></div></form></section>';
+    skillOverlay.innerHTML = `<section class="modal-base combate-pericia-modal" role="dialog" aria-modal="true" aria-labelledby="combatePericiaTitulo">
+      <header class="modal-header-base combate-pericia-header"><h2 id="combatePericiaTitulo">Teste de Perícia</h2><button type="button" class="modal-fechar-xp" aria-label="Fechar janela">×</button></header>
+      <form>
+        <div class="combate-pericia-form-grid">
+          <label>Perícia<select name="pericia" class="combate-pericia-select" aria-label="Perícia" required></select></label>
+        </div>
+        <section class="dado-modal combate-pericia-dado-bloco" aria-label="Rolagem do teste">
+          <div class="dado-modal-cabecalho"><span class="dado-modal-titulo">Rolagem de perícia</span></div>
+          <div class="dado-modal-rolagem dado-modal-calculo">
+            <div class="dado-modal-coluna"><div class="dado-modal-campo dado-modal-campo-com-dado dado-modal-grupo-dado">
+              <span class="dado-modal-campo-rotulo">Dado</span>
+              <div class="dado-modal-botao-coluna"><button type="button" id="combatePericiaRolar" class="botao-dado" aria-label="Rolar 1d20" title="Rolar 1d20"><span class="botao-dado-icone" aria-hidden="true">🎲</span></button><span class="dado-modal-nota">1d20</span></div>
+              <input id="combatePericiaDado" name="dado" type="number" min="1" max="20" step="1" inputmode="numeric" autocomplete="off" required aria-label="Resultado manual do d20">
+            </div></div>
+            <div class="dado-modal-bonus-bloco"><output id="combatePericiaModificador" name="modificador" class="dado-modal-bonus">+0</output><span class="dado-modal-bonus-detalhe">Modificador</span></div>
+            <div class="dado-modal-total" aria-live="polite" aria-atomic="true"><span>Total:</span><strong id="combatePericiaTotal">—</strong></div>
+          </div>
+          <div class="dado-modal-historico ataque-modal-historico"><span class="ataque-modal-historico-rotulo">Histórico:</span><span id="combatePericiaHistorico" class="dado-modal-historico-lista">—</span></div>
+          <p class="combate-pericia-roll-status" aria-live="polite"></p>
+        </section>
+        <p class="combate-pericia-proficiencia" aria-live="polite"></p>
+        <div class="combate-pericia-acoes"><button type="button" class="ataque-botao" data-cancelar>Cancelar</button><button type="submit" class="ataque-botao">Registrar teste</button></div>
+      </form>
+    </section>`;
     document.body.append(skillOverlay);
     const fechar = () => { if (skillSubmit) return; skillOverlay.classList.remove("ativo"); skillOverlay.classList.add("oculto"); skillOverlay.setAttribute("aria-hidden", "true"); focoAnteriorPericia?.focus?.(); };
     skillOverlay.querySelector("[aria-label='Fechar janela']").addEventListener("click", fechar);
     skillOverlay.querySelector("[data-cancelar]").addEventListener("click", fechar);
     skillOverlay.addEventListener("click", (event) => { if (event.target === skillOverlay) event.preventDefault(); });
+    skillOverlay.addEventListener("click", (event) => {
+      const historico = event.target.closest("[data-valor-rolagem]");
+      if (!historico || skillRolling) return;
+      const campo = skillOverlay.querySelector('[name="dado"]');
+      skillProgrammaticRoll = true;
+      campo.value = historico.dataset.valorRolagem;
+      campo.dispatchEvent(new Event("input", { bubbles: true }));
+      campo.dispatchEvent(new Event("change", { bubbles: true }));
+      skillProgrammaticRoll = false;
+      modoRolagemPericia = "histórico";
+      skillOverlay.querySelector(".combate-pericia-roll-status").textContent = `Resultado ${campo.value} selecionado no histórico.`;
+      campo.focus();
+      campo.select?.();
+    });
     skillOverlay.addEventListener("keydown", (event) => {
       if (event.key === "Escape") { event.preventDefault(); fechar(); return; }
       if (event.key !== "Tab") return;
@@ -217,18 +256,66 @@
     return skillOverlay;
   }
   function parseBonus(input) { return Number.parseInt(String(input?.value || "0").replace(/\+/g, ""), 10) || 0; }
+  function atualizarHistoricoPericia() {
+    const lista = skillOverlay?.querySelector("#combatePericiaHistorico");
+    if (!lista) return;
+    if (!skillHistory.length) { lista.textContent = "—"; return; }
+    const maior = Math.max(...skillHistory);
+    const menor = Math.min(...skillHistory);
+    lista.innerHTML = [...skillHistory].reverse().map((valor) => {
+      const sufixo = valor === maior ? "⇧" : valor === menor ? "⇩" : "";
+      return typeof window.criarBotaoHistoricoDado === "function"
+        ? window.criarBotaoHistoricoDado(valor, sufixo, valor === maior || valor === menor)
+        : `<button type="button" class="dado-modal-historico-rolagem" data-valor-rolagem="${valor}">${valor}${sufixo}</button>`;
+    }).join(", ");
+  }
+  async function rolarPericia(modal) {
+    if (skillRolling || skillSubmit) return false;
+    const campo = modal.querySelector('[name="dado"]');
+    const botao = modal.querySelector("#combatePericiaRolar");
+    const status = modal.querySelector(".combate-pericia-roll-status");
+    if (typeof window.animarRolagemNoCampo !== "function") {
+      status.textContent = "A rolagem animada não está disponível. Informe o resultado do d20 manualmente.";
+      return false;
+    }
+    const epoch = window.__fichaImportacaoEpoch || 0;
+    skillRolling = true;
+    skillProgrammaticRoll = true;
+    campo.disabled = true;
+    botao.disabled = true;
+    botao.classList.add("rolando");
+    status.textContent = "Rolando 1d20…";
+    try {
+      const resultado = await window.animarRolagemNoCampo(campo, 1, 20, 1000, 60);
+      skillProgrammaticRoll = false;
+      if (!resultado || !modal.classList.contains("ativo") || (window.__fichaImportacaoEpoch || 0) !== epoch || window.__fichaImportacaoTransacaoAtiva) return false;
+      const face = resultado.resultados?.[0];
+      if (!Number.isInteger(face) || face < 1 || face > 20) return false;
+      skillHistory.push(face);
+      modoRolagemPericia = "automática";
+      atualizarHistoricoPericia();
+      status.textContent = "";
+      atualizarTotalPericia(modal);
+      return true;
+    } catch (erro) {
+      status.textContent = "Não foi possível rolar o dado. Informe o resultado manualmente.";
+      return false;
+    } finally {
+      skillProgrammaticRoll = false;
+      skillRolling = false;
+      campo.disabled = false;
+      botao.disabled = false;
+      botao.classList.remove("rolando");
+    }
+  }
   function atualizarPericia(modal) {
-    const select = modal.querySelector('[name="pericia"]'); const atributo = modal.querySelector('[name="atributo"]');
+    const select = modal.querySelector('[name="pericia"]');
     const linha = [...document.querySelectorAll(".pericia-linha")].find((item) => item.querySelector(".pericia-nome")?.textContent.trim() === select.value.trim());
     const campo = linha?.querySelector(".pericia-valor");
     if (!campo || !linha) return;
-    const textoNome = linha.querySelector(".pericia-nome")?.textContent || "";
-    const idAtributoPadrao = (textoNome.match(/\((FOR|DES|CON|INT|SAB|CAR)\)/i)?.[1] || "DES").toLowerCase();
     const modifierRaw = parseBonus(campo);
-    const modificadorBaseOriginal = typeof getModificadorBaseAtributo === "function" ? getModificadorBaseAtributo(idAtributoPadrao) || 0 : 0;
-    const modificadorBaseAtual = typeof getModificadorBaseAtributo === "function" ? getModificadorBaseAtributo(atributo.value) || 0 : 0;
-    const modificador = modifierRaw - modificadorBaseOriginal + modificadorBaseAtual;
-    modal.querySelector('[name="modificador"]').value = String(modificador);
+    const modificador = modifierRaw;
+    modal.querySelector('[name="modificador"]').value = `${modificador >= 0 ? "+" : ""}${modificador}`;
     const prof = Number(linha.dataset.proficiencia || 0);
     modal.querySelector(".combate-pericia-proficiencia").textContent = prof >= 3 ? "Especialização aplicada ao valor da perícia." : prof === 2 ? "Meia proficiência aplicada ao valor da perícia." : prof === 1 ? "Proficiência aplicada ao valor da perícia." : "Sem proficiência nesta perícia.";
     atualizarTotalPericia(modal);
@@ -237,44 +324,40 @@
     const dado = Number.parseInt(modal.querySelector('[name="dado"]').value, 10);
     const mod = Number.parseInt(modal.querySelector('[name="modificador"]').value, 10) || 0;
     const total = Number.isInteger(dado) && dado >= 1 && dado <= 20 ? dado + mod : null;
-    const cdValor = modal.querySelector('[name="cd"]').value;
-    const cd = cdValor.trim() === "" ? null : Number.parseInt(cdValor, 10);
-    modal.querySelector(".combate-pericia-total").textContent = total === null ? "Total: —" : `Dado ${dado} ${mod >= 0 ? "+" : "−"} ${Math.abs(mod)} = ${total}${cd === null ? "" : ` · CD ${cd}: ${total >= cd ? "atingida" : "não atingida"}`}`;
+    modal.querySelector("#combatePericiaTotal").textContent = total === null ? "—" : String(total);
   }
   function abrirModalTestePericiaCombate(opcoes = {}) {
-    if (window.__fichaImportacaoTransacaoAtiva) return false;
-    const linhas = [...document.querySelectorAll(".pericia-linha")].filter((linha) => linha.querySelector(".pericia-valor") && linha.querySelector(".pericia-nome"));
-    const modal = garantirModalPericia(); const select = modal.querySelector('[name="pericia"]'); const attr = modal.querySelector('[name="atributo"]'); const list = modal.querySelector("#combatePericiasLista");
+    if (window.__fichaImportacaoTransacaoAtiva || skillRolling) return false;
+    const linhas = [...document.querySelectorAll(".pericia-linha")].filter((linha) => linha.querySelector(".pericia-valor") && linha.querySelector(".pericia-nome"))
+      .sort((a, b) => a.querySelector(".pericia-nome").textContent.trim().localeCompare(b.querySelector(".pericia-nome").textContent.trim(), "pt-BR", { sensitivity: "base" }));
+    const modal = garantirModalPericia(); const select = modal.querySelector('[name="pericia"]');
     const anterior = document.activeElement;
     focoAnteriorPericia = anterior;
-    list.replaceChildren(...linhas.map((linha) => { const option = document.createElement("option"); option.value = linha.querySelector(".pericia-nome").textContent.trim(); return option; }));
-    attr.replaceChildren(...atributos.map((id) => { const option = document.createElement("option"); option.value = id; option.textContent = nomesAtributos[id]; return option; }));
+    select.replaceChildren(...linhas.map((linha) => { const option = document.createElement("option"); const nome = linha.querySelector(".pericia-nome").textContent.trim(); option.value = nome; option.textContent = nome.replace(/\s*\([^)]*\)\s*$/, "").trim(); return option; }));
     const linhaOrigem = opcoes.linha || (opcoes.pericia ? linhas.find((linha) => linha.querySelector(".pericia-nome")?.textContent.toLowerCase().includes(opcoes.pericia.toLowerCase())) : null) || linhas[0];
     if (!linhaOrigem) return false;
     select.value = linhaOrigem.querySelector(".pericia-nome").textContent.trim();
-    const atributoOriginal = (linhaOrigem.querySelector(".pericia-nome")?.textContent.match(/\((FOR|DES|CON|INT|SAB|CAR)\)/i)?.[1] || "DES").toLowerCase();
-    attr.value = opcoes.atributo || atributoOriginal;
     modal.querySelector("#combatePericiaTitulo").textContent = opcoes.acaoOrigem ? `Esconder · Teste de Furtividade` : "Teste de Perícia";
-    modal.querySelector('[name="dado"]').value = ""; modal.querySelector('[name="cd"]').value = "";
+    modal.querySelector('[name="dado"]').value = "";
     modoRolagemPericia = "manual";
-    modal.querySelector(".combate-pericia-roll span").textContent = "";
+    skillHistory = [];
+    atualizarHistoricoPericia();
+    modal.querySelector(".combate-pericia-roll-status").textContent = "";
     atualizarPericia(modal);
-    select.oninput = () => { const selected = linhas.find((linha) => linha.querySelector(".pericia-nome")?.textContent.trim() === select.value.trim()); if (!selected) return; const defaultAttr = (selected.querySelector(".pericia-nome")?.textContent.match(/\((FOR|DES|CON|INT|SAB|CAR)\)/i)?.[1] || "DES").toLowerCase(); attr.value = defaultAttr; atualizarPericia(modal); };
-    attr.onchange = () => atualizarPericia(modal);
-    modal.querySelector('[name="dado"]').oninput = () => { modoRolagemPericia = "manual"; atualizarTotalPericia(modal); };
-    modal.querySelector('[name="cd"]').oninput = () => atualizarTotalPericia(modal);
-    modal.querySelector(".combate-pericia-roll button").onclick = () => { const result = Math.floor(Math.random() * 20) + 1; modoRolagemPericia = "automática"; modal.querySelector('[name="dado"]').value = String(result); modal.querySelector(".combate-pericia-roll span").textContent = `Resultado automático: ${result}. 1 e 20 são valores do dado; não determinam sucesso/falha em perícias.`; atualizarTotalPericia(modal); };
+    select.onchange = () => atualizarPericia(modal);
+    modal.querySelector('[name="dado"]').oninput = () => { if (!skillProgrammaticRoll) modoRolagemPericia = "manual"; atualizarTotalPericia(modal); };
+    modal.querySelector("#combatePericiaRolar").onclick = () => rolarPericia(modal);
     modal.querySelector("form").onsubmit = (event) => {
-      event.preventDefault(); if (skillSubmit || !event.currentTarget.reportValidity()) return;
+      event.preventDefault(); if (skillSubmit || skillRolling || !event.currentTarget.reportValidity()) return;
       const dado = Number.parseInt(modal.querySelector('[name="dado"]').value, 10); const modificador = Number.parseInt(modal.querySelector('[name="modificador"]').value, 10) || 0;
       if (!Number.isInteger(dado) || dado < 1 || dado > 20) return;
-      const cdRaw = modal.querySelector('[name="cd"]').value.trim(); const cd = cdRaw === "" ? null : Number.parseInt(cdRaw, 10);
       const selectedLinha = linhas.find((linha) => linha.querySelector(".pericia-nome")?.textContent.trim() === select.value.trim());
       if (!selectedLinha) { select.setCustomValidity("Escolha uma perícia da ficha."); select.reportValidity(); return; }
       select.setCustomValidity("");
       const pericia = selectedLinha.querySelector(".pericia-nome").textContent.replace(/\s*\([^)]*\)\s*$/, "").trim();
+      const idAtributo = (selectedLinha.querySelector(".pericia-nome")?.textContent.match(/\((FOR|DES|CON|INT|SAB|CAR)\)/i)?.[1] || "DES").toLowerCase();
       skillSubmit = true;
-      const sucesso = registrarTestePericia({ pericia, atributo: nomesAtributos[attr.value], dado, modificador, total: dado + modificador, cd, modoRolagem: modoRolagemPericia, acaoOrigem: opcoes.acaoOrigem || null, tipoAcao: opcoes.tipoAcao || null });
+      const sucesso = registrarTestePericia({ pericia, atributo: nomesAtributos[idAtributo], dado, modificador, total: dado + modificador, modoRolagem: modoRolagemPericia, acaoOrigem: opcoes.acaoOrigem || null, tipoAcao: opcoes.tipoAcao || null });
       skillSubmit = false;
       if (sucesso) { modal.classList.remove("ativo"); modal.classList.add("oculto"); modal.setAttribute("aria-hidden", "true"); anterior?.focus?.(); }
     };

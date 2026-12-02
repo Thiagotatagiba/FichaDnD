@@ -1,5 +1,7 @@
 # Relatório de Bugs — FichaDnD
 
+> **Contexto de versão:** bugs e referências 2014 registrados aqui descrevem o comportamento esperado no escopo/data de cada relato; são evidência histórica, não uma declaração de que a ficha inteira ainda usa 2014. A migração para D&D 5e 2024 ocorre pouco a pouco. Ao corrigir, confirme a edição da área e siga a política de fontes e IDs em inglês do [README](../README.md#política-de-edição-e-identificadores).
+
 Data: 2026-07-03
 
 Resumo: levantamento inicial de problemas detectados por busca de marcadores (`TODO`, `FIXME`) e logs (`console.error`, `console.warn`, `throw`) no código-fonte. Cada item traz local, síntese e recomendação rápida.

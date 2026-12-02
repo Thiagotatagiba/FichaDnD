@@ -9,6 +9,13 @@ const source = fs.readFileSync(
   'utf8',
 ).replace(/\r\n/g, '\n');
 
+test('menu de empunhadura não duplica o seletor Versátil com botões de emoji', () => {
+  const menu = extract('function abrirMenuEmpunhadura(', '\nfunction alternarModoEmpunhaduraVersatil');
+  assert.match(menu, /criarBotaoAcaoEmpunhadura\(\s*"Desequipar"/);
+  assert.doesNotMatch(menu, /👏|✊|Empunhar arma versátil|Voltar a empunhar/);
+  assert.match(source, /function criarBotaoAcaoEmpunhadura\(rotulo, titulo, onClick\)/);
+});
+
 function extract(signature, nextSignature) {
   const start = source.indexOf(signature);
   const end = source.indexOf(nextSignature, start);
@@ -475,6 +482,44 @@ test('Mão secundária: valida ocupação compartilhada sem confundir leveza com
   talento.ambidestro = false;
   assert.equal(context.valorSecundarioEhValido('__escudo__1', armaUmaMao, 'duas_maos', armas, escudos), false);
   assert.equal(context.valorSecundarioEhValido('', { tipo: 'duas_maos' }, 'duas_maos', armas, escudos), true, 'mão vazia continua válida');
+});
+
+test('equipar arma de duas mãos limpa a mão secundária e sua marcação no inventário', () => {
+  const armaPrincipal = { value: '4' };
+  const armaSecundaria = { value: '__escudo__0' };
+  const armas = [
+    { dataset: { index: '3' }, checked: true },
+    { dataset: { index: '4' }, checked: true },
+  ];
+  const escudos = [{ dataset: { index: '0' }, checked: true }];
+  const context = {
+    document: {
+      getElementById: (id) => ({ arma1Nome: armaPrincipal, arma2Nome: armaSecundaria })[id] || null,
+      querySelectorAll: (selector) => selector === '#lista-armas-equipamento input' ? armas : escudos,
+    },
+  };
+  vm.createContext(context);
+  vm.runInContext(
+    extract('function liberarMaoSecundariaParaArmaDuasMaos(', '\nfunction atualizarBloqueioMaosEquipamento'),
+    context,
+  );
+
+  assert.equal(context.liberarMaoSecundariaParaArmaDuasMaos({ tipo: 'duas_maos' }, 'duas_maos'), true);
+  assert.equal(armaSecundaria.value, '');
+  assert.equal(armas[0].checked, false, 'a arma que estava na outra mão é desmarcada');
+  assert.equal(armas[1].checked, true, 'a arma principal permanece equipada');
+  assert.equal(escudos[0].checked, false, 'um escudo na outra mão também é desequipado');
+
+  armaSecundaria.value = '3';
+  armas.forEach((input) => { input.checked = true; });
+  assert.equal(context.liberarMaoSecundariaParaArmaDuasMaos({ tipo: 'versatil' }, 'duas_maos'), true, 'arma versátil empunhada com duas mãos libera a mão secundária');
+  assert.equal(armaSecundaria.value, '');
+  assert.equal(armas[0].checked, false);
+  assert.equal(armas[1].checked, true);
+
+  armaSecundaria.value = '3';
+  assert.equal(context.liberarMaoSecundariaParaArmaDuasMaos({ tipo: 'uma_mao' }, 'uma_mao'), false);
+  assert.equal(armaSecundaria.value, '3', 'arma de uma mão não altera a seleção secundária');
 });
 
 test('Mão secundária: Dual Wielder não permite arma que exige duas mãos', () => {

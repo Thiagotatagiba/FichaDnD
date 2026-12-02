@@ -4,6 +4,10 @@
 
 Contribuições são bem-vindas para melhorias de regra, correções de bug, organização de código e documentação. Como o projeto é uma aplicação web em evolução, o ideal é manter mudanças simples, bem descritas e compatíveis com a estrutura atual.
 
+## Edição das regras e IDs estáveis
+
+A ficha está migrando pouco a pouco de D&D 5e (2014) para D&D 5e (2024); confira a edição implementada na área antes de alterar comportamento. Novos conteúdos e áreas explicitamente migradas usam as fontes oficiais [Basic Rules 2024](https://www.dndbeyond.com/sources/dnd/br-2024), [Character Origins](https://www.dndbeyond.com/sources/dnd/br-2024/character-origins), [Feats](https://www.dndbeyond.com/sources/dnd/br-2024/feats) e [Equipment](https://www.dndbeyond.com/sources/dnd/br-2024/equipment). IDs de catálogo devem ser derivados do nome original em inglês e normalizados em `kebab-case`; mantenha nome localizado em campo próprio. Não renomeie IDs persistidos sem aliases/migração compatível.
+
 ## Ideias e aprovação de tarefas
 
 1. Registre em `TODO.md` (neste diretório) ideias ainda não avaliadas, sem tratá-las como compromisso de execução.

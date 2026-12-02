@@ -1,5 +1,7 @@
 # Revisão de bugs e pendências — Combate 2.0
 
+> **Contexto de versão:** este registro preserva achados e regras do escopo de combate vigente em 19/11/2026, inclusive referências 2014. A ficha está migrando pouco a pouco para D&D 5e 2024; confirme a edição aplicável antes de resolver cada pendência e siga a política de fontes e IDs em inglês do [README](../../README.md#política-de-edição-e-identificadores).
+
 **Data:** 2026-11-19  
 **Escopo:** inspeção estática da aba Combate, módulos e testes existentes; nenhuma implementação foi feita nesta revisão.
 

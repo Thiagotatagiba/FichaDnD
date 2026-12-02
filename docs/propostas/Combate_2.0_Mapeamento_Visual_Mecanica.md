@@ -1,5 +1,7 @@
 # Combate 2.0 — mapeamento visual e mecânico
 
+> **Contexto de versão:** este mapeamento descreve fluxos legados/experimentais e não declara que todo o combate já foi migrado. A ficha está migrando pouco a pouco de 2014 para D&D 5e 2024. Antes de alterar regras neste escopo, confirmar a versão e seguir fontes/IDs em inglês conforme o [README](../../README.md#política-de-edição-e-identificadores).
+
 ## Referências e limites
 
 - Referência visual preservada: [`FichaDnD-Combate-2.0.html`](../FichaDnD-Combate-2.0.html).

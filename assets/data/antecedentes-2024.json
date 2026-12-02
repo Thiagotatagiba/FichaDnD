@@ -1,0 +1,1572 @@
+{
+  "versaoSchema": 2,
+  "versaoCatalogo": 1,
+  "sistema": "dnd5e-2024",
+  "status": "ativo",
+  "fonte": {
+    "nome": "D&D Beyond — Character Backgrounds (Player’s Handbook)",
+    "url": "https://www.dndbeyond.com/backgrounds",
+    "referenciaComplementar": {
+      "nome": "Segredos de Alancia — 5e 2024: Antecedentes",
+      "url": "https://www.segredosdealancia.com.br/2024/08/5e-2024-antecedentes.html"
+    },
+    "observacao": "O catálogo contém dados de jogo estruturados e nomes localizados; não reproduz descrições narrativas extensas. Nomes, talentos e perícias foram conferidos na página oficial; o alinhamento de atributos e equipamentos com o Player's Handbook ainda requer validação integral antes da integração à ficha."
+  },
+  "regras": {
+    "aumentoAtributos": {
+      "escolha": "Aumente um dos atributos listados em 2 e outro em 1, ou aumente os três em 1.",
+      "limiteMaximo": 20
+    },
+    "equipamento": {
+      "opcaoAlternativa": {
+        "id": "ouro",
+        "ouro": 50,
+        "itens": []
+      }
+    }
+  },
+  "antecedentes": [
+    {
+      "id": "acolyte",
+      "nome": "Acólito",
+      "nomeOriginal": "Acolyte",
+      "atributos": [
+        "inteligencia",
+        "sabedoria",
+        "carisma"
+      ],
+      "talentoOrigem": {
+        "id": "magic-initiate-cleric",
+        "nome": "Iniciado Mágico (Clérigo)",
+        "nomeOriginal": "Magic Initiate (Cleric)"
+      },
+      "pericias": [
+        {
+          "id": "insight",
+          "nome": "Intuição"
+        },
+        {
+          "id": "religion",
+          "nome": "Religião"
+        }
+      ],
+      "ferramentas": [
+        "Suprimentos de calígrafo"
+      ],
+      "equipamento": {
+        "itens": [
+          "Suprimentos de calígrafo",
+          "Livro de orações",
+          "Símbolo sagrado",
+          "Pergaminho (10 folhas)",
+          "Robe"
+        ],
+        "ouro": 8,
+        "itensCatalogo": [
+          {
+            "catalogoId": "ferramentas-kits",
+            "itemId": "calligraphers-supplies",
+            "quantidade": 1,
+            "descricao": "Suprimentos de calígrafo"
+          },
+          {
+            "catalogoId": "equipamento-geral",
+            "itemId": "book",
+            "quantidade": 1,
+            "descricao": "Livro de orações",
+            "detalhes": "Livro de orações"
+          },
+          {
+            "catalogoId": "consumivel",
+            "itemId": "parchment-one-sheet",
+            "quantidade": 10,
+            "descricao": "Pergaminho (10 folhas)"
+          },
+          {
+            "catalogoId": "vestimentas-acessorios",
+            "itemId": "robe",
+            "quantidade": 1,
+            "descricao": "Robe"
+          }
+        ],
+        "escolhasCatalogo": [
+          {
+            "id": "holy-symbol",
+            "descricao": "Símbolo sagrado",
+            "catalogoId": "focos-conjuracao",
+            "quantidade": 1,
+            "opcoes": [
+              {
+                "itemId": "amulet"
+              },
+              {
+                "itemId": "emblem"
+              },
+              {
+                "itemId": "reliquary"
+              }
+            ]
+          }
+        ]
+      },
+      "proficienciasFerramentas": [
+        {
+          "id": "tool-proficiency",
+          "descricao": "Suprimentos de calígrafo",
+          "catalogoId": "ferramentas-kits",
+          "itemId": "calligraphers-supplies"
+        }
+      ]
+    },
+    {
+      "id": "artisan",
+      "nome": "Artesão",
+      "nomeOriginal": "Artisan",
+      "atributos": [
+        "forca",
+        "destreza",
+        "inteligencia"
+      ],
+      "talentoOrigem": {
+        "id": "crafter",
+        "nome": "Artesão",
+        "nomeOriginal": "Crafter"
+      },
+      "pericias": [
+        {
+          "id": "investigation",
+          "nome": "Investigação"
+        },
+        {
+          "id": "persuasion",
+          "nome": "Persuasão"
+        }
+      ],
+      "ferramentas": [
+        "Um tipo de ferramenta de artesão, à escolha"
+      ],
+      "equipamento": {
+        "itens": [
+          "Ferramentas de artesão, à escolha",
+          "Bolsa (2)",
+          "Traje de viajante"
+        ],
+        "ouro": 32,
+        "itensCatalogo": [
+          {
+            "catalogoId": "equipamento-geral",
+            "itemId": "pouch",
+            "quantidade": 2,
+            "descricao": "Bolsa (2)"
+          },
+          {
+            "catalogoId": "vestimentas-acessorios",
+            "itemId": "travelers-clothes",
+            "quantidade": 1,
+            "descricao": "Traje de viajante"
+          }
+        ],
+        "escolhasCatalogo": [
+          {
+            "id": "artisan-tool",
+            "descricao": "Ferramentas de artesão, à escolha",
+            "catalogoId": "ferramentas-kits",
+            "quantidade": 1,
+            "opcoes": [
+              {
+                "itemId": "alchemists-supplies"
+              },
+              {
+                "itemId": "brewers-supplies"
+              },
+              {
+                "itemId": "calligraphers-supplies"
+              },
+              {
+                "itemId": "carpenters-tools"
+              },
+              {
+                "itemId": "cartographers-tools"
+              },
+              {
+                "itemId": "cobblers-tools"
+              },
+              {
+                "itemId": "cooks-utensils"
+              },
+              {
+                "itemId": "glassblowers-tools"
+              },
+              {
+                "itemId": "jewelers-tools"
+              },
+              {
+                "itemId": "leatherworkers-tools"
+              },
+              {
+                "itemId": "masons-tools"
+              },
+              {
+                "itemId": "painters-supplies"
+              },
+              {
+                "itemId": "potters-tools"
+              },
+              {
+                "itemId": "smiths-tools"
+              },
+              {
+                "itemId": "tinkers-tools"
+              },
+              {
+                "itemId": "weavers-tools"
+              },
+              {
+                "itemId": "woodcarvers-tools"
+              }
+            ]
+          }
+        ]
+      },
+      "proficienciasFerramentas": [
+        {
+          "id": "tool-proficiency",
+          "descricao": "Um tipo de ferramenta de artesão, à escolha",
+          "catalogoId": "ferramentas-kits",
+          "opcoes": [
+            {
+              "itemId": "alchemists-supplies"
+            },
+            {
+              "itemId": "brewers-supplies"
+            },
+            {
+              "itemId": "calligraphers-supplies"
+            },
+            {
+              "itemId": "carpenters-tools"
+            },
+            {
+              "itemId": "cartographers-tools"
+            },
+            {
+              "itemId": "cobblers-tools"
+            },
+            {
+              "itemId": "cooks-utensils"
+            },
+            {
+              "itemId": "glassblowers-tools"
+            },
+            {
+              "itemId": "jewelers-tools"
+            },
+            {
+              "itemId": "leatherworkers-tools"
+            },
+            {
+              "itemId": "masons-tools"
+            },
+            {
+              "itemId": "painters-supplies"
+            },
+            {
+              "itemId": "potters-tools"
+            },
+            {
+              "itemId": "smiths-tools"
+            },
+            {
+              "itemId": "tinkers-tools"
+            },
+            {
+              "itemId": "weavers-tools"
+            },
+            {
+              "itemId": "woodcarvers-tools"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "charlatan",
+      "nome": "Charlatão",
+      "nomeOriginal": "Charlatan",
+      "atributos": [
+        "destreza",
+        "constituicao",
+        "carisma"
+      ],
+      "talentoOrigem": {
+        "id": "skilled",
+        "nome": "Hábil",
+        "nomeOriginal": "Skilled"
+      },
+      "pericias": [
+        {
+          "id": "deception",
+          "nome": "Enganação"
+        },
+        {
+          "id": "sleight-of-hand",
+          "nome": "Prestidigitação"
+        }
+      ],
+      "ferramentas": [
+        "Kit de falsificação"
+      ],
+      "equipamento": {
+        "itens": [
+          "Kit de falsificação",
+          "Fantasia",
+          "Roupas finas"
+        ],
+        "ouro": 15,
+        "itensCatalogo": [
+          {
+            "catalogoId": "ferramentas-kits",
+            "itemId": "forgery-kit",
+            "quantidade": 1,
+            "descricao": "Kit de falsificação"
+          },
+          {
+            "catalogoId": "vestimentas-acessorios",
+            "itemId": "costume-clothes",
+            "quantidade": 1,
+            "descricao": "Fantasia"
+          },
+          {
+            "catalogoId": "vestimentas-acessorios",
+            "itemId": "fine-clothes",
+            "quantidade": 1,
+            "descricao": "Roupas finas"
+          }
+        ]
+      },
+      "proficienciasFerramentas": [
+        {
+          "id": "tool-proficiency",
+          "descricao": "Kit de falsificação",
+          "catalogoId": "ferramentas-kits",
+          "itemId": "forgery-kit"
+        }
+      ]
+    },
+    {
+      "id": "criminal",
+      "nome": "Criminoso",
+      "nomeOriginal": "Criminal",
+      "atributos": [
+        "destreza",
+        "constituicao",
+        "inteligencia"
+      ],
+      "talentoOrigem": {
+        "id": "alert",
+        "nome": "Alerta",
+        "nomeOriginal": "Alert"
+      },
+      "pericias": [
+        {
+          "id": "stealth",
+          "nome": "Furtividade"
+        },
+        {
+          "id": "sleight-of-hand",
+          "nome": "Prestidigitação"
+        }
+      ],
+      "ferramentas": [
+        "Ferramentas de ladrão"
+      ],
+      "equipamento": {
+        "itens": [
+          "Adaga (2)",
+          "Ferramentas de ladrão",
+          "Pé de cabra",
+          "Bolsa (2)",
+          "Traje de viajante"
+        ],
+        "ouro": 16,
+        "itensCatalogo": [
+          {
+            "catalogoId": "armas",
+            "itemId": "dagger",
+            "quantidade": 2,
+            "descricao": "Adaga (2)"
+          },
+          {
+            "catalogoId": "ferramentas-kits",
+            "itemId": "thieves-tools",
+            "quantidade": 1,
+            "descricao": "Ferramentas de ladrão"
+          },
+          {
+            "catalogoId": "equipamento-geral",
+            "itemId": "crowbar",
+            "quantidade": 1,
+            "descricao": "Pé de cabra"
+          },
+          {
+            "catalogoId": "equipamento-geral",
+            "itemId": "pouch",
+            "quantidade": 2,
+            "descricao": "Bolsa (2)"
+          },
+          {
+            "catalogoId": "vestimentas-acessorios",
+            "itemId": "travelers-clothes",
+            "quantidade": 1,
+            "descricao": "Traje de viajante"
+          }
+        ]
+      },
+      "proficienciasFerramentas": [
+        {
+          "id": "tool-proficiency",
+          "descricao": "Ferramentas de ladrão",
+          "catalogoId": "ferramentas-kits",
+          "itemId": "thieves-tools"
+        }
+      ]
+    },
+    {
+      "id": "entertainer",
+      "nome": "Artista",
+      "nomeOriginal": "Entertainer",
+      "atributos": [
+        "forca",
+        "destreza",
+        "carisma"
+      ],
+      "talentoOrigem": {
+        "id": "musician",
+        "nome": "Músico",
+        "nomeOriginal": "Musician"
+      },
+      "pericias": [
+        {
+          "id": "acrobatics",
+          "nome": "Acrobacia"
+        },
+        {
+          "id": "performance",
+          "nome": "Atuação"
+        }
+      ],
+      "ferramentas": [
+        "Um instrumento musical, à escolha"
+      ],
+      "equipamento": {
+        "itens": [
+          "Instrumento musical, à escolha",
+          "Fantasia (2)",
+          "Espelho",
+          "Perfume",
+          "Traje de viajante"
+        ],
+        "ouro": 11,
+        "itensCatalogo": [
+          {
+            "catalogoId": "vestimentas-acessorios",
+            "itemId": "costume-clothes",
+            "quantidade": 2,
+            "descricao": "Fantasia (2)"
+          },
+          {
+            "catalogoId": "equipamento-geral",
+            "itemId": "mirror-steel",
+            "quantidade": 1,
+            "descricao": "Espelho"
+          },
+          {
+            "catalogoId": "consumivel",
+            "itemId": "perfume-vial",
+            "quantidade": 1,
+            "descricao": "Perfume"
+          },
+          {
+            "catalogoId": "vestimentas-acessorios",
+            "itemId": "travelers-clothes",
+            "quantidade": 1,
+            "descricao": "Traje de viajante"
+          }
+        ],
+        "escolhasCatalogo": [
+          {
+            "id": "musical-instrument",
+            "descricao": "Instrumento musical, à escolha",
+            "catalogoId": "instrumentos-musicais",
+            "quantidade": 1,
+            "opcoes": [
+              {
+                "itemId": "bagpipes"
+              },
+              {
+                "itemId": "drum"
+              },
+              {
+                "itemId": "dulcimer"
+              },
+              {
+                "itemId": "flute"
+              },
+              {
+                "itemId": "horn"
+              },
+              {
+                "itemId": "lute"
+              },
+              {
+                "itemId": "lyre"
+              },
+              {
+                "itemId": "pan-flute"
+              },
+              {
+                "itemId": "shawm"
+              },
+              {
+                "itemId": "viol"
+              }
+            ]
+          }
+        ]
+      },
+      "proficienciasFerramentas": [
+        {
+          "id": "musical-instrument-proficiency",
+          "descricao": "Um instrumento musical, à escolha",
+          "catalogoId": "instrumentos-musicais",
+          "opcoes": [
+            {
+              "itemId": "bagpipes"
+            },
+            {
+              "itemId": "drum"
+            },
+            {
+              "itemId": "dulcimer"
+            },
+            {
+              "itemId": "flute"
+            },
+            {
+              "itemId": "horn"
+            },
+            {
+              "itemId": "lute"
+            },
+            {
+              "itemId": "lyre"
+            },
+            {
+              "itemId": "pan-flute"
+            },
+            {
+              "itemId": "shawm"
+            },
+            {
+              "itemId": "viol"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "farmer",
+      "nome": "Fazendeiro",
+      "nomeOriginal": "Farmer",
+      "atributos": [
+        "forca",
+        "constituicao",
+        "sabedoria"
+      ],
+      "talentoOrigem": {
+        "id": "tough",
+        "nome": "Resistente",
+        "nomeOriginal": "Tough"
+      },
+      "pericias": [
+        {
+          "id": "animal-handling",
+          "nome": "Adestrar Animais"
+        },
+        {
+          "id": "nature",
+          "nome": "Natureza"
+        }
+      ],
+      "ferramentas": [
+        "Ferramentas de carpinteiro"
+      ],
+      "equipamento": {
+        "itens": [
+          "Foice",
+          "Ferramentas de carpinteiro",
+          "Kit de curandeiro",
+          "Panela de ferro",
+          "Pá",
+          "Traje de viajante"
+        ],
+        "ouro": 30,
+        "itensCatalogo": [
+          {
+            "catalogoId": "armas",
+            "itemId": "sickle",
+            "quantidade": 1,
+            "descricao": "Foice"
+          },
+          {
+            "catalogoId": "ferramentas-kits",
+            "itemId": "carpenters-tools",
+            "quantidade": 1,
+            "descricao": "Ferramentas de carpinteiro"
+          },
+          {
+            "catalogoId": "ferramentas-kits",
+            "itemId": "healers-kit",
+            "quantidade": 1,
+            "descricao": "Kit de curandeiro"
+          },
+          {
+            "catalogoId": "equipamento-geral",
+            "itemId": "pot-iron",
+            "quantidade": 1,
+            "descricao": "Panela de ferro"
+          },
+          {
+            "catalogoId": "equipamento-geral",
+            "itemId": "shovel",
+            "quantidade": 1,
+            "descricao": "Pá"
+          },
+          {
+            "catalogoId": "vestimentas-acessorios",
+            "itemId": "travelers-clothes",
+            "quantidade": 1,
+            "descricao": "Traje de viajante"
+          }
+        ]
+      },
+      "proficienciasFerramentas": [
+        {
+          "id": "tool-proficiency",
+          "descricao": "Ferramentas de carpinteiro",
+          "catalogoId": "ferramentas-kits",
+          "itemId": "carpenters-tools"
+        }
+      ]
+    },
+    {
+      "id": "guard",
+      "nome": "Guarda",
+      "nomeOriginal": "Guard",
+      "atributos": [
+        "forca",
+        "inteligencia",
+        "sabedoria"
+      ],
+      "talentoOrigem": {
+        "id": "alert",
+        "nome": "Alerta",
+        "nomeOriginal": "Alert"
+      },
+      "pericias": [
+        {
+          "id": "athletics",
+          "nome": "Atletismo"
+        },
+        {
+          "id": "perception",
+          "nome": "Percepção"
+        }
+      ],
+      "ferramentas": [
+        "Um tipo de jogo, à escolha"
+      ],
+      "equipamento": {
+        "itens": [
+          "Lança",
+          "Besta leve",
+          "Estojo com 20 Virotes",
+          "Jogo, à escolha",
+          "Lanterna coberta",
+          "Algemas",
+          "Traje de viajante"
+        ],
+        "ouro": 12,
+        "itensCatalogo": [
+          {
+            "catalogoId": "armas",
+            "itemId": "spear",
+            "quantidade": 1,
+            "descricao": "Lança"
+          },
+          {
+            "catalogoId": "armas",
+            "itemId": "light-crossbow",
+            "quantidade": 1,
+            "descricao": "Besta leve"
+          },
+          {
+            "catalogoId": "municoes",
+            "itemId": "crossbow-bolts",
+            "quantidade": 20,
+            "descricao": "Estojo com 20 Virotes",
+            "detalhes": "Estojo com 20 Virotes"
+          },
+          {
+            "catalogoId": "equipamento-geral",
+            "itemId": "lantern-hooded",
+            "quantidade": 1,
+            "descricao": "Lanterna coberta"
+          },
+          {
+            "catalogoId": "equipamento-geral",
+            "itemId": "manacles",
+            "quantidade": 1,
+            "descricao": "Algemas"
+          },
+          {
+            "catalogoId": "vestimentas-acessorios",
+            "itemId": "travelers-clothes",
+            "quantidade": 1,
+            "descricao": "Traje de viajante"
+          }
+        ],
+        "escolhasCatalogo": [
+          {
+            "id": "gaming-set",
+            "descricao": "Jogo, à escolha",
+            "catalogoId": "ferramentas-kits",
+            "quantidade": 1,
+            "opcoes": [
+              {
+                "itemId": "dice-set"
+              },
+              {
+                "itemId": "dragonchess-set"
+              },
+              {
+                "itemId": "playing-card-set"
+              },
+              {
+                "itemId": "three-dragon-ante-set"
+              }
+            ]
+          }
+        ]
+      },
+      "proficienciasFerramentas": [
+        {
+          "id": "tool-proficiency",
+          "descricao": "Um tipo de jogo, à escolha",
+          "catalogoId": "ferramentas-kits",
+          "opcoes": [
+            {
+              "itemId": "dice-set"
+            },
+            {
+              "itemId": "dragonchess-set"
+            },
+            {
+              "itemId": "playing-card-set"
+            },
+            {
+              "itemId": "three-dragon-ante-set"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "guide",
+      "nome": "Guia",
+      "nomeOriginal": "Guide",
+      "atributos": [
+        "destreza",
+        "constituicao",
+        "sabedoria"
+      ],
+      "talentoOrigem": {
+        "id": "magic-initiate-druid",
+        "nome": "Iniciado Mágico (Druida)",
+        "nomeOriginal": "Magic Initiate (Druid)"
+      },
+      "pericias": [
+        {
+          "id": "stealth",
+          "nome": "Furtividade"
+        },
+        {
+          "id": "survival",
+          "nome": "Sobrevivência"
+        }
+      ],
+      "ferramentas": [
+        "Ferramentas de cartógrafo"
+      ],
+      "equipamento": {
+        "itens": [
+          "Arco curto",
+          "Aljava com 20 Flechas",
+          "Ferramentas de cartógrafo",
+          "Saco de dormir",
+          "Tenda",
+          "Pá",
+          "Traje de viajante"
+        ],
+        "ouro": 3,
+        "itensCatalogo": [
+          {
+            "catalogoId": "armas",
+            "itemId": "shortbow",
+            "quantidade": 1,
+            "descricao": "Arco curto"
+          },
+          {
+            "catalogoId": "municoes",
+            "itemId": "arrows",
+            "quantidade": 20,
+            "descricao": "Aljava com 20 Flechas",
+            "detalhes": "Aljava com 20 Flechas"
+          },
+          {
+            "catalogoId": "ferramentas-kits",
+            "itemId": "cartographers-tools",
+            "quantidade": 1,
+            "descricao": "Ferramentas de cartógrafo"
+          },
+          {
+            "catalogoId": "equipamento-geral",
+            "itemId": "bedroll",
+            "quantidade": 1,
+            "descricao": "Saco de dormir"
+          },
+          {
+            "catalogoId": "equipamento-geral",
+            "itemId": "tent-two-person",
+            "quantidade": 1,
+            "descricao": "Tenda"
+          },
+          {
+            "catalogoId": "equipamento-geral",
+            "itemId": "shovel",
+            "quantidade": 1,
+            "descricao": "Pá"
+          },
+          {
+            "catalogoId": "vestimentas-acessorios",
+            "itemId": "travelers-clothes",
+            "quantidade": 1,
+            "descricao": "Traje de viajante"
+          }
+        ]
+      },
+      "proficienciasFerramentas": [
+        {
+          "id": "tool-proficiency",
+          "descricao": "Ferramentas de cartógrafo",
+          "catalogoId": "ferramentas-kits",
+          "itemId": "cartographers-tools"
+        }
+      ]
+    },
+    {
+      "id": "hermit",
+      "nome": "Eremita",
+      "nomeOriginal": "Hermit",
+      "atributos": [
+        "constituicao",
+        "sabedoria",
+        "carisma"
+      ],
+      "talentoOrigem": {
+        "id": "healer",
+        "nome": "Curandeiro",
+        "nomeOriginal": "Healer"
+      },
+      "pericias": [
+        {
+          "id": "medicine",
+          "nome": "Medicina"
+        },
+        {
+          "id": "religion",
+          "nome": "Religião"
+        }
+      ],
+      "ferramentas": [
+        "Kit de herbalismo"
+      ],
+      "equipamento": {
+        "itens": [
+          "Bordão",
+          "Kit de herbalismo",
+          "Saco de dormir",
+          "Livro de filosofia",
+          "Lâmpada",
+          "Óleo (3 frascos)",
+          "Traje de viajante"
+        ],
+        "ouro": 16,
+        "itensCatalogo": [
+          {
+            "catalogoId": "armas",
+            "itemId": "quarterstaff",
+            "quantidade": 1,
+            "descricao": "Bordão"
+          },
+          {
+            "catalogoId": "ferramentas-kits",
+            "itemId": "herbalism-kit",
+            "quantidade": 1,
+            "descricao": "Kit de herbalismo"
+          },
+          {
+            "catalogoId": "equipamento-geral",
+            "itemId": "bedroll",
+            "quantidade": 1,
+            "descricao": "Saco de dormir"
+          },
+          {
+            "catalogoId": "equipamento-geral",
+            "itemId": "book",
+            "quantidade": 1,
+            "descricao": "Livro de filosofia",
+            "detalhes": "Livro de filosofia"
+          },
+          {
+            "catalogoId": "equipamento-geral",
+            "itemId": "lamp",
+            "quantidade": 1,
+            "descricao": "Lâmpada"
+          },
+          {
+            "catalogoId": "consumivel",
+            "itemId": "oil-flask",
+            "quantidade": 3,
+            "descricao": "Óleo (3 frascos)"
+          },
+          {
+            "catalogoId": "vestimentas-acessorios",
+            "itemId": "travelers-clothes",
+            "quantidade": 1,
+            "descricao": "Traje de viajante"
+          }
+        ]
+      },
+      "proficienciasFerramentas": [
+        {
+          "id": "tool-proficiency",
+          "descricao": "Kit de herbalismo",
+          "catalogoId": "ferramentas-kits",
+          "itemId": "herbalism-kit"
+        }
+      ]
+    },
+    {
+      "id": "merchant",
+      "nome": "Mercante",
+      "nomeOriginal": "Merchant",
+      "atributos": [
+        "constituicao",
+        "inteligencia",
+        "carisma"
+      ],
+      "talentoOrigem": {
+        "id": "lucky",
+        "nome": "Sortudo",
+        "nomeOriginal": "Lucky"
+      },
+      "pericias": [
+        {
+          "id": "animal-handling",
+          "nome": "Adestrar Animais"
+        },
+        {
+          "id": "persuasion",
+          "nome": "Persuasão"
+        }
+      ],
+      "ferramentas": [
+        "Ferramentas de navegador"
+      ],
+      "equipamento": {
+        "itens": [
+          "Ferramentas de navegador",
+          "Bolsa (2)",
+          "Traje de viajante"
+        ],
+        "ouro": 22,
+        "itensCatalogo": [
+          {
+            "catalogoId": "ferramentas-kits",
+            "itemId": "navigators-tools",
+            "quantidade": 1,
+            "descricao": "Ferramentas de navegador"
+          },
+          {
+            "catalogoId": "equipamento-geral",
+            "itemId": "pouch",
+            "quantidade": 2,
+            "descricao": "Bolsa (2)"
+          },
+          {
+            "catalogoId": "vestimentas-acessorios",
+            "itemId": "travelers-clothes",
+            "quantidade": 1,
+            "descricao": "Traje de viajante"
+          }
+        ]
+      },
+      "proficienciasFerramentas": [
+        {
+          "id": "tool-proficiency",
+          "descricao": "Ferramentas de navegador",
+          "catalogoId": "ferramentas-kits",
+          "itemId": "navigators-tools"
+        }
+      ]
+    },
+    {
+      "id": "noble",
+      "nome": "Nobre",
+      "nomeOriginal": "Noble",
+      "atributos": [
+        "forca",
+        "inteligencia",
+        "carisma"
+      ],
+      "talentoOrigem": {
+        "id": "skilled",
+        "nome": "Hábil",
+        "nomeOriginal": "Skilled"
+      },
+      "pericias": [
+        {
+          "id": "history",
+          "nome": "História"
+        },
+        {
+          "id": "persuasion",
+          "nome": "Persuasão"
+        }
+      ],
+      "ferramentas": [
+        "Um tipo de jogo, à escolha"
+      ],
+      "equipamento": {
+        "itens": [
+          "Jogo, à escolha",
+          "Roupas finas",
+          "Perfume"
+        ],
+        "ouro": 29,
+        "itensCatalogo": [
+          {
+            "catalogoId": "vestimentas-acessorios",
+            "itemId": "fine-clothes",
+            "quantidade": 1,
+            "descricao": "Roupas finas"
+          },
+          {
+            "catalogoId": "consumivel",
+            "itemId": "perfume-vial",
+            "quantidade": 1,
+            "descricao": "Perfume"
+          }
+        ],
+        "escolhasCatalogo": [
+          {
+            "id": "gaming-set",
+            "descricao": "Jogo, à escolha",
+            "catalogoId": "ferramentas-kits",
+            "quantidade": 1,
+            "opcoes": [
+              {
+                "itemId": "dice-set"
+              },
+              {
+                "itemId": "dragonchess-set"
+              },
+              {
+                "itemId": "playing-card-set"
+              },
+              {
+                "itemId": "three-dragon-ante-set"
+              }
+            ]
+          }
+        ]
+      },
+      "proficienciasFerramentas": [
+        {
+          "id": "tool-proficiency",
+          "descricao": "Um tipo de jogo, à escolha",
+          "catalogoId": "ferramentas-kits",
+          "opcoes": [
+            {
+              "itemId": "dice-set"
+            },
+            {
+              "itemId": "dragonchess-set"
+            },
+            {
+              "itemId": "playing-card-set"
+            },
+            {
+              "itemId": "three-dragon-ante-set"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sage",
+      "nome": "Sábio",
+      "nomeOriginal": "Sage",
+      "atributos": [
+        "constituicao",
+        "inteligencia",
+        "sabedoria"
+      ],
+      "talentoOrigem": {
+        "id": "magic-initiate-wizard",
+        "nome": "Iniciado Mágico (Mago)",
+        "nomeOriginal": "Magic Initiate (Wizard)"
+      },
+      "pericias": [
+        {
+          "id": "arcana",
+          "nome": "Arcanismo"
+        },
+        {
+          "id": "history",
+          "nome": "História"
+        }
+      ],
+      "ferramentas": [
+        "Suprimentos de calígrafo"
+      ],
+      "equipamento": {
+        "itens": [
+          "Bordão",
+          "Suprimentos de calígrafo",
+          "Livro de história",
+          "Pergaminho (8 folhas)",
+          "Robe"
+        ],
+        "ouro": 8,
+        "itensCatalogo": [
+          {
+            "catalogoId": "armas",
+            "itemId": "quarterstaff",
+            "quantidade": 1,
+            "descricao": "Bordão"
+          },
+          {
+            "catalogoId": "ferramentas-kits",
+            "itemId": "calligraphers-supplies",
+            "quantidade": 1,
+            "descricao": "Suprimentos de calígrafo"
+          },
+          {
+            "catalogoId": "equipamento-geral",
+            "itemId": "book",
+            "quantidade": 1,
+            "descricao": "Livro de história",
+            "detalhes": "Livro de história"
+          },
+          {
+            "catalogoId": "consumivel",
+            "itemId": "parchment-one-sheet",
+            "quantidade": 8,
+            "descricao": "Pergaminho (8 folhas)"
+          },
+          {
+            "catalogoId": "vestimentas-acessorios",
+            "itemId": "robe",
+            "quantidade": 1,
+            "descricao": "Robe"
+          }
+        ]
+      },
+      "proficienciasFerramentas": [
+        {
+          "id": "tool-proficiency",
+          "descricao": "Suprimentos de calígrafo",
+          "catalogoId": "ferramentas-kits",
+          "itemId": "calligraphers-supplies"
+        }
+      ]
+    },
+    {
+      "id": "sailor",
+      "nome": "Marinheiro",
+      "nomeOriginal": "Sailor",
+      "atributos": [
+        "forca",
+        "destreza",
+        "sabedoria"
+      ],
+      "talentoOrigem": {
+        "id": "tavern-brawler",
+        "nome": "Brigão de Taverna",
+        "nomeOriginal": "Tavern Brawler"
+      },
+      "pericias": [
+        {
+          "id": "acrobatics",
+          "nome": "Acrobacia"
+        },
+        {
+          "id": "perception",
+          "nome": "Percepção"
+        }
+      ],
+      "ferramentas": [
+        "Ferramentas de navegador"
+      ],
+      "equipamento": {
+        "itens": [
+          "Adaga",
+          "Ferramentas de navegador",
+          "Corda",
+          "Traje de viajante"
+        ],
+        "ouro": 20,
+        "itensCatalogo": [
+          {
+            "catalogoId": "armas",
+            "itemId": "dagger",
+            "quantidade": 1,
+            "descricao": "Adaga"
+          },
+          {
+            "catalogoId": "ferramentas-kits",
+            "itemId": "navigators-tools",
+            "quantidade": 1,
+            "descricao": "Ferramentas de navegador"
+          },
+          {
+            "catalogoId": "equipamento-geral",
+            "itemId": "rope-50-feet",
+            "quantidade": 1,
+            "descricao": "Corda"
+          },
+          {
+            "catalogoId": "vestimentas-acessorios",
+            "itemId": "travelers-clothes",
+            "quantidade": 1,
+            "descricao": "Traje de viajante"
+          }
+        ]
+      },
+      "proficienciasFerramentas": [
+        {
+          "id": "tool-proficiency",
+          "descricao": "Ferramentas de navegador",
+          "catalogoId": "ferramentas-kits",
+          "itemId": "navigators-tools"
+        }
+      ]
+    },
+    {
+      "id": "scribe",
+      "nome": "Escriba",
+      "nomeOriginal": "Scribe",
+      "atributos": [
+        "destreza",
+        "inteligencia",
+        "sabedoria"
+      ],
+      "talentoOrigem": {
+        "id": "skilled",
+        "nome": "Hábil",
+        "nomeOriginal": "Skilled"
+      },
+      "pericias": [
+        {
+          "id": "investigation",
+          "nome": "Investigação"
+        },
+        {
+          "id": "perception",
+          "nome": "Percepção"
+        }
+      ],
+      "ferramentas": [
+        "Suprimentos de calígrafo"
+      ],
+      "equipamento": {
+        "itens": [
+          "Suprimentos de calígrafo",
+          "Roupas finas",
+          "Lâmpada",
+          "Óleo (3 frascos)",
+          "Pergaminho (12 folhas)"
+        ],
+        "ouro": 23,
+        "itensCatalogo": [
+          {
+            "catalogoId": "ferramentas-kits",
+            "itemId": "calligraphers-supplies",
+            "quantidade": 1,
+            "descricao": "Suprimentos de calígrafo"
+          },
+          {
+            "catalogoId": "vestimentas-acessorios",
+            "itemId": "fine-clothes",
+            "quantidade": 1,
+            "descricao": "Roupas finas"
+          },
+          {
+            "catalogoId": "equipamento-geral",
+            "itemId": "lamp",
+            "quantidade": 1,
+            "descricao": "Lâmpada"
+          },
+          {
+            "catalogoId": "consumivel",
+            "itemId": "oil-flask",
+            "quantidade": 3,
+            "descricao": "Óleo (3 frascos)"
+          },
+          {
+            "catalogoId": "consumivel",
+            "itemId": "parchment-one-sheet",
+            "quantidade": 12,
+            "descricao": "Pergaminho (12 folhas)"
+          }
+        ]
+      },
+      "proficienciasFerramentas": [
+        {
+          "id": "tool-proficiency",
+          "descricao": "Suprimentos de calígrafo",
+          "catalogoId": "ferramentas-kits",
+          "itemId": "calligraphers-supplies"
+        }
+      ]
+    },
+    {
+      "id": "soldier",
+      "nome": "Soldado",
+      "nomeOriginal": "Soldier",
+      "atributos": [
+        "forca",
+        "destreza",
+        "constituicao"
+      ],
+      "talentoOrigem": {
+        "id": "savage-attacker",
+        "nome": "Atacante Selvagem",
+        "nomeOriginal": "Savage Attacker"
+      },
+      "pericias": [
+        {
+          "id": "athletics",
+          "nome": "Atletismo"
+        },
+        {
+          "id": "intimidation",
+          "nome": "Intimidação"
+        }
+      ],
+      "ferramentas": [
+        "Um tipo de jogo, à escolha"
+      ],
+      "equipamento": {
+        "itens": [
+          "Lança",
+          "Arco curto",
+          "Aljava com 20 Flechas",
+          "Jogo, à escolha",
+          "Kit de curandeiro",
+          "Traje de viajante"
+        ],
+        "ouro": 14,
+        "itensCatalogo": [
+          {
+            "catalogoId": "armas",
+            "itemId": "spear",
+            "quantidade": 1,
+            "descricao": "Lança"
+          },
+          {
+            "catalogoId": "armas",
+            "itemId": "shortbow",
+            "quantidade": 1,
+            "descricao": "Arco curto"
+          },
+          {
+            "catalogoId": "municoes",
+            "itemId": "arrows",
+            "quantidade": 20,
+            "descricao": "Aljava com 20 Flechas",
+            "detalhes": "Aljava com 20 Flechas"
+          },
+          {
+            "catalogoId": "ferramentas-kits",
+            "itemId": "healers-kit",
+            "quantidade": 1,
+            "descricao": "Kit de curandeiro"
+          },
+          {
+            "catalogoId": "vestimentas-acessorios",
+            "itemId": "travelers-clothes",
+            "quantidade": 1,
+            "descricao": "Traje de viajante"
+          }
+        ],
+        "escolhasCatalogo": [
+          {
+            "id": "gaming-set",
+            "descricao": "Jogo, à escolha",
+            "catalogoId": "ferramentas-kits",
+            "quantidade": 1,
+            "opcoes": [
+              {
+                "itemId": "dice-set"
+              },
+              {
+                "itemId": "dragonchess-set"
+              },
+              {
+                "itemId": "playing-card-set"
+              },
+              {
+                "itemId": "three-dragon-ante-set"
+              }
+            ]
+          }
+        ]
+      },
+      "proficienciasFerramentas": [
+        {
+          "id": "tool-proficiency",
+          "descricao": "Um tipo de jogo, à escolha",
+          "catalogoId": "ferramentas-kits",
+          "opcoes": [
+            {
+              "itemId": "dice-set"
+            },
+            {
+              "itemId": "dragonchess-set"
+            },
+            {
+              "itemId": "playing-card-set"
+            },
+            {
+              "itemId": "three-dragon-ante-set"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wayfarer",
+      "nome": "Andarilho",
+      "nomeOriginal": "Wayfarer",
+      "atributos": [
+        "destreza",
+        "sabedoria",
+        "carisma"
+      ],
+      "talentoOrigem": {
+        "id": "lucky",
+        "nome": "Sortudo",
+        "nomeOriginal": "Lucky"
+      },
+      "pericias": [
+        {
+          "id": "insight",
+          "nome": "Intuição"
+        },
+        {
+          "id": "stealth",
+          "nome": "Furtividade"
+        }
+      ],
+      "ferramentas": [
+        "Ferramentas de ladrão"
+      ],
+      "equipamento": {
+        "itens": [
+          "Adaga (2)",
+          "Ferramentas de ladrão",
+          "Jogo, à escolha",
+          "Saco de dormir",
+          "Bolsa (2)",
+          "Traje de viajante"
+        ],
+        "ouro": 16,
+        "itensCatalogo": [
+          {
+            "catalogoId": "armas",
+            "itemId": "dagger",
+            "quantidade": 2,
+            "descricao": "Adaga (2)"
+          },
+          {
+            "catalogoId": "ferramentas-kits",
+            "itemId": "thieves-tools",
+            "quantidade": 1,
+            "descricao": "Ferramentas de ladrão"
+          },
+          {
+            "catalogoId": "equipamento-geral",
+            "itemId": "bedroll",
+            "quantidade": 1,
+            "descricao": "Saco de dormir"
+          },
+          {
+            "catalogoId": "equipamento-geral",
+            "itemId": "pouch",
+            "quantidade": 2,
+            "descricao": "Bolsa (2)"
+          },
+          {
+            "catalogoId": "vestimentas-acessorios",
+            "itemId": "travelers-clothes",
+            "quantidade": 1,
+            "descricao": "Traje de viajante"
+          }
+        ],
+        "escolhasCatalogo": [
+          {
+            "id": "gaming-set",
+            "descricao": "Jogo, à escolha",
+            "catalogoId": "ferramentas-kits",
+            "quantidade": 1,
+            "opcoes": [
+              {
+                "itemId": "dice-set"
+              },
+              {
+                "itemId": "dragonchess-set"
+              },
+              {
+                "itemId": "playing-card-set"
+              },
+              {
+                "itemId": "three-dragon-ante-set"
+              }
+            ]
+          }
+        ]
+      },
+      "proficienciasFerramentas": [
+        {
+          "id": "tool-proficiency",
+          "descricao": "Ferramentas de ladrão",
+          "catalogoId": "ferramentas-kits",
+          "itemId": "thieves-tools"
+        }
+      ]
+    }
+  ]
+}

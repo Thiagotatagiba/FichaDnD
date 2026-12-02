@@ -2,6 +2,14 @@
 
 Ficha D&D é uma aplicação web de suporte para personagens de Dungeons & Dragons 5e. O projeto foi concebido para funcionar como uma ficha digital interativa, com atributos, perícias, ataques, dano, magia, inventário, nível, raça, classe, salvaguardas e exportação/importação em JSON.
 
+## Política de edição e identificadores
+
+A ficha está **migrando pouco a pouco** de D&D 5e (2014) para D&D 5e (2024). A migração é incremental: módulos e catálogos ainda não revisados podem continuar seguindo 2014; não considere que toda a ficha já foi atualizada. Conteúdo novo ou explicitamente migrado deve usar as regras oficiais 2024 e registrar sua edição/fonte.
+
+IDs estáveis de entidades do jogo devem usar o nome original em inglês, normalizado em `kebab-case` (por exemplo, `magic-initiate`); nomes em português ficam em campos de apresentação. IDs legados devem ser preservados ou ligados por aliases/migrações, nunca substituídos silenciosamente.
+
+Referências oficiais: [D&D Beyond Basic Rules 2024](https://www.dndbeyond.com/sources/dnd/br-2024), [Character Origins](https://www.dndbeyond.com/sources/dnd/br-2024/character-origins), [Feats](https://www.dndbeyond.com/sources/dnd/br-2024/feats) e [Equipment](https://www.dndbeyond.com/sources/dnd/br-2024/equipment).
+
 ## Visão geral
 
 A aplicação roda diretamente no navegador, sem necessidade de backend, e foi pensada para uso rápido em ambientes locais ou como base para evoluções futuras. O sistema centraliza a interface em HTML/CSS/JavaScript e utiliza arquivos de dados em JSON para alimentar classes, raças, magias e equipamentos.

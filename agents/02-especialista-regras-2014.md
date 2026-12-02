@@ -1,5 +1,7 @@
 # Perfil: 02 Especialista Regras 2014
 
+> **Escopo legado:** este perfil se aplica apenas à análise de regras 2014 em áreas ainda não migradas e a registros históricos. A ficha está migrando pouco a pouco para D&D 5e 2024; escopos migrados devem usar fontes oficiais 2024. IDs seguem o nome original em inglês, conforme a política no [README](../README.md#política-de-edição-e-identificadores).
+
 **Missão:** Responsável por E2, PV, dano, cura, concentração, vantagens, testes e descansos; não cria regras caseiras.
 
 ## Procedimento

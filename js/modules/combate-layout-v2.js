@@ -203,13 +203,51 @@
     const selectedName = criar("strong", "combat-v2-hand-name");
     const selectedNameRow = criar("span", "combat-v2-hand-name-row");
     selectedNameRow.append(selectedName);
+    const gripSelector = slot === 1
+      ? criar("div", "combat-v2-grip-selector")
+      : null;
+    const gripButtons = {};
+    if (gripSelector) {
+      gripSelector.setAttribute("role", "group");
+      gripSelector.setAttribute("aria-label", "Empunhadura da arma versátil");
+      [["uma_mao", "1 mão", "Empunhar com uma mão"], ["duas_maos", "2 mãos", "Empunhar com duas mãos"]].forEach(([mode, text, label]) => {
+        const button = criar("button", "combat-v2-grip-option", text);
+        button.type = "button";
+        button.setAttribute("aria-pressed", "false");
+        button.setAttribute("aria-label", label);
+        button.addEventListener("click", (event) => {
+          event.preventDefault();
+          event.stopPropagation();
+          if (typeof alternarModoEmpunhaduraVersatil === "function") {
+            alternarModoEmpunhaduraVersatil(mode);
+          }
+        });
+        gripButtons[mode] = button;
+        gripSelector.append(button);
+      });
+    }
     const state = criar("span", "combat-v2-hand-state");
     const updateHandName = () => {
       normalizeHandPlaceholder();
       const option = handSelect.selectedOptions[0];
       const name = option?.textContent?.trim() || "";
-      const duasMaos = typeof estadoCombate !== "undefined" &&
-        estadoCombate?.maoPrincipal?.modo === "duas_maos";
+      const maoPrincipal = typeof estadoCombate !== "undefined"
+        ? estadoCombate?.maoPrincipal
+        : null;
+      const duasMaos = maoPrincipal?.modo === "duas_maos" ||
+        maoPrincipal?.item?.tipo === "duas_maos";
+      hands.classList.toggle("combat-v2-two-handed", duasMaos);
+      handItems[1]?.toggleAttribute("hidden", duasMaos);
+      label.textContent = slot === 1
+        ? duasMaos ? "Duas mãos" : "Mão Principal"
+        : "Mão Secundária";
+      const armaVersatil = slot === 1 && !!maoPrincipal?.item?.versatil;
+      handButton.classList.toggle("combat-v2-hand-emoji--versatile", armaVersatil);
+      if (gripSelector) {
+        gripSelector.hidden = !armaVersatil;
+        gripButtons.uma_mao?.setAttribute("aria-pressed", String(maoPrincipal?.modo !== "duas_maos"));
+        gripButtons.duas_maos?.setAttribute("aria-pressed", String(maoPrincipal?.modo === "duas_maos"));
+      }
       if (!handSelect.value) {
         selectedName.textContent = slot === 2 && duasMaos ? "Duas mãos" : "Mão Livre";
         selectedNameRow.replaceChildren(selectedName);
@@ -223,12 +261,12 @@
         ? window.criarIndicadorProficienciaArma?.(arma)
         : null;
       selectedNameRow.replaceChildren(selectedName, ...(indicador ? [indicador] : []));
-      state.textContent = slot === 1 && duasMaos ? "Duas mãos" : "";
+      state.textContent = "";
     };
     handSelect.addEventListener("change", updateHandName);
     handSelect.addEventListener("combatv2render", updateHandName);
     updateHandName();
-    slotControl.replaceChildren(label, icon, selectedNameRow, state, handSelect, ...(incompatibilidade ? [incompatibilidade] : []));
+    slotControl.replaceChildren(label, icon, selectedNameRow, ...(gripSelector ? [gripSelector] : []), state, handSelect, ...(incompatibilidade ? [incompatibilidade] : []));
   });
 
   const displacement = document.getElementById("deslocamento");
@@ -284,7 +322,6 @@
     optionsGrid.append(actionButton);
   });
   optionsPanel.append(optionsGrid);
-  optionsPanel.append(movementControl);
   const manualActions = criar("div", "combat-v2-manual-actions");
   manualActions.setAttribute("role", "group");
   manualActions.setAttribute("aria-label", "Registro manual de recurso do turno");

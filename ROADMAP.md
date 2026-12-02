@@ -4,9 +4,13 @@
 
 Acompanhar a evolução do sistema de ficha de personagem para manter a aplicação funcional, organizada e pronta para crescimento sem perder compatibilidade com o uso atual.
 
-## Diretriz aprovada — regras de D&D 5e
+## Diretriz aprovada — migração gradual para D&D 5e 2024
 
-A aplicação deve utilizar como padrão as regras oficiais de D&D 5e, tendo o Livro do Jogador disponibilizado no projeto como referência normativa. Não devem ser introduzidas adaptações próprias de regras sem aprovação explícita e registro da decisão arquitetural.
+A ficha está migrando **pouco a pouco** de D&D 5e (2014) para D&D 5e (2024). O Roadmap registra áreas em diferentes estados; tarefas e registros marcados 2014 descrevem implementação/escopo legado e não significam que a ficha inteira já foi migrada. Conteúdo novo ou escopo explicitamente migrado deve usar regras oficiais 2024, sem converter áreas não relacionadas ou misturar versões silenciosamente. Qualquer adaptação própria continua exigindo aprovação explícita e registro da decisão arquitetural.
+
+IDs de regras, talentos, perícias, itens e demais entidades devem usar o nome original em inglês normalizado (`kebab-case`); nomes localizados são rótulos de apresentação. IDs legados devem ser mantidos por compatibilidade ou tratados por aliases/migrações explícitas.
+
+Referências oficiais: [D&D Beyond Basic Rules 2024](https://www.dndbeyond.com/sources/dnd/br-2024), [Character Origins](https://www.dndbeyond.com/sources/dnd/br-2024/character-origins), [Feats](https://www.dndbeyond.com/sources/dnd/br-2024/feats) e [Equipment](https://www.dndbeyond.com/sources/dnd/br-2024/equipment).
 
 A única exceção aprovada é a capacidade de carga: o padrão é Força × 7,5 kg, com possibilidade futura de alteração do multiplicador nas configurações. A preferência deverá ser persistida e restaurada, e a capacidade recalculada quando a Força ou o multiplicador mudar. O limite para erguer, arrastar e puxar permanece Força × 15 kg e não é afetado por essa configuração. Alterar o multiplicador afeta exclusivamente a capacidade de carga, sem modificar outras regras do jogo.
 

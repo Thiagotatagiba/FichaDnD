@@ -3,6 +3,8 @@ name: regras-combate-2014
 description: Implementar motor de regras de combate 2014.
 ---
 
+> **Limite de escopo:** aplique esta skill somente ao combate ainda não migrado e a trabalho explicitamente compatível com D&D 5e 2014. A ficha está migrando pouco a pouco para 2024; para uma área migrada, use as fontes oficiais 2024. IDs devem usar o nome original em inglês; consulte a política no [README](../../../README.md#política-de-edição-e-identificadores).
+
 # Regras Combate 2014
 
 ## Quando usar

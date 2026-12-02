@@ -1505,6 +1505,24 @@ function sincronizarMarcacaoArmasPorSlots() {
     });
 }
 
+function liberarMaoSecundariaParaArmaDuasMaos(itemPrincipal, modoPrincipal) {
+  const ocupaDuasMaos = itemPrincipal?.tipo === "duas_maos" || modoPrincipal === "duas_maos";
+  if (!ocupaDuasMaos) return false;
+
+  const selectPrincipal = document.getElementById("arma1Nome");
+  const selectSecundario = document.getElementById("arma2Nome");
+  if (selectSecundario) selectSecundario.value = "";
+  const valorPrincipal = selectPrincipal?.value || "";
+
+  document.querySelectorAll("#lista-armas-equipamento input").forEach((input) => {
+    input.checked = !!valorPrincipal && input.dataset.index === valorPrincipal;
+  });
+  document.querySelectorAll("#lista-escudos-equipamento input").forEach((input) => {
+    input.checked = false;
+  });
+  return true;
+}
+
 function atualizarBloqueioMaosEquipamento() {
   const armas = coletarArmas();
   const checkboxesArma = Array.from(
@@ -1955,11 +1973,11 @@ function reposicionarMenuEmpunhadura() {
   menu.style.left = `${rect.left - 2}px`;
 }
 
-function criarBotaoAcaoEmpunhadura(emoji, titulo, onClick) {
+function criarBotaoAcaoEmpunhadura(rotulo, titulo, onClick) {
   const botao = document.createElement("button");
   botao.type = "button";
   botao.className = "empunhadura-menu-botao";
-  botao.textContent = emoji;
+  botao.textContent = rotulo;
   botao.title = titulo;
   botao.setAttribute("aria-label", titulo);
   botao.addEventListener("click", (evento) => {
@@ -2034,7 +2052,7 @@ function abrirMenuEmpunhadura(indiceSlot) {
   menu.innerHTML = "";
   menu.appendChild(
     criarBotaoAcaoEmpunhadura(
-      "🚫",
+      "Desequipar",
       `Desequipar item da mão ${indiceSlot === 1 ? "principal" : "secundária"}`,
       () => {
         desequiparArmaSlot(indiceSlot);
@@ -2042,23 +2060,6 @@ function abrirMenuEmpunhadura(indiceSlot) {
       },
     ),
   );
-
-  if (configuracao.versatil && indiceSlot === 1) {
-    menu.appendChild(
-      criarBotaoAcaoEmpunhadura(
-        configuracao.emDuasMaos ? "✊" : "👏",
-        configuracao.emDuasMaos
-          ? "Voltar a empunhar a arma com uma mão"
-          : "Empunhar arma versátil com duas mãos",
-        () => {
-          alternarModoEmpunhaduraVersatil(
-            configuracao.emDuasMaos ? "uma_mao" : "duas_maos",
-          );
-          atualizarSubAbaArmas();
-        },
-      ),
-    );
-  }
 
   menu.classList.remove("oculto");
   menu.setAttribute("aria-hidden", "false");
@@ -2374,10 +2375,14 @@ function sincronizarEquipamentosCombate() {
       ? String(indicesEquipados[1])
       : "";
 
+  const principalOcupaDuasMaos = itemPrincipal?.tipo === "duas_maos" || modoPrincipal === "duas_maos";
+  if (principalOcupaDuasMaos) valorSlot2Selecionado = "";
+
   const avaliacaoSecundaria = avaliarSelecaoSecundaria(valorSlot2Selecionado, itemPrincipal, modoPrincipal, armas, escudos);
 
   atualizarSelectNomeArmaEquipada(1, armas, indicePrincipal, []);
   atualizarSelectNomeArmaEquipada(2, armas, valorSlot2Selecionado, escudos);
+  liberarMaoSecundariaParaArmaDuasMaos(itemPrincipal, modoPrincipal);
   atualizarAvisoIncompatibilidadeSecundaria(avaliacaoSecundaria);
 
   const armasSelecionadas = [

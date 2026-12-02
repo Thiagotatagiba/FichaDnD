@@ -20,7 +20,7 @@
     <link rel="stylesheet" href="../css/responsivo.css" />
     <link rel="stylesheet" href="../css/xp-modal.css" />
     <link rel="stylesheet" href="../css/card-itens.css?v=card-itens-14" />
-    <link rel="stylesheet" href="../css/combate-2.0.css?v=combate-v2-34" />
+    <link rel="stylesheet" href="../css/combate-2.0.css?v=combate-v2-40" />
   </head>
 
   <body class="tema-padrao">
@@ -1227,8 +1227,9 @@
               type="button"
               hidden
               aria-label="Abrir característica da classe"
+              title="Abrir característica da classe"
             >
-              ℹ️
+              <img src="../assets/icons/interface/info-circle.svg" alt="" aria-hidden="true" />
             </button>
           </div>
           <input id="classeID" type="hidden" />
@@ -1269,7 +1270,25 @@
         </div>
         <div class="campo">
           <div class="campo-titulo">Antecedente</div>
-          <input id="antecedenteID" placeholder="Antecedente ou Origem" />
+          <select id="antecedenteID" aria-label="Antecedente">
+            <option value="">Selecione um antecedente</option>
+            <option value="Acólito" data-antecedente-id="acolyte">Acólito</option>
+            <option value="Artesão" data-antecedente-id="artisan">Artesão</option>
+            <option value="Charlatão" data-antecedente-id="charlatan">Charlatão</option>
+            <option value="Criminoso" data-antecedente-id="criminal">Criminoso</option>
+            <option value="Artista" data-antecedente-id="entertainer">Artista</option>
+            <option value="Fazendeiro" data-antecedente-id="farmer">Fazendeiro</option>
+            <option value="Guarda" data-antecedente-id="guard">Guarda</option>
+            <option value="Guia" data-antecedente-id="guide">Guia</option>
+            <option value="Eremita" data-antecedente-id="hermit">Eremita</option>
+            <option value="Mercante" data-antecedente-id="merchant">Mercante</option>
+            <option value="Nobre" data-antecedente-id="noble">Nobre</option>
+            <option value="Sábio" data-antecedente-id="sage">Sábio</option>
+            <option value="Marinheiro" data-antecedente-id="sailor">Marinheiro</option>
+            <option value="Escriba" data-antecedente-id="scribe">Escriba</option>
+            <option value="Soldado" data-antecedente-id="soldier">Soldado</option>
+            <option value="Andarilho" data-antecedente-id="wayfarer">Andarilho</option>
+          </select>
         </div>
         <div class="campo">
           <div class="campo-titulo">Alinhamento</div>
@@ -4594,7 +4613,7 @@
     <!-- ========================= -->
     <!-- INVENTÁRIO / EQUIPAMENTOS -->
     <!-- ========================= -->
-    <script src="../js/modules/equipamentos.js?v=outros-catalogo-2&combate-v2-3&seletor-municao=1&escudos=1&armas-arremessadas-itens=1&inventario-modal=1"></script>
+    <script src="../js/modules/equipamentos.js?v=outros-catalogo-2&combate-v2-4&seletor-municao=1&escudos=1&armas-arremessadas-itens=1&inventario-modal=1"></script>
     <script src="../js/modules/municoes-catalogo.js?v=municoes-card-14&inventario-modal=1"></script>
     <script src="../js/modules/armas-catalogo.js?v=tags-abaixo-cabecalho-1&seletor-municao=1&inventario-modal=1"></script>
     <script src="../js/modules/armaduras-catalogo.js?v=tags-abaixo-cabecalho-1&inventario-modal=1"></script>
@@ -4643,20 +4662,20 @@
     <!-- ========================= -->
     <!-- MAGIAS -->
     <!-- ========================= -->
-    <script src="../js/modules/magias.js?v=modal-backdrop-policy-1"></script>
+    <script src="../js/modules/magias.js?v=modal-backdrop-policy-1&antecedente-select-1"></script>
 
     <!-- ========================= -->
     <!-- COMBATE -->
     <!-- ========================= -->
-    <script src="../js/modules/combate.js?v=municoes-3&combate-v2-2&escudos=1&itens-armas-arremessadas=1"></script>
-    <script src="../js/modules/combate-layout-v2.js?v=combate-v2-15"></script>
+    <script src="../js/modules/combate.js?v=municoes-3&combate-v2-3&escudos=1&itens-armas-arremessadas=1"></script>
+    <script src="../js/modules/combate-layout-v2.js?v=combate-v2-18"></script>
     <script src="../js/domain/acoes-combate-2014.js?v=acoes-2014-1"></script>
-    <script src="../js/modules/combate-outras-acoes.js?v=acoes-2014-2"></script>
+    <script src="../js/modules/combate-outras-acoes.js?v=acoes-2014-5"></script>
 
     <!-- ========================= -->
     <!-- UI / MODAIS / TABS -->
     <!-- ========================= -->
-    <script src="../js/modules/habilidades.js?v=modal-backdrop-policy-1"></script>
+    <script src="../js/modules/habilidades.js?v=modal-backdrop-policy-1&antecedente-select-1"></script>
 
     <!-- ========================= -->
     <!-- INICIALIZAÇÃO APP -->

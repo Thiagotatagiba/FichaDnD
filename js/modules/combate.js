@@ -1260,6 +1260,41 @@ function obterDefinicaoCatalogoAtaque(arma) {
   ) || null;
 }
 
+let promessaCatalogoModoAtaque = null;
+
+function garantirCatalogoModoAtaque(armas) {
+  if (
+    typeof estadoCatalogoArmas === "undefined" ||
+    estadoCatalogoArmas?.dados ||
+    typeof carregarCatalogoArmas !== "function"
+  ) return Promise.resolve(false);
+
+  const precisaCatalogo = (armas || []).some((arma) => {
+    const origem = arma?.bruto || arma || {};
+    const propriedades = origem.propriedades || arma?.propriedades || {};
+    const temArremesso = Array.isArray(propriedades)
+      ? propriedades.includes("arremesso")
+      : !!propriedades.arremesso;
+    const modoExplicito = arma?.modo || arma?.arma_modo || origem.modo || origem.arma_modo;
+    return temArremesso && !modoExplicito;
+  });
+  if (!precisaCatalogo) return Promise.resolve(false);
+  if (promessaCatalogoModoAtaque) return promessaCatalogoModoAtaque;
+
+  promessaCatalogoModoAtaque = Promise.resolve()
+    .then(() => carregarCatalogoArmas())
+    .then((dados) => {
+      if (!Array.isArray(dados?.itens)) return false;
+      atualizarSubAbaArmas();
+      return true;
+    })
+    .catch(() => false)
+    .finally(() => {
+      promessaCatalogoModoAtaque = null;
+    });
+  return promessaCatalogoModoAtaque;
+}
+
 function obterDadosModoAtaqueArma(arma) {
   const origem = arma?.bruto || arma || {};
   const definicao = obterDefinicaoCatalogoAtaque(arma);
@@ -2704,6 +2739,7 @@ function atualizarSubAbaArmas() {
   if (!container) return;
 
   const armas = obterArmasEquipadasAtivas();
+  garantirCatalogoModoAtaque(armas);
 
   if (!armas.length) {
     armas.push({

@@ -2,6 +2,8 @@
 
 As ideias aprovadas aparecem primeiro. A aprovação registra uma decisão de produto. A implementação entra no [Roadmap](../ROADMAP.md) quando for priorizada. As ideias para avaliar ainda precisam de revisão de código e documentação. Registre bugs confirmados no [BUG_REPORT.md](BUG_REPORT.md).
 
+> **Migração de edição:** a ficha está migrando pouco a pouco de D&D 5e (2014) para D&D 5e (2024). Itens de TODO marcados 2014 descrevem regras/fluxos ainda legados; não representam a edição-alvo para novas áreas. Ao migrar uma tarefa, use as referências oficiais [Basic Rules 2024](https://www.dndbeyond.com/sources/dnd/br-2024), [Character Origins](https://www.dndbeyond.com/sources/dnd/br-2024/character-origins), [Feats](https://www.dndbeyond.com/sources/dnd/br-2024/feats) e [Equipment](https://www.dndbeyond.com/sources/dnd/br-2024/equipment). IDs estáveis usam o nome original em inglês (`kebab-case`); nomes em português são somente para exibição.
+
 ## Ideias aprovadas
 
 ### Regra transversal — novos modais
@@ -274,17 +276,17 @@ Ao fim do combate, você pode gastar 1 minuto procurando no campo de batalha par
 
 ##### 11.1. Seleção de antecedentes
 
-- [ ] Substituir o campo de texto atual por um `select` com os antecedentes disponíveis.
-- [ ] Incluir a opção **Outros**, que habilitará um campo de texto para informar um antecedente personalizado.
-- [ ] Manter o antecedente selecionado sincronizado com os dados do personagem.
+- [x] Substituir o campo de texto atual por um `select` com os 16 antecedentes do catálogo 2024.
+- [x] Incluir somente os antecedentes do catálogo no seletor; antecedentes personalizados foram dispensados nesta etapa por decisão do responsável.
+- [x] Manter o antecedente selecionado sincronizado com os dados do personagem pelo campo `antecedenteID` existente.
 
 ##### 11.2. Catálogo de antecedentes
 
-- [ ] Criar um arquivo JSON contendo os antecedentes disponíveis e suas respectivas características.
-- [ ] Organizar os dados para permitir futuras integrações com outras seções da ficha.
-- [ ] Preservar a possibilidade de antecedentes personalizados.
-- [ ] Conferir como fichas antigas com texto livre abrem no seletor, incluindo nomes que não existem no catálogo.
-- [ ] Verificar se as entradas do catálogo têm identificador estável e dados suficientes para exibir proficiências, idiomas, ferramentas e itens quando aplicáveis.
+- [x] Criar um arquivo JSON contendo os antecedentes disponíveis e suas respectivas características. Catálogo inicial com os 16 antecedentes do *Player’s Handbook* de 2024 em `assets/data/antecedentes-2024.json`; os talentos de Origem são registrados como benefícios do antecedente.
+- [x] Organizar os dados para permitir futuras integrações com outras seções da ficha. O catálogo separa atributos, talento, perícias, ferramentas e equipamento, com IDs baseados nos nomes originais em inglês.
+- [x] Antecedentes personalizados dispensados nesta etapa por decisão do responsável.
+- [x] Fichas com valores de antecedente que não correspondam às opções do catálogo não serão preservadas no seletor, conforme decisão do responsável.
+- [x] As entradas usam IDs estáveis em inglês e têm dados para exibir atributos, talento, perícias, ferramentas e itens; o catálogo 2024 não inclui idiomas como benefício de antecedente.
 
 ##### 11.3. Importação de características
 

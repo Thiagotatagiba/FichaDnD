@@ -1102,6 +1102,51 @@ test("arma legada sem ID usa o modo do catálogo pelo nome e mantém Adaga corpo
   assert.equal(recursosAposClava.acaoBonusUsada, true, "o ataque da Clava consome a Ação bônus somente ao ser confirmado");
 });
 
+test("ataques de arremesso aguardam o catálogo ao carregar para preservar o modo corpo a corpo", async () => {
+  const combat = source("js/modules/combate.js");
+  const catalogo = [
+    { id: "dagger", idLegado: "adaga", nome: "Adaga", modo: "corpo-a-corpo" },
+    { id: "spear", idLegado: "lanca", nome: "Lança", modo: "corpo-a-corpo" },
+    { id: "dart", idLegado: "dardo", nome: "Dardo", modo: "distancia" },
+  ];
+  const armas = ["Adaga", "Lança", "Dardo"].map((nome) => ({
+    nome,
+    propriedade: "Simples, Arremesso, Distância (6/18)",
+    propriedades: { arremesso: true },
+  }));
+  const context = {
+    RegrasCombate: rulesInContext(),
+    estadoCatalogoArmas: { dados: null },
+    obterArmasEquipadasAtivas: () => armas,
+    carregarCatalogoArmas: async () => {
+      context.estadoCatalogoArmas.dados = { itens: catalogo };
+      return context.estadoCatalogoArmas.dados;
+    },
+    atualizarSubAbaArmas: () => {
+      context.modosDepoisDoCatalogo = armas.map((arma) =>
+        context.obterDadosModoAtaqueArma(arma).modos,
+      );
+    },
+  };
+  vm.createContext(context);
+  vm.runInContext(
+    extractFunction(combat, "let promessaCatalogoModoAtaque = null;", "function obterDadosModoAtaqueArma(arma) {") +
+      extractFunction(combat, "function obterDefinicaoCatalogoAtaque(arma) {", "let promessaCatalogoModoAtaque = null;") +
+      extractFunction(combat, "function obterDadosModoAtaqueArma(arma) {", "function formatarAlcanceBotaoAtaque(alcance) {"),
+    context,
+  );
+
+  const primeiroPedido = context.garantirCatalogoModoAtaque(armas);
+  const segundoPedido = context.garantirCatalogoModoAtaque(armas);
+  assert.equal(primeiroPedido, segundoPedido, "reutiliza a carga em andamento");
+  assert.equal(await primeiroPedido, true);
+  assert.deepEqual(
+    JSON.parse(JSON.stringify(context.modosDepoisDoCatalogo)),
+    [["corpo-a-corpo", "arremesso"], ["corpo-a-corpo", "arremesso"], ["arremesso"]],
+    "armas corpo a corpo recuperam os dois botões e Dardo continua somente arremessável",
+  );
+});
+
 test("ataque bônus continua elegível após arremessar a arma que qualificou a ação Ataque", () => {
   const rules = rulesInContext();
   const aposArremessarAdaga = rules.consumirAcaoTurno(rules.criarRecursosTurno(), "action", {

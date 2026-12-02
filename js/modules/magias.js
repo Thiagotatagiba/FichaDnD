@@ -3345,6 +3345,11 @@ function sincronizarResumoCaracteristicas(forcar = false) {
       return;
     }
 
+    if (destino === "talentoAntecedenteResumo" && campoOrigem.tagName === "SELECT") {
+      campoDestino.textContent = campoOrigem.selectedOptions[0]?.textContent || "";
+      return;
+    }
+
     campoDestino.textContent = valorBase;
   });
 

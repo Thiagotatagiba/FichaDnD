@@ -1,0 +1,659 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Protótipo — Antecedentes</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #e7e1d5;
+        --panel: #f6f2ea;
+        --paper: #fffaf2;
+        --paper-dark: #efe7da;
+        --text: #3f2712;
+        --muted: #7b664f;
+        --line: #bda68c;
+        --accent: #8b4513;
+        --accent-dark: #6f3610;
+        --shadow: 0 18px 60px #21130a44;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        padding: clamp(18px, 5vw, 64px);
+        color: var(--text);
+        background: radial-gradient(ellipse at top, #fff9ef 0, var(--bg) 65%);
+        font: 16px/1.5 "Segoe UI", Tahoma, sans-serif;
+      }
+      button, select { font: inherit; }
+      .page { width: min(900px, 100%); margin: 0 auto; }
+      .eyebrow { color: var(--accent); font-size: .78rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+      h1, h2, h3, p { margin-top: 0; }
+      h1 { margin-bottom: 8px; font: 700 clamp(1.7rem, 4vw, 2.4rem)/1.15 Georgia, serif; }
+      .lead { max-width: 680px; margin-bottom: 28px; color: var(--muted); }
+      .sheet, .preview-box { border: 1px solid var(--line); border-radius: 16px; background: var(--panel); box-shadow: 0 8px 24px #3f27120d; }
+      .sheet { padding: clamp(20px, 4vw, 34px); }
+      .field-title { display: block; margin-bottom: 8px; font-weight: 750; }
+      .select-row { display: flex; align-items: center; gap: 10px; }
+      select { min-height: 46px; flex: 1; min-width: 0; padding: 9px 12px; border: 1px solid var(--line); border-radius: 9px; color: var(--text); background: var(--paper); }
+      select:focus-visible, button:focus-visible, input:focus-visible + label { outline: 3px solid #c57b31; outline-offset: 2px; }
+      .info-button { display: inline-grid; width: 36px; height: 36px; flex: 0 0 36px; place-items: center; padding: 0; border: 0; border-radius: 50%; color: var(--accent-dark); background: transparent; cursor: pointer; transition: transform .15s ease; }
+      .info-button[hidden] { display: none; }
+      .info-button:hover { transform: translateY(-1px); }
+      .info-button:active { transform: translateY(0) scale(.96); }
+      .info-button:focus-visible { outline: 2px solid #c57b31; outline-offset: 1px; }
+      .info-button img { display: block; width: 20px; height: 20px; filter: drop-shadow(0 1px 1.5px #3f27125c); }
+      .hint { margin: 9px 0 0; color: var(--muted); font-size: .9rem; }
+      .preview-box { margin-top: 18px; padding: 20px; }
+      .preview-box h2 { margin-bottom: 5px; font: 700 1.2rem Georgia, serif; }
+      .empty { margin: 0; color: var(--muted); }
+      .imported-list { display: grid; gap: 8px; margin: 12px 0 0; padding: 0; list-style: none; }
+      .imported-list li { padding: 10px 12px; border: 1px solid #d8c7ae; border-radius: 9px; background: var(--paper); }
+      .source-tag { display: inline-block; margin: 0 0 10px; padding: 3px 9px; border-radius: 99px; color: var(--accent-dark); background: #f2e3cb; font-size: .78rem; font-weight: 750; }
+      .prototype-note { margin: 16px 0 0; color: var(--muted); font-size: .82rem; }
+      dialog { width: min(760px, calc(100% - 28px)); max-width: none; max-height: min(88vh, 900px); padding: 0; overflow: hidden; border: 1px solid #cbb79d; border-radius: 18px; color: var(--text); background: var(--panel); box-shadow: var(--shadow); }
+      dialog::backdrop { background: #21170dcc; backdrop-filter: blur(3px); }
+      .modal-shell { display: flex; max-height: min(88vh, 900px); flex-direction: column; }
+      .modal-head { padding: 22px 24px 16px; border-bottom: 1px solid #dfd0bb; background: linear-gradient(180deg, #fff9ef, #f6ead2); }
+      .modal-head-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+      .modal-head h2 { margin: 3px 0 5px; font: 700 clamp(1.4rem, 3vw, 1.9rem) Georgia, serif; }
+      .modal-subtitle { margin: 0; color: var(--muted); }
+      .close-button { width: 38px; height: 38px; border: 1px solid var(--line); border-radius: 50%; color: var(--text); background: var(--paper); font-size: 1.2rem; cursor: pointer; }
+      .modal-body { padding: 20px 24px; overflow: auto; }
+      .section-heading { display: flex; align-items: center; gap: 9px; margin: 0 0 10px; font: 700 1.03rem Georgia, serif; }
+      .section-heading .number { display: grid; width: 25px; height: 25px; place-items: center; border-radius: 50%; color: white; background: var(--accent); font: 700 .78rem "Segoe UI", sans-serif; }
+      .attributes { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+      .chip { padding: 5px 10px; border: 1px solid #d8c7ae; border-radius: 99px; background: var(--paper); font-size: .88rem; }
+      .section-help { margin: -3px 0 11px; color: var(--muted); font-size: .87rem; }
+      .choices, .imported-list { display: grid; gap: 8px; margin-bottom: 20px; }
+      .feature-card { padding: 11px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); }
+      .feature-card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+      .feature-card h4 { margin: 0; color: var(--text); font: 700 1rem "Segoe UI", sans-serif; }
+      .feature-origin { flex: 0 0 auto; color: var(--accent-dark); font-size: .68rem; font-weight: 750; letter-spacing: .06em; text-transform: uppercase; }
+      .feature-description { margin: 6px 0 10px; color: var(--muted); font-size: .9rem; line-height: 1.45; white-space: pre-line; }
+      .feature-actions { display: flex; justify-content: flex-end; }
+      .feature-actions.with-note { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 10px; }
+      .feature-action-note { color: #88745d; font-size: .76rem; line-height: 1.3; }
+      .import-button { min-width: 105px; padding: 6px 13px; border: 1px solid var(--accent); border-radius: 8px; color: white; background: linear-gradient(180deg, var(--accent), var(--accent-dark)); font-weight: 750; cursor: pointer; }
+      .import-button:hover:not(:disabled) { filter: brightness(1.08); }
+      .import-button:disabled { border-color: #b7a893; color: #746654; background: #e7dfd3; cursor: default; }
+      .equipment-options { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 10px; }
+      .equipment-options.with-inline-action { margin-bottom: 0; }
+      .equipment-options .feature-actions { align-self: center; margin-left: auto; }
+      .equipment-options > label:not(.instrument-choice) { display: inline-flex; align-self: center; align-items: center; gap: 7px; min-height: 36px; box-sizing: border-box; padding: 6px 11px; border: 1px solid #d8c7ae; border-radius: 9px; color: var(--muted); background: #fffdf8; box-shadow: 0 1px 2px #3a271410; font-size: .83rem; cursor: pointer; transition: border-color .15s ease, background-color .15s ease, box-shadow .15s ease; }
+      .equipment-options > label:not(.instrument-choice):hover { border-color: #b78556; background: #fffaf2; }
+      .equipment-options > label:not(.instrument-choice):has(input:checked) { border-color: var(--accent); color: var(--accent-dark); background: #f5e8d3; box-shadow: inset 0 0 0 1px #9a4d1730, 0 1px 3px #3a271418; font-weight: 650; }
+      .equipment-options > label:not(.instrument-choice):has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+      .equipment-options .instrument-choice { display: grid; gap: 4px; padding: 0; border: 0; border-radius: 0; color: var(--muted); background: transparent; cursor: default; }
+      .equipment-options input { accent-color: var(--accent); }
+      .instrument-choice { display: grid; gap: 4px; margin: 0 0 10px; color: var(--muted); font-size: .83rem; }
+      .instrument-choice select { width: min(100%, 300px); padding: 6px 9px; border: 1px solid #d8c7ae; border-radius: 7px; color: var(--text); background: #fffdf8; font: inherit; }
+      .instrument-choice select:disabled { opacity: .65; }
+      .score-controls { display: flex; flex-wrap: wrap; justify-content: flex-start; align-items: center; gap: 6px; margin: 8px 0 10px; padding: 0; border: 0; background: transparent; }
+      .score-controls .feature-actions { margin-left: auto; }
+      .score-row { display: inline-flex; width: 58px; flex-direction: column; align-items: stretch; gap: 3px; padding: 4px; border: 1px solid #e1d3c0; border-radius: 7px; background: #faf4ea; }
+      .score-name { padding-bottom: 3px; border-bottom: 1px solid #d8c7ae; color: var(--text); font-size: .75rem; font-weight: 750; text-align: center; }
+      .score-adjustments { display: flex; align-items: center; justify-content: center; gap: 3px; }
+      .score-step { display: grid; width: 19px; height: 20px; place-items: center; padding: 0; border: 1px solid #cbb79d; border-radius: 5px; color: var(--accent-dark); background: #fffaf2; font-size: .86rem; font-weight: 800; line-height: 1; cursor: pointer; }
+      .score-step:hover:not(:disabled) { border-color: var(--accent); background: #f3e3c5; }
+      .score-step:disabled { opacity: .45; cursor: default; }
+      .score-value { width: 10px; color: var(--text); font-variant-numeric: tabular-nums; font-size: .8rem; font-weight: 750; text-align: center; }
+      .modal-foot { padding: 12px 24px 17px; border-top: 1px solid #dfd0bb; background: var(--panel); }
+      .modal-status { min-height: 1.3em; margin: 0; color: var(--muted); font-size: .88rem; }
+      @media (max-width: 560px) {
+        body { padding: 22px 14px; }
+        .modal-head, .modal-body { padding-right: 17px; padding-left: 17px; }
+        .modal-foot { padding: 11px 17px 15px; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <p class="eyebrow">Protótipo de interface · Ficha D&amp;D</p>
+      <h1>Escolha o antecedente</h1>
+      <p class="lead">A seleção identifica o antecedente. O botão de informação abre os detalhes e deixa você escolher o que quer levar para a ficha.</p>
+
+      <section class="sheet" aria-labelledby="antecedenteLabel">
+        <label class="field-title" id="antecedenteLabel" for="antecedenteSelect">Antecedente</label>
+        <div class="select-row">
+          <select id="antecedenteSelect" aria-describedby="antecedenteHint">
+            <option value="">Carregando antecedentes…</option>
+          </select>
+          <button id="abrirAntecedente" class="info-button" type="button" aria-label="Ver características do antecedente" title="Ver características do antecedente" hidden><img src="assets/icons/interface/info-circle.svg" alt="" aria-hidden="true" /></button>
+        </div>
+        <p class="hint" id="antecedenteHint">Selecione um antecedente. O botão ao lado abre suas características.</p>
+      </section>
+
+      <section class="preview-box" aria-labelledby="importadosTitulo" aria-live="polite">
+        <span class="source-tag">Prévia local</span>
+        <h2 id="importadosTitulo">Características escolhidas para importação</h2>
+        <p class="empty" id="importadosVazio">Ainda não há características selecionadas.</p>
+        <ul class="imported-list" id="importadosLista" hidden></ul>
+        <p class="prototype-note">Esta página demonstra o fluxo. As escolhas aparecem somente nesta prévia; nada é salvo na ficha nem adicionado ao inventário.</p>
+      </section>
+    </main>
+
+    <dialog id="modalAntecedente" aria-labelledby="modalTitulo" aria-describedby="modalDescricao">
+      <div class="modal-shell">
+        <header class="modal-head">
+          <div class="modal-head-row">
+            <div>
+              <p class="eyebrow">Características do antecedente</p>
+              <h2 id="modalTitulo">Antecedente</h2>
+              <p class="modal-subtitle" id="modalDescricao">Consulte os benefícios e escolha quais importar.</p>
+            </div>
+            <button class="close-button" id="fecharModal" type="button" aria-label="Fechar">×</button>
+          </div>
+        </header>
+        <div class="modal-body">
+          <section aria-labelledby="atributosTitulo">
+            <h3 class="section-heading" id="atributosTitulo"><span class="number">i</span>Atributos sugeridos</h3>
+            <div class="choices" id="atributosLista"></div>
+          </section>
+          <section aria-labelledby="importarTitulo">
+            <h3 class="section-heading" id="importarTitulo"><span class="number">1</span>Características</h3>
+            <p class="section-help">Cada card descreve uma característica. Importe apenas as que deseja adicionar à ficha.</p>
+            <div class="choices" id="caracteristicasLista"></div>
+          </section>
+        </div>
+        <footer class="modal-foot">
+          <p class="modal-status" id="modalStatus" role="status" aria-live="polite">As alterações desta demonstração aparecem apenas na prévia abaixo.</p>
+        </footer>
+      </div>
+    </dialog>
+
+    <script>
+      const nomesAtributos = {
+        forca: "Força", destreza: "Destreza", constituicao: "Constituição",
+        inteligencia: "Inteligência", sabedoria: "Sabedoria", carisma: "Carisma",
+      };
+      const mapeamentoAtributosFicha = {
+        forca: "for", destreza: "des", constituicao: "con",
+        inteligencia: "int", sabedoria: "sab", carisma: "car",
+      };
+      const select = document.getElementById("antecedenteSelect");
+      const infoButton = document.getElementById("abrirAntecedente");
+      const dialog = document.getElementById("modalAntecedente");
+      const choicesNode = document.getElementById("caracteristicasLista");
+      const attributesNode = document.getElementById("atributosLista");
+      const statusNode = document.getElementById("modalStatus");
+      let catalogo = [];
+      let catalogoTalentos = [];
+      let catalogoInstrumentosMusicais = [];
+      let catalogoFerramentasKits = [];
+      let ultimaAcao = null;
+      const personagem = { statusAntecedente: null };
+
+      function criarCard(caracteristica, antecedente, destino) {
+        const card = document.createElement("article");
+        card.className = "feature-card";
+        card.dataset.caracteristicaId = caracteristica.id;
+
+        const topo = document.createElement("div");
+        topo.className = "feature-card-top";
+        const titulo = document.createElement("h4");
+        titulo.textContent = caracteristica.titulo;
+        const origem = document.createElement("span");
+        origem.className = "feature-origin";
+        origem.textContent = caracteristica.categoria;
+        topo.append(titulo, origem);
+
+        const descricao = document.createElement("p");
+        descricao.className = "feature-description";
+        if (caracteristica.renderizarDescricao) caracteristica.renderizarDescricao(descricao);
+        else descricao.textContent = caracteristica.descricao;
+
+        const acoes = document.createElement("div");
+        acoes.className = "feature-actions";
+        if (caracteristica.rodape) {
+          acoes.classList.add("with-note");
+          const nota = document.createElement("span");
+          nota.className = "feature-action-note";
+          nota.textContent = caracteristica.rodape;
+          acoes.appendChild(nota);
+        }
+        const botao = document.createElement("button");
+        botao.type = "button";
+        botao.className = "import-button";
+        const registroImportado = obterCaracteristicaImportada(antecedente.id, caracteristica.id);
+        botao.textContent = registroImportado ? "Importado" : "Importar";
+        botao.disabled = !!registroImportado || !!caracteristica.validar && !caracteristica.validar();
+        botao.addEventListener("click", () => importarCaracteristica(antecedente, caracteristica, botao));
+        acoes.appendChild(botao);
+        card.append(topo, descricao);
+        if (caracteristica.opcoes) {
+          card.appendChild(caracteristica.opcoes);
+          if (caracteristica.opcoes.classList.contains("score-controls")) caracteristica.opcoes.appendChild(acoes);
+          else if (caracteristica.opcoes.classList.contains("equipment-options") && caracteristica.opcoes.querySelector(".instrument-choice")) {
+            caracteristica.opcoes.classList.add("with-inline-action");
+            caracteristica.opcoes.appendChild(acoes);
+          }
+          else card.appendChild(acoes);
+        } else card.appendChild(acoes);
+        destino.appendChild(card);
+        if (registroImportado && caracteristica.restaurarEstado) caracteristica.restaurarEstado(registroImportado.estado);
+        if (caracteristica.aoAtualizar) caracteristica.aoAtualizar(botao, antecedente);
+        return { card, botao };
+      }
+
+      function obterCaracteristicaImportada(antecedenteId, caracteristicaId) {
+        const statusAntecedente = personagem.statusAntecedente;
+        if (statusAntecedente?.antecedenteId !== antecedenteId) return null;
+        return statusAntecedente.caracteristicas?.[caracteristicaId] || null;
+      }
+
+      function foiImportada(antecedenteId, caracteristicaId) {
+        return !!obterCaracteristicaImportada(antecedenteId, caracteristicaId);
+      }
+
+      function obterTalentoCatalogo(id) {
+        return catalogoTalentos.find((talento) => talento.id === id || (talento.aliases || []).includes(id)) || null;
+      }
+
+      function obterEscolhaEquipamentoInstrumento(antecedente) {
+        return (antecedente.equipamento?.escolhasCatalogo || []).find((escolha) => escolha.catalogoId === "instrumentos-musicais") || null;
+      }
+
+      function obterEscolhaProficienciaFerramenta(antecedente) {
+        return (antecedente.proficienciasFerramentas || [])[0] || null;
+      }
+
+      function obterItensCatalogoFerramenta(catalogoId) {
+        if (catalogoId === "instrumentos-musicais") return catalogoInstrumentosMusicais;
+        if (catalogoId === "ferramentas-kits") return catalogoFerramentasKits;
+        return [];
+      }
+
+      function criarSeletorFerramenta(rotulo, escolha) {
+        const campo = document.createElement("label");
+        campo.className = "instrument-choice";
+        const texto = document.createElement("span");
+        texto.textContent = rotulo;
+        const seletor = document.createElement("select");
+        seletor.setAttribute("aria-label", rotulo);
+        seletor.add(new Option(escolha?.catalogoId === "instrumentos-musicais" ? "Selecione um instrumento" : "Selecione uma ferramenta", ""));
+        const idsPermitidos = new Set((escolha?.opcoes || []).map((opcao) => opcao.itemId));
+        obterItensCatalogoFerramenta(escolha?.catalogoId)
+          .filter((item) => !idsPermitidos.size || idsPermitidos.has(item.id))
+          .sort((a, b) => a.nome.localeCompare(b.nome, "pt-BR"))
+          .forEach((item) => seletor.add(new Option(item.nome, item.id)));
+        campo.append(texto, seletor);
+        return { campo, seletor };
+      }
+
+      function obterItemCatalogoFerramenta(escolha, itemId) {
+        return obterItensCatalogoFerramenta(escolha?.catalogoId).find((item) => item.id === itemId) || null;
+      }
+
+      function montarCardAumentoAtributo(antecedente) {
+        const atributos = antecedente.atributos || [];
+        const controles = document.createElement("div");
+        controles.className = "score-controls";
+        const valores = Object.fromEntries(atributos.map((atributo) => [atributo, 0]));
+        const linhas = new Map();
+        const abreviacoes = { forca: "FOR", destreza: "DES", constituicao: "CON", inteligencia: "INT", sabedoria: "SAB", carisma: "CAR" };
+        atributos.forEach((atributo) => {
+          const linha = document.createElement("div");
+          linha.className = "score-row";
+          const nome = document.createElement("span");
+          nome.className = "score-name";
+          nome.textContent = abreviacoes[atributo] || atributo.toUpperCase();
+          const ajustes = document.createElement("div");
+          ajustes.className = "score-adjustments";
+          const diminuir = document.createElement("button");
+          diminuir.type = "button";
+          diminuir.className = "score-step";
+          diminuir.textContent = "−";
+          diminuir.setAttribute("aria-label", `Diminuir ${nomesAtributos[atributo] || atributo}`);
+          const valor = document.createElement("output");
+          valor.className = "score-value";
+          valor.setAttribute("aria-label", `${nomesAtributos[atributo] || atributo}: aumento atual`);
+          valor.textContent = "0";
+          const aumentar = document.createElement("button");
+          aumentar.type = "button";
+          aumentar.className = "score-step";
+          aumentar.textContent = "+";
+          aumentar.setAttribute("aria-label", `Aumentar ${nomesAtributos[atributo] || atributo}`);
+          ajustes.append(diminuir, valor, aumentar);
+          linha.append(nome, ajustes);
+          controles.appendChild(linha);
+          linhas.set(atributo, { diminuir, valor, aumentar });
+          diminuir.addEventListener("click", () => { valores[atributo] = Math.max(0, valores[atributo] - 1); atualizar(); });
+          aumentar.addEventListener("click", () => { valores[atributo] = Math.min(2, valores[atributo] + 1); atualizar(); });
+        });
+
+        const total = () => Object.values(valores).reduce((soma, valor) => soma + valor, 0);
+        const validacao = () => total() === 3 && Object.values(valores).every((valor) => valor >= 0 && valor <= 2);
+        const atualizar = () => {
+          const pontosDisponiveis = 3 - total();
+          linhas.forEach(({ diminuir, valor, aumentar }, atributo) => {
+            valor.textContent = String(valores[atributo]);
+            diminuir.disabled = valores[atributo] <= 0;
+            aumentar.disabled = valores[atributo] >= 2 || pontosDisponiveis <= 0;
+          });
+          const card = controlsCard?.card;
+          if (card) {
+            const importar = card.querySelector(".import-button");
+            if (importar && !foiImportada(antecedente.id, "aumento-atributos")) importar.disabled = !validacao();
+          }
+        };
+
+        let controlsCard = null;
+        return {
+          id: "aumento-atributos",
+          categoria: "Atributos",
+          titulo: "Aumento de atributo",
+          descricao: `Atributos disponíveis: ${atributos.map((atributo) => nomesAtributos[atributo] || atributo).join(" · ")}. Escolha +2 em um e +1 em outro, ou +1 nos três.`,
+          opcoes: controles,
+          validar: validacao,
+          obterResultado: () => `Aumento de atributo: ${atributos.filter((atributo) => valores[atributo] > 0).map((atributo) => `+${valores[atributo]} ${nomesAtributos[atributo] || atributo}`).join(", ")}`,
+          capturarEstado: () => ({
+            atributosAdicionados: Object.fromEntries(
+              Object.entries(valores)
+                .filter(([, valor]) => valor > 0)
+                .map(([atributo, valor]) => [mapeamentoAtributosFicha[atributo], valor]),
+            ),
+          }),
+          restaurarEstado: (estado) => {
+            if (!estado) return;
+            atributos.forEach((atributo) => {
+              const aumento = estado.atributosAdicionados?.[mapeamentoAtributosFicha[atributo]] ?? estado[atributo];
+              valores[atributo] = Math.max(0, Math.min(2, Number(aumento) || 0));
+            });
+          },
+          aoAtualizar: (botao) => {
+            controlsCard = { card: botao.closest(".feature-card") };
+            atualizar();
+          },
+        };
+      }
+
+      function montarCardEquipamento(antecedente) {
+        const equipamento = antecedente.equipamento || {};
+        const escolhaInstrumento = obterEscolhaEquipamentoInstrumento(antecedente);
+        const seletorInstrumento = escolhaInstrumento ? criarSeletorFerramenta("Instrumento incluído no pacote", escolhaInstrumento) : null;
+        const pacote = (equipamento.itens || []).join(" · ") || "Nenhum item listado";
+        const opcoes = document.createElement("div");
+        opcoes.className = "equipment-options";
+        const selecaoEquipamento = `equipamento-${antecedente.id}`;
+        const controles = [];
+        [
+          { valor: "pacote", texto: "Pacote inicial", resultado: `Itens iniciais: ${pacote}` },
+          { valor: "ouro", texto: "50 PO em vez do pacote", resultado: "Equipamento: 50 PO (alternativa ao pacote)" },
+        ].forEach((opcao, indice) => {
+          const label = document.createElement("label");
+          const radio = document.createElement("input");
+          radio.type = "radio";
+          radio.name = selecaoEquipamento;
+          radio.value = opcao.valor;
+          radio.checked = indice === 0;
+          radio.dataset.resultado = opcao.resultado;
+          label.append(radio, document.createTextNode(opcao.texto));
+          opcoes.appendChild(label);
+          controles.push(radio);
+        });
+        if (seletorInstrumento) {
+          opcoes.appendChild(seletorInstrumento.campo);
+        }
+        const atualizarEscolha = () => {
+          const pacoteSelecionado = controles.find((radio) => radio.checked)?.value === "pacote";
+          if (seletorInstrumento) seletorInstrumento.seletor.disabled = !pacoteSelecionado;
+        };
+        controles.forEach((radio) => radio.addEventListener("change", atualizarEscolha));
+        atualizarEscolha();
+        return {
+          renderizarDescricao: (elemento) => {
+            const pacoteLabel = document.createElement("strong");
+            pacoteLabel.textContent = "Pacote Inicial:";
+            const alternativaLabel = document.createElement("strong");
+            alternativaLabel.textContent = "Alternativa:";
+            elemento.append(pacoteLabel, document.createTextNode(` ${pacote}.`), document.createElement("br"), alternativaLabel, document.createTextNode(" 50 PO"));
+          },
+          opcoes,
+          escolhaInstrumento: seletorInstrumento,
+          validar: () => controles.find((radio) => radio.checked)?.value !== "pacote" || !seletorInstrumento || !!seletorInstrumento.seletor.value,
+          aoAtualizar: (botao) => {
+            const atualizarBotao = () => { botao.disabled = !validar(); };
+            const validar = () => !foiImportada(antecedente.id, "equipamento-inicial") && (controles.find((radio) => radio.checked)?.value !== "pacote" || !seletorInstrumento || !!seletorInstrumento.seletor.value);
+            seletorInstrumento?.seletor.addEventListener("change", atualizarBotao);
+            controles.forEach((radio) => radio.addEventListener("change", atualizarBotao));
+            atualizarBotao();
+          },
+          restaurarEstado: (estado) => {
+            if (!estado) return;
+            const radio = controles.find((item) => item.value === (estado.alternativa || estado.opcao));
+            if (radio) radio.checked = true;
+            const itemIdInstrumento = estado.instrumentoItemId || estado.itensCatalogo?.find((item) => item.catalogoId === escolhaInstrumento?.catalogoId)?.itemId;
+            if (seletorInstrumento && itemIdInstrumento) seletorInstrumento.seletor.value = itemIdInstrumento;
+            atualizarEscolha();
+          },
+          resultado: () => {
+            const alternativa = controles.find((radio) => radio.checked)?.value === "ouro";
+            if (alternativa) return "Equipamento: 50 PO (alternativa ao pacote)";
+            const instrumento = seletorInstrumento ? obterItemCatalogoFerramenta(escolhaInstrumento, seletorInstrumento.seletor.value) : null;
+            const itens = (equipamento.itens || []).map((item) => item === escolhaInstrumento?.descricao ? instrumento?.nome || item : item);
+            return `Itens iniciais: ${itens.join(" · ") || "Nenhum item listado"}`;
+          },
+          capturarEstado: () => {
+            const alternativa = controles.find((radio) => radio.checked)?.value || "pacote";
+            if (alternativa === "ouro") return { opcao: "ouro", ouro: 50, moeda: "po", itensCatalogo: [] };
+            const itensCatalogo = (equipamento.itensCatalogo || []).map(({ catalogoId, itemId, quantidade }) => ({ catalogoId, itemId, quantidade }));
+            if (seletorInstrumento?.seletor.value) {
+              itensCatalogo.push({
+                catalogoId: escolhaInstrumento.catalogoId,
+                itemId: seletorInstrumento.seletor.value,
+                quantidade: escolhaInstrumento.quantidade || 1,
+              });
+            }
+            return { opcao: "pacote", itensCatalogo };
+          },
+        };
+      }
+
+      function desenharAntecedente(antecedente) {
+        document.getElementById("modalTitulo").textContent = antecedente.nome;
+        document.getElementById("modalDescricao").textContent = `Nome original: ${antecedente.nomeOriginal}`;
+        attributesNode.replaceChildren();
+        choicesNode.replaceChildren();
+
+        criarCard(montarCardAumentoAtributo(antecedente), antecedente, attributesNode);
+
+        const talentoOrigem = antecedente.talentoOrigem;
+        const talento = talentoOrigem ? obterTalentoCatalogo(talentoOrigem.id) : null;
+        if (talentoOrigem) criarCard({
+          id: `talento:${talento?.id || talentoOrigem.id}`,
+          categoria: "Talento de Origem",
+          titulo: talento?.nome || talentoOrigem.nome,
+          renderizarDescricao: (elemento) => {
+            if (!talento) {
+              elemento.textContent = `Não foi encontrado no catálogo o talento de origem ${talentoOrigem.nomeOriginal} (ID referenciado: ${talentoOrigem.id}).`;
+              return;
+            }
+            elemento.append(document.createTextNode(
+              `Ao importar, você adquire o talento ${talento.nome}. Você ganha proficiência em três instrumentos musicais à sua escolha e, ao terminar um descanso curto ou longo, pode tocar para conceder Inspiração Heroica a aliados.`,
+            ));
+          },
+          rodape: talento ? `${talento.nomeOriginal} · Consulte esse Talento em Status após importar.` : "",
+          validar: () => !!talento,
+          obterResultado: () => talento ? `Talento de origem: ${talento.nome} (${talento.id})` : `Talento não encontrado: ${talentoOrigem.id}`,
+          capturarEstado: () => talento ? ({
+            talentoId: talento.id,
+            talentoNomeOriginal: talento.nomeOriginal,
+            categoriaId: talento.categoria,
+            fonteId: talento.fonteId,
+            fonteUrl: talento.fonteOficial,
+          }) : ({ talentoIdReferenciado: talentoOrigem.id, catalogoPendente: true }),
+        }, antecedente, choicesNode);
+
+        const pericias = antecedente.pericias || [];
+        if (pericias.length) {
+          const nomesPericias = pericias.map((pericia) => typeof pericia === "string" ? pericia : pericia.nome);
+          criarCard({
+            id: "pericias",
+            categoria: "Perícias",
+            titulo: "Proficiências em perícias",
+            descricao: `Este antecedente concede proficiência em: ${nomesPericias.join(" e ")}.`,
+            obterResultado: () => `Proficiência em perícias: ${nomesPericias.join(" e ")}`,
+            capturarEstado: () => ({ periciasIds: pericias.map((pericia) => typeof pericia === "string" ? null : pericia.id).filter(Boolean) }),
+          }, antecedente, choicesNode);
+        }
+
+        const ferramentas = antecedente.ferramentas || [];
+        if (ferramentas.length) {
+          const escolhaFerramenta = obterEscolhaProficienciaFerramenta(antecedente);
+          const seletorFerramenta = escolhaFerramenta?.opcoes?.length ? criarSeletorFerramenta("Ferramenta para proficiência", escolhaFerramenta) : null;
+          const itemFixo = escolhaFerramenta?.itemId
+            ? obterItemCatalogoFerramenta(escolhaFerramenta, escolhaFerramenta.itemId)
+            : null;
+          const opcoes = seletorFerramenta ? document.createElement("div") : null;
+          if (opcoes) {
+            opcoes.className = "equipment-options";
+            opcoes.appendChild(seletorFerramenta.campo);
+          }
+          criarCard({
+            id: "ferramentas",
+            categoria: "Ferramentas",
+            titulo: "Proficiência em ferramenta",
+            descricao: `Este antecedente concede: ${ferramentas.join("; ")}.`,
+            opcoes,
+            validar: () => !seletorFerramenta || !!seletorFerramenta.seletor.value,
+            aoAtualizar: (botao) => {
+              const atualizarBotao = () => { botao.disabled = !!obterCaracteristicaImportada(antecedente.id, "ferramentas") || !!seletorFerramenta && !seletorFerramenta.seletor.value; };
+              seletorFerramenta?.seletor.addEventListener("change", atualizarBotao);
+              atualizarBotao();
+            },
+            obterResultado: () => {
+              const item = seletorFerramenta
+                ? obterItemCatalogoFerramenta(escolhaFerramenta, seletorFerramenta.seletor.value)
+                : itemFixo;
+              return `Proficiência em: ${item?.nome || ferramentas.join("; ")}`;
+            },
+            capturarEstado: () => ({
+              proficienciasFerramentas: (seletorFerramenta?.seletor.value || escolhaFerramenta?.itemId)
+                ? [{ catalogoId: escolhaFerramenta.catalogoId, itemId: seletorFerramenta?.seletor.value || escolhaFerramenta.itemId }]
+                : [],
+            }),
+            restaurarEstado: (estado) => {
+              const itemId = estado?.proficienciasFerramentas?.[0]?.itemId || estado?.instrumentoItemId;
+              if (itemId && seletorFerramenta) seletorFerramenta.seletor.value = itemId;
+            },
+          }, antecedente, choicesNode);
+        }
+
+        const equipamento = montarCardEquipamento(antecedente);
+        criarCard({
+          id: "equipamento-inicial",
+          categoria: "Itens iniciais",
+          titulo: "Equipamento do antecedente",
+          renderizarDescricao: equipamento.renderizarDescricao,
+          opcoes: equipamento.opcoes,
+          validar: equipamento.validar,
+          aoAtualizar: equipamento.aoAtualizar,
+          obterResultado: equipamento.resultado,
+          capturarEstado: equipamento.capturarEstado,
+          restaurarEstado: equipamento.restaurarEstado,
+        }, antecedente, choicesNode);
+        statusNode.textContent = "Cada card pode ser importado separadamente.";
+      }
+
+      function importarCaracteristica(antecedente, caracteristica, botao) {
+        if (personagem.statusAntecedente?.antecedenteId !== antecedente.id) {
+          personagem.statusAntecedente = {
+            versaoSchema: 1,
+            antecedenteId: antecedente.id,
+            antecedenteNome: antecedente.nome,
+            caracteristicas: {},
+          };
+        }
+        if (!foiImportada(antecedente.id, caracteristica.id)) {
+          const estado = caracteristica.capturarEstado ? caracteristica.capturarEstado() : null;
+          personagem.statusAntecedente.caracteristicas[caracteristica.id] = {
+            status: "importado",
+            origem: {
+              tipo: "antecedente",
+              antecedenteId: antecedente.id,
+              caracteristicaId: caracteristica.id,
+            },
+            categoria: caracteristica.categoria,
+            titulo: caracteristica.titulo,
+            descricao: caracteristica.obterResultado ? caracteristica.obterResultado() : caracteristica.descricao,
+            estado,
+          };
+        }
+        botao.textContent = "Importado";
+        botao.disabled = true;
+        statusNode.textContent = "Característica importada para a prévia.";
+        renderizarImportacao();
+      }
+
+      function abrirModal() {
+        const antecedente = catalogo.find((item) => item.id === select.value);
+        if (!antecedente) return;
+        desenharAntecedente(antecedente);
+        ultimaAcao = document.activeElement;
+        dialog.showModal();
+        document.getElementById("fecharModal").focus();
+      }
+
+      function fecharModal() {
+        if (dialog.open) dialog.close();
+      }
+
+      function renderizarImportacao() {
+        const empty = document.getElementById("importadosVazio");
+        const list = document.getElementById("importadosLista");
+        list.replaceChildren();
+        const statusAntecedente = personagem.statusAntecedente;
+        const caracteristicasImportadas = Object.values(statusAntecedente?.caracteristicas || {});
+        if (caracteristicasImportadas.length === 0) {
+          empty.hidden = false;
+          list.hidden = true;
+          return;
+        }
+        empty.hidden = true;
+        list.hidden = false;
+        const tag = document.querySelector(".preview-box .source-tag");
+        tag.textContent = `Origem: ${statusAntecedente.antecedenteNome}`;
+        caracteristicasImportadas.forEach((caracteristica) => {
+          const li = document.createElement("li");
+          const nome = document.createElement("strong");
+          nome.textContent = caracteristica.titulo;
+          const descricao = document.createElement("p");
+          descricao.className = "feature-description";
+          descricao.textContent = caracteristica.descricao;
+          li.replaceChildren(nome, descricao);
+          list.appendChild(li);
+        });
+      }
+
+      document.getElementById("fecharModal").addEventListener("click", fecharModal);
+      dialog.addEventListener("close", () => ultimaAcao?.focus?.());
+      select.addEventListener("change", () => { infoButton.hidden = !select.value; });
+      infoButton.addEventListener("click", abrirModal);
+
+      Promise.all([
+        fetch("assets/data/antecedentes-2024.json?v=3"),
+        fetch("assets/data/talentos-2024.json?v=1"),
+        fetch("assets/data/itens/outros/instrumentos-musicais.json"),
+        fetch("assets/data/itens/outros/ferramentas-kits.json"),
+      ])
+        .then(async ([responseAntecedentes, responseTalentos, responseInstrumentos, responseFerramentas]) => {
+          if (!responseAntecedentes.ok || !responseTalentos.ok || !responseInstrumentos.ok || !responseFerramentas.ok) throw new Error("Um dos catálogos não respondeu.");
+          const [dataAntecedentes, dataTalentos, dataInstrumentos, dataFerramentas] = await Promise.all([responseAntecedentes.json(), responseTalentos.json(), responseInstrumentos.json(), responseFerramentas.json()]);
+          catalogo = dataAntecedentes.antecedentes || [];
+          catalogoTalentos = dataTalentos.talentos || [];
+          catalogoInstrumentosMusicais = dataInstrumentos.itens || [];
+          catalogoFerramentasKits = dataFerramentas.itens || [];
+          select.replaceChildren(new Option("Selecione um antecedente", ""));
+          catalogo.forEach((item) => select.add(new Option(item.nome, item.id)));
+        })
+        .catch(() => {
+          select.replaceChildren(new Option("Catálogo indisponível — abra pela raiz do projeto", ""));
+          select.disabled = true;
+          document.getElementById("antecedenteHint").textContent = "O protótipo precisa acessar assets/data/antecedentes-2024.json por um servidor local.";
+        });
+    </script>
+  </body>
+</html>

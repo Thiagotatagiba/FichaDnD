@@ -459,12 +459,12 @@ test("ícone da mão secundária é espelhado no slot, sem espelhar o ícone do 
     /selectedName\.textContent = slot === 2 && duasMaos \? "Duas mãos" : "Mão Livre"/,
   );
   assert.match(layout, /"Mão Principal" : "Mão Secundária"/);
-  assert.match(layout, /estadoCombate\?\.maoPrincipal\?\.modo === "duas_maos"/);
+  assert.match(layout, /maoPrincipal\?\.modo === "duas_maos"/);
   assert.match(layout, /slot === 2 && duasMaos \? "Duas mãos" : "Mão Livre"/);
-  assert.match(layout, /slot === 1 && duasMaos \? "Duas mãos" : ""/);
+  assert.match(layout, /state\.textContent = ""/);
   assert.match(
     layout,
-    /const indicador = arma[\s\S]*criarIndicadorProficienciaArma[\s\S]*selectedNameRow\.replaceChildren\(selectedName, \.\.\.\(indicador \? \[indicador\] : \[\]\)\)[\s\S]*slotControl\.replaceChildren\(label, icon, selectedNameRow, state, handSelect, \.\.\.\(incompatibilidade \? \[incompatibilidade\] : \[\]\)\)/,
+    /const indicador = arma[\s\S]*criarIndicadorProficienciaArma[\s\S]*selectedNameRow\.replaceChildren\(selectedName, \.\.\.\(indicador \? \[indicador\] : \[\]\)\)[\s\S]*slotControl\.replaceChildren\(label, icon, selectedNameRow, \.\.\.\(gripSelector \? \[gripSelector\] : \[\]\), state, handSelect/,
   );
   const handUiStart = equipment.indexOf("function atualizarUIEmpunhadura(");
   const handUiEnd = equipment.indexOf(
@@ -829,6 +829,31 @@ test("integração reutiliza controles canônicos no interior de #combate", () =
   assert.match(combate, /abrirModalVida\('cura'\)/);
 });
 
+test("arma empunhada com duas mãos vira um único card DUAS MÃOS", () => {
+  const layout = ler("js/modules/combate-layout-v2.js");
+  const css = ler("css/combate-2.0.css");
+  assert.match(layout, /maoPrincipal\?\.modo === "duas_maos"/);
+  assert.match(layout, /hands\.classList\.toggle\("combat-v2-two-handed", duasMaos\)/);
+  assert.match(layout, /handItems\[1\]\?\.toggleAttribute\("hidden", duasMaos\)/);
+  assert.match(layout, /slot === 1[\s\S]*?duasMaos \? "Duas mãos" : "Mão Principal"/);
+  assert.match(css, /equipados-armas-bloco\.combat-v2-two-handed\s*\{\s*grid-template-columns:\s*minmax\(0, 1fr\)/);
+  assert.match(css, /equipados-armas-item\[hidden\]\s*\{\s*display:\s*none !important/);
+  assert.match(css, /equipados-armas-bloco\.combat-v2-two-handed > \.equipados-armas-item:first-child\s*\{\s*grid-column:\s*1 \/ -1/);
+});
+
+test("empunhadura Versátil tem seletor visível e acessível no card da arma", () => {
+  const layout = ler("js/modules/combate-layout-v2.js");
+  const css = ler("css/combate-2.0.css");
+  assert.match(layout, /aria-label", "Empunhadura da arma versátil"/);
+  assert.match(layout, /\[\["uma_mao", "1 mão", "Empunhar com uma mão"\], \["duas_maos", "2 mãos", "Empunhar com duas mãos"\]\]/);
+  assert.match(layout, /button\.addEventListener\("click"[\s\S]*alternarModoEmpunhaduraVersatil\(mode\)/);
+  assert.match(layout, /gripSelector\.hidden = !armaVersatil/);
+  assert.match(layout, /gripButtons\.duas_maos\?\.setAttribute\("aria-pressed"/);
+  assert.match(css, /combat-v2-grip-option\[aria-pressed="true"\]/);
+  assert.match(css, /combat-v2-grip-option:focus-visible/);
+  assert.match(css, /equipados-mao-emoji--versatile\[data-indicador\]::before\s*\{\s*display:\s*none !important/);
+});
+
 test("estilos novos ficam no escopo de Combate, exceto o modal compartilhado de recuperação", () => {
   const css = ler("css/combate-2.0.css");
   const seletores = obterRegrasCss(css).flatMap((regra) => regra.seletores);
@@ -953,8 +978,9 @@ test("manifest visual carrega antes dos módulos que atualizam mãos e ataques",
   assert.match(html, /js\/modules\/combate-armas\.js\?v=icone-json-20261119/);
   assert.match(
     html,
-    /js\/modules\/equipamentos\.js\?v=outros-catalogo-2&combate-v2-3/,
+    /js\/modules\/equipamentos\.js\?v=outros-catalogo-2&combate-v2-4/,
   );
-  assert.match(html, /js\/modules\/combate\.js\?v=municoes-3&combate-v2-2/);
-  assert.match(html, /js\/modules\/combate-layout-v2\.js\?v=combate-v2-15/);
+  assert.match(html, /js\/modules\/combate\.js\?v=municoes-3&combate-v2-3/);
+  assert.match(html, /js\/modules\/combate-layout-v2\.js\?v=combate-v2-18/);
+  assert.match(html, /js\/modules\/combate\.js\?v=municoes-3&combate-v2-3/);
 });

@@ -1,5 +1,7 @@
 # Proposta — catálogo de itens e reformulação de armaduras
 
+> **Escopo legado:** esta proposta documenta a criação do catálogo inicial com dados de 2014. A ficha está migrando pouco a pouco para D&D 5e 2024; esse registro não define a edição-alvo global. Ao revisar/migrar a área, consulte as referências oficiais 2024 e a política de IDs baseados no nome original em inglês no [README](../../README.md#política-de-edição-e-identificadores).
+
 Data: 2026-11-05. Estado: proposta aprovada pelo usuário e implementada. O texto de desenho abaixo registra a proposta original; o resultado e os limites estão ao final.
 
 ## Objetivo e escopo

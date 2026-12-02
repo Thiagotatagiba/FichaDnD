@@ -8466,6 +8466,12 @@ body.tema-escuro #descansoCurtoDialogo input {
   display: none;
 }
 
+.classe-info-btn img {
+  display: block;
+  width: 14px;
+  height: 14px;
+}
+
 .classe-info-btn:hover,
 .classe-info-btn:focus-visible {
   background: #f3e3c5;
