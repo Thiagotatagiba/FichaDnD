@@ -3175,14 +3175,18 @@ test("renderer de Outros reconcilia o resumo sem normalizar campos persistidos",
   const visualNode = () => ({
     textContent: "",
     hidden: false,
-    classList: { add() {}, contains() { return false; } },
+    dataset: {},
+    classList: { add() {}, toggle() {}, contains() { return false; } },
+    addEventListener() {},
     setAttribute() {},
     replaceChildren() {},
     replaceWith() {},
     append() {},
+    prepend() {},
   });
   const visualNodes = new Map();
   const summary = {
+    classList: { toggle() {} },
     querySelector(selector) {
       if (!visualNodes.has(selector)) visualNodes.set(selector, visualNode());
       return visualNodes.get(selector);
@@ -3247,6 +3251,7 @@ test("renderer de Outros reconcilia o resumo sem normalizar campos persistidos",
     formatarPesoOutro() {
       return "Peso não informado";
     },
+    renderizarMetaCardInventario() {},
     elOutro() {
       return visualNode();
     },

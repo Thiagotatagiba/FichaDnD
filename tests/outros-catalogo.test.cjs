@@ -14,6 +14,33 @@ const catalogos = registro.catalogos.map((entrada) => ({
 }));
 const vm = require("node:vm");
 
+test("consumir reduz uma unidade, registra no histórico e respeita zero", () => {
+  const fonte = fs.readFileSync(path.join(root, "js/modules/outros-catalogo.js"), "utf8");
+  const inicio = fonte.indexOf("function consumirOutroDoCard(");
+  const fim = fonte.indexOf("\nfunction tipoCatalogoOutro", inicio);
+  assert.ok(inicio >= 0 && fim > inicio);
+  let quantidade = 2;
+  const eventos = [];
+  const contexto = {
+    itemLegadoOutro: () => ({ nome: "Tocha", consumivel: true, quantidade }),
+    camposOutro: () => ({ set: (campo, valor) => {
+      assert.equal(campo, "quantidade");
+      quantidade = valor;
+    } }),
+    adicionarRegistroHistoricoCombate: (...args) => eventos.push(args),
+    atualizarResumosOutros() {},
+    atualizarPesoAtualInventario() {},
+    atualizarListaArmasEquipamento() {},
+  };
+  const consumir = vm.runInNewContext(`${fonte.slice(inicio, fim)}; consumirOutroDoCard`, contexto);
+  consumir({});
+  consumir({});
+  consumir({});
+  assert.equal(quantidade, 0);
+  assert.equal(eventos.length, 2);
+  assert.match(eventos[0][1], /Tocha: 2 → 1/);
+});
+
 test("registro de Outros carrega catálogos separados e cada item pertence ao tipo declarado", () => {
   assert.equal(registro.versaoSchema, 1);
   assert.equal(registro.sistema, "dnd5e-2014");
@@ -97,6 +124,59 @@ test("criação personalizada pede um tipo e limita proficiência a ferramentas/
   assert.doesNotMatch(
     fonte,
     /querySelector\('\[data-editor="proficiencia"\]'\)/,
+  );
+});
+
+test("card de consumível mostra quantidade em selo e mantém edição no modal", () => {
+  const fonte = fs.readFileSync(
+    path.join(root, "js/modules/outros-catalogo.js"),
+    "utf8",
+  );
+  const renderer = fonte.slice(
+    fonte.indexOf("function atualizarResumosOutros()"),
+    fonte.indexOf("function capturarOutro()"),
+  );
+  assert.match(renderer, /if \(item\.consumivel\) \{[\s\S]*?"outro-quantidade-selo"/);
+  assert.doesNotMatch(renderer, /document\.createElement\("input"\)/);
+  assert.match(fonte, /f\.set\("quantidade", valor\);[\s\S]*?atualizarResumosOutros\(\)/);
+  assert.match(fonte, /if \(item\.consumivel\) \{[\s\S]*?elOutro\("span", "Quantidade"\)/);
+  assert.match(fonte, /linhaResumo\.append\(quantidade\)[\s\S]*?linhaResumo\.append\(valores\)[\s\S]*?details\.append\(linhaResumo\)/);
+  assert.match(fonte, /remover\.className = "inventario-remover-icone"/);
+  assert.match(fonte, /class="magia-modal-acoes"><button type="button" class="modal-fechar-xp"/);
+  assert.match(fonte, /class="modal-fechar-xp" data-acao="fechar"/);
+  assert.doesNotMatch(fonte, /class="magia-modal-botao modal-fechar-xp"/);
+  assert.match(
+    fs.readFileSync(path.join(root, "css/card-itens.css"), "utf8"),
+    /\.outro-modal-quantidade\s*\{[^}]*margin:\s*0;/,
+  );
+  assert.match(
+    fs.readFileSync(path.join(root, "css/card-itens.css"), "utf8"),
+    /\.inventario-modal-acoes-inferior \.inventario-editar-icone\s*\{/,
+  );
+  for (const arquivo of [
+    "armas-catalogo.js",
+    "armaduras-catalogo.js",
+    "escudos-catalogo.js",
+    "vestimentas-catalogo.js",
+  ]) {
+    const fonteCatalogo = fs.readFileSync(
+      path.join(root, "js/modules", arquivo),
+      "utf8",
+    );
+    assert.match(fonteCatalogo, /editar\.className = "inventario-editar-icone"/);
+    assert.match(fonteCatalogo, /acoesRemocao\.append\(editar, remover\)/);
+    assert.match(fonteCatalogo, /class="modal-fechar-xp" data-acao="fechar"/);
+    assert.doesNotMatch(fonteCatalogo, /class="magia-modal-botao modal-fechar-xp"/);
+  }
+  const municoes = fs.readFileSync(
+    path.join(root, "js/modules/municoes-catalogo.js"),
+    "utf8",
+  );
+  assert.match(municoes, /close\.className="modal-fechar-xp"/);
+  assert.doesNotMatch(municoes, /close\.className="magia-modal-botao modal-fechar-xp"/);
+  assert.match(
+    municoes,
+    /detailActions\.className="inventario-modal-acoes-inferior municao-detalhe-acoes";detailActions\.append\(edit,remove\)/,
   );
 });
 

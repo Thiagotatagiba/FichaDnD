@@ -29,6 +29,21 @@ function camposOutro(card = estadoCatalogoOutros.card) {
   };
 }
 
+function consumirOutroDoCard(card) {
+  const item = itemLegadoOutro(card);
+  if (!item.consumivel || item.quantidade <= 0) return;
+  const novoTotal = item.quantidade - 1;
+  camposOutro(card).set("quantidade", novoTotal);
+  adicionarRegistroHistoricoCombate(
+    "Consumo",
+    `${item.nome}: ${item.quantidade} → ${novoTotal}`,
+    "📦",
+  );
+  atualizarResumosOutros();
+  atualizarPesoAtualInventario();
+  atualizarListaArmasEquipamento();
+}
+
 function tipoCatalogoOutro(card) {
   const f = camposOutro(card);
   if (f.get("catalogo_tipo")) return f.get("catalogo_tipo");
@@ -200,7 +215,7 @@ function atualizarResumosOutros() {
       if (!resumo) {
         resumo = elOutro("div", undefined, "outro-resumo arma-resumo");
         resumo.innerHTML =
-          '<span class="armadura-cartao-info"><span class="armadura-cartao-topo outro-cartao-topo"><span class="outro-cartao-quantidade-slot"></span><span class="outro-cartao-nome-linha"><button type="button" class="outro-cartao-nome"></button><span class="outro-cartao-proficiencia" hidden></span></span><span class="outro-cartao-quantidade"></span></span><span class="armadura-cartao-dados"><span class="outro-cartao-tags"></span><span class="outro-cartao-detalhes"></span></span><span class="armadura-cartao-rodape"><span class="armadura-cartao-meta"></span></span></span>';
+          '<span class="armadura-cartao-info"><span class="armadura-cartao-topo outro-cartao-topo"><span class="outro-cartao-quantidade-slot"></span><span class="outro-cartao-nome-linha"><button type="button" class="outro-cartao-nome"></button><span class="outro-cartao-proficiencia" hidden></span></span><span class="outro-cartao-quantidade"></span></span><span class="armadura-cartao-dados"><span class="outro-cartao-tags"></span><span class="outro-cartao-detalhes"></span></span><span class="armadura-cartao-rodape"><button type="button" class="outro-cartao-consumir" hidden>Consumir</button><span class="armadura-cartao-meta"></span></span></span>';
         card.append(resumo);
         resumo
           .querySelector(".outro-cartao-nome")
@@ -209,7 +224,18 @@ function atualizarResumosOutros() {
           if (!event.target.closest("button,input")) abrirModalOutro(card);
         });
       }
+      let consumir = resumo.querySelector(".outro-cartao-consumir");
+      if (!consumir) {
+        consumir = elOutro("button", "Consumir", "outro-cartao-consumir");
+        consumir.type = "button";
+        resumo.querySelector(".armadura-cartao-rodape").prepend(consumir);
+      }
+      if (!consumir.dataset.acaoVinculada) {
+        consumir.addEventListener("click", () => consumirOutroDoCard(card));
+        consumir.dataset.acaoVinculada = "true";
+      }
       const item = itemLegadoOutro(card);
+      resumo.classList.toggle("outro-consumivel", item.consumivel);
       resumo.querySelector(".outro-cartao-nome").textContent = item.nome;
       let proficiencia = resumo.querySelector(".outro-cartao-proficiencia");
       if (!proficiencia.classList.contains("inventario-proficiencia-selo")) {
@@ -220,53 +246,28 @@ function atualizarResumosOutros() {
       }
       proficiencia.hidden = !outroProficienciaAtiva(item);
       const titulo = resumo.querySelector(".outro-cartao-topo");
-      let quantidade = resumo.querySelector(".outro-quantidade-inline");
-      const editaInline = item.consumivel;
-      if (editaInline && !quantidade) {
-        quantidade = document.createElement("input");
-        quantidade.type = "number";
-        quantidade.min = "0";
-        quantidade.step = "1";
-        quantidade.className = "outro-quantidade-inline";
-        quantidade.setAttribute("aria-label", "Quantidade atual");
-        quantidade.addEventListener("click", (e) => e.stopPropagation());
-        quantidade.addEventListener("input", () => {
-          const maximo = Number(quantidade.max);
-          if (
-            quantidade.value !== "" &&
-            quantidade.max !== "" &&
-            Number.isFinite(maximo) &&
-            Number(quantidade.value) > maximo
-          )
-            quantidade.value = String(maximo);
-          f.set("quantidade", quantidade.value);
-          atualizarPesoAtualInventario();
-          atualizarListaArmasEquipamento();
-        });
-        quantidade.addEventListener("change", () => {
-          let valor = Math.max(0, parseInt(quantidade.value, 10) || 0);
-          const maximo = Number(quantidade.max);
-          if (quantidade.max !== "" && Number.isFinite(maximo))
-            valor = Math.min(valor, maximo);
-          f.set("quantidade", valor);
-          quantidade.value = f.get("quantidade");
-          atualizarPesoAtualInventario();
-          atualizarListaArmasEquipamento();
-        });
-        resumo
-          .querySelector(".outro-cartao-quantidade-slot")
-          .append(quantidade);
-      }
-      if (!editaInline) quantidade?.remove();
-      if (editaInline) {
-        quantidade.max =
-          item.quantidadeMaxima == null ? "" : String(item.quantidadeMaxima);
-        quantidade.value = String(item.quantidade);
+      const slotQuantidade = resumo.querySelector(".outro-cartao-quantidade-slot");
+      slotQuantidade.replaceChildren();
+      if (item.consumivel) {
+        const quantidade = elOutro(
+          "span",
+          undefined,
+          "outro-quantidade-selo",
+        );
+        quantidade.append(
+          elOutro("small", "Qtd."),
+          elOutro("strong", String(item.quantidade)),
+        );
+        quantidade.setAttribute("aria-label", `Quantidade atual: ${item.quantidade}`);
+        slotQuantidade.append(quantidade);
         resumo.querySelector(".outro-cartao-quantidade").textContent = "";
       } else {
         resumo.querySelector(".outro-cartao-quantidade").textContent =
           item.quantidade > 1 ? `× ${item.quantidade}` : "";
       }
+      consumir.hidden = !item.consumivel;
+      consumir.disabled = item.quantidade <= 0;
+      consumir.setAttribute("aria-label", `Consumir uma unidade de ${item.nome}`);
       const tags = resumo.querySelector(".outro-cartao-tags");
       tags.replaceChildren();
       tags.append(
@@ -275,8 +276,11 @@ function atualizarResumosOutros() {
       tags.append(elOutro("span", item.raridade, "armadura-cartao-tag"));
       const detalhes = resumo.querySelector(".outro-cartao-detalhes");
       detalhes.textContent = "";
-      resumo.querySelector(".armadura-cartao-meta").textContent =
-        `🪙 ${formatarMoedaOutro(item.preco, item.moeda)}   ⚖️ ${formatarPesoOutro(item.peso)}`;
+      renderizarMetaCardInventario(
+        resumo.querySelector(".armadura-cartao-meta"),
+        formatarMoedaOutro(item.preco, item.moeda),
+        formatarPesoOutro(item.peso),
+      );
       resumo
         .querySelector(".outro-cartao-nome")
         .setAttribute("aria-label", `Visualizar ${item.nome}`);
@@ -337,11 +341,13 @@ function preencherModalOutro() {
     f = camposOutro();
   const overlay = modalOutro();
   overlay.querySelector("#outroItemModalTitulo").textContent = item.nome;
+  overlay.querySelector(".inventario-modal-icone-conjunto .inventario-proficiencia-selo").hidden =
+    !outroProficienciaAtiva(item);
   overlay
     .querySelector('[data-local="outro-tags"]')
     .replaceChildren(
       elOutro("span", catalogoOutroNome(item.tipo), "magia-modal-nivel"),
-      elOutro("span", item.raridade, "magia-modal-nivel"),
+      elOutro("span", item.raridade, "magia-modal-nivel inventario-modal-raridade"),
       ...(item.magico
         ? [elOutro("span", "Item mágico", "magia-modal-nivel")]
         : []),
@@ -373,6 +379,40 @@ function preencherModalOutro() {
   overlay.querySelector('[data-editor="sintonizado"]').disabled = !item.magico;
   const details = overlay.querySelector('[data-local="outro-detalhes"]');
   details.replaceChildren();
+  const linhaResumo = elOutro("div", undefined, "outro-modal-quantidade-linha");
+  if (item.consumivel) {
+    const quantidade = elOutro("label", undefined, "outro-modal-quantidade");
+    quantidade.append(elOutro("span", "Quantidade"));
+    const campoQuantidade = elOutro("input");
+    campoQuantidade.type = "number";
+    campoQuantidade.min = "0";
+    campoQuantidade.step = "1";
+    campoQuantidade.value = String(item.quantidade);
+    campoQuantidade.setAttribute("aria-label", "Quantidade");
+    const sincronizarQuantidade = (finalizar = false) => {
+      const card = estadoCatalogoOutros.card;
+      if (!card) return;
+      const f = camposOutro(card);
+      let valor = campoQuantidade.value;
+      const maximo = item.quantidadeMaxima;
+      if (valor !== "" && maximo != null && Number(valor) > maximo)
+        valor = String(maximo);
+      if (finalizar) {
+        valor = String(Math.max(0, parseInt(valor, 10) || 0));
+        if (maximo != null) valor = String(Math.min(Number(valor), maximo));
+      }
+      f.set("quantidade", valor);
+      campoQuantidade.value = valor;
+      atualizarResumosOutros();
+      atualizarPesoAtualInventario();
+      atualizarListaArmasEquipamento();
+    };
+    campoQuantidade.addEventListener("click", (event) => event.stopPropagation());
+    campoQuantidade.addEventListener("input", () => sincronizarQuantidade());
+    campoQuantidade.addEventListener("change", () => sincronizarQuantidade(true));
+    quantidade.append(campoQuantidade);
+    linhaResumo.append(quantidade);
+  }
   const valores = elOutro("div", undefined, "arma-detalhe-valores");
   [
     ["Valor", formatarMoedaOutro(item.preco, item.moeda)],
@@ -382,7 +422,10 @@ function preencherModalOutro() {
     cell.append(elOutro("span", label), elOutro("strong", val));
     valores.append(cell);
   });
-  details.append(valores);
+  if (item.consumivel) {
+    linhaResumo.append(valores);
+    details.append(linhaResumo);
+  }
   if (item.proficienciaId)
     details.append(
       elOutro(
@@ -404,6 +447,7 @@ function preencherModalOutro() {
     elOutro("h4", "Descrição"),
     elOutro("p", item.descricao || "Nenhuma descrição cadastrada."),
   );
+  if (!item.consumivel) descricao.append(valores);
   details.append(descricao);
 }
 
@@ -680,7 +724,19 @@ function montarModalOutros() {
   );
   modal.id = "outroItemModal";
   modal.setAttribute("aria-hidden", "true");
-  modal.innerHTML = `<section class="magia-modal modal-base armadura-modal outro-item-modal" role="dialog" aria-modal="true" aria-labelledby="outroItemModalTitulo"><header class="magia-modal-topo modal-header-base"><div class="magia-modal-topo-info"><div class="armadura-modal-titulo-linha"><span class="armadura-modal-icone" aria-hidden="true">📦</span><h2 id="outroItemModalTitulo" class="magia-modal-titulo">Item</h2></div><div class="armadura-modal-categorias" data-local="outro-tags"></div></div><div class="armadura-editor-flags outro-editor-flags" hidden><label><input type="checkbox" data-editor="proficiente" disabled> Proficiente</label><label><input type="checkbox" data-editor="magico"> Item mágico</label><label><input type="checkbox" data-editor="sintonizado"> Sintonizado</label></div><div class="magia-modal-acoes"><button type="button" class="magia-modal-botao" data-acao="editar">✏️ Editar</button><button type="button" class="magia-modal-botao modal-fechar-xp" data-acao="fechar" aria-label="Fechar janela">×</button></div></header><div class="outro-item-detalhes" data-local="outro-detalhes"></div><form class="armadura-editor outro-editor" hidden><div class="armadura-editor-campos"><label class="armadura-editor-completo">Nome<input data-editor="nome" required></label><label>Tipo<select data-editor="tipo"></select></label><label>Raridade<select data-editor="raridade"><option value="comum">Comum</option><option value="incomum">Incomum</option><option value="raro">Raro</option><option value="muito raro">Muito raro</option><option value="lendário">Lendário</option><option value="artefato">Artefato</option></select></label><label>Quantidade<input type="number" min="0" step="1" data-editor="quantidade"></label><label>🪙 Valor<input type="number" min="0" step="0.01" data-editor="preco"></label><label>Moeda<select data-editor="moeda"><option value="pc">PC</option><option value="pp">PP</option><option value="pe">PE</option><option value="po">PO</option><option value="pl">PL</option></select></label><label>⚖️ Peso (kg)<input type="number" min="0" step="0.1" placeholder="Não informado" data-editor="peso"></label><label class="armadura-editor-completo">Descrição<textarea data-editor="descricao" rows="3"></textarea></label><label class="armadura-editor-completo outro-campo-proficiencia">Proficiência relacionada<input data-editor="proficiencia" placeholder="ID de proficiência, opcional"></label><label>Foco arcano<select data-editor="foco"><option value="">Não aplicável</option><option value="true">Pode ser usado como foco</option><option value="false">Não pode ser usado como foco</option></select></label></div><div class="armadura-editor-flags"><label><input type="checkbox" data-editor="consumivel"> Consumível</label></div><div class="armadura-editor-acoes"><button type="button" class="magia-modal-botao" data-acao="cancelar">Cancelar</button><button type="submit" class="magia-modal-botao primario">Salvar</button><span class="outro-editor-espacador"></span><button type="button" class="magia-modal-botao perigo" data-acao="remover-editor">🗑️ Remover</button></div></form><div class="inventario-modal-acoes-inferior outro-modal-remover"><button type="button" class="magia-modal-botao perigo" data-acao="remover">🗑️ Remover</button></div></section>`;
+  modal.innerHTML = `<section class="magia-modal modal-base armadura-modal outro-item-modal" role="dialog" aria-modal="true" aria-labelledby="outroItemModalTitulo"><header class="magia-modal-topo modal-header-base"><div class="magia-modal-topo-info"><div class="armadura-modal-titulo-linha"><span class="armadura-modal-icone" aria-hidden="true">📦</span><h2 id="outroItemModalTitulo" class="magia-modal-titulo">Item</h2></div><div class="armadura-modal-categorias" data-local="outro-tags"></div></div><div class="armadura-editor-flags outro-editor-flags" hidden><label><input type="checkbox" data-editor="proficiente" disabled> Proficiente</label><label><input type="checkbox" data-editor="magico"> Item mágico</label><label><input type="checkbox" data-editor="sintonizado"> Sintonizado</label></div><div class="magia-modal-acoes"><button type="button" class="modal-fechar-xp" data-acao="fechar" aria-label="Fechar janela"></button></div></header><div class="outro-item-detalhes" data-local="outro-detalhes"></div><form class="armadura-editor outro-editor" hidden><div class="armadura-editor-campos"><label class="armadura-editor-completo">Nome<input data-editor="nome" required></label><label>Tipo<select data-editor="tipo"></select></label><label>Raridade<select data-editor="raridade"><option value="comum">Comum</option><option value="incomum">Incomum</option><option value="raro">Raro</option><option value="muito raro">Muito raro</option><option value="lendário">Lendário</option><option value="artefato">Artefato</option></select></label><label>Quantidade<input type="number" min="0" step="1" data-editor="quantidade"></label><label>🪙 Valor<input type="number" min="0" step="0.01" data-editor="preco"></label><label>Moeda<select data-editor="moeda"><option value="pc">PC</option><option value="pp">PP</option><option value="pe">PE</option><option value="po">PO</option><option value="pl">PL</option></select></label><label>⚖️ Peso (kg)<input type="number" min="0" step="0.1" placeholder="Não informado" data-editor="peso"></label><label class="armadura-editor-completo">Descrição<textarea data-editor="descricao" rows="3"></textarea></label><label class="armadura-editor-completo outro-campo-proficiencia">Proficiência relacionada<input data-editor="proficiencia" placeholder="ID de proficiência, opcional"></label><label>Foco arcano<select data-editor="foco"><option value="">Não aplicável</option><option value="true">Pode ser usado como foco</option><option value="false">Não pode ser usado como foco</option></select></label></div><div class="armadura-editor-flags"><label><input type="checkbox" data-editor="consumivel"> Consumível</label></div><div class="armadura-editor-acoes"><button type="button" class="magia-modal-botao" data-acao="cancelar">Cancelar</button><button type="submit" class="magia-modal-botao primario">Salvar</button><span class="outro-editor-espacador"></span><button type="button" class="magia-modal-botao perigo" data-acao="remover-editor">🗑️ Remover</button></div></form><div class="inventario-modal-acoes-inferior outro-modal-remover"><button type="button" class="inventario-editar-icone" data-acao="editar" aria-label="Editar item" title="Editar item">✏️</button><button type="button" class="magia-modal-botao perigo" data-acao="remover">🗑️ Remover</button></div></section>`;
+  modal.querySelector(".outro-item-modal").classList.add("inventario-modal-padrao");
+  const icone = modal.querySelector(".armadura-modal-titulo-linha .armadura-modal-icone");
+  const conjuntoIcone = elOutro("span", undefined, "inventario-modal-icone-conjunto");
+  icone.replaceWith(conjuntoIcone);
+  const seloProficiencia = criarSeloProficienciaInventario();
+  seloProficiencia.classList.add("inventario-modal-selo");
+  conjuntoIcone.append(icone, seloProficiencia);
+  const remover = modal.querySelector('[data-acao="remover"]');
+  remover.className = "inventario-remover-icone";
+  remover.textContent = "🗑️";
+  remover.setAttribute("aria-label", "Remover item");
+  remover.title = "Remover item";
   modal.querySelector(".outro-campo-proficiencia")?.remove();
   document.body.append(modal);
   modal

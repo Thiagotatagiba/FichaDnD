@@ -548,7 +548,7 @@ function renderizarDetalhesArmadura(
     );
     resumoValores.append(caixa);
   });
-  resumoSuperior.append(resumoValores);
+  if (aoAdicionar) resumoSuperior.append(resumoValores);
   const condicoes = criarElementoArmadura(
     "div",
     undefined,
@@ -586,6 +586,7 @@ function renderizarDetalhesArmadura(
       item.descricao || "Nenhuma descrição cadastrada.",
     ),
   );
+  if (!aoAdicionar) descricao.append(resumoValores);
   container.append(header, resumoSuperior, tags, grade, descricao);
   const temProficiencia =
     proficiente ??
@@ -637,6 +638,7 @@ function lerDetalhesCardArmadura(card) {
   const bonus = campo("bonus");
   return {
     nome: campo("nome"),
+    raridade: campo("raridade") || origem?.raridade || "comum",
     nomeOriginal: origem?.nomeOriginal,
     icone: origem?.icone || campo("icone"),
     categoria: Object.keys(TIPOS_ARMADURA_CATALOGO).find(
@@ -767,11 +769,11 @@ function atualizarResumosArmaduras(armaduras = null) {
       "armadura-furtividade-vantagem",
       efeitoFurtividade === "Vantagem",
     );
-    abrir.querySelector(".armadura-cartao-meta").textContent =
-      "🪙 " +
-      (Number(item.armadura_preco) || 0) +
-      " PO   ⚖️ " +
-      formatarKgArmadura(item.armadura_peso);
+    renderizarMetaCardInventario(
+      abrir.querySelector(".armadura-cartao-meta"),
+      `${Number(item.armadura_preco) || 0} PO`,
+      formatarKgArmadura(item.armadura_peso),
+    );
     const proficiencia = abrir.querySelector(".armadura-cartao-proficiencia");
     const proficiente = item.proficiente !== false;
     const seloProficiencia = abrir.querySelector(
@@ -889,11 +891,11 @@ function montarModalArmadura() {
   overlay.id = "armaduraModalOverlay";
   overlay.setAttribute("aria-hidden", "true");
   overlay.innerHTML = `
-    <div class="magia-modal modal-base armadura-modal" role="dialog" aria-modal="true" aria-labelledby="armaduraModalTitulo">
+    <div class="magia-modal modal-base armadura-modal inventario-modal-padrao" role="dialog" aria-modal="true" aria-labelledby="armaduraModalTitulo">
       <div class="magia-modal-topo modal-header-base">
       <div class="magia-modal-topo-info">
         <div class="armadura-modal-titulo-linha">
-          <span class="armadura-modal-icone" aria-hidden="true">👕</span>
+          <span class="inventario-modal-icone-conjunto"><span class="armadura-modal-icone" aria-hidden="true">👕</span></span>
           <h2 id="armaduraModalTitulo" class="magia-modal-titulo">Armadura</h2>
           <button type="button" class="magia-modal-botao armadura-modal-equipar" data-acao="equipar">Equipar</button>
         </div>
@@ -901,7 +903,7 @@ function montarModalArmadura() {
       </div>
         <div class="magia-modal-acoes">
           <button type="button" class="magia-modal-botao modal-close-base" data-acao="editar">✏️ Editar</button>
-          <button type="button" class="magia-modal-botao modal-fechar-xp" data-acao="fechar" aria-label="Fechar janela">×</button>
+          <button type="button" class="modal-fechar-xp" data-acao="fechar" aria-label="Fechar janela"></button>
         </div>
       </div>
       <div id="armaduraModalVisualizacao"></div>
@@ -917,9 +919,9 @@ function montarModalArmadura() {
       </form>
     </div>`;
   document.body.append(overlay);
-  overlay
-    .querySelector(".magia-modal-acoes")
-    .prepend(overlay.querySelector('[data-acao="equipar"]'));
+  const seloProficiencia = criarSeloProficienciaInventario();
+  seloProficiencia.classList.add("inventario-modal-selo");
+  overlay.querySelector(".inventario-modal-icone-conjunto").append(seloProficiencia);
   overlay
     .querySelector(".magia-modal-topo")
     .after(overlay.querySelector("#armaduraModalCategoria"));
@@ -1025,8 +1027,16 @@ function renderizarModalArmadura() {
   );
   const iconeAntigo = tituloLinha?.querySelector(".armadura-modal-icone");
   iconeAntigo?.replaceWith(criarIconeArmaduraCatalogo(dados.icone));
+  const indicadorProficiencia = card.querySelector(".item-proficiencia");
+  tituloLinha.querySelector(".inventario-modal-selo").hidden =
+    !indicadorProficiencia || indicadorProficiencia.classList.contains("nao");
   const categorias = document.getElementById("armaduraModalCategoria");
   categorias.replaceChildren(
+    criarElementoArmadura(
+      "span",
+      dados.raridade,
+      "magia-modal-nivel inventario-modal-raridade",
+    ),
     criarElementoArmadura(
       "span",
       (dados.tipoExibicao || "Armadura").replace("Media", "Média"),
@@ -1063,18 +1073,32 @@ function renderizarModalArmadura() {
   );
   const remover = criarElementoArmadura(
     "button",
-    "🗑️ Remover",
-    "magia-modal-botao perigo",
+    "🗑️",
+    "inventario-remover-icone",
   );
   remover.type = "button";
   remover.setAttribute("aria-label", "Remover armadura");
+  remover.title = "Remover armadura";
   remover.addEventListener("click", () =>
     document
       .querySelector('#armaduraModalFormulario [data-acao="excluir"]')
       .click(),
   );
+  editar.className = "inventario-editar-icone";
+  editar.textContent = "✏️";
+  editar.setAttribute("aria-label", "Editar item");
+  editar.title = "Editar item";
   acoesRemocao.append(editar, remover);
-  visualizacao.append(acoesRemocao);
+  const detalhe = visualizacao.querySelector(".armadura-detalhe");
+  const rodape = criarElementoArmadura("div", undefined, "inventario-modal-rodape");
+  const avisos = criarElementoArmadura("div", undefined, "inventario-modal-avisos");
+  avisos.append(
+    ...Array.from(detalhe.children).filter((filho) =>
+      filho.classList.contains("armadura-regras"),
+    ),
+  );
+  rodape.append(avisos, acoesRemocao);
+  detalhe.append(rodape);
   visualizacao.hidden = false;
   const form = document.getElementById("armaduraModalFormulario");
   const flags = document.querySelector(

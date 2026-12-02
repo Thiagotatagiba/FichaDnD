@@ -503,7 +503,7 @@ function renderizarDetalhesEscudo(
     );
     valores.append(caixa);
   });
-  resumoSuperior.append(valores);
+  if (aoAdicionar) resumoSuperior.append(valores);
   const condicoes = criarElementoEscudo(
     "div",
     undefined,
@@ -528,6 +528,7 @@ function renderizarDetalhesEscudo(
     criarElementoEscudo("h4", "Descrição"),
     criarElementoEscudo("p", item.descricao || "Nenhuma descrição cadastrada."),
   );
+  if (!aoAdicionar) descricao.append(valores);
   container.append(header, resumoSuperior, tags, grade, descricao);
   const temProficiencia = proficiente ?? getTemProficienciaEscudo("Escudo");
   if (!temProficiencia) {
@@ -582,6 +583,7 @@ function dadosEscudoDoCatalogo(card) {
       : null;
   return {
     nome: campo("nome"),
+    raridade: campo("raridade") || origem?.raridade || "comum",
     nomeOriginal: origem?.nomeOriginal,
     icone:
       card.dataset.catalogoEscudoIcone ||
@@ -709,11 +711,11 @@ function atualizarResumosEscudos() {
       tags.append(
         criarElementoEscudo("span", "Sintonizado", "escudo-cartao-tag"),
       );
-    abrir.querySelector(".armadura-cartao-meta").textContent =
-      "🪙 " +
-      (item.custo.valor || 0) +
-      " PO   ⚖️ " +
-      formatarKgEscudo(item.pesoKg);
+    renderizarMetaCardInventario(
+      abrir.querySelector(".armadura-cartao-meta"),
+      `${item.custo.valor || 0} PO`,
+      formatarKgEscudo(item.pesoKg),
+    );
     const aviso = abrir.querySelector(".armadura-cartao-proficiencia");
     aviso.textContent = proficiente ? "" : "⚠️ Sem proficiência";
     aviso.hidden = proficiente;
@@ -765,7 +767,9 @@ function montarModalEscudo() {
       <div class="magia-modal-topo modal-header-base">
         <div class="magia-modal-topo-info">
           <div class="armadura-modal-titulo-linha">
-            <span class="armadura-modal-icone" aria-hidden="true">🛡️</span>
+            <span class="escudo-modal-icone-conjunto">
+              <span class="armadura-modal-icone" aria-hidden="true">🛡️</span>
+            </span>
             <h2 id="escudoModalTitulo" class="magia-modal-titulo">Escudo</h2>
             <button type="button" class="magia-modal-botao armadura-modal-equipar" data-acao="empunhar">Empunhar</button>
           </div>
@@ -773,7 +777,7 @@ function montarModalEscudo() {
         </div>
         <div class="magia-modal-acoes">
           <button type="button" class="magia-modal-botao modal-close-base" data-acao="editar">✏️ Editar</button>
-          <button type="button" class="magia-modal-botao modal-fechar-xp" data-acao="fechar" aria-label="Fechar janela">×</button>
+          <button type="button" class="modal-fechar-xp" data-acao="fechar" aria-label="Fechar janela"></button>
         </div>
       </div>
       <div id="escudoModalVisualizacao"></div>
@@ -789,9 +793,9 @@ function montarModalEscudo() {
       </form>
     </div>`;
   document.body.append(overlay);
-  overlay
-    .querySelector(".magia-modal-acoes")
-    .prepend(overlay.querySelector('[data-acao="empunhar"]'));
+  const seloProficiencia = criarSeloProficienciaInventario();
+  seloProficiencia.classList.add("escudo-modal-selo");
+  overlay.querySelector(".escudo-modal-icone-conjunto").append(seloProficiencia);
   overlay
     .querySelector(".magia-modal-topo")
     .after(overlay.querySelector("#escudoModalCategoria"));
@@ -868,8 +872,18 @@ function renderizarModalEscudo() {
   );
   const tituloAntigo = linhaTitulo?.querySelector(".armadura-modal-icone");
   tituloAntigo?.replaceWith(criarIconeEscudo(item.icone));
+  const indicadorProficiencia = card.querySelector(".item-proficiencia");
+  linhaTitulo.querySelector(".escudo-modal-selo").hidden =
+    !indicadorProficiencia || indicadorProficiencia.classList.contains("nao");
   const categorias = document.getElementById("escudoModalCategoria");
   categorias.replaceChildren();
+  categorias.append(
+    criarElementoEscudo(
+      "span",
+      item.raridade,
+      "magia-modal-nivel escudo-modal-raridade",
+    ),
+  );
   if (item.empunhado)
     categorias.append(
       criarElementoEscudo(
@@ -892,6 +906,10 @@ function renderizarModalEscudo() {
   const editar = document.querySelector(
     '#escudoModalOverlay [data-acao="editar"]',
   );
+  const empunhar = document.querySelector(
+    '#escudoModalOverlay [data-acao="empunhar"]',
+  );
+  linhaTitulo.append(empunhar);
   visualizacao.replaceChildren(
     renderizarDetalhesEscudo(
       item,
@@ -907,18 +925,32 @@ function renderizarModalEscudo() {
   );
   const remover = criarElementoEscudo(
     "button",
-    "🗑️ Remover",
-    "magia-modal-botao perigo",
+    "🗑️",
+    "inventario-remover-icone",
   );
   remover.type = "button";
   remover.setAttribute("aria-label", "Remover escudo");
+  remover.title = "Remover escudo";
   remover.addEventListener("click", () =>
     document
       .querySelector('#escudoModalFormulario [data-acao="excluir"]')
       .click(),
   );
+  editar.className = "inventario-editar-icone";
+  editar.textContent = "✏️";
+  editar.setAttribute("aria-label", "Editar item");
+  editar.title = "Editar item";
   acoesRemocao.append(editar, remover);
-  visualizacao.append(acoesRemocao);
+  const detalhe = visualizacao.querySelector(".escudo-detalhe");
+  const rodape = criarElementoEscudo("div", undefined, "escudo-modal-rodape");
+  const avisos = criarElementoEscudo("div", undefined, "escudo-modal-avisos");
+  avisos.append(
+    ...Array.from(detalhe.children).filter((filho) =>
+      filho.classList.contains("armadura-regras"),
+    ),
+  );
+  rodape.append(avisos, acoesRemocao);
+  detalhe.append(rodape);
   const formulario = document.getElementById("escudoModalFormulario");
   formulario.hidden = true;
   formulario.style.display = "none";
@@ -929,9 +961,6 @@ function renderizarModalEscudo() {
   document.querySelector('#escudoModalOverlay [data-acao="fechar"]').hidden =
     false;
   document.getElementById("escudoModalVisualizacao").hidden = false;
-  const empunhar = document.querySelector(
-    '#escudoModalOverlay [data-acao="empunhar"]',
-  );
   empunhar.textContent = item.empunhado ? "Desequipar" : "Equipar";
   empunhar.hidden = false;
   document.querySelector('#escudoModalOverlay [data-acao="editar"]').hidden =

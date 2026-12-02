@@ -622,6 +622,13 @@ function renderizarDetalhesArma(item, aoAdicionar = null, card = null) {
   );
   resumo.append(dano);
   const valores = criarElementoArma("div", undefined, "arma-detalhe-valores");
+  const valoresDescricao = aoAdicionar
+    ? null
+    : criarElementoArma(
+        "div",
+        undefined,
+        "arma-detalhe-valores inventario-modal-valores",
+      );
   const mostraDistancia = Boolean(
     item.alcance &&
     (item.propriedades.includes("municao") ||
@@ -641,8 +648,8 @@ function renderizarDetalhesArma(item, aoAdicionar = null, card = null) {
       ? ["Alcance", item.alcancePropriedadeM + " m"]
       : null;
   [
-    ["🪙 Valor", formatarValorArma(item.custo.valor, item.custo.moeda)],
     ["⚖️ Peso", formatarKgArma(item.pesoKg)],
+    ["🪙 Valor", formatarValorArma(item.custo.valor, item.custo.moeda)],
     ...(campoAlcance ? [campoAlcance] : []),
   ].forEach(([label, val]) => {
     const box = criarElementoArma("div", undefined, "arma-detalhe-valor");
@@ -654,9 +661,10 @@ function renderizarDetalhesArma(item, aoAdicionar = null, card = null) {
       criarElementoArma("span", label),
       criarElementoArma("strong", val),
     );
-    valores.append(box);
+    const naDescricao = valoresDescricao && (label === "🪙 Valor" || label === "⚖️ Peso");
+    (naDescricao ? valoresDescricao : valores).append(box);
   });
-  resumo.append(valores);
+  if (valores.childElementCount) resumo.append(valores);
   const tags = criarElementoArma(
     "div",
     undefined,
@@ -688,6 +696,7 @@ function renderizarDetalhesArma(item, aoAdicionar = null, card = null) {
     criarElementoArma("h4", "Descrição"),
     criarElementoArma("p", item.descricao || "Nenhuma descrição cadastrada."),
   );
+  if (valoresDescricao) desc.append(valoresDescricao);
   container.append(header, resumo, tags);
   if (item.descricaoEspecial) {
     const especial = criarElementoArma(
@@ -988,11 +997,11 @@ function atualizarResumosArmas(armas = null) {
     aviso.title = prof ? "" : "⚠️ Sem proficiência";
     btn.classList.remove("armadura-sem-proficiencia", "armadura-equipada");
     resumo.classList.toggle("armadura-sem-proficiencia", !prof);
-    btn.querySelector(".armadura-cartao-meta").textContent =
-      "🪙 " +
-      formatarValorArma(item.arma_preco, item.arma_moeda) +
-      "   ⚖️ " +
-      formatarKgArma(item.arma_peso);
+    renderizarMetaCardInventario(
+      btn.querySelector(".armadura-cartao-meta"),
+      formatarValorArma(item.arma_preco, item.arma_moeda),
+      formatarKgArma(item.arma_peso),
+    );
     const equipada = dadosArmaDoCard(card).equipada;
     btn.querySelector(".armadura-cartao-estado").textContent = equipada
       ? "Equipado"
@@ -1028,11 +1037,11 @@ function montarModalArma() {
   );
   overlay.id = "armaModalOverlay";
   overlay.setAttribute("aria-hidden", "true");
-  overlay.innerHTML = `<div class="magia-modal modal-base armadura-modal arma-modal" role="dialog" aria-modal="true" aria-labelledby="armaModalTitulo"><div class="magia-modal-topo modal-header-base"><div class="magia-modal-topo-info"><div class="armadura-modal-titulo-linha"><span class="armadura-modal-icone" aria-hidden="true">⚔️</span><h2 id="armaModalTitulo" class="magia-modal-titulo">Arma</h2><button type="button" class="magia-modal-botao armadura-modal-equipar" data-acao="equipar">Equipar</button></div><div id="armaModalTags" class="armadura-modal-categorias"></div></div><div class="magia-modal-acoes"><button type="button" class="magia-modal-botao" data-acao="editar">✏️ Editar</button><button type="button" class="magia-modal-botao modal-fechar-xp" data-acao="fechar" aria-label="Fechar janela">×</button></div></div><div id="armaModalVisualizacao"></div><form id="armaModalFormulario" class="armadura-editor" hidden style="display:none"><div class="arma-editor-identificacao"></div><fieldset class="arma-editor-propriedades"><legend>Propriedades da arma</legend><div class="arma-editor-propriedades-lista"></div></fieldset><div class="arma-editor-campos"></div><div class="armadura-editor-flags"></div><div class="armadura-editor-acoes"><button type="button" class="magia-modal-botao perigo" data-acao="excluir">Excluir arma</button><button type="button" class="magia-modal-botao" data-acao="cancelar">Cancelar</button><button type="submit" class="magia-modal-botao primario">Salvar</button></div></form></div>`;
+  overlay.innerHTML = `<div class="magia-modal modal-base armadura-modal arma-modal inventario-modal-padrao" role="dialog" aria-modal="true" aria-labelledby="armaModalTitulo"><div class="magia-modal-topo modal-header-base"><div class="magia-modal-topo-info"><div class="armadura-modal-titulo-linha"><span class="inventario-modal-icone-conjunto"><span class="armadura-modal-icone" aria-hidden="true">⚔️</span></span><h2 id="armaModalTitulo" class="magia-modal-titulo">Arma</h2><button type="button" class="magia-modal-botao armadura-modal-equipar" data-acao="equipar">Equipar</button></div><div id="armaModalTags" class="armadura-modal-categorias"></div></div><div class="magia-modal-acoes"><button type="button" class="magia-modal-botao" data-acao="editar">✏️ Editar</button><button type="button" class="modal-fechar-xp" data-acao="fechar" aria-label="Fechar janela"></button></div></div><div id="armaModalVisualizacao"></div><form id="armaModalFormulario" class="armadura-editor" hidden style="display:none"><div class="arma-editor-identificacao"></div><fieldset class="arma-editor-propriedades"><legend>Propriedades da arma</legend><div class="arma-editor-propriedades-lista"></div></fieldset><div class="arma-editor-campos"></div><div class="armadura-editor-flags"></div><div class="armadura-editor-acoes"><button type="button" class="magia-modal-botao perigo" data-acao="excluir">Excluir arma</button><button type="button" class="magia-modal-botao" data-acao="cancelar">Cancelar</button><button type="submit" class="magia-modal-botao primario">Salvar</button></div></form></div>`;
   document.body.append(overlay);
-  overlay
-    .querySelector(".magia-modal-acoes")
-    .prepend(overlay.querySelector('[data-acao="equipar"]'));
+  const seloProficiencia = criarSeloProficienciaInventario();
+  seloProficiencia.classList.add("inventario-modal-selo");
+  overlay.querySelector(".inventario-modal-icone-conjunto").append(seloProficiencia);
   overlay
     .querySelector(".magia-modal-topo")
     .after(overlay.querySelector("#armaModalTags"));
@@ -1097,6 +1106,8 @@ function renderizarModalArma() {
   );
   const tituloAntigo = linhaTitulo?.querySelector(".armadura-modal-icone");
   tituloAntigo?.replaceWith(criarIconeArmaCatalogo(item.icone));
+  linhaTitulo.querySelector(".inventario-modal-selo").hidden =
+    item.proficiente !== true;
   const tags = document.getElementById("armaModalTags");
   tags.replaceChildren();
   [
@@ -1116,7 +1127,12 @@ function renderizarModalArma() {
           : valor;
       tags.append(
         adicionarDicaArma(
-          criarElementoArma("span", texto, "magia-modal-nivel"),
+          criarElementoArma(
+            "span",
+            texto,
+            "magia-modal-nivel" +
+              (tipo === "raridade" ? " inventario-modal-raridade" : ""),
+          ),
           dicaCaracteristicaArma(tipo, valor),
         ),
       );
@@ -1133,18 +1149,32 @@ function renderizarModalArma() {
   );
   const remover = criarElementoArma(
     "button",
-    "🗑️ Remover",
-    "magia-modal-botao perigo",
+    "🗑️",
+    "inventario-remover-icone",
   );
   remover.type = "button";
   remover.setAttribute("aria-label", "Remover arma");
+  remover.title = "Remover arma";
   remover.addEventListener("click", () =>
     document
       .querySelector('#armaModalFormulario [data-acao="excluir"]')
       .click(),
   );
+  editar.className = "inventario-editar-icone";
+  editar.textContent = "✏️";
+  editar.setAttribute("aria-label", "Editar item");
+  editar.title = "Editar item";
   acoesRemocao.append(editar, remover);
-  visualizacao.append(acoesRemocao);
+  const detalhe = visualizacao.querySelector(".arma-detalhe");
+  const rodape = criarElementoArma("div", undefined, "inventario-modal-rodape");
+  const avisos = criarElementoArma("div", undefined, "inventario-modal-avisos");
+  avisos.append(
+    ...Array.from(detalhe.children).filter((filho) =>
+      filho.classList.contains("armadura-regras"),
+    ),
+  );
+  rodape.append(avisos, acoesRemocao);
+  detalhe.append(rodape);
   const form = document.getElementById("armaModalFormulario");
   const flags = document.querySelector(
     "#armaModalOverlay .armadura-editor-flags",
@@ -1156,6 +1186,7 @@ function renderizarModalArma() {
   const acao = document.querySelector(
     '#armaModalOverlay [data-acao="equipar"]',
   );
+  linhaTitulo.append(acao);
   acao.textContent = item.equipada ? "Desequipar" : "Equipar";
   acao.hidden = false;
   document.querySelector('#armaModalOverlay [data-acao="editar"]').hidden =

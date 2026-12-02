@@ -220,8 +220,11 @@ function atualizarResumosVestimentas() {
       vantagens.textContent = pericias.length
         ? "Vantagem: " + pericias.join(", ")
         : "";
-      abrir.querySelector(".armadura-cartao-meta").textContent =
-        `🪙 ${Number(campo("preco")?.value) || 0} PO   ⚖️ ${formatarPesoVestimenta(peso)}`;
+      renderizarMetaCardInventario(
+        abrir.querySelector(".armadura-cartao-meta"),
+        `${Number(campo("preco")?.value) || 0} PO`,
+        formatarPesoVestimenta(peso),
+      );
     });
 }
 
@@ -233,11 +236,18 @@ function montarModalVestimenta() {
     "magia-modal-overlay modal-overlay-base oculto",
   );
   overlay.id = "vestimentaModalOverlay";
-  overlay.innerHTML = `<section class="magia-modal modal-base armadura-modal escudo-modal vestimenta-modal" role="dialog" aria-modal="true" aria-labelledby="vestimentaModalTitulo"><header class="magia-modal-topo modal-header-base"><div class="magia-modal-topo-info"><div class="armadura-modal-titulo-linha"><span class="armadura-modal-icone" aria-hidden="true">💍</span><h2 id="vestimentaModalTitulo" class="magia-modal-titulo">Vestimenta ou acessório</h2><button type="button" class="magia-modal-botao armadura-modal-equipar" data-acao="equipar">Equipar</button></div><div class="armadura-modal-categorias escudo-modal-categorias" data-local="tags"></div></div><div class="magia-modal-acoes"><button type="button" class="magia-modal-botao" data-acao="editar">✏️ Editar</button><button type="button" class="magia-modal-botao modal-fechar-xp" data-acao="fechar" aria-label="Fechar janela">×</button></div></header><div data-local="visualizacao"></div><form class="armadura-editor vestimenta-editor" hidden style="display:none"><input type="hidden" data-campo="equipado" value="false"><input type="hidden" data-campo="vantagens_pericias" value="[]"><div class="armadura-editor-campos"><label class="armadura-editor-completo">Nome<input data-campo="nome" required></label><label>Categoria<select data-campo="categoria"><option>Vestuário</option><option>Anel</option><option>Calçado</option><option>Chapéu ou capacete</option><option>Colar</option><option>Outro acessório</option></select></label><label>Raridade<select data-campo="raridade"><option value="comum">Comum</option><option value="incomum">Incomum</option><option value="raro">Raro</option><option value="muito raro">Muito raro</option><option value="lendário">Lendário</option><option value="artefato">Artefato</option></select></label><label>🪙 Valor (PO)<input type="number" min="0" step="0.1" data-campo="preco"></label><label>⚖️ Peso (kg)<input type="number" min="0" step="0.1" data-campo="peso"></label><label>Bônus de CA<input type="number" min="0" step="1" data-campo="ca" value="0"></label><details class="vestimenta-vantagens armadura-editor-completo"><summary>Vantagem em testes de perícia</summary><div data-local="pericias"></div></details><label class="armadura-editor-completo vestimenta-descricao">Descrição<textarea data-campo="descricao" rows="3"></textarea></label></div><div class="armadura-editor-flags vestimenta-flags"><label><input type="checkbox" data-flag="item_magico"><span>Item mágico</span></label><label class="vestimenta-sintonizado"><input type="checkbox" data-flag="sintonizado"><span>Sintonizado</span></label></div><div class="armadura-editor-acoes"><button type="button" class="magia-modal-botao perigo" data-acao="remover">Excluir item</button><button type="button" class="magia-modal-botao" data-acao="cancelar">Cancelar</button><button type="submit" class="magia-modal-botao primario">Salvar</button></div></form></section>`;
+  overlay.innerHTML = `<section class="magia-modal modal-base armadura-modal escudo-modal vestimenta-modal" role="dialog" aria-modal="true" aria-labelledby="vestimentaModalTitulo"><header class="magia-modal-topo modal-header-base"><div class="magia-modal-topo-info"><div class="armadura-modal-titulo-linha"><span class="armadura-modal-icone" aria-hidden="true">💍</span><h2 id="vestimentaModalTitulo" class="magia-modal-titulo">Vestimenta ou acessório</h2><button type="button" class="magia-modal-botao armadura-modal-equipar" data-acao="equipar">Equipar</button></div><div class="armadura-modal-categorias escudo-modal-categorias" data-local="tags"></div></div><div class="magia-modal-acoes"><button type="button" class="magia-modal-botao" data-acao="editar">✏️ Editar</button><button type="button" class="modal-fechar-xp" data-acao="fechar" aria-label="Fechar janela"></button></div></header><div data-local="visualizacao"></div><form class="armadura-editor vestimenta-editor" hidden style="display:none"><input type="hidden" data-campo="equipado" value="false"><input type="hidden" data-campo="vantagens_pericias" value="[]"><div class="armadura-editor-campos"><label class="armadura-editor-completo">Nome<input data-campo="nome" required></label><label>Categoria<select data-campo="categoria"><option>Vestuário</option><option>Anel</option><option>Calçado</option><option>Chapéu ou capacete</option><option>Colar</option><option>Outro acessório</option></select></label><label>Raridade<select data-campo="raridade"><option value="comum">Comum</option><option value="incomum">Incomum</option><option value="raro">Raro</option><option value="muito raro">Muito raro</option><option value="lendário">Lendário</option><option value="artefato">Artefato</option></select></label><label>🪙 Valor (PO)<input type="number" min="0" step="0.1" data-campo="preco"></label><label>⚖️ Peso (kg)<input type="number" min="0" step="0.1" data-campo="peso"></label><label>Bônus de CA<input type="number" min="0" step="1" data-campo="ca" value="0"></label><details class="vestimenta-vantagens armadura-editor-completo"><summary>Vantagem em testes de perícia</summary><div data-local="pericias"></div></details><label class="armadura-editor-completo vestimenta-descricao">Descrição<textarea data-campo="descricao" rows="3"></textarea></label></div><div class="armadura-editor-flags vestimenta-flags"><label><input type="checkbox" data-flag="item_magico"><span>Item mágico</span></label><label class="vestimenta-sintonizado"><input type="checkbox" data-flag="sintonizado"><span>Sintonizado</span></label></div><div class="armadura-editor-acoes"><button type="button" class="magia-modal-botao perigo" data-acao="remover">Excluir item</button><button type="button" class="magia-modal-botao" data-acao="cancelar">Cancelar</button><button type="submit" class="magia-modal-botao primario">Salvar</button></div></form></section>`;
   document.body.append(overlay);
-  overlay
-    .querySelector(".magia-modal-acoes")
-    .prepend(overlay.querySelector('[data-acao="equipar"]'));
+  overlay.querySelector(".magia-modal").classList.add("inventario-modal-padrao");
+  const icone = overlay.querySelector(".armadura-modal-titulo-linha .armadura-modal-icone");
+  const conjuntoIcone = criarElementoVestimenta(
+    "span",
+    undefined,
+    "inventario-modal-icone-conjunto",
+  );
+  icone.replaceWith(conjuntoIcone);
+  conjuntoIcone.append(icone);
+  overlay.querySelector(".magia-modal-topo").after(overlay.querySelector('[data-local="tags"]'));
   const pericias = overlay.querySelector('[data-local="pericias"]');
   PERICIAS_VESTIMENTAS.forEach((nome) => {
     const label = criarElementoVestimenta("label");
@@ -465,33 +475,36 @@ function renderizarModalVestimenta() {
   const valores = criarElementoVestimenta(
     "div",
     undefined,
-    "arma-detalhe-valores",
+    "armadura-valores-resumo",
   );
   [
-    ["🪙 Valor", `${Number(valor("preco")) || 0} PO`],
-    ["⚖️ Peso", formatarPesoVestimenta(valor("peso"))],
+    ["🪙 Peso", formatarPesoVestimenta(valor("peso"))],
+    ["⚖️ Valor", `${Number(valor("preco")) || 0} PO`],
   ].forEach(([rotulo, texto]) => {
     const campo = criarElementoVestimenta(
       "div",
       undefined,
-      "arma-detalhe-valor",
+      "armadura-valor-caixa",
     );
     campo.append(
-      criarElementoVestimenta("span", rotulo),
-      criarElementoVestimenta("strong", texto),
+      criarElementoVestimenta("span", rotulo, "armadura-valor-rotulo"),
+      criarElementoVestimenta("strong", texto, "armadura-valor-numero"),
     );
     valores.append(campo);
   });
   const caBonus = Number(valor("ca")) || 0;
   if (caBonus !== 0) {
-    const ca = criarElementoVestimenta("div", undefined, "arma-detalhe-valor");
+    const ca = criarElementoVestimenta(
+      "div",
+      undefined,
+      "arma-detalhe-valor vestimenta-detalhe-ca",
+    );
     ca.append(
       criarElementoVestimenta("span", "Bônus de CA"),
       criarElementoVestimenta("strong", `+${caBonus}`),
     );
-    valores.append(ca);
+    article.append(ca);
   }
-  article.append(valores);
   const vantagens = lerVantagensVestimenta(valor("vantagens_pericias"));
   if (vantagens.length)
     article.append(
@@ -513,6 +526,7 @@ function renderizarModalVestimenta() {
       valor("descricao") || "Nenhuma descrição cadastrada.",
     ),
   );
+  descricao.append(valores);
   article.append(descricao);
   visual.replaceChildren(article);
   const acoesRemocao = criarElementoVestimenta(
@@ -522,18 +536,29 @@ function renderizarModalVestimenta() {
   );
   const remover = criarElementoVestimenta(
     "button",
-    "🗑️ Remover",
-    "magia-modal-botao perigo",
+    "🗑️",
+    "inventario-remover-icone",
   );
   remover.type = "button";
   remover.setAttribute("aria-label", "Remover vestimenta ou acessório");
+  remover.title = "Remover vestimenta ou acessório";
   remover.addEventListener("click", () =>
     document
       .querySelector('#vestimentaModalOverlay [data-acao="remover"]')
       .click(),
   );
-  visual.append(acoesRemocao);
+  editar.className = "inventario-editar-icone";
+  editar.textContent = "✏️";
+  editar.setAttribute("aria-label", "Editar item");
+  editar.title = "Editar item";
   acoesRemocao.append(editar, remover);
+  const rodape = criarElementoVestimenta(
+    "div",
+    undefined,
+    "inventario-modal-rodape",
+  );
+  rodape.append(acoesRemocao);
+  article.append(rodape);
   overlay.querySelector('[data-acao="equipar"]').textContent =
     valor("equipado") === "true" ? "Desequipar" : "Equipar";
 }
@@ -581,7 +606,7 @@ function atualizarCabecalhoModalVestimenta() {
     criarElementoVestimenta(
       "span",
       valor("raridade") || "Comum",
-      "magia-modal-nivel",
+      "magia-modal-nivel inventario-modal-raridade",
     ),
   );
   tags.append(

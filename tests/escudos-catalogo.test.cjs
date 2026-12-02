@@ -138,6 +138,7 @@ test("resumo e editor de escudo usam apenas o card da lista de Escudos", () => {
       { catalogoId: "fine-clothes", escudo_nome: "Escudo da guarda", escudo_ca: "+1" },
     ],
     extrairIndiceSlotEscudo: value => value === "escudo-0" ? 0 : null,
+    renderizarMetaCardInventario: () => {},
   });
   ctx.atualizarResumosEscudos();
   assert.equal(escudo.abrir.querySelector(".armadura-cartao-ca").textContent, "+2");

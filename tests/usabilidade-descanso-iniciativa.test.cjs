@@ -70,12 +70,13 @@ test("fechamentos dos cabeçalhos de modal usam o controle XP compartilhado", ()
     "js/modules/escudos-catalogo.js",
     "js/modules/outros-catalogo.js",
     "js/modules/vestimentas-catalogo.js",
-    "js/modules/magias.js",
-    "js/modules/municoes-catalogo.js",
   ];
-  const markup = files.map(read).join("\n");
-  assert.match(markup, /class="magia-modal-botao modal-fechar-xp" data-acao="fechar" aria-label="Fechar janela">×<\/button>/);
-  assert.match(markup, /className="magia-modal-botao modal-fechar-xp"; close\.setAttribute\("aria-label","Fechar janela"\); close\.textContent="×"/);
+  for (const file of files) {
+    assert.match(read(file), /class="modal-fechar-xp" data-acao="fechar" aria-label="Fechar janela"><\/button>/);
+  }
+  const municoes = read("js/modules/municoes-catalogo.js");
+  assert.match(municoes, /close\.className="modal-fechar-xp"; close\.setAttribute\("aria-label","Fechar janela"\)/);
+  const markup = [...files.map(read), municoes, read("js/modules/magias.js")].join("\n");
   assert.doesNotMatch(markup, /data-acao="fechar">Fechar<\/button>/);
   assert.match(markup, /id="magiaModalFechar" aria-label="Fechar magia">×<\/button>/);
   assert.match(markup, /id="talentoModalFechar" aria-label="Fechar talento">×<\/button>/);

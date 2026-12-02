@@ -1,4 +1,21 @@
 // ===== Lógica de Munição Dinâmica =====
+function renderizarMetaCardInventario(container, valor, peso) {
+  if (!container) return;
+  const criar = (rotulo, icone, conteudo) => {
+    const bloco = document.createElement("span");
+    bloco.className = "inventario-meta-item";
+    const titulo = document.createElement("span");
+    titulo.className = "inventario-meta-rotulo";
+    titulo.textContent = `${icone} ${rotulo}`;
+    const texto = document.createElement("strong");
+    texto.className = "inventario-meta-valor";
+    texto.textContent = conteudo;
+    bloco.append(titulo, texto);
+    return bloco;
+  };
+  container.replaceChildren(criar("Peso", "⚖️", peso), criar("Valor", "🪙", valor));
+}
+
 function atualizarTodasMunicoesArmas() {
   const armasItens = document.querySelectorAll(
     '#listaArmas .item-card[data-tipo="arma"]',
