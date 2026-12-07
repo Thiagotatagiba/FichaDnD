@@ -30,6 +30,7 @@
       "id": "acolyte",
       "nome": "Acólito",
       "nomeOriginal": "Acolyte",
+      "descricaoNarrativa": "Você dedicou parte da vida ao serviço de um templo, aprendendo os costumes e as responsabilidades de uma comunidade de fé.",
       "atributos": [
         "inteligencia",
         "sabedoria",
@@ -116,12 +117,20 @@
           "catalogoId": "ferramentas-kits",
           "itemId": "calligraphers-supplies"
         }
-      ]
+      ],
+      "caracteristicasIds": {
+        "ability-score-increase": "acolyte-ability-score-increase",
+        "origin-feat": "acolyte-origin-feat",
+        "skill-proficiencies": "acolyte-skill-proficiencies",
+        "tool-proficiency": "acolyte-tool-proficiency",
+        "starting-equipment": "acolyte-starting-equipment"
+      }
     },
     {
       "id": "artisan",
       "nome": "Artesão",
       "nomeOriginal": "Artisan",
+      "descricaoNarrativa": "Você aprendeu um ofício com prática e dedicação, transformando matéria-prima em trabalho de valor.",
       "atributos": [
         "forca",
         "destreza",
@@ -287,12 +296,20 @@
             }
           ]
         }
-      ]
+      ],
+      "caracteristicasIds": {
+        "ability-score-increase": "artisan-ability-score-increase",
+        "origin-feat": "artisan-origin-feat",
+        "skill-proficiencies": "artisan-skill-proficiencies",
+        "tool-proficiency": "artisan-tool-proficiency",
+        "starting-equipment": "artisan-starting-equipment"
+      }
     },
     {
       "id": "charlatan",
       "nome": "Charlatão",
       "nomeOriginal": "Charlatan",
+      "descricaoNarrativa": "Você sobreviveu usando conversa, disfarces e identidades inventadas para conquistar a confiança de outras pessoas.",
       "atributos": [
         "destreza",
         "constituicao",
@@ -351,12 +368,20 @@
           "catalogoId": "ferramentas-kits",
           "itemId": "forgery-kit"
         }
-      ]
+      ],
+      "caracteristicasIds": {
+        "ability-score-increase": "charlatan-ability-score-increase",
+        "origin-feat": "charlatan-origin-feat",
+        "skill-proficiencies": "charlatan-skill-proficiencies",
+        "tool-proficiency": "charlatan-tool-proficiency",
+        "starting-equipment": "charlatan-starting-equipment"
+      }
     },
     {
       "id": "criminal",
       "nome": "Criminoso",
       "nomeOriginal": "Criminal",
+      "descricaoNarrativa": "Você cresceu à margem da lei e aprendeu a encontrar oportunidades e sobreviver no submundo.",
       "atributos": [
         "destreza",
         "constituicao",
@@ -429,12 +454,20 @@
           "catalogoId": "ferramentas-kits",
           "itemId": "thieves-tools"
         }
-      ]
+      ],
+      "caracteristicasIds": {
+        "ability-score-increase": "criminal-ability-score-increase",
+        "origin-feat": "criminal-origin-feat",
+        "skill-proficiencies": "criminal-skill-proficiencies",
+        "tool-proficiency": "criminal-tool-proficiency",
+        "starting-equipment": "criminal-starting-equipment"
+      }
     },
     {
       "id": "entertainer",
       "nome": "Artista",
       "nomeOriginal": "Entertainer",
+      "descricaoNarrativa": "Você desenvolveu seu talento se apresentando para públicos e vivendo da atenção que conquista.",
       "atributos": [
         "forca",
         "destreza",
@@ -572,12 +605,20 @@
             }
           ]
         }
-      ]
+      ],
+      "caracteristicasIds": {
+        "ability-score-increase": "entertainer-ability-score-increase",
+        "origin-feat": "entertainer-origin-feat",
+        "skill-proficiencies": "entertainer-skill-proficiencies",
+        "tool-proficiency": "entertainer-tool-proficiency",
+        "starting-equipment": "entertainer-starting-equipment"
+      }
     },
     {
       "id": "farmer",
       "nome": "Fazendeiro",
       "nomeOriginal": "Farmer",
+      "descricaoNarrativa": "Você foi criado no trabalho do campo, acostumado à rotina da terra, dos animais e das colheitas.",
       "atributos": [
         "forca",
         "constituicao",
@@ -657,12 +698,20 @@
           "catalogoId": "ferramentas-kits",
           "itemId": "carpenters-tools"
         }
-      ]
+      ],
+      "caracteristicasIds": {
+        "ability-score-increase": "farmer-ability-score-increase",
+        "origin-feat": "farmer-origin-feat",
+        "skill-proficiencies": "farmer-skill-proficiencies",
+        "tool-proficiency": "farmer-tool-proficiency",
+        "starting-equipment": "farmer-starting-equipment"
+      }
     },
     {
       "id": "guard",
       "nome": "Guarda",
       "nomeOriginal": "Guard",
+      "descricaoNarrativa": "Você recebeu treinamento para vigiar pessoas e lugares, manter a ordem e reagir diante de ameaças.",
       "atributos": [
         "forca",
         "inteligencia",
@@ -779,12 +828,20 @@
             }
           ]
         }
-      ]
+      ],
+      "caracteristicasIds": {
+        "ability-score-increase": "guard-ability-score-increase",
+        "origin-feat": "guard-origin-feat",
+        "skill-proficiencies": "guard-skill-proficiencies",
+        "tool-proficiency": "guard-tool-proficiency",
+        "starting-equipment": "guard-starting-equipment"
+      }
     },
     {
       "id": "guide",
       "nome": "Guia",
       "nomeOriginal": "Guide",
+      "descricaoNarrativa": "Você conhece caminhos e regiões selvagens e aprendeu a conduzir outras pessoas por elas.",
       "atributos": [
         "destreza",
         "constituicao",
@@ -872,12 +929,20 @@
           "catalogoId": "ferramentas-kits",
           "itemId": "cartographers-tools"
         }
-      ]
+      ],
+      "caracteristicasIds": {
+        "ability-score-increase": "guide-ability-score-increase",
+        "origin-feat": "guide-origin-feat",
+        "skill-proficiencies": "guide-skill-proficiencies",
+        "tool-proficiency": "guide-tool-proficiency",
+        "starting-equipment": "guide-starting-equipment"
+      }
     },
     {
       "id": "hermit",
       "nome": "Eremita",
       "nomeOriginal": "Hermit",
+      "descricaoNarrativa": "Você passou um período afastado da vida comum, buscando silêncio, reflexão ou uma compreensão pessoal do mundo.",
       "atributos": [
         "constituicao",
         "sabedoria",
@@ -965,12 +1030,20 @@
           "catalogoId": "ferramentas-kits",
           "itemId": "herbalism-kit"
         }
-      ]
+      ],
+      "caracteristicasIds": {
+        "ability-score-increase": "hermit-ability-score-increase",
+        "origin-feat": "hermit-origin-feat",
+        "skill-proficiencies": "hermit-skill-proficiencies",
+        "tool-proficiency": "hermit-tool-proficiency",
+        "starting-equipment": "hermit-starting-equipment"
+      }
     },
     {
       "id": "merchant",
       "nome": "Mercante",
       "nomeOriginal": "Merchant",
+      "descricaoNarrativa": "Você percorreu rotas de comércio, lidando com mercadorias, negociações e pessoas de diferentes lugares.",
       "atributos": [
         "constituicao",
         "inteligencia",
@@ -1029,12 +1102,20 @@
           "catalogoId": "ferramentas-kits",
           "itemId": "navigators-tools"
         }
-      ]
+      ],
+      "caracteristicasIds": {
+        "ability-score-increase": "merchant-ability-score-increase",
+        "origin-feat": "merchant-origin-feat",
+        "skill-proficiencies": "merchant-skill-proficiencies",
+        "tool-proficiency": "merchant-tool-proficiency",
+        "starting-equipment": "merchant-starting-equipment"
+      }
     },
     {
       "id": "noble",
       "nome": "Nobre",
       "nomeOriginal": "Noble",
+      "descricaoNarrativa": "Você cresceu em meio a privilégios, tradições e responsabilidades ligadas a uma família influente.",
       "atributos": [
         "forca",
         "inteligencia",
@@ -1122,12 +1203,20 @@
             }
           ]
         }
-      ]
+      ],
+      "caracteristicasIds": {
+        "ability-score-increase": "noble-ability-score-increase",
+        "origin-feat": "noble-origin-feat",
+        "skill-proficiencies": "noble-skill-proficiencies",
+        "tool-proficiency": "noble-tool-proficiency",
+        "starting-equipment": "noble-starting-equipment"
+      }
     },
     {
       "id": "sage",
       "nome": "Sábio",
       "nomeOriginal": "Sage",
+      "descricaoNarrativa": "Você dedicou anos ao estudo, reunindo conhecimento por meio de livros, pesquisa e ensino.",
       "atributos": [
         "constituicao",
         "inteligencia",
@@ -1201,12 +1290,20 @@
           "catalogoId": "ferramentas-kits",
           "itemId": "calligraphers-supplies"
         }
-      ]
+      ],
+      "caracteristicasIds": {
+        "ability-score-increase": "sage-ability-score-increase",
+        "origin-feat": "sage-origin-feat",
+        "skill-proficiencies": "sage-skill-proficiencies",
+        "tool-proficiency": "sage-tool-proficiency",
+        "starting-equipment": "sage-starting-equipment"
+      }
     },
     {
       "id": "sailor",
       "nome": "Marinheiro",
       "nomeOriginal": "Sailor",
+      "descricaoNarrativa": "Você viveu e trabalhou a bordo de embarcações, aprendendo a lidar com a tripulação e as incertezas do mar.",
       "atributos": [
         "forca",
         "destreza",
@@ -1272,12 +1369,20 @@
           "catalogoId": "ferramentas-kits",
           "itemId": "navigators-tools"
         }
-      ]
+      ],
+      "caracteristicasIds": {
+        "ability-score-increase": "sailor-ability-score-increase",
+        "origin-feat": "sailor-origin-feat",
+        "skill-proficiencies": "sailor-skill-proficiencies",
+        "tool-proficiency": "sailor-tool-proficiency",
+        "starting-equipment": "sailor-starting-equipment"
+      }
     },
     {
       "id": "scribe",
       "nome": "Escriba",
       "nomeOriginal": "Scribe",
+      "descricaoNarrativa": "Você trabalhou com escrita e registros, copiando, organizando ou preservando informações importantes.",
       "atributos": [
         "destreza",
         "inteligencia",
@@ -1350,12 +1455,20 @@
           "catalogoId": "ferramentas-kits",
           "itemId": "calligraphers-supplies"
         }
-      ]
+      ],
+      "caracteristicasIds": {
+        "ability-score-increase": "scribe-ability-score-increase",
+        "origin-feat": "scribe-origin-feat",
+        "skill-proficiencies": "scribe-skill-proficiencies",
+        "tool-proficiency": "scribe-tool-proficiency",
+        "starting-equipment": "scribe-starting-equipment"
+      }
     },
     {
       "id": "soldier",
       "nome": "Soldado",
       "nomeOriginal": "Soldier",
+      "descricaoNarrativa": "Você recebeu treinamento militar e aprendeu a atuar em uma tropa, seguindo disciplina e ordens em tempos de conflito.",
       "atributos": [
         "forca",
         "destreza",
@@ -1465,12 +1578,20 @@
             }
           ]
         }
-      ]
+      ],
+      "caracteristicasIds": {
+        "ability-score-increase": "soldier-ability-score-increase",
+        "origin-feat": "soldier-origin-feat",
+        "skill-proficiencies": "soldier-skill-proficiencies",
+        "tool-proficiency": "soldier-tool-proficiency",
+        "starting-equipment": "soldier-starting-equipment"
+      }
     },
     {
       "id": "wayfarer",
       "nome": "Andarilho",
       "nomeOriginal": "Wayfarer",
+      "descricaoNarrativa": "Você viveu na estrada, contando com sua adaptação e experiência para encontrar abrigo e seguir viagem.",
       "atributos": [
         "destreza",
         "sabedoria",
@@ -1566,7 +1687,14 @@
           "catalogoId": "ferramentas-kits",
           "itemId": "thieves-tools"
         }
-      ]
+      ],
+      "caracteristicasIds": {
+        "ability-score-increase": "wayfarer-ability-score-increase",
+        "origin-feat": "wayfarer-origin-feat",
+        "skill-proficiencies": "wayfarer-skill-proficiencies",
+        "tool-proficiency": "wayfarer-tool-proficiency",
+        "starting-equipment": "wayfarer-starting-equipment"
+      }
     }
   ]
 }

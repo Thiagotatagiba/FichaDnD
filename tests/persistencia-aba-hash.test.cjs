@@ -78,14 +78,14 @@ test("hash inválido volta para Status e navegação do histórico troca a aba",
 
 test("modo de ficha em branco é consumido uma vez e grava um novo rascunho", () => {
   const entradaSource = fs.readFileSync(path.join(root, "js/modules/entrada-criacao.js"), "utf8");
-  const html = fs.readFileSync(path.join(root, "ficha/Ficha_DnD_-_Tatagiba_1.0.html"), "utf8");
+  const html = fs.readFileSync(path.join(root, "ficha/FichaDnD_2024.html"), "utf8");
   assert.match(entradaSource, /function consumirModoEntradaCriacao\(parametros\)[\s\S]*?parametros\.delete\("modo"\)/);
   assert.match(entradaSource, /window\.__salvarRascunhoAtivoFichaAgora\?\.\(\)/);
   assert.match(html, /if \(!textoImportado\) \{\s*await window\.__restaurarRascunhoAtivoFicha\?\.\(\)/);
 });
 
 test("barra de ações prioriza backup, limpeza, importação e salvamento", () => {
-  const html = fs.readFileSync(path.join(root, "ficha/Ficha_DnD_-_Tatagiba_1.0.html"), "utf8");
+  const html = fs.readFileSync(path.join(root, "ficha/FichaDnD_2024.html"), "utf8");
   const barra = html.match(/<div class="acoes">([\s\S]*?)<\/div>/)?.[1] || "";
   const botoes = ["backupLocalAbrir", "btnLimparFicha", "btnImportarFicha"];
   const posicoes = botoes.map((id) => barra.indexOf(`id="${id}"`));

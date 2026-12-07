@@ -85,7 +85,7 @@ O seletor mistura escudos, armas e itens da categoria Vestimentas e Acessórios,
 - Escape na rolagem de PV retornava `0` e o processamento ainda aplicava o modificador de Constituição. O cancelamento agora retorna `null`, e `processarLevelUp()` interrompe o processamento antes de alterar PV. A rolagem concluída continua aplicando dado e modificador.
 - Foram preservados a animação da barra, `setXP()`, `atualizarXPENivel()`, os mecanismos de foco e a mitigação global de `aria-hidden`, que permanece usada por outros componentes.
 
-**Arquivos de código alterados:** `js/data/racas-subclasses.js` e `ficha/Ficha_DnD_-_Tatagiba_1.0.html`. `css/xp-modal.css` e `css/base.css` foram inspecionados, mas não precisaram de alteração.
+**Arquivos de código alterados:** `js/data/racas-subclasses.js` e `ficha/FichaDnD_2024.html`. `css/xp-modal.css` e `css/base.css` foram inspecionados, mas não precisaram de alteração.
 
 ### Validação registrada
 
@@ -107,7 +107,7 @@ O seletor mistura escudos, armas e itens da categoria Vestimentas e Acessórios,
 
 - `alternarEtapaModalAtaque()` procura `modalAtaqueEtapaDado` e `modalAtaqueEtapaDano`; a primeira etapa não tinha contêiner com o ID esperado no HTML.
 - A primeira alteração estrutural deixou fechamentos `div` na posição incorreta: a etapa de dano ficou fora de `.ataque-modal-corpo` e do contêiner visual `.ataque-modal`.
-- Em `ficha/Ficha_DnD_-_Tatagiba_1.0.html`, a correção final mantém `modalAtaqueEtapaDado` em torno dos campos, opções, botões e histórico, e mantém as duas etapas dentro de `.ataque-modal-corpo`. O corpo, o modal e o overlay fecham após a etapa de dano.
+- Em `ficha/FichaDnD_2024.html`, a correção final mantém `modalAtaqueEtapaDado` em torno dos campos, opções, botões e histórico, e mantém as duas etapas dentro de `.ataque-modal-corpo`. O corpo, o modal e o overlay fecham após a etapa de dano.
 - Não houve alteração em JavaScript, CSS, IDs internos, atributos `data-*`, handlers ou regras de combate.
 
 ### Validação registrada

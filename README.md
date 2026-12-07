@@ -27,7 +27,7 @@ A aplicação roda diretamente no navegador, sem necessidade de backend, e foi p
 ## Estrutura relevante do projeto
 
 - `index.html` — página inicial de entrada
-- `ficha/Ficha_DnD_-_Tatagiba_1.0.html` — ficha principal do personagem
+- `ficha/FichaDnD_2024.html` — ficha principal do personagem
 - `js/` — código JavaScript principal e módulos
 - `js/core/` — utilidades e persistência central
 - `js/modules/` — módulos de combate, equipamentos, magia, talentos, importação e UI
@@ -41,7 +41,7 @@ A aplicação roda diretamente no navegador, sem necessidade de backend, e foi p
 
 ### Opção 1: abrir diretamente no navegador
 
-Abra o arquivo `index.html` ou `ficha/Ficha_DnD_-_Tatagiba_1.0.html` em um navegador moderno.
+Abra o arquivo `index.html` ou `ficha/FichaDnD_2024.html` em um navegador moderno.
 
 ### Opção 2: servir localmente
 

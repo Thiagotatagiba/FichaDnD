@@ -129,7 +129,7 @@ O usuário autorizou a execução da proposta. O catálogo ativo está em [armad
 ### Implementado
 
 - [armaduras-catalogo.js](../../js/modules/armaduras-catalogo.js): validação, carregamento sob demanda com cache e nova tentativa, busca em português/inglês sem acentos, filtros de categoria/proficiência, detalhes, criação manual e restauração explícita do padrão.
-- [armaduras.css](../../css/armaduras.css) e [ficha principal](../../ficha/Ficha_DnD_-_Tatagiba_1.0.html): seletor no padrão das magias, controles para teclado e layout estreito, resumo e ações nos cartões. Fichas novas começam sem cartão vazio de armadura.
+- [armaduras.css](../../css/armaduras.css) e [ficha principal](../../ficha/FichaDnD_2024.html): seletor no padrão das magias, controles para teclado e layout estreito, resumo e ações nos cartões. Fichas novas começam sem cartão vazio de armadura.
 - [equipamentos.js](../../js/modules/equipamentos.js) e [racas-subclasses.js](../../js/data/racas-subclasses.js): cópias independentes, equipar/desequipar pelo cartão, informações de CA/kg/Força/tempos e correção do índice ao remover itens. Apenas uma armadura é equipada.
 - [importacao.js](../../js/modules/importacao.js): restaura identidade, referência ao catálogo e tempos opcionais; gera identidade para legado ou IDs repetidos. Valores efetivos continuam completos nos campos legados; importar não carrega o catálogo nem abre o seletor.
 - [storage.js](../../js/core/storage.js): exclui filtros transitórios do seletor da coleta da ficha. Descrição e propriedades mágicas são preservadas ao restaurar o padrão; preço e nome voltam ao catálogo.

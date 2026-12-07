@@ -1,6 +1,8 @@
 [
   {
+    "id": "fireball",
     "nome": "Bola de Fogo",
+    "nomeOriginal": "Fireball",
     "nivel": 3,
     "classes": ["feiticeiro", "mago"],
     "escola": "Evocação",
@@ -15,7 +17,9 @@
     "descricao": "Uma explosão de fogo atinge criaturas em uma esfera de 6 metros."
   },
   {
+    "id": "dispel-magic",
     "nome": "Dissipar Magia",
+    "nomeOriginal": "Dispel Magic",
     "nivel": 3,
     "classes": ["bardo", "bruxo", "clerigo", "druida", "mago", "feiticeiro"],
     "escola": "Abjuração",
@@ -26,7 +30,9 @@
     "descricao": "Escolha uma criatura, objeto ou efeito mágico dentro do alcance para encerrar suas magias."
   },
   {
+    "id": "fly",
     "nome": "Voo",
+    "nomeOriginal": "Fly",
     "nivel": 3,
     "classes": ["bruxo", "feiticeiro", "mago"],
     "escola": "Transmutação",

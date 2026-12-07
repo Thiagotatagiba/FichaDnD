@@ -1,6 +1,6 @@
 (() => {
   const dados = window.DND_PERSONAGEM_OPTIONS;
-  const ficha = "ficha/Ficha_DnD_-_Tatagiba_1.0.html";
+  const ficha = "ficha/FichaDnD_2024.html";
   const chaveCriacaoLegada = "fichaCriacaoPendente";
   const prefixoTransporte = "DND_CREATE:";
   const form = document.getElementById("formCriarPersonagem");
@@ -118,6 +118,15 @@
     if (racaValida) personagem.racaID = raca.value;
     if (racaValida && [...subraca.options].some((option) => option.value && option.value === subraca.value)) personagem.subraca = subraca.value;
     if (classeValida) personagem.classeNomeID = classe.value;
+    if (classeValida && classe.value === "clerigo") {
+      personagem.classeRegrasEdicao = "2024";
+    }
+    if (classeValida && classe.value === "feiticeiro") {
+      personagem.classeRegrasEdicao = "2024";
+    }
+    if (classeValida && classe.value === "guerreiro") {
+      personagem.classeRegrasEdicao = "2024";
+    }
     const regraSubclasse = dados.regrasSubclasse[classe.value];
     if (classeValida && regraSubclasse && regraSubclasse.nivel <= 1 && [...subclasse.options].some((option) => option.value && option.value === subclasse.value)) personagem.subclasse = subclasse.value;
     const alinhamento = document.getElementById("alinhamentoID").value;

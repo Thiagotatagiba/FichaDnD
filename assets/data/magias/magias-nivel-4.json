@@ -1,6 +1,8 @@
 [
   {
+    "id": "greater-invisibility",
     "nome": "Invisibilidade Maior",
+    "nomeOriginal": "Greater Invisibility",
     "nivel": 4,
     "classes": ["bardo", "bruxo", "mago", "feiticeiro"],
     "escola": "Ilusão",
@@ -10,7 +12,9 @@
     "descricao": "Você ou uma criatura tocada fica invisível enquanto a magia durar."
   },
   {
+    "id": "dimension-door",
     "nome": "Porta Dimensional",
+    "nomeOriginal": "Dimension Door",
     "nivel": 4,
     "classes": ["bardo", "bruxo", "mago", "feiticeiro"],
     "escola": "Conjuração",
@@ -19,7 +23,9 @@
     "descricao": "Você se teletransporta para um destino que consiga visualizar ou descrever."
   },
   {
+    "id": "wall-of-fire",
     "nome": "Muralha de Fogo",
+    "nomeOriginal": "Wall of Fire",
     "nivel": 4,
     "classes": ["druida", "mago", "feiticeiro"],
     "escola": "Evocação",

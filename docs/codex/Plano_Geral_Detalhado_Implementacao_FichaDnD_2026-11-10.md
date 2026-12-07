@@ -379,7 +379,7 @@ E6 — Estabilização, regressões e liberação
 
 **Achados atendidos:** A-12 e requisitos de interface aprovados.
 
-**Arquivos prováveis:** `ficha/Ficha_DnD_-_Tatagiba_1.0.html`, `js/modules/combate.js`, `js/modules/magias.js`, CSS de combate/modais e testes de navegador.
+**Arquivos prováveis:** `ficha/FichaDnD_2024.html`, `js/modules/combate.js`, `js/modules/magias.js`, CSS de combate/modais e testes de navegador.
 
 ### E4.1 — Reorganizar o painel sem quebrar IDs
 1. Mapear os IDs e listeners atuais da seção `#combate`.

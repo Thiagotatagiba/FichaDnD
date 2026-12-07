@@ -479,6 +479,8 @@ function renderTalentos() {
     );
     lista.appendChild(botaoNovo);
   });
+
+  window.FichaDnDAntecedentes?.reconciliarLista?.();
 }
 
 function renderizarVisualizacaoTalento(talento) {
@@ -1859,6 +1861,10 @@ function obterClassesMagia(magia) {
 function obterMagiasCatalogoFiltradas() {
   const classe = estadoModalSelecaoMagia.classeSelecionada;
   const busca = normalizarTextoComparacao(estadoModalSelecaoMagia.busca);
+  const magiaPorId = resolverMagiaCatalogoPorId(
+    estadoModalSelecaoMagia.magias,
+    estadoModalSelecaoMagia.busca,
+  );
   return estadoModalSelecaoMagia.magias
     .filter((magia) => {
       if (Number(magia.nivel) !== Number(estadoModalSelecaoMagia.nivel))
@@ -1867,7 +1873,7 @@ function obterMagiasCatalogoFiltradas() {
         const classes = obterClassesMagia(magia);
         if (classes.length && !classes.includes(classe)) return false;
       }
-      return !busca || normalizarTextoComparacao(magia.nome).includes(busca);
+      return !busca || magia === magiaPorId || normalizarTextoComparacao(magia.nome).includes(busca);
     })
     .sort((primeira, segunda) =>
       String(primeira.nome || "").localeCompare(
@@ -1924,24 +1930,44 @@ function renderizarCatalogoMagias() {
   }
 }
 
+function resolverMagiaCatalogoPorId(magias, id) {
+  const chave = String(id || "").trim().toLowerCase();
+  if (!chave || !Array.isArray(magias)) return null;
+  for (const campo of ["id", "idLegado"]) {
+    const encontradas = magias.filter((magia) =>
+      String(magia?.[campo] || "").trim().toLowerCase() === chave,
+    );
+    if (encontradas.length > 1) throw new Error(`ID de magia ambíguo: ${chave}`);
+    if (encontradas.length === 1) return encontradas[0];
+  }
+  return null;
+}
+
+async function carregarRegistrosCatalogoMagias() {
+  const respostas = await Promise.all(
+    NIVEIS_MAGIA.map((nivel) =>
+      fetch(`../assets/data/magias/magias-nivel-${nivel}.json`),
+    ),
+  );
+  if (!respostas.every((resposta) => resposta.ok)) {
+    throw new Error("Um ou mais catálogos de nível não foram encontrados.");
+  }
+  const dadosPorNivel = await Promise.all(
+    respostas.map((resposta) => resposta.json()),
+  );
+  return dadosPorNivel.flatMap((dados, indice) =>
+    normalizarCatalogoMagias(dados, indice),
+  );
+}
+
+async function buscarMagiaCatalogoPorId(id) {
+  return resolverMagiaCatalogoPorId(await carregarRegistrosCatalogoMagias(), id);
+}
+
 async function carregarCatalogoMagias() {
   estadoModalSelecaoMagia.magias = [];
   try {
-    const respostas = await Promise.all(
-      NIVEIS_MAGIA.map((nivel) =>
-        fetch(`../assets/data/magias/magias-nivel-${nivel}.json`),
-      ),
-    );
-    if (!respostas.every((resposta) => resposta.ok)) {
-      throw new Error("Um ou mais catálogos de nível não foram encontrados.");
-    }
-
-    const dadosPorNivel = await Promise.all(
-      respostas.map((resposta) => resposta.json()),
-    );
-    estadoModalSelecaoMagia.magias = dadosPorNivel.flatMap((dados, indice) =>
-      normalizarCatalogoMagias(dados, indice),
-    );
+    estadoModalSelecaoMagia.magias = await carregarRegistrosCatalogoMagias();
   } catch (erro) {
     console.error(
       "Não foi possível carregar os catálogos de magias por nível.",

@@ -1849,7 +1849,7 @@ test("E2.3: dano tipado integra PV e concentração pelo valor final e registra 
 
 test("E2.3: modal monta evento tipado sem persistir suas entradas temporárias", () => {
   const combat = source("js/modules/combate.js");
-  const html = source("ficha/Ficha_DnD_-_Tatagiba_1.0.html");
+  const html = source("ficha/FichaDnD_2024.html");
   assert.match(html, /<option value="frio">Frio<\/option>/);
   const fields = {
     modalVidaInput: { value: "7", focus() {} },

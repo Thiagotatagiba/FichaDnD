@@ -281,10 +281,17 @@ function atualizarSubclasses(classeSelecionada) {
   const classeNormalizada = normalizarChaveSubclasseClasse(
     classeSelecionada || document.getElementById("classeNomeID")?.value,
   );
-  const subclasses = Array.isArray(SUBCLASSES[classeNormalizada])
-    ? SUBCLASSES[classeNormalizada]
-    : [];
-  const regra = obterRegraSubclasse(classeNormalizada);
+  const classeLegada =
+    ["clerigo", "feiticeiro", "guerreiro"].includes(classeNormalizada) &&
+    document.getElementById("classeRegrasEdicao")?.value === "2014";
+  const opcoesClasse = classeLegada
+    ? window.DND_PERSONAGEM_OPTIONS.subclassesLegado2014?.[classeNormalizada]
+    : SUBCLASSES[classeNormalizada];
+  const subclasses = Array.isArray(opcoesClasse) ? opcoesClasse : [];
+  const regraPadrao = obterRegraSubclasse(classeNormalizada);
+  const regra = classeLegada && classeNormalizada !== "guerreiro" && regraPadrao
+    ? { ...regraPadrao, nivel: 1 }
+    : regraPadrao;
   const nivel = parseInt(nivelCampo.value, 10) || 1;
   const possuiValorPendente = Object.prototype.hasOwnProperty.call(
     select.dataset,
@@ -293,8 +300,10 @@ function atualizarSubclasses(classeSelecionada) {
   const valorAtual = String(
     select.dataset.pendingValue ?? select.value ?? "",
   ).trim();
+  const mesmaClasse = select.dataset.classeAtual === classeNormalizada;
   const customSubclasse = obterCustomizacaoFicha("subclasse");
   delete select.dataset.pendingValue;
+  select.dataset.classeAtual = classeNormalizada;
 
   select.innerHTML = "";
   adicionarOpcaoSubclasse(select, "", true);
@@ -307,7 +316,7 @@ function atualizarSubclasses(classeSelecionada) {
     !!customSubclasse;
   if (!deveExibir) {
     container.classList.add("hidden");
-    if (possuiValorPendente && valorAtual) {
+    if ((possuiValorPendente || mesmaClasse) && valorAtual) {
       adicionarOpcaoSubclasse(select, valorAtual, true);
     } else {
       select.value = "";
@@ -323,7 +332,7 @@ function atualizarSubclasses(classeSelecionada) {
   }
 
   // Compatibilidade com saves antigos/customizados: preserva o valor salvo se ele não estiver na lista.
-  if (possuiValorPendente && valorAtual && !subclasses.includes(valorAtual)) {
+  if ((possuiValorPendente || mesmaClasse) && valorAtual && !subclasses.includes(valorAtual)) {
     adicionarOpcaoSubclasse(select, valorAtual);
   }
 

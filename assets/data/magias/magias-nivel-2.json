@@ -1,6 +1,8 @@
 [
   {
+    "id": "invisibility",
     "nome": "Invisibilidade",
+    "nomeOriginal": "Invisibility",
     "nivel": 2,
     "classes": ["bardo", "bruxo", "mago", "feiticeiro"],
     "escola": "Ilusão",
@@ -12,7 +14,9 @@
     "descricao": "Uma criatura que você tocar fica invisível até a magia terminar."
   },
   {
+    "id": "misty-step",
     "nome": "Passo Nebuloso",
+    "nomeOriginal": "Misty Step",
     "nivel": 2,
     "classes": ["bruxo", "feiticeiro", "mago"],
     "escola": "Conjuração",
@@ -23,7 +27,9 @@
     "descricao": "Você se teletransporta para um espaço desocupado que possa ver."
   },
   {
+    "id": "scorching-ray",
     "nome": "Raio Ardente",
+    "nomeOriginal": "Scorching Ray",
     "nivel": 2,
     "classes": ["feiticeiro", "mago"],
     "escola": "Evocação",

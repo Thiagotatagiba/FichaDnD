@@ -1,6 +1,8 @@
 [
   {
+    "id": "wish",
     "nome": "Desejo",
+    "nomeOriginal": "Wish",
     "nivel": 9,
     "classes": ["mago", "feiticeiro"],
     "escola": "Conjuração",
@@ -9,7 +11,9 @@
     "descricao": "Você altera a realidade dentro dos limites do poder da magia."
   },
   {
+    "id": "meteor-swarm",
     "nome": "Chuva de Meteoros",
+    "nomeOriginal": "Meteor Swarm",
     "nivel": 9,
     "classes": ["mago", "feiticeiro"],
     "escola": "Evocação",
@@ -19,7 +23,9 @@
     "descricao": "Meteoros incandescentes atingem uma grande área e causam dano devastador."
   },
   {
+    "id": "imprisonment",
     "nome": "Prisão",
+    "nomeOriginal": "Imprisonment",
     "nivel": 9,
     "classes": ["bruxo", "mago"],
     "escola": "Abjuração",

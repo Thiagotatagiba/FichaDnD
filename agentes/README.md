@@ -30,4 +30,4 @@ Antes de executar qualquer alteração no código:
 - Preserve IDs, atributos e estruturas usados pelo JavaScript.
 - Evite mudanças grandes e destrutivas.
 - Prefira correções pequenas e seguras.
-- Sempre valide compatibilidade com `ficha/Ficha_DnD_-_Tatagiba_1.0.html`.
+- Sempre valide compatibilidade com `ficha/FichaDnD_2024.html`.

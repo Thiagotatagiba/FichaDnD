@@ -7,7 +7,7 @@ const root = path.resolve(__dirname, "..");
 const read = (file) => fs.readFileSync(path.join(root, file), "utf8").replace(/\r\n/g, "\n");
 
 test("Descanso Curto reutiliza a barra e o padrão de rolagem com histórico e uso individual de dados", () => {
-  const html = read("ficha/Ficha_DnD_-_Tatagiba_1.0.html");
+  const html = read("ficha/FichaDnD_2024.html");
   const js = read("js/modules/combate.js");
   const css = read("css/base.css");
   assert.match(html, /<dialog id="descansoCurtoDialogo"[^>]*aria-labelledby="descansoCurtoTitulo"/);
@@ -83,7 +83,7 @@ test("fechamentos dos cabeçalhos de modal usam o controle XP compartilhado", ()
 });
 
 test("tipo de dano aparece apenas no modo de dano do modal de vida", () => {
-  const html = read("ficha/Ficha_DnD_-_Tatagiba_1.0.html");
+  const html = read("ficha/FichaDnD_2024.html");
   const js = read("js/modules/combate.js");
   const css = read("css/base.css");
   assert.match(html, /id="modalDanoTipoContainer" class="modal-dano-tipo" hidden/);
@@ -112,7 +112,7 @@ test("modal padrão cobre as camadas das abas e dos modificadores da ficha", () 
 });
 
 test("Dados de Vida e Descanso ficam em duas colunas com título e botões agrupados", () => {
-  const html = read("ficha/Ficha_DnD_-_Tatagiba_1.0.html");
+  const html = read("ficha/FichaDnD_2024.html");
   const css = read("css/base.css");
   const js = read("js/modules/combate.js");
   const trecho = html.slice(html.indexOf('<div class="dados-vida-container">'), html.indexOf('<div class="caixa-salvaguarda">', html.indexOf('<div class="dados-vida-container">')));
@@ -145,7 +145,7 @@ test("Dados de Vida e Descanso ficam em duas colunas com título e botões agrup
 });
 
 test("Recursos do turno aparecem em uma linha na faixa Turno e movimento fica fora do escopo visual", () => {
-  const html = read("ficha/Ficha_DnD_-_Tatagiba_1.0.html");
+  const html = read("ficha/FichaDnD_2024.html");
   const combate = read("css/combate-2.0.css");
   const layout = read("js/modules/combate-layout-v2.js");
   const js = read("js/modules/combate.js");

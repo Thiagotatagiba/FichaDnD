@@ -49,9 +49,26 @@
       .preview-box { margin-top: 18px; padding: 20px; }
       .preview-box h2 { margin-bottom: 5px; font: 700 1.2rem Georgia, serif; }
       .empty { margin: 0; color: var(--muted); }
-      .imported-list { display: grid; gap: 8px; margin: 12px 0 0; padding: 0; list-style: none; }
-      .imported-list li { padding: 10px 12px; border: 1px solid #d8c7ae; border-radius: 9px; background: var(--paper); }
-      .source-tag { display: inline-block; margin: 0 0 10px; padding: 3px 9px; border-radius: 99px; color: var(--accent-dark); background: #f2e3cb; font-size: .78rem; font-weight: 750; }
+      .imported-list { display: grid; gap: 0; margin: 12px 0 0; padding: 0; border: 1px solid #d8c7ae; border-radius: 9px; overflow: hidden; background: var(--paper); list-style: none; }
+      .imported-list li + li { border-top: 1px solid #e7d8c4; }
+      .imported-item-button { width: 100%; padding: 10px 12px; border: 0; color: var(--text); background: transparent; font-weight: 650; text-align: left; cursor: pointer; }
+      .imported-item-button:hover { background: #f5ead8; }
+      .mock-attributes-panel { margin: 14px 0 18px; padding: 12px; border: 1px solid #d8c7ae; border-radius: 10px; background: #fbf6ed; }
+      .mock-attributes-title { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 9px; }
+      .mock-attributes-title strong { color: var(--text); }
+      .mock-attributes-title span, .mock-attribute-note { color: var(--muted); font-size: .76rem; }
+      .mock-attributes { display: grid; grid-template-columns: repeat(auto-fit, minmax(82px, 1fr)); gap: 7px; }
+      .mock-attribute { padding: 7px 8px; border: 1px solid #e1d3c0; border-radius: 8px; background: var(--paper); text-align: center; }
+      .mock-attribute-name { display: block; color: var(--muted); font-size: .69rem; font-weight: 750; text-transform: uppercase; }
+      .mock-attribute-value { display: block; color: var(--text); font-size: 1.1rem; font-weight: 800; line-height: 1.25; }
+      .mock-attribute-note { display: block; min-height: 1.2em; font-size: .67rem; }
+      .mock-grants { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px; margin: 0 0 18px; }
+      .mock-grant { padding: 9px 11px; border: 1px solid #d8c7ae; border-radius: 8px; background: var(--paper); }
+      .mock-grant strong { display: block; margin-bottom: 3px; font-size: .8rem; }
+      .mock-grant span { color: var(--muted); font-size: .82rem; }
+      .imported-detail-actions { display: flex; justify-content: flex-end; gap: 8px; }
+      .imported-remove-button { padding: 7px 13px; border: 1px solid #a74831; border-radius: 8px; color: #fff; background: #a74831; font-weight: 700; cursor: pointer; }
+      .imported-remove-button:hover { background: #873a28; }
       .prototype-note { margin: 16px 0 0; color: var(--muted); font-size: .82rem; }
       dialog { width: min(760px, calc(100% - 28px)); max-width: none; max-height: min(88vh, 900px); padding: 0; overflow: hidden; border: 1px solid #cbb79d; border-radius: 18px; color: var(--text); background: var(--panel); box-shadow: var(--shadow); }
       dialog::backdrop { background: #21170dcc; backdrop-filter: blur(3px); }
@@ -127,11 +144,21 @@
       </section>
 
       <section class="preview-box" aria-labelledby="importadosTitulo" aria-live="polite">
-        <span class="source-tag">Prévia local</span>
-        <h2 id="importadosTitulo">Características escolhidas para importação</h2>
-        <p class="empty" id="importadosVazio">Ainda não há características selecionadas.</p>
+        <h2 id="importadosTitulo" tabindex="-1">Antecedente: <span id="antecedentePreviewNome">—</span></h2>
+        <div class="mock-attributes-panel" aria-label="Atributos fictícios do personagem para demonstração">
+          <div class="mock-attributes-title"><strong>Atributos de exemplo</strong><span>valores fictícios</span></div>
+          <div class="mock-attributes" id="atributosDemonstracao" aria-live="polite"></div>
+        </div>
+        <div class="mock-grants" aria-label="Benefícios fictícios adicionados à ficha">
+          <div class="mock-grant"><strong>Talento</strong><span id="talentosDemonstracao">Nenhum</span></div>
+          <div class="mock-grant"><strong>Perícias</strong><span id="periciasDemonstracao">Nenhuma</span></div>
+          <div class="mock-grant"><strong>Ferramentas</strong><span id="ferramentasDemonstracao">Nenhuma</span></div>
+          <div class="mock-grant"><strong>Itens iniciais</strong><span id="itensDemonstracao">Nenhum</span></div>
+          <div class="mock-grant"><strong>Ouro</strong><span id="ouroDemonstracao">0 PO</span></div>
+        </div>
+        <p class="empty" id="importadosVazio">Ainda não há características importadas.</p>
         <ul class="imported-list" id="importadosLista" hidden></ul>
-        <p class="prototype-note">Esta página demonstra o fluxo. As escolhas aparecem somente nesta prévia; nada é salvo na ficha nem adicionado ao inventário.</p>
+        <p class="prototype-note">Esta página demonstra o fluxo. Os atributos começam em 10 como valores fictícios; as escolhas aparecem somente nesta prévia e nada é salvo na ficha nem adicionado ao inventário.</p>
       </section>
     </main>
 
@@ -164,6 +191,28 @@
       </div>
     </dialog>
 
+    <dialog id="modalCaracteristicaImportada" aria-labelledby="caracteristicaImportadaTitulo" aria-describedby="caracteristicaImportadaDescricao">
+      <div class="modal-shell">
+        <header class="modal-head">
+          <div class="modal-head-row">
+            <div>
+              <p class="eyebrow">Característica do antecedente</p>
+              <h2 id="caracteristicaImportadaTitulo">Característica</h2>
+            </div>
+            <button class="close-button" id="fecharModalCaracteristica" type="button" aria-label="Fechar">×</button>
+          </div>
+        </header>
+        <div class="modal-body">
+          <p class="feature-description" id="caracteristicaImportadaDescricao"></p>
+        </div>
+        <footer class="modal-foot">
+          <div class="imported-detail-actions">
+            <button class="imported-remove-button" id="excluirCaracteristicaImportada" type="button">Excluir</button>
+          </div>
+        </footer>
+      </div>
+    </dialog>
+
     <script>
       const nomesAtributos = {
         forca: "Força", destreza: "Destreza", constituicao: "Constituição",
@@ -173,9 +222,13 @@
         forca: "for", destreza: "des", constituicao: "con",
         inteligencia: "int", sabedoria: "sab", carisma: "car",
       };
+      const nomesAtributosFicha = Object.fromEntries(
+        Object.entries(mapeamentoAtributosFicha).map(([atributo, id]) => [id, nomesAtributos[atributo]]),
+      );
       const select = document.getElementById("antecedenteSelect");
       const infoButton = document.getElementById("abrirAntecedente");
       const dialog = document.getElementById("modalAntecedente");
+      const dialogCaracteristicaImportada = document.getElementById("modalCaracteristicaImportada");
       const choicesNode = document.getElementById("caracteristicasLista");
       const attributesNode = document.getElementById("atributosLista");
       const statusNode = document.getElementById("modalStatus");
@@ -184,7 +237,14 @@
       let catalogoInstrumentosMusicais = [];
       let catalogoFerramentasKits = [];
       let ultimaAcao = null;
-      const personagem = { statusAntecedente: null };
+      let ultimaAcaoDetalhe = null;
+      let caracteristicaDetalheAberta = null;
+      const personagem = {
+        atributos: { for: 10, des: 10, con: 10, int: 10, sab: 10, car: 10 },
+        rascunhosAntecedente: {},
+        statusAntecedente: null,
+        beneficiosAntecedente: { talentos: [], pericias: [], ferramentas: [], itens: [], ouro: [] },
+      };
 
       function criarCard(caracteristica, antecedente, destino) {
         const card = document.createElement("article");
@@ -233,7 +293,8 @@
           else card.appendChild(acoes);
         } else card.appendChild(acoes);
         destino.appendChild(card);
-        if (registroImportado && caracteristica.restaurarEstado) caracteristica.restaurarEstado(registroImportado.estado);
+        const estadoRestaurado = registroImportado?.estado || personagem.rascunhosAntecedente?.[antecedente.id]?.[caracteristica.id];
+        if (estadoRestaurado && caracteristica.restaurarEstado) caracteristica.restaurarEstado(estadoRestaurado);
         if (caracteristica.aoAtualizar) caracteristica.aoAtualizar(botao, antecedente);
         return { card, botao };
       }
@@ -246,6 +307,85 @@
 
       function foiImportada(antecedenteId, caracteristicaId) {
         return !!obterCaracteristicaImportada(antecedenteId, caracteristicaId);
+      }
+
+      function ajustarAtributosDemonstracao(aumentos, fator) {
+        Object.entries(aumentos || {}).forEach(([atributoId, aumento]) => {
+          if (Object.prototype.hasOwnProperty.call(personagem.atributos, atributoId)) {
+            personagem.atributos[atributoId] += Number(aumento) * fator;
+          }
+        });
+      }
+
+      function renderizarAtributosDemonstracao() {
+        const container = document.getElementById("atributosDemonstracao");
+        if (!container) return;
+        container.replaceChildren();
+        Object.entries(mapeamentoAtributosFicha).forEach(([atributo, atributoId]) => {
+          const bonus = Number(personagem.statusAntecedente?.caracteristicas?.["aumento-atributos"]?.estado?.atributosAdicionados?.[atributoId]) || 0;
+          const card = document.createElement("div");
+          card.className = "mock-attribute";
+          const nome = document.createElement("span");
+          nome.className = "mock-attribute-name";
+          nome.textContent = nomesAtributos[atributo];
+          const valor = document.createElement("output");
+          valor.className = "mock-attribute-value";
+          valor.textContent = String(personagem.atributos[atributoId]);
+          const nota = document.createElement("span");
+          nota.className = "mock-attribute-note";
+          nota.textContent = bonus ? "Base 10 · +" + bonus + " do antecedente" : "Base 10";
+          card.append(nome, valor, nota);
+          container.appendChild(card);
+        });
+      }
+
+      function registrarEfeitosCaracteristica(antecedente, caracteristicaId, estado) {
+        const origem = { antecedenteId: antecedente.id, caracteristicaId };
+        const beneficios = personagem.beneficiosAntecedente;
+        if (caracteristicaId.startsWith("talento:")) {
+          const talento = obterTalentoCatalogo(estado?.talentoId);
+          beneficios.talentos.push({ ...origem, id: estado?.talentoId, nome: talento?.nome || estado?.talentoNomeOriginal || "Talento" });
+        } else if (caracteristicaId === "pericias") {
+          (estado?.periciasIds || []).forEach((id) => {
+            const pericia = (antecedente.pericias || []).find((item) => typeof item !== "string" && item.id === id);
+            if (pericia) beneficios.pericias.push({ ...origem, id, nome: pericia.nome });
+          });
+        } else if (caracteristicaId === "ferramentas") {
+          (estado?.proficienciasFerramentas || []).forEach((itemEstado) => {
+            const item = obterItensCatalogoFerramenta(itemEstado.catalogoId).find((entrada) => entrada.id === itemEstado.itemId);
+            beneficios.ferramentas.push({ ...origem, id: itemEstado.itemId, nome: item?.nome || itemEstado.itemId });
+          });
+        } else if (caracteristicaId === "equipamento-inicial") {
+          if (estado?.opcao === "ouro") {
+            beneficios.ouro.push({ ...origem, quantidade: Number(estado.ouro) || 0, moeda: estado.moeda || "po" });
+          } else {
+            (estado?.itensCatalogo || []).forEach((itemEstado) => {
+              const item = obterItensCatalogoFerramenta(itemEstado.catalogoId).find((entrada) => entrada.id === itemEstado.itemId);
+              const descricao = (antecedente.equipamento?.itensCatalogo || []).find((entrada) => entrada.itemId === itemEstado.itemId)?.descricao;
+              beneficios.itens.push({ ...origem, id: itemEstado.itemId, catalogoId: itemEstado.catalogoId, quantidade: itemEstado.quantidade || 1, nome: item?.nome || descricao || itemEstado.itemId });
+            });
+          }
+        }
+      }
+
+      function removerEfeitosCaracteristica(antecedenteId, caracteristicaId) {
+        Object.values(personagem.beneficiosAntecedente).forEach((lista) => {
+          for (let indice = lista.length - 1; indice >= 0; indice -= 1) {
+            const efeito = lista[indice];
+            if (efeito.antecedenteId === antecedenteId && efeito.caracteristicaId === caracteristicaId) lista.splice(indice, 1);
+          }
+        });
+      }
+
+      function renderizarEfeitosDemonstracao() {
+        const beneficios = personagem.beneficiosAntecedente;
+        const nomesUnicos = (lista) => [...new Set(lista.map((item) => item.nome))];
+        document.getElementById("talentosDemonstracao").textContent = nomesUnicos(beneficios.talentos).join(", ") || "Nenhum";
+        document.getElementById("periciasDemonstracao").textContent = nomesUnicos(beneficios.pericias).join(", ") || "Nenhuma";
+        document.getElementById("ferramentasDemonstracao").textContent = nomesUnicos(beneficios.ferramentas).join(", ") || "Nenhuma";
+        document.getElementById("itensDemonstracao").textContent = beneficios.itens.map((item) => `${item.quantidade > 1 ? item.quantidade + "× " : ""}${item.nome}`).join(", ") || "Nenhum";
+        const totalOuro = beneficios.ouro.reduce((total, item) => total + item.quantidade, 0);
+        document.getElementById("ouroDemonstracao").textContent = `${totalOuro} PO`;
       }
 
       function obterTalentoCatalogo(id) {
@@ -345,7 +485,7 @@
           id: "aumento-atributos",
           categoria: "Atributos",
           titulo: "Aumento de atributo",
-          descricao: `Atributos disponíveis: ${atributos.map((atributo) => nomesAtributos[atributo] || atributo).join(" · ")}. Escolha +2 em um e +1 em outro, ou +1 nos três.`,
+          descricao: "Agora é sua vez de escolher! Você pode aumentar um atributo em 2 e outro em 1, ou aumentar três atributos em 1.",
           opcoes: controles,
           validar: validacao,
           obterResultado: () => `Aumento de atributo: ${atributos.filter((atributo) => valores[atributo] > 0).map((atributo) => `+${valores[atributo]} ${nomesAtributos[atributo] || atributo}`).join(", ")}`,
@@ -581,11 +721,66 @@
             descricao: caracteristica.obterResultado ? caracteristica.obterResultado() : caracteristica.descricao,
             estado,
           };
+          if (caracteristica.id === "aumento-atributos") {
+            ajustarAtributosDemonstracao(estado?.atributosAdicionados, 1);
+          } else {
+            registrarEfeitosCaracteristica(antecedente, caracteristica.id, estado);
+          }
+          if (personagem.rascunhosAntecedente[antecedente.id]) {
+            delete personagem.rascunhosAntecedente[antecedente.id][caracteristica.id];
+          }
         }
         botao.textContent = "Importado";
         botao.disabled = true;
         statusNode.textContent = "Característica importada para a prévia.";
         renderizarImportacao();
+      }
+
+      function removerCaracteristicaImportada(caracteristicaId) {
+        const statusAntecedente = personagem.statusAntecedente;
+        const caracteristica = statusAntecedente?.caracteristicas?.[caracteristicaId];
+        if (!caracteristica) return;
+
+        const outras = Object.keys(statusAntecedente.caracteristicas).filter((id) => id !== caracteristicaId);
+        const aumentos = Object.entries(caracteristica.estado?.atributosAdicionados || {})
+          .map(([atributo, valor]) => "+" + valor + " " + (nomesAtributosFicha[atributo] || atributo))
+          .join(", ");
+        const efeitos = Object.values(personagem.beneficiosAntecedente).flat()
+          .filter((efeito) => efeito.antecedenteId === statusAntecedente.antecedenteId && efeito.caracteristicaId === caracteristicaId);
+        const efeitosDescricao = efeitos.map((efeito) => efeito.moeda !== undefined
+          ? `${efeito.quantidade} ${String(efeito.moeda || "po").toUpperCase()}`
+          : `${efeito.quantidade > 1 ? efeito.quantidade + "× " : ""}${efeito.nome}`);
+        const mensagem = caracteristicaId === "aumento-atributos"
+          ? "Excluir “" + caracteristica.titulo + "” também vai desfazer os aumentos desta importação (" + aumentos + "), restaurando os valores anteriores. As outras características importadas serão mantidas. Deseja continuar?"
+          : "Excluir “" + caracteristica.titulo + "” do antecedente?" + (efeitosDescricao.length ? " Também serão removidos: " + efeitosDescricao.join(", ") + "." : "") + (outras.length ? " As outras características importadas serão mantidas." : "");
+        if (!window.confirm(mensagem)) return;
+
+        if (caracteristicaId === "aumento-atributos") {
+          ajustarAtributosDemonstracao(caracteristica.estado?.atributosAdicionados, -1);
+          personagem.rascunhosAntecedente[statusAntecedente.antecedenteId] = personagem.rascunhosAntecedente[statusAntecedente.antecedenteId] || {};
+          personagem.rascunhosAntecedente[statusAntecedente.antecedenteId][caracteristicaId] = caracteristica.estado;
+        } else {
+          removerEfeitosCaracteristica(statusAntecedente.antecedenteId, caracteristicaId);
+        }
+        delete statusAntecedente.caracteristicas[caracteristicaId];
+        statusNode.textContent = caracteristicaId === "aumento-atributos"
+          ? "Aumento removido; os atributos voltaram aos valores anteriores à importação."
+          : "“" + caracteristica.titulo + "” removida da prévia.";
+        renderizarImportacao();
+        return true;
+      }
+
+      function abrirDetalheCaracteristicaImportada(caracteristica, botaoOrigem) {
+        caracteristicaDetalheAberta = caracteristica.origem.caracteristicaId;
+        ultimaAcaoDetalhe = botaoOrigem;
+        document.getElementById("caracteristicaImportadaTitulo").textContent = caracteristica.titulo;
+        document.getElementById("caracteristicaImportadaDescricao").textContent = caracteristica.descricao || "Sem descrição cadastrada.";
+        dialogCaracteristicaImportada.showModal();
+        document.getElementById("fecharModalCaracteristica").focus();
+      }
+
+      function fecharDetalheCaracteristicaImportada() {
+        if (dialogCaracteristicaImportada.open) dialogCaracteristicaImportada.close();
       }
 
       function abrirModal() {
@@ -604,9 +799,15 @@
       function renderizarImportacao() {
         const empty = document.getElementById("importadosVazio");
         const list = document.getElementById("importadosLista");
+        renderizarAtributosDemonstracao();
+        renderizarEfeitosDemonstracao();
         list.replaceChildren();
         const statusAntecedente = personagem.statusAntecedente;
         const caracteristicasImportadas = Object.values(statusAntecedente?.caracteristicas || {});
+        const nomeAntecedenteSelecionado = select.selectedOptions[0]?.textContent;
+        document.getElementById("antecedentePreviewNome").textContent = caracteristicasImportadas.length
+          ? statusAntecedente.antecedenteNome
+          : (select.value ? nomeAntecedenteSelecionado : "—");
         if (caracteristicasImportadas.length === 0) {
           empty.hidden = false;
           list.hidden = true;
@@ -614,24 +815,35 @@
         }
         empty.hidden = true;
         list.hidden = false;
-        const tag = document.querySelector(".preview-box .source-tag");
-        tag.textContent = `Origem: ${statusAntecedente.antecedenteNome}`;
         caracteristicasImportadas.forEach((caracteristica) => {
           const li = document.createElement("li");
-          const nome = document.createElement("strong");
+          const nome = document.createElement("button");
+          nome.type = "button";
+          nome.className = "imported-item-button";
           nome.textContent = caracteristica.titulo;
-          const descricao = document.createElement("p");
-          descricao.className = "feature-description";
-          descricao.textContent = caracteristica.descricao;
-          li.replaceChildren(nome, descricao);
+          nome.addEventListener("click", () => abrirDetalheCaracteristicaImportada(caracteristica, nome));
+          li.appendChild(nome);
           list.appendChild(li);
         });
       }
 
       document.getElementById("fecharModal").addEventListener("click", fecharModal);
       dialog.addEventListener("close", () => ultimaAcao?.focus?.());
-      select.addEventListener("change", () => { infoButton.hidden = !select.value; });
+      select.addEventListener("change", () => {
+        infoButton.hidden = !select.value;
+        renderizarImportacao();
+      });
       infoButton.addEventListener("click", abrirModal);
+      document.getElementById("fecharModalCaracteristica").addEventListener("click", fecharDetalheCaracteristicaImportada);
+      dialogCaracteristicaImportada.addEventListener("close", () => ultimaAcaoDetalhe?.focus?.());
+      document.getElementById("excluirCaracteristicaImportada").addEventListener("click", () => {
+        if (caracteristicaDetalheAberta && removerCaracteristicaImportada(caracteristicaDetalheAberta)) {
+          ultimaAcaoDetalhe = document.querySelector(".imported-item-button") || document.getElementById("importadosTitulo");
+          fecharDetalheCaracteristicaImportada();
+          caracteristicaDetalheAberta = null;
+        }
+      });
+      renderizarImportacao();
 
       Promise.all([
         fetch("assets/data/antecedentes-2024.json?v=3"),

@@ -1,46 +1,1229 @@
 {
+  "id": "fighter",
+  "nomeOriginal": "Fighter",
   "nome": "Guerreiro",
+  "sistema": "dnd5e-2024",
+  "edicao": 2024,
+  "fonte": {
+    "livro": "Player's Handbook (2024)",
+    "referenciaOficial": "https://www.dndbeyond.com/classes/2190879-fighter",
+    "subclasses": "https://www.dndbeyond.com/posts/1746-2024-fighter-vs-2014-fighter-whats-new",
+    "tratamento": "Paráfrases em português; IDs derivados de nomes originais ingleses."
+  },
+  "referencias": {
+    "atributosPrincipaisIds": [
+      "strength",
+      "dexterity"
+    ],
+    "dadoVida": "d10",
+    "salvaguardasIds": [
+      "strength",
+      "constitution"
+    ],
+    "periciasEscolha": 2,
+    "periciasIds": [
+      "acrobatics",
+      "animal-handling",
+      "athletics",
+      "history",
+      "insight",
+      "intimidation",
+      "persuasion",
+      "perception",
+      "survival"
+    ],
+    "proficienciaArmasIds": [
+      "simple-weapons",
+      "martial-weapons"
+    ],
+    "treinamentoArmaduraIds": [
+      "light-armor",
+      "medium-armor",
+      "heavy-armor",
+      "shield"
+    ],
+    "equipamentoInicial": {
+      "opcaoA": [
+        {
+          "id": "chain-mail",
+          "quantidade": 1
+        },
+        {
+          "id": "greatsword",
+          "quantidade": 1
+        },
+        {
+          "id": "flail",
+          "quantidade": 1
+        },
+        {
+          "id": "javelin",
+          "quantidade": 8
+        },
+        {
+          "id": "dungeoneers-pack",
+          "quantidade": 1
+        },
+        {
+          "id": "gp",
+          "quantidade": 4
+        }
+      ],
+      "opcaoB": [
+        {
+          "id": "studded-leather",
+          "quantidade": 1
+        },
+        {
+          "id": "scimitar",
+          "quantidade": 1
+        },
+        {
+          "id": "shortsword",
+          "quantidade": 1
+        },
+        {
+          "id": "longbow",
+          "quantidade": 1
+        },
+        {
+          "id": "arrow",
+          "quantidade": 20
+        },
+        {
+          "id": "quiver",
+          "quantidade": 1
+        },
+        {
+          "id": "dungeoneers-pack",
+          "quantidade": 1
+        },
+        {
+          "id": "gp",
+          "quantidade": 11
+        }
+      ],
+      "opcaoC": [
+        {
+          "id": "gp",
+          "quantidade": 155
+        }
+      ]
+    }
+  },
+  "multiclasse": {
+    "dadoVida": "d10",
+    "proficienciaArmasIds": [
+      "martial-weapons"
+    ],
+    "treinamentoArmaduraIds": [
+      "light-armor",
+      "medium-armor",
+      "shield"
+    ],
+    "observacao": "Na multiclasse, armadura pesada não é concedida por esta entrada."
+  },
   "TP_Subclasse": "{Subclasse}",
+  "Car_Subclasse": "Subclasse de Guerreiro",
   "niveis": [
-    {"nivel":1, "proficiencia":"+2", "caracteristicas":"Proficiência armadura leve,média,pesada,escudos; armas simples,marciais; Força saves, Constituição saves; Estilo de luta, Segundo fôlego", "truques":"–", "magias":["–","–","–","–","–","–","–","–","–"]},
-    {"nivel":2, "proficiencia":"+2", "caracteristicas":"Ação Impulsiva", "truques":"–", "magias":["–","–","–","–","–","–","–","–","–"]},
-    {"nivel":3, "proficiencia":"+2", "caracteristicas":"{Subclasse}", "truques":"–", "magias":["–","–","–","–","–","–","–","–","–"]},
-    {"nivel":4, "proficiencia":"+2", "caracteristicas":"Melhoria de Atributo", "truques":"–", "magias":["–","–","–","–","–","–","–","–","–"]},
-    {"nivel":5, "proficiencia":"+3", "caracteristicas":"Ataque Extra", "truques":"–", "magias":["–","–","–","–","–","–","–","–","–"]},
-    {"nivel":6, "proficiencia":"+3", "caracteristicas":"Subclasse 6", "truques":"–", "magias":["–","–","–","–","–","–","–","–","–"]},
-    {"nivel":7, "proficiencia":"+3", "caracteristicas":"Sentido de Indomável", "truques":"–", "magias":["–","–","–","–","–","–","–","–","–"]},
-    {"nivel":8, "proficiencia":"+3", "caracteristicas":"Melhoria de Atributo", "truques":"–", "magias":["–","–","–","–","–","–","–","–","–"]},
-    {"nivel":9, "proficiencia":"+4", "caracteristicas":"Ação Impulsiva (2)", "truques":"–", "magias":["–","–","–","–","–","–","–","–","–"]},
-    {"nivel":10, "proficiencia":"+4", "caracteristicas":"Luta Sobrevivencial", "truques":"–", "magias":["–","–","–","–","–","–","–","–","–"]},
-    {"nivel":11, "proficiencia":"+4", "caracteristicas":"Ataque Extra (2)", "truques":"–", "magias":["–","–","–","–","–","–","–","–","–"]},
-    {"nivel":12, "proficiencia":"+4", "caracteristicas":"Melhoria de Atributo", "truques":"–", "magias":["–","–","–","–","–","–","–","–","–"]},
-    {"nivel":13, "proficiencia":"+5", "caracteristicas":"Subclasse 13", "truques":"–", "magias":["–","–","–","–","–","–","–","–","–"]},
-    {"nivel":14, "proficiencia":"+5", "caracteristicas":"Sentido de Indomável (2)", "truques":"–", "magias":["–","–","–","–","–","–","–","–","–"]},
-    {"nivel":15, "proficiencia":"+5", "caracteristicas":"Indomável", "truques":"–", "magias":["–","–","–","–","–","–","–","–","–"]},
-    {"nivel":16, "proficiencia":"+5", "caracteristicas":"Melhoria de Atributo", "truques":"–", "magias":["–","–","–","–","–","–","–","–","–"]},
-    {"nivel":17, "proficiencia":"+6", "caracteristicas":"Ação Impulsiva (3)", "truques":"–", "magias":["–","–","–","–","–","–","–","–","–"]},
-    {"nivel":18, "proficiencia":"+6", "caracteristicas":"Subclasse 18", "truques":"–", "magias":["–","–","–","–","–","–","–","–","–"]},
-    {"nivel":19, "proficiencia":"+6", "caracteristicas":"Melhoria de Atributo", "truques":"–", "magias":["–","–","–","–","–","–","–","–","–"]},
-    {"nivel":20, "proficiencia":"+6", "caracteristicas":"Ação Impulsiva final", "truques":"–", "magias":["–","–","–","–","–","–","–","–","–"]}
+    {
+      "nivel": "1°",
+      "proficiencia": "+2",
+      "caracteristicas": "Estilo de Luta, Segundo Fôlego, Maestria em Armas",
+      "usosSegundoFolego": 2,
+      "maestriasArmas": 3,
+      "truques": "–",
+      "magias": [],
+      "caracteristicasIds": [
+        "fighting-style",
+        "second-wind",
+        "weapon-mastery"
+      ]
+    },
+    {
+      "nivel": "2°",
+      "proficiencia": "+2",
+      "caracteristicas": "Surto de Ação, Mente Tática",
+      "usosSegundoFolego": 2,
+      "maestriasArmas": 3,
+      "truques": "–",
+      "magias": [],
+      "caracteristicasIds": [
+        "action-surge",
+        "tactical-mind"
+      ]
+    },
+    {
+      "nivel": "3°",
+      "proficiencia": "+2",
+      "caracteristicas": "Subclasse de Guerreiro",
+      "usosSegundoFolego": 2,
+      "maestriasArmas": 3,
+      "truques": "–",
+      "magias": [],
+      "caracteristicasIds": [
+        "fighter-subclass"
+      ]
+    },
+    {
+      "nivel": "4°",
+      "proficiencia": "+2",
+      "caracteristicas": "Aumento no Valor de Atributo",
+      "usosSegundoFolego": 3,
+      "maestriasArmas": 4,
+      "truques": "–",
+      "magias": [],
+      "caracteristicasIds": [
+        "ability-score-improvement"
+      ]
+    },
+    {
+      "nivel": "5°",
+      "proficiencia": "+3",
+      "caracteristicas": "Ataque Extra, Mudança Tática",
+      "usosSegundoFolego": 3,
+      "maestriasArmas": 4,
+      "truques": "–",
+      "magias": [],
+      "caracteristicasIds": [
+        "extra-attack",
+        "tactical-shift"
+      ]
+    },
+    {
+      "nivel": "6°",
+      "proficiencia": "+3",
+      "caracteristicas": "Aumento no Valor de Atributo",
+      "usosSegundoFolego": 3,
+      "maestriasArmas": 4,
+      "truques": "–",
+      "magias": [],
+      "caracteristicasIds": [
+        "ability-score-improvement"
+      ]
+    },
+    {
+      "nivel": "7°",
+      "proficiencia": "+3",
+      "caracteristicas": "Característica de Subclasse",
+      "usosSegundoFolego": 3,
+      "maestriasArmas": 4,
+      "truques": "–",
+      "magias": [],
+      "caracteristicasIds": []
+    },
+    {
+      "nivel": "8°",
+      "proficiencia": "+3",
+      "caracteristicas": "Aumento no Valor de Atributo",
+      "usosSegundoFolego": 3,
+      "maestriasArmas": 4,
+      "truques": "–",
+      "magias": [],
+      "caracteristicasIds": [
+        "ability-score-improvement"
+      ]
+    },
+    {
+      "nivel": "9°",
+      "proficiencia": "+4",
+      "caracteristicas": "Indomável, Mestre Tático",
+      "usosSegundoFolego": 3,
+      "maestriasArmas": 4,
+      "truques": "–",
+      "magias": [],
+      "caracteristicasIds": [
+        "indomitable",
+        "tactical-master"
+      ]
+    },
+    {
+      "nivel": "10°",
+      "proficiencia": "+4",
+      "caracteristicas": "Característica de Subclasse",
+      "usosSegundoFolego": 4,
+      "maestriasArmas": 5,
+      "truques": "–",
+      "magias": [],
+      "caracteristicasIds": []
+    },
+    {
+      "nivel": "11°",
+      "proficiencia": "+4",
+      "caracteristicas": "Dois Ataques Extras",
+      "usosSegundoFolego": 4,
+      "maestriasArmas": 5,
+      "truques": "–",
+      "magias": [],
+      "caracteristicasIds": [
+        "extra-attack"
+      ]
+    },
+    {
+      "nivel": "12°",
+      "proficiencia": "+4",
+      "caracteristicas": "Aumento no Valor de Atributo",
+      "usosSegundoFolego": 4,
+      "maestriasArmas": 5,
+      "truques": "–",
+      "magias": [],
+      "caracteristicasIds": [
+        "ability-score-improvement"
+      ]
+    },
+    {
+      "nivel": "13°",
+      "proficiencia": "+5",
+      "caracteristicas": "Indomável, Ataques Estudados",
+      "usosSegundoFolego": 4,
+      "maestriasArmas": 5,
+      "truques": "–",
+      "magias": [],
+      "caracteristicasIds": [
+        "indomitable",
+        "studied-attacks"
+      ]
+    },
+    {
+      "nivel": "14°",
+      "proficiencia": "+5",
+      "caracteristicas": "Aumento no Valor de Atributo",
+      "usosSegundoFolego": 4,
+      "maestriasArmas": 5,
+      "truques": "–",
+      "magias": [],
+      "caracteristicasIds": [
+        "ability-score-improvement"
+      ]
+    },
+    {
+      "nivel": "15°",
+      "proficiencia": "+5",
+      "caracteristicas": "Característica de Subclasse",
+      "usosSegundoFolego": 4,
+      "maestriasArmas": 5,
+      "truques": "–",
+      "magias": [],
+      "caracteristicasIds": []
+    },
+    {
+      "nivel": "16°",
+      "proficiencia": "+5",
+      "caracteristicas": "Aumento no Valor de Atributo",
+      "usosSegundoFolego": 4,
+      "maestriasArmas": 6,
+      "truques": "–",
+      "magias": [],
+      "caracteristicasIds": [
+        "ability-score-improvement"
+      ]
+    },
+    {
+      "nivel": "17°",
+      "proficiencia": "+6",
+      "caracteristicas": "Surto de Ação, Indomável",
+      "usosSegundoFolego": 4,
+      "maestriasArmas": 6,
+      "truques": "–",
+      "magias": [],
+      "caracteristicasIds": [
+        "action-surge",
+        "indomitable"
+      ]
+    },
+    {
+      "nivel": "18°",
+      "proficiencia": "+6",
+      "caracteristicas": "Característica de Subclasse",
+      "usosSegundoFolego": 4,
+      "maestriasArmas": 6,
+      "truques": "–",
+      "magias": [],
+      "caracteristicasIds": []
+    },
+    {
+      "nivel": "19°",
+      "proficiencia": "+6",
+      "caracteristicas": "Dádiva Épica",
+      "usosSegundoFolego": 4,
+      "maestriasArmas": 6,
+      "truques": "–",
+      "magias": [],
+      "caracteristicasIds": [
+        "epic-boon"
+      ]
+    },
+    {
+      "nivel": "20°",
+      "proficiencia": "+6",
+      "caracteristicas": "Três Ataques Extras",
+      "usosSegundoFolego": 4,
+      "maestriasArmas": 6,
+      "truques": "–",
+      "magias": [],
+      "caracteristicasIds": [
+        "extra-attack"
+      ]
+    }
+  ],
+  "caracteristicasClasse": [
+    {
+      "id": "fighting-style",
+      "nome": "Estilo de Luta",
+      "nivel": 1,
+      "descricao": "Escolha um talento da categoria Estilo de Luta para o qual cumpra os pré-requisitos. Ao ganhar nível de Guerreiro, pode trocar o talento escolhido por outro Estilo de Luta.",
+      "categoriaTalentoId": "fighting-style"
+    },
+    {
+      "id": "second-wind",
+      "nome": "Segundo Fôlego",
+      "nivel": 1,
+      "descricao": "Com Ação Bônus, recupere 1d10 + nível de Guerreiro em PV. Recupera um uso gasto em Descanso Curto e todos em Descanso Longo. Os usos aumentam conforme a tabela da classe.",
+      "usosPorNivel": {
+        "1": 2,
+        "4": 3,
+        "10": 4
+      }
+    },
+    {
+      "id": "weapon-mastery",
+      "nome": "Maestria em Armas",
+      "nivel": 1,
+      "descricao": "Escolha três tipos de armas simples ou marciais para usar suas propriedades de Maestria. Ao concluir Descanso Longo, pode substituir uma escolha. O número de escolhas cresce conforme a tabela.",
+      "usosPorNivel": {
+        "1": 3,
+        "4": 4,
+        "10": 5,
+        "16": 6
+      },
+      "proficienciaArmasIds": [
+        "simple-weapons",
+        "martial-weapons"
+      ]
+    },
+    {
+      "id": "action-surge",
+      "nome": "Surto de Ação",
+      "nivel": 2,
+      "descricao": "No seu turno, realiza uma ação adicional, exceto a ação Mágica. Recupera em Descanso Curto ou Longo. No nível 17, tem dois usos entre descansos, no máximo um por turno.",
+      "usosPorNivel": {
+        "2": 1,
+        "17": 2
+      }
+    },
+    {
+      "id": "tactical-mind",
+      "nome": "Mente Tática",
+      "nivel": 2,
+      "descricao": "Após falhar em teste de atributo, pode gastar uso de Segundo Fôlego para somar 1d10 ao resultado. Se ainda falhar, não gasta o uso."
+    },
+    {
+      "id": "fighter-subclass",
+      "nome": "Subclasse de Guerreiro",
+      "nivel": 3,
+      "descricao": "Escolha um arquétipo do Player’s Handbook 2024. Características surgem nos níveis 3, 7, 10, 15 e 18."
+    },
+    {
+      "id": "ability-score-improvement",
+      "nome": "Aumento no Valor de Atributo",
+      "nivel": 4,
+      "descricao": "Recebe o talento Aumento no Valor de Atributo ou outro talento elegível; repete nos níveis 6, 8, 12, 14 e 16.",
+      "talentoId": "ability-score-improvement"
+    },
+    {
+      "id": "extra-attack",
+      "nome": "Ataque Extra",
+      "nivel": 5,
+      "descricao": "Ao realizar a ação Atacar, faça dois ataques em vez de um. Passa a três ataques no nível 11 e quatro no nível 20.",
+      "ataquesPorNivel": {
+        "5": 2,
+        "11": 3,
+        "20": 4
+      }
+    },
+    {
+      "id": "tactical-shift",
+      "nome": "Mudança Tática",
+      "nivel": 5,
+      "descricao": "Ao ativar Segundo Fôlego com Ação Bônus, pode mover-se até metade de seu deslocamento sem provocar Ataques de Oportunidade."
+    },
+    {
+      "id": "indomitable",
+      "nome": "Indomável",
+      "nivel": 9,
+      "descricao": "Ao falhar em uma salvaguarda, pode rerrolá-la somando seu nível de Guerreiro; deve usar o novo resultado. Um uso por Descanso Longo, dois no nível 13 e três no 17.",
+      "usosPorNivel": {
+        "9": 1,
+        "13": 2,
+        "17": 3
+      }
+    },
+    {
+      "id": "tactical-master",
+      "nome": "Mestre Tático",
+      "nivel": 9,
+      "descricao": "Ao atacar com arma cuja Maestria você usa, pode substituir a propriedade dessa arma por Empurrar, Debilitar ou Lentidão nesse ataque.",
+      "maestriasIds": [
+        "push",
+        "sap",
+        "slow"
+      ]
+    },
+    {
+      "id": "studied-attacks",
+      "nome": "Ataques Estudados",
+      "nivel": 13,
+      "descricao": "Após errar uma jogada de ataque contra criatura, tem Vantagem na próxima jogada de ataque contra ela antes do fim do próximo turno."
+    },
+    {
+      "id": "epic-boon",
+      "nome": "Dádiva Épica",
+      "nivel": 19,
+      "descricao": "Recebe um talento de Dádiva Épica ou outro talento para o qual cumpra os pré-requisitos."
+    }
   ],
   "subclasses": {
     "Mestre de Batalha": {
-      "3": {"add": ["Estilo de Luta Superior"]},
-      "7": {"add": ["Conhecedor de Batalha"]},
-      "10": {"add": ["Táticas"]}
+      "3": {
+        "add": [
+          "Superioridade em Combate",
+          "Estudante da Guerra"
+        ]
+      },
+      "7": {
+        "add": [
+          "Conheça seu Inimigo"
+        ]
+      },
+      "10": {
+        "add": [
+          "Superioridade em Combate Aprimorada"
+        ]
+      },
+      "15": {
+        "add": [
+          "Implacável"
+        ]
+      },
+      "18": {
+        "add": [
+          "Superioridade em Combate Suprema"
+        ]
+      },
+      "id": "battle-master",
+      "nomeOriginal": "Battle Master",
+      "caracteristicas": [
+        {
+          "id": "combat-superiority",
+          "nome": "Superioridade em Combate",
+          "nivel": 3,
+          "descricao": "Aprende três manobras e recebe quatro Dados de Superioridade d8. Um dado gasto retorna em Descanso Curto ou Longo. Aprende mais duas manobras nos níveis 7, 10 e 15; recebe um dado adicional nos níveis 7 e 15. CD de manobras: 8 + Proficiência + Força ou Destreza. Dados tornam-se d10 no nível 10 e d12 no 18.",
+          "manobrasConhecidasPorNivel": {
+            "3": 3,
+            "7": 5,
+            "10": 7,
+            "15": 9
+          },
+          "dadosPorNivel": {
+            "3": 4,
+            "7": 5,
+            "15": 6
+          },
+          "tamanhoDadoPorNivel": {
+            "3": "d8",
+            "10": "d10",
+            "18": "d12"
+          },
+          "atributosCdIds": [
+            "strength",
+            "dexterity"
+          ]
+        },
+        {
+          "id": "student-of-war",
+          "nome": "Estudante da Guerra",
+          "nivel": 3,
+          "descricao": "Adquire proficiência em uma ferramenta de artesão e uma perícia da lista de Guerreiro à sua escolha.",
+          "ferramentaEscolha": 1,
+          "periciaEscolha": 1
+        },
+        {
+          "id": "know-your-enemy",
+          "nome": "Conheça seu Inimigo",
+          "nivel": 7,
+          "descricao": "Com Ação Bônus, estuda criatura visível a até 9 m e descobre suas imunidades, resistências e vulnerabilidades. Um uso por Descanso Longo ou gaste Dado de Superioridade para usar novamente."
+        },
+        {
+          "id": "improved-combat-superiority",
+          "nome": "Superioridade em Combate Aprimorada",
+          "nivel": 10,
+          "descricao": "Seus Dados de Superioridade tornam-se d10."
+        },
+        {
+          "id": "relentless",
+          "nome": "Implacável",
+          "nivel": 15,
+          "descricao": "Uma vez por turno, usa uma manobra sem gastar Dado de Superioridade; nesse uso, rola d8."
+        },
+        {
+          "id": "ultimate-combat-superiority",
+          "nome": "Superioridade em Combate Suprema",
+          "nivel": 18,
+          "descricao": "Seus Dados de Superioridade tornam-se d12."
+        }
+      ],
+      "manobras": [
+        {
+          "id": "ambush",
+          "nomeOriginal": "Ambush",
+          "nome": "Emboscada",
+          "descricao": "Acrescenta Dado de Superioridade a teste de Destreza (Furtividade) ou rolagem de Iniciativa.",
+          "periciaId": "stealth",
+          "atributoId": "dexterity"
+        },
+        {
+          "id": "bait-and-switch",
+          "nomeOriginal": "Bait And Switch",
+          "nome": "Isca e Troca",
+          "descricao": "Troca de lugar com aliado voluntário adjacente sem provocar Ataques de Oportunidade; aumenta CA de um dos dois com o dado até início do próximo turno."
+        },
+        {
+          "id": "commanders-strike",
+          "nomeOriginal": "Commanders Strike",
+          "nome": "Ataque do Comandante",
+          "descricao": "Ao tomar a ação Atacar, substitui um ataque e usa Ação Bônus para ordenar a aliado que ataque com Reação, somando o dado ao dano se acertar."
+        },
+        {
+          "id": "commanding-presence",
+          "nomeOriginal": "Commanding Presence",
+          "nome": "Presença de Comando",
+          "descricao": "Soma Dado de Superioridade a teste de Carisma (Intimidação, Atuação ou Persuasão).",
+          "atributoId": "charisma",
+          "periciasIds": [
+            "intimidation",
+            "performance",
+            "persuasion"
+          ]
+        },
+        {
+          "id": "disarming-attack",
+          "nomeOriginal": "Disarming Attack",
+          "nome": "Ataque Desarmante",
+          "descricao": "Após acertar ataque com arma, soma dado ao dano e força salvaguarda de Força para fazer o alvo largar objeto.",
+          "salvaguardaId": "strength"
+        },
+        {
+          "id": "distracting-strike",
+          "nomeOriginal": "Distracting Strike",
+          "nome": "Ataque Distrativo",
+          "descricao": "Após acertar ataque com arma, soma dado ao dano e concede Vantagem ao próximo ataque de outro combatente contra esse alvo."
+        },
+        {
+          "id": "evasive-footwork",
+          "nomeOriginal": "Evasive Footwork",
+          "nome": "Passos Evasivos",
+          "descricao": "Com Ação Bônus, realiza Desengajar e soma Dado de Superioridade à CA até o início do próximo turno."
+        },
+        {
+          "id": "feinting-attack",
+          "nomeOriginal": "Feinting Attack",
+          "nome": "Ataque Fingido",
+          "descricao": "Com Ação Bônus, obtém Vantagem no próximo ataque contra alvo próximo neste turno; se acertar, soma dado ao dano."
+        },
+        {
+          "id": "goading-attack",
+          "nomeOriginal": "Goading Attack",
+          "nome": "Ataque Provocador",
+          "descricao": "Após acertar ataque com arma, soma dado ao dano; alvo falha salvaguarda de Sabedoria e tem Desvantagem em ataques contra outros até fim do próximo turno.",
+          "salvaguardaId": "wisdom"
+        },
+        {
+          "id": "lunging-attack",
+          "nomeOriginal": "Lunging Attack",
+          "nome": "Ataque de Investida",
+          "descricao": "Com Ação Bônus, realiza Disparada. Se mover ao menos 1,5 m em linha reta imediatamente antes de acertar um ataque corpo a corpo da ação Atacar neste turno, soma o dado ao dano."
+        },
+        {
+          "id": "maneuvering-attack",
+          "nomeOriginal": "Maneuvering Attack",
+          "nome": "Ataque de Manobra",
+          "descricao": "Após acertar ataque com arma, soma dado ao dano e permite que aliado se mova com Reação sem provocar Ataque de Oportunidade do alvo."
+        },
+        {
+          "id": "menacing-attack",
+          "nomeOriginal": "Menacing Attack",
+          "nome": "Ataque Ameaçador",
+          "descricao": "Após acertar ataque com arma, soma dado ao dano; alvo falha salvaguarda de Sabedoria e fica Amedrontado até fim do próximo turno.",
+          "salvaguardaId": "wisdom",
+          "condicaoId": "frightened"
+        },
+        {
+          "id": "parry",
+          "nomeOriginal": "Parry",
+          "nome": "Aparar",
+          "descricao": "Com Reação ao sofrer dano de ataque corpo a corpo, reduz o dano em Dado de Superioridade + modificador de Força ou Destreza à sua escolha.",
+          "atributosIds": [
+            "strength",
+            "dexterity"
+          ]
+        },
+        {
+          "id": "precision-attack",
+          "nomeOriginal": "Precision Attack",
+          "nome": "Ataque Preciso",
+          "descricao": "Após errar jogada de ataque, soma Dado de Superioridade ao resultado, potencialmente transformando o erro em acerto."
+        },
+        {
+          "id": "pushing-attack",
+          "nomeOriginal": "Pushing Attack",
+          "nome": "Ataque de Empurrão",
+          "descricao": "Após acertar ataque com arma, soma dado ao dano; alvo de tamanho adequado falha salvaguarda de Força e é empurrado.",
+          "salvaguardaId": "strength"
+        },
+        {
+          "id": "rally",
+          "nomeOriginal": "Rally",
+          "nome": "Reagrupar",
+          "descricao": "Com Ação Bônus, aliado a até 9 m que possa ver ou ouvir você recebe PV temporários iguais ao Dado de Superioridade + metade do nível de Guerreiro, arredondada para baixo."
+        },
+        {
+          "id": "riposte",
+          "nomeOriginal": "Riposte",
+          "nome": "Ripostar",
+          "descricao": "Com Reação após inimigo errar ataque corpo a corpo contra você, realiza ataque corpo a corpo e soma o dado ao dano se acertar."
+        },
+        {
+          "id": "sweeping-attack",
+          "nomeOriginal": "Sweeping Attack",
+          "nome": "Ataque Giratório",
+          "descricao": "Após acertar ataque corpo a corpo, causa dano igual ao Dado de Superioridade a outra criatura próxima ao alvo."
+        },
+        {
+          "id": "tactical-assessment",
+          "nomeOriginal": "Tactical Assessment",
+          "nome": "Avaliação Tática",
+          "descricao": "Soma Dado de Superioridade a teste de Inteligência (Investigação ou História) ou Sabedoria (Intuição).",
+          "periciasIds": [
+            "investigation",
+            "history",
+            "insight"
+          ]
+        },
+        {
+          "id": "trip-attack",
+          "nomeOriginal": "Trip Attack",
+          "nome": "Ataque Derrubador",
+          "descricao": "Após acertar ataque com arma, soma dado ao dano; alvo de tamanho adequado falha salvaguarda de Força e fica Caído.",
+          "salvaguardaId": "strength",
+          "condicaoId": "prone"
+        }
+      ]
+    },
+    "Campeão": {
+      "3": {
+        "add": [
+          "Crítico Aprimorado",
+          "Atleta Extraordinário"
+        ]
+      },
+      "7": {
+        "add": [
+          "Estilo de Luta Adicional"
+        ]
+      },
+      "10": {
+        "add": [
+          "Guerreiro Heroico"
+        ]
+      },
+      "15": {
+        "add": [
+          "Crítico Superior"
+        ]
+      },
+      "18": {
+        "add": [
+          "Sobrevivente"
+        ]
+      },
+      "id": "champion",
+      "nomeOriginal": "Champion",
+      "caracteristicas": [
+        {
+          "id": "improved-critical",
+          "nome": "Crítico Aprimorado",
+          "nivel": 3,
+          "descricao": "Ataques com armas e golpes desarmados causam Acerto Crítico em 19 ou 20 no d20."
+        },
+        {
+          "id": "remarkable-athlete",
+          "nome": "Atleta Extraordinário",
+          "nivel": 3,
+          "descricao": "Vantagem em Iniciativa e testes de Força (Atletismo). Após um Acerto Crítico, pode mover-se até metade do deslocamento sem provocar Ataques de Oportunidade.",
+          "periciaId": "athletics",
+          "atributoId": "strength"
+        },
+        {
+          "id": "additional-fighting-style",
+          "nome": "Estilo de Luta Adicional",
+          "nivel": 7,
+          "descricao": "Recebe outro talento da categoria Estilo de Luta à sua escolha.",
+          "categoriaTalentoId": "fighting-style"
+        },
+        {
+          "id": "heroic-warrior",
+          "nome": "Guerreiro Heroico",
+          "nivel": 10,
+          "descricao": "Em combate, ao iniciar turno sem Inspiração Heroica, recebe Inspiração Heroica."
+        },
+        {
+          "id": "superior-critical",
+          "nome": "Crítico Superior",
+          "nivel": 15,
+          "descricao": "Ataques com armas e golpes desarmados causam Acerto Crítico em 18–20 no d20."
+        },
+        {
+          "id": "survivor",
+          "nome": "Sobrevivente",
+          "nivel": 18,
+          "descricao": "Vantagem em salvaguardas contra morte; resultados 18–20 contam como 20. No início de turno, se estiver Sangrando e com ao menos 1 PV, recupera 5 + modificador de Constituição em PV.",
+          "atributoId": "constitution",
+          "condicaoId": "bloodied"
+        }
+      ]
     },
     "Cavaleiro Arcano": {
-      "3": {"add": ["Magia do Guerreiro"]},
-      "7": {"add": ["Táticas Arcanas"]},
-      "10": {"add": ["Magia Aprimorada"]}
+      "3": {
+        "add": [
+          "Conjuração de Cavaleiro Arcano",
+          "Vínculo de Guerra"
+        ]
+      },
+      "7": {
+        "add": [
+          "Magia de Guerra"
+        ]
+      },
+      "10": {
+        "add": [
+          "Golpe Sobrenatural"
+        ]
+      },
+      "15": {
+        "add": [
+          "Carga Arcana"
+        ]
+      },
+      "18": {
+        "add": [
+          "Magia de Guerra Aprimorada"
+        ]
+      },
+      "id": "eldritch-knight",
+      "nomeOriginal": "Eldritch Knight",
+      "caracteristicas": [
+        {
+          "id": "spellcasting",
+          "nome": "Conjuração de Cavaleiro Arcano",
+          "nivel": 3,
+          "descricao": "Conjura magias da lista de Mago usando Inteligência. Começa com dois truques e três magias preparadas de círculo 1; usa a tabela própria para progressão. Pode trocar uma magia preparada ao ganhar nível de Guerreiro. Usa Foco Arcano.",
+          "atributoId": "intelligence",
+          "listaMagiasId": "wizard",
+          "focoItemExemploId": "crystal"
+        },
+        {
+          "id": "war-bond",
+          "nome": "Vínculo de Guerra",
+          "nivel": 3,
+          "descricao": "Após ritual de 1 hora, vincula até duas armas. Não pode ser desarmado da arma vinculada enquanto não estiver Incapacitado e pode invocá-la para a mão com Ação Bônus se estiver no mesmo plano.",
+          "condicaoId": "incapacitated"
+        },
+        {
+          "id": "war-magic",
+          "nome": "Magia de Guerra",
+          "nivel": 7,
+          "descricao": "Ao tomar a ação Atacar, pode substituir um dos ataques pela conjuração de um truque de Mago com tempo de conjuração de uma ação."
+        },
+        {
+          "id": "eldritch-strike",
+          "nome": "Golpe Sobrenatural",
+          "nivel": 10,
+          "descricao": "Ao acertar criatura com ataque de arma, ela tem Desvantagem na próxima salvaguarda contra magia sua antes do fim de seu próximo turno."
+        },
+        {
+          "id": "arcane-charge",
+          "nome": "Carga Arcana",
+          "nivel": 15,
+          "descricao": "Ao usar Surto de Ação, pode teleportar-se até 9 m para espaço desocupado visível antes ou depois da ação adicional."
+        },
+        {
+          "id": "improved-war-magic",
+          "nome": "Magia de Guerra Aprimorada",
+          "nivel": 18,
+          "descricao": "Ao tomar a ação Atacar, pode substituir dois ataques por conjuração de magia de Mago de círculo 1 ou 2 com tempo de conjuração de uma ação."
+        }
+      ],
+      "progressaoMagias": [
+        {
+          "nivel": 3,
+          "truques": 2,
+          "magiasPreparadas": 3,
+          "espacos": [
+            2
+          ]
+        },
+        {
+          "nivel": 4,
+          "truques": 2,
+          "magiasPreparadas": 4,
+          "espacos": [
+            3
+          ]
+        },
+        {
+          "nivel": 5,
+          "truques": 2,
+          "magiasPreparadas": 4,
+          "espacos": [
+            3
+          ]
+        },
+        {
+          "nivel": 6,
+          "truques": 2,
+          "magiasPreparadas": 4,
+          "espacos": [
+            3
+          ]
+        },
+        {
+          "nivel": 7,
+          "truques": 2,
+          "magiasPreparadas": 5,
+          "espacos": [
+            4,
+            2
+          ]
+        },
+        {
+          "nivel": 8,
+          "truques": 2,
+          "magiasPreparadas": 6,
+          "espacos": [
+            4,
+            2
+          ]
+        },
+        {
+          "nivel": 9,
+          "truques": 2,
+          "magiasPreparadas": 6,
+          "espacos": [
+            4,
+            2
+          ]
+        },
+        {
+          "nivel": 10,
+          "truques": 3,
+          "magiasPreparadas": 7,
+          "espacos": [
+            4,
+            3
+          ]
+        },
+        {
+          "nivel": 11,
+          "truques": 3,
+          "magiasPreparadas": 8,
+          "espacos": [
+            4,
+            3
+          ]
+        },
+        {
+          "nivel": 12,
+          "truques": 3,
+          "magiasPreparadas": 8,
+          "espacos": [
+            4,
+            3
+          ]
+        },
+        {
+          "nivel": 13,
+          "truques": 3,
+          "magiasPreparadas": 9,
+          "espacos": [
+            4,
+            3,
+            2
+          ]
+        },
+        {
+          "nivel": 14,
+          "truques": 3,
+          "magiasPreparadas": 10,
+          "espacos": [
+            4,
+            3,
+            2
+          ]
+        },
+        {
+          "nivel": 15,
+          "truques": 3,
+          "magiasPreparadas": 10,
+          "espacos": [
+            4,
+            3,
+            2
+          ]
+        },
+        {
+          "nivel": 16,
+          "truques": 3,
+          "magiasPreparadas": 11,
+          "espacos": [
+            4,
+            3,
+            3
+          ]
+        },
+        {
+          "nivel": 17,
+          "truques": 3,
+          "magiasPreparadas": 11,
+          "espacos": [
+            4,
+            3,
+            3
+          ]
+        },
+        {
+          "nivel": 18,
+          "truques": 3,
+          "magiasPreparadas": 12,
+          "espacos": [
+            4,
+            3,
+            3
+          ]
+        },
+        {
+          "nivel": 19,
+          "truques": 3,
+          "magiasPreparadas": 12,
+          "espacos": [
+            4,
+            3,
+            3,
+            1
+          ]
+        },
+        {
+          "nivel": 20,
+          "truques": 3,
+          "magiasPreparadas": 13,
+          "espacos": [
+            4,
+            3,
+            3,
+            1
+          ]
+        }
+      ]
+    },
+    "Guerreiro Psiônico": {
+      "3": {
+        "add": [
+          "Poder Psiônico",
+          "Campo Protetor",
+          "Golpe Psiônico",
+          "Movimento Telecinético"
+        ]
+      },
+      "7": {
+        "add": [
+          "Adepto Telecinético",
+          "Salto Psiônico",
+          "Impulso Telecinético"
+        ]
+      },
+      "10": {
+        "add": [
+          "Mente Protegida"
+        ]
+      },
+      "15": {
+        "add": [
+          "Baluarte de Força"
+        ]
+      },
+      "18": {
+        "add": [
+          "Mestre Telecinético"
+        ]
+      },
+      "id": "psi-warrior",
+      "nomeOriginal": "Psi Warrior",
+      "caracteristicas": [
+        {
+          "id": "psionic-power",
+          "nome": "Poder Psiônico",
+          "nivel": 3,
+          "descricao": "Recebe Dados de Energia Psiônica conforme tabela própria. Recupera um dado gasto em Descanso Curto e todos em Descanso Longo. Pode gastar dados em Campo Protetor, Golpe Psiônico e Movimento Telecinético.",
+          "atributoId": "intelligence"
+        },
+        {
+          "id": "protective-field",
+          "nome": "Campo Protetor",
+          "nivel": 3,
+          "descricao": "Com Reação, gaste dado para reduzir dano recebido por você ou criatura visível a até 9 m em dado + modificador de Inteligência (mínimo 1).",
+          "atributoId": "intelligence"
+        },
+        {
+          "id": "psionic-strike",
+          "nome": "Golpe Psiônico",
+          "nivel": 3,
+          "descricao": "Uma vez por turno, após acertar ataque com arma em alvo a até 9 m, gaste dado e cause dano adicional de força igual ao dado + modificador de Inteligência.",
+          "atributoId": "intelligence",
+          "tipoDanoId": "force"
+        },
+        {
+          "id": "telekinetic-movement",
+          "nome": "Movimento Telecinético",
+          "nivel": 3,
+          "descricao": "Com ação Mágica, mova objeto solto até Grande ou criatura voluntária a até 9 m para espaço livre visível a até 9 m. Um uso por Descanso Curto ou Longo; pode gastar dado para restaurar o uso."
+        },
+        {
+          "id": "telekinetic-adept",
+          "nome": "Adepto Telecinético",
+          "nivel": 7,
+          "descricao": "Recebe Salto Psiônico e Impulso Telecinético."
+        },
+        {
+          "id": "psi-powered-leap",
+          "nome": "Salto Psiônico",
+          "nivel": 7,
+          "descricao": "Com Ação Bônus, ganha voo igual ao dobro do deslocamento até o fim do turno. Um uso por Descanso Curto ou Longo; pode gastar dado para restaurar o uso."
+        },
+        {
+          "id": "telekinetic-thrust",
+          "nome": "Impulso Telecinético",
+          "nivel": 7,
+          "descricao": "Ao causar dano com Golpe Psiônico, alvo falha salvaguarda de Força (CD 8 + Proficiência + Inteligência) e fica Caído ou é movido 3 m horizontalmente.",
+          "atributoId": "intelligence",
+          "salvaguardaId": "strength",
+          "condicaoId": "prone"
+        },
+        {
+          "id": "guarded-mind",
+          "nome": "Mente Protegida",
+          "nivel": 10,
+          "descricao": "Resistência a dano psíquico. Ao iniciar turno Enfeitiçado ou Amedrontado, pode gastar um dado para encerrar todos os efeitos que causam essas condições.",
+          "tipoDanoId": "psychic",
+          "condicoesIds": [
+            "charmed",
+            "frightened"
+          ]
+        },
+        {
+          "id": "bulwark-of-force",
+          "nome": "Baluarte de Força",
+          "nivel": 15,
+          "descricao": "Com Ação Bônus, concede Meia Cobertura por 1 minuto a até modificador de Inteligência (mínimo uma) criaturas a até 9 m, até ficar Incapacitado. Um uso por Descanso Longo; pode gastar dado para restaurar o uso.",
+          "atributoId": "intelligence",
+          "condicaoId": "incapacitated"
+        },
+        {
+          "id": "telekinetic-master",
+          "nome": "Mestre Telecinético",
+          "nivel": 18,
+          "descricao": "Mantém Telecinese preparada; conjura sem espaço nem componentes usando Inteligência. Enquanto mantém Concentração nela, pode atacar com arma como Ação Bônus em cada turno. Um uso por Descanso Longo; pode gastar dado para restaurar o uso.",
+          "magiaId": "telekinesis",
+          "atributoId": "intelligence"
+        }
+      ],
+      "dadosPsi": [
+        {
+          "nivel": 3,
+          "dado": "d6",
+          "quantidade": 4
+        },
+        {
+          "nivel": 5,
+          "dado": "d8",
+          "quantidade": 6
+        },
+        {
+          "nivel": 9,
+          "dado": "d8",
+          "quantidade": 8
+        },
+        {
+          "nivel": 11,
+          "dado": "d10",
+          "quantidade": 8
+        },
+        {
+          "nivel": 13,
+          "dado": "d10",
+          "quantidade": 10
+        },
+        {
+          "nivel": 17,
+          "dado": "d12",
+          "quantidade": 12
+        }
+      ]
     }
   },
   "descricoes": {
-    "Estilo de luta": "Defesa, Destreza, Duelling, Grande Arma, Proteção, Ataque Duas Armas.",
-    "Segundo fôlego": "Bônus ação d10+ lvl PV 1/curto rest.",
-    "Ação Impulsiva": "1 bônus ação 1/turno. Mais em níveis.",
-    "Sentido de Indomável": "Vantagem em saves Morte.",
-    "Luta Sobrevivencial": "Vantagem ataques corpo a corpo quando 1+ inimigos.",
-    "Indomável": "Re-rolar save falho."
-  }
+    "Estilo de Luta": "Escolha um talento da categoria Estilo de Luta para o qual cumpra os pré-requisitos. Ao ganhar nível de Guerreiro, pode trocar o talento escolhido por outro Estilo de Luta.",
+    "Segundo Fôlego": "Com Ação Bônus, recupere 1d10 + nível de Guerreiro em PV. Recupera um uso gasto em Descanso Curto e todos em Descanso Longo. Os usos aumentam conforme a tabela da classe.",
+    "Maestria em Armas": "Escolha três tipos de armas simples ou marciais para usar suas propriedades de Maestria. Ao concluir Descanso Longo, pode substituir uma escolha. O número de escolhas cresce conforme a tabela.",
+    "Surto de Ação": "No seu turno, realiza uma ação adicional, exceto a ação Mágica. Recupera em Descanso Curto ou Longo. No nível 17, tem dois usos entre descansos, no máximo um por turno.",
+    "Mente Tática": "Após falhar em teste de atributo, pode gastar uso de Segundo Fôlego para somar 1d10 ao resultado. Se ainda falhar, não gasta o uso.",
+    "Subclasse de Guerreiro": "Escolha um arquétipo do Player’s Handbook 2024. Características surgem nos níveis 3, 7, 10, 15 e 18.",
+    "Aumento no Valor de Atributo": "Recebe o talento Aumento no Valor de Atributo ou outro talento elegível; repete nos níveis 6, 8, 12, 14 e 16.",
+    "Ataque Extra": "Ao realizar a ação Atacar, faça dois ataques em vez de um. Passa a três ataques no nível 11 e quatro no nível 20.",
+    "Mudança Tática": "Ao ativar Segundo Fôlego com Ação Bônus, pode mover-se até metade de seu deslocamento sem provocar Ataques de Oportunidade.",
+    "Indomável": "Ao falhar em uma salvaguarda, pode rerrolá-la somando seu nível de Guerreiro; deve usar o novo resultado. Um uso por Descanso Longo, dois no nível 13 e três no 17.",
+    "Mestre Tático": "Ao atacar com arma cuja Maestria você usa, pode substituir a propriedade dessa arma por Empurrar, Debilitar ou Lentidão nesse ataque.",
+    "Ataques Estudados": "Após errar uma jogada de ataque contra criatura, tem Vantagem na próxima jogada de ataque contra ela antes do fim do próximo turno.",
+    "Dádiva Épica": "Recebe um talento de Dádiva Épica ou outro talento para o qual cumpra os pré-requisitos.",
+    "Superioridade em Combate": "Aprende três manobras e recebe quatro Dados de Superioridade d8. Um dado gasto retorna em Descanso Curto ou Longo. Aprende mais duas manobras nos níveis 7, 10 e 15; recebe um dado adicional nos níveis 7 e 15. CD de manobras: 8 + Proficiência + Força ou Destreza. Dados tornam-se d10 no nível 10 e d12 no 18.",
+    "Estudante da Guerra": "Adquire proficiência em uma ferramenta de artesão e uma perícia da lista de Guerreiro à sua escolha.",
+    "Conheça seu Inimigo": "Com Ação Bônus, estuda criatura visível a até 9 m e descobre suas imunidades, resistências e vulnerabilidades. Um uso por Descanso Longo ou gaste Dado de Superioridade para usar novamente.",
+    "Superioridade em Combate Aprimorada": "Seus Dados de Superioridade tornam-se d10.",
+    "Implacável": "Uma vez por turno, usa uma manobra sem gastar Dado de Superioridade; nesse uso, rola d8.",
+    "Superioridade em Combate Suprema": "Seus Dados de Superioridade tornam-se d12.",
+    "Crítico Aprimorado": "Ataques com armas e golpes desarmados causam Acerto Crítico em 19 ou 20 no d20.",
+    "Atleta Extraordinário": "Vantagem em Iniciativa e testes de Força (Atletismo). Após um Acerto Crítico, pode mover-se até metade do deslocamento sem provocar Ataques de Oportunidade.",
+    "Estilo de Luta Adicional": "Recebe outro talento da categoria Estilo de Luta à sua escolha.",
+    "Guerreiro Heroico": "Em combate, ao iniciar turno sem Inspiração Heroica, recebe Inspiração Heroica.",
+    "Crítico Superior": "Ataques com armas e golpes desarmados causam Acerto Crítico em 18–20 no d20.",
+    "Sobrevivente": "Vantagem em salvaguardas contra morte; resultados 18–20 contam como 20. No início de turno, se estiver Sangrando e com ao menos 1 PV, recupera 5 + modificador de Constituição em PV.",
+    "Conjuração de Cavaleiro Arcano": "Conjura magias da lista de Mago usando Inteligência. Começa com dois truques e três magias preparadas de círculo 1; usa a tabela própria para progressão. Pode trocar uma magia preparada ao ganhar nível de Guerreiro. Usa Foco Arcano.",
+    "Vínculo de Guerra": "Após ritual de 1 hora, vincula até duas armas. Não pode ser desarmado da arma vinculada enquanto não estiver Incapacitado e pode invocá-la para a mão com Ação Bônus se estiver no mesmo plano.",
+    "Magia de Guerra": "Ao tomar a ação Atacar, pode substituir um dos ataques pela conjuração de um truque de Mago com tempo de conjuração de uma ação.",
+    "Golpe Sobrenatural": "Ao acertar criatura com ataque de arma, ela tem Desvantagem na próxima salvaguarda contra magia sua antes do fim de seu próximo turno.",
+    "Carga Arcana": "Ao usar Surto de Ação, pode teleportar-se até 9 m para espaço desocupado visível antes ou depois da ação adicional.",
+    "Magia de Guerra Aprimorada": "Ao tomar a ação Atacar, pode substituir dois ataques por conjuração de magia de Mago de círculo 1 ou 2 com tempo de conjuração de uma ação.",
+    "Poder Psiônico": "Recebe Dados de Energia Psiônica conforme tabela própria. Recupera um dado gasto em Descanso Curto e todos em Descanso Longo. Pode gastar dados em Campo Protetor, Golpe Psiônico e Movimento Telecinético.",
+    "Campo Protetor": "Com Reação, gaste dado para reduzir dano recebido por você ou criatura visível a até 9 m em dado + modificador de Inteligência (mínimo 1).",
+    "Golpe Psiônico": "Uma vez por turno, após acertar ataque com arma em alvo a até 9 m, gaste dado e cause dano adicional de força igual ao dado + modificador de Inteligência.",
+    "Movimento Telecinético": "Com ação Mágica, mova objeto solto até Grande ou criatura voluntária a até 9 m para espaço livre visível a até 9 m. Um uso por Descanso Curto ou Longo; pode gastar dado para restaurar o uso.",
+    "Adepto Telecinético": "Recebe Salto Psiônico e Impulso Telecinético.",
+    "Salto Psiônico": "Com Ação Bônus, ganha voo igual ao dobro do deslocamento até o fim do turno. Um uso por Descanso Curto ou Longo; pode gastar dado para restaurar o uso.",
+    "Impulso Telecinético": "Ao causar dano com Golpe Psiônico, alvo falha salvaguarda de Força (CD 8 + Proficiência + Inteligência) e fica Caído ou é movido 3 m horizontalmente.",
+    "Mente Protegida": "Resistência a dano psíquico. Ao iniciar turno Enfeitiçado ou Amedrontado, pode gastar um dado para encerrar todos os efeitos que causam essas condições.",
+    "Baluarte de Força": "Com Ação Bônus, concede Meia Cobertura por 1 minuto a até modificador de Inteligência (mínimo uma) criaturas a até 9 m, até ficar Incapacitado. Um uso por Descanso Longo; pode gastar dado para restaurar o uso.",
+    "Mestre Telecinético": "Mantém Telecinese preparada; conjura sem espaço nem componentes usando Inteligência. Enquanto mantém Concentração nela, pode atacar com arma como Ação Bônus em cada turno. Um uso por Descanso Longo; pode gastar dado para restaurar o uso."
+  },
+  "observacoes": [
+    "O equipamento referencia IDs do catálogo atual, ainda marcado 2014. Este JSON não concede itens automaticamente nem migra atributos/preços de equipamento para 2024.",
+    "Magias do Cavaleiro Arcano usam a lista de Mago e IDs ingleses; o catálogo geral de magias ainda está incompleto."
+  ]
 }

@@ -99,7 +99,7 @@ Criar um plano de trabalho detalhado para corrigir os principais bugs identifica
 ### 7. QA e validação manual (P1/P2)
 
 - Itens de validação:
-  - Abrir `index.html` e `ficha/Ficha_DnD_-_Tatagiba_1.0.html`.
+  - Abrir `index.html` e `ficha/FichaDnD_2024.html`.
   - Importar JSON válido e inválido.
   - Atualizar atributos e salvar/recuperar estado.
   - Abrir modais de ataque e magias.

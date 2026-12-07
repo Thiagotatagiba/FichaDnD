@@ -1,6 +1,8 @@
 [
   {
+    "id": "cone-of-cold",
     "nome": "Cone de Frio",
+    "nomeOriginal": "Cone of Cold",
     "nivel": 5,
     "classes": ["mago", "feiticeiro"],
     "escola": "Evocação",
@@ -13,7 +15,9 @@
     "descricao": "Uma onda de ar gélido causa dano às criaturas em um cone."
   },
   {
+    "id": "hold-monster",
     "nome": "Imobilizar Monstro",
+    "nomeOriginal": "Hold Monster",
     "nivel": 5,
     "classes": ["bardo", "bruxo", "mago", "feiticeiro"],
     "escola": "Encantamento",
@@ -23,7 +27,9 @@
     "descricao": "Você paralisa uma criatura escolhida que falhar no teste de resistência."
   },
   {
+    "id": "greater-restoration",
     "nome": "Restauração Maior",
+    "nomeOriginal": "Greater Restoration",
     "nivel": 5,
     "classes": ["bardo", "clerigo", "druida"],
     "escola": "Abjuração",

@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
 
-const html = fs.readFileSync('ficha/Ficha_DnD_-_Tatagiba_1.0.html', 'utf8');
+const html = fs.readFileSync('ficha/FichaDnD_2024.html', 'utf8');
 const combate = fs.readFileSync('js/modules/combate.js', 'utf8');
 const habilidades = fs.readFileSync('js/modules/habilidades.js', 'utf8');
 const css = fs.readFileSync('css/base.css', 'utf8');

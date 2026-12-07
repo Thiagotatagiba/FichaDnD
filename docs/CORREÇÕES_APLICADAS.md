@@ -130,7 +130,7 @@ Os procedimentos abaixo descrevem como as correções foram documentadas. Antes 
 
 ### Teste 1 — Selecionar uma classe manualmente
 
-1. Abra a [ficha principal](../ficha/Ficha_DnD_-_Tatagiba_1.0.html) em um servidor HTTP ou ambiente compatível.
+1. Abra a [ficha principal](../ficha/FichaDnD_2024.html) em um servidor HTTP ou ambiente compatível.
 2. Selecione uma classe no menu suspenso principal.
 3. Verifique se o card carrega as características da classe.
 4. Verifique se o texto descritivo desaparece após o carregamento.
@@ -139,7 +139,7 @@ Os procedimentos abaixo descrevem como as correções foram documentadas. Antes 
 
 ### Teste 2 — Importar uma ficha salva
 
-1. Abra a [ficha principal](../ficha/Ficha_DnD_-_Tatagiba_1.0.html).
+1. Abra a [ficha principal](../ficha/FichaDnD_2024.html).
 2. Importe um arquivo JSON que contenha uma classe previamente selecionada.
 3. Verifique se o card carrega automaticamente.
 4. Verifique se o texto descritivo é ocultado.
@@ -166,7 +166,7 @@ python -m http.server 8000
 
 Em seguida, abra a ficha no navegador:
 
-[http://localhost:8000/ficha/Ficha_DnD_-_Tatagiba_1.0.html](http://localhost:8000/ficha/Ficha_DnD_-_Tatagiba_1.0.html)
+[http://localhost:8000/ficha/FichaDnD_2024.html](http://localhost:8000/ficha/FichaDnD_2024.html)
 
 O servidor HTTP permite testar o carregamento dos arquivos por uma origem HTTP local. Ainda assim, o funcionamento de cada método deve ser verificado na versão atual.
 

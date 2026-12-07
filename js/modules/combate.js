@@ -4202,7 +4202,7 @@ function atualizarModificadoresSalvaguarda() {
     const salvMod = mod + prof;
 
     caixa.querySelector(".modificador-orbe").innerText =
-      (mod >= 0 ? "+" : "") + mod;
+      (salvMod >= 0 ? "+" : "") + salvMod;
 
     const campoSalv = document.getElementById("salv_" + atributo);
     if (campoSalv) campoSalv.value = formatarBonusCalculado(salvMod);

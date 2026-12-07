@@ -8,6 +8,9 @@ O projeto é uma aplicação front-end estática, pensada para apoiar a criaçã
 
 ## Arquivos principais do repositório
 
+- [CATALOGO_MAGIAS_IDS.md](CATALOGO_MAGIAS_IDS.md) — regra de IDs ingleses, aliases legados e limites da migração do catálogo de magias.
+- [SIMBOLOS_SAGRADOS_PARA_CATALOGO.md](SIMBOLOS_SAGRADOS_PARA_CATALOGO.md) — item genérico padrão e lista de formas/motivos para expansão futura.
+
 - [propostas/CATALOGO_ITENS_ARMADURAS.md](propostas/CATALOGO_ITENS_ARMADURAS.md) — proposta aprovada de catálogo JSON de armaduras, com registro da implementação, validações e limites.
 
 - [../README.md](../README.md) — visão geral do projeto e instruções de uso

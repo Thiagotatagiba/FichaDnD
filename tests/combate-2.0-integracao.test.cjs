@@ -188,7 +188,7 @@ test("mãos livres, ocupadas, arma e escudo recebem apresentação apropriada", 
 });
 
 test("aba Itens apresenta armas arremessadas e reutiliza a recuperação compartilhada", () => {
-  const html = ler("ficha/Ficha_DnD_-_Tatagiba_1.0.html");
+  const html = ler("ficha/FichaDnD_2024.html");
   const combate = ler("js/modules/combate.js");
   const css = ler("css/card-itens.css");
   const inicioAbaItens = html.indexOf('<div id="itens"');
@@ -266,7 +266,7 @@ test("ícone do resumo de ataque usa o campo icone do objeto equipado", () => {
 });
 
 test("painel de CA pode substituir o escudo pelo ícone da armadura equipada", () => {
-  const html = ler("ficha/Ficha_DnD_-_Tatagiba_1.0.html");
+  const html = ler("ficha/FichaDnD_2024.html");
   const css = ler("css/combate-2.0.css");
   const combate = ler("js/modules/combate.js");
   const catalogo = JSON.parse(ler("assets/data/itens/armaduras.json"));
@@ -287,7 +287,7 @@ test("painel de CA pode substituir o escudo pelo ícone da armadura equipada", (
 });
 
 test("escudo equipado pode substituir o emoji pelo ícone catalogado", () => {
-  const html = ler("ficha/Ficha_DnD_-_Tatagiba_1.0.html");
+  const html = ler("ficha/FichaDnD_2024.html");
   const css = ler("css/base.css") + ler("css/combate-2.0.css");
   const combate = ler("js/modules/combate.js");
   const escudos = JSON.parse(ler("assets/data/itens/escudos.json"));
@@ -407,7 +407,7 @@ test("histórico permanece fora das subabas e ações rápidas usam fluxos espec
 });
 
 test("escudo de CA usa arte decorativa vetorial com moldura dupla e valor oficial sobreposto", () => {
-  const html = ler("ficha/Ficha_DnD_-_Tatagiba_1.0.html");
+  const html = ler("ficha/FichaDnD_2024.html");
   const css = ler("css/combate-2.0.css");
   const combat = html.slice(html.indexOf('id="combate"'));
   assert.match(
@@ -515,7 +515,7 @@ test("cards de mãos mantêm nome centralizado e seletor compacto", () => {
 test("PV destaca o valor atual, reduz o máximo e só mostra temporários quando positivos", () => {
   const layout = ler("js/modules/combate-layout-v2.js");
   const css = ler("css/combate-2.0.css");
-  const html = ler("ficha/Ficha_DnD_-_Tatagiba_1.0.html");
+  const html = ler("ficha/FichaDnD_2024.html");
   assert.match(layout, /hpText\.textContent = `PV \$\{current\}`/);
   assert.match(layout, /hpTotal\.textContent = `\/ \$\{maximum\} PV`/);
   assert.match(layout, /temporaryValue > 0 \? `\+\$\{temporaryValue\}` : ""/);
@@ -554,7 +554,7 @@ test("PV destaca o valor atual, reduz o máximo e só mostra temporários quando
 
 test("card de iniciativa usa controles oficiais em cabeçalho e linha compacta sem resumo duplicado", () => {
   const layout = ler("js/modules/combate-layout-v2.js");
-  const html = ler("ficha/Ficha_DnD_-_Tatagiba_1.0.html");
+  const html = ler("ficha/FichaDnD_2024.html");
   const css = ler("css/combate-2.0.css");
   assert.match(
     layout,
@@ -780,7 +780,7 @@ test("card de iniciativa usa controles oficiais em cabeçalho e linha compacta s
 });
 
 test("modal de iniciativa mostra seu título no cabeçalho e preserva o título da salvaguarda contra morte", () => {
-  const html = ler("ficha/Ficha_DnD_-_Tatagiba_1.0.html");
+  const html = ler("ficha/FichaDnD_2024.html");
   const combate = ler("js/modules/combate.js");
   assert.match(html, /id="modalIniciativaCabecalhoTitulo">Rolar Iniciativa<\/span>/);
   assert.match(html, /aria-labelledby="modalIniciativaCabecalhoTitulo"/);
@@ -790,7 +790,7 @@ test("modal de iniciativa mostra seu título no cabeçalho e preserva o título 
 });
 
 test("integração reutiliza controles canônicos no interior de #combate", () => {
-  const html = ler("ficha/Ficha_DnD_-_Tatagiba_1.0.html");
+  const html = ler("ficha/FichaDnD_2024.html");
   const inicio = html.indexOf('<div id="combate"');
   const fim = html.indexOf('<div id="magia"', inicio);
   assert.ok(
@@ -965,7 +965,7 @@ test("campos canônicos removidos visualmente permanecem ocultos e atributos seg
 });
 
 test("manifest visual carrega antes dos módulos que atualizam mãos e ataques", () => {
-  const html = ler("ficha/Ficha_DnD_-_Tatagiba_1.0.html");
+  const html = ler("ficha/FichaDnD_2024.html");
   const posIcones = html.indexOf("js/modules/combate-icons.js");
   assert.ok(posIcones > 0);
   assert.ok(posIcones < html.indexOf("js/modules/equipamentos.js"));

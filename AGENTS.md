@@ -8,6 +8,8 @@ A ficha está **migrando pouco a pouco** de D&D 5e (2014) para D&D 5e (2024); n�
 
 IDs estáveis de regras, talentos, perícias, itens, ferramentas e demais entidades devem derivar do **nome original em inglês**, normalizado (por exemplo, `magic-initiate`), nunca do rótulo traduzido. Guarde o nome localizado separadamente para exibição. Ao migrar dados existentes, mantenha compatibilidade com IDs legados por aliases/mapeamento explícito; não troque IDs persistidos sem migração documentada.
 
+Para magias, aplicar o contrato de `docs/CATALOGO_MAGIAS_IDS.md`: `id` em `kebab-case` derivado de `nomeOriginal`, unicidade entre níveis e `idLegado` para os IDs antigos dos truques. Não inferir a edição das regras apenas pelo ID.
+
 Referências oficiais para os escopos 2024: [D&D Beyond Basic Rules 2024](https://www.dndbeyond.com/sources/dnd/br-2024), [Character Origins](https://www.dndbeyond.com/sources/dnd/br-2024/character-origins), [Feats](https://www.dndbeyond.com/sources/dnd/br-2024/feats) e [Equipment](https://www.dndbeyond.com/sources/dnd/br-2024/equipment). Confira a seção específica antes de alterar regras.
 
 ## Hierarquia e limites

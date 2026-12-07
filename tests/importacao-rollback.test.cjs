@@ -1152,6 +1152,11 @@ function installClassLoaderFromProduction(
     "function novaGeracaoAvisoCaracteristicaClasse()",
     "function mensagemImportacaoManualCaracteristica()",
   );
+  const edicaoClerigo = extractFunction(
+    classSource,
+    "function determinarEdicaoClerigo(",
+    "function obterSlugArquivoCaracteristica(",
+  );
   const importedDataValidator = extractFunction(
     classSource,
     "function validarDadosImportadosCaracteristica(",
@@ -1163,6 +1168,7 @@ function installClassLoaderFromProduction(
     "function popularTalentoLista(",
   );
   harness.run(helpers);
+  harness.run(edicaoClerigo);
   harness.run(importedDataValidator);
   harness.run(loader);
 }

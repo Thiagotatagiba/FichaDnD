@@ -1,6 +1,8 @@
 [
   {
+    "id": "absorb-elements",
     "nome": "Absorver Elementos (Absorb Elements)",
+    "nomeOriginal": "Absorb Elements",
     "nivel": 1,
     "classes": [
       "artifice",
@@ -39,7 +41,9 @@
     "momento_dano": "posterior"
   },
   {
+    "id": "alarm",
     "nome": "Alarme (Alarm)",
+    "nomeOriginal": "Alarm",
     "nivel": 1,
     "classes": [
       "artifice",
@@ -68,7 +72,9 @@
     "proximos_niveis": ""
   },
   {
+    "id": "animal-friendship",
     "nome": "Amizade Animal (Animal Friendship)",
+    "nomeOriginal": "Animal Friendship",
     "nivel": 1,
     "classes": [
       "bardo",
@@ -97,7 +103,9 @@
     "proximos_niveis": "Ao usar um espaço de 2º nível ou superior, você afeta uma besta adicional por nível do espaço acima do 1º."
   },
   {
+    "id": "armor-of-agathys",
     "nome": "Armadura de Agathys (Armor of Agathys)",
+    "nomeOriginal": "Armor of Agathys",
     "nivel": 1,
     "classes": [
       "bruxo"
@@ -132,7 +140,9 @@
     "momento_dano": "posterior"
   },
   {
+    "id": "mage-armor",
     "nome": "Armadura Arcana (Mage Armor)",
+    "nomeOriginal": "Mage Armor",
     "nivel": 1,
     "classes": [
       "feiticeiro",
@@ -160,7 +170,9 @@
     "proximos_niveis": ""
   },
   {
+    "id": "ensnaring-strike",
     "nome": "Ataque Constritor (Ensnaring Strike)",
+    "nomeOriginal": "Ensnaring Strike",
     "nivel": 1,
     "classes": [
       "patrulheiro"
@@ -194,7 +206,9 @@
     "proximos_niveis": "O dano aumenta em 1d6 para cada nível de espaço de magia acima de 1."
   },
   {
+    "id": "bless",
     "nome": "Abençoar / Bênção (Bless)",
+    "nomeOriginal": "Bless",
     "nivel": 1,
     "classes": [
       "clerigo",
@@ -222,7 +236,9 @@
     "proximos_niveis": "Quando você conjurar esta magia usando um espaço de magia de 2º nível ou superior, você pode escolher uma criatura adicional para cada nível de espaço acima do 1º."
   },
   {
+    "id": "hex",
     "nome": "Bruxaria / Maldição (Hex)",
+    "nomeOriginal": "Hex",
     "nivel": 1,
     "classes": [
       "bruxo"
@@ -257,7 +273,9 @@
     "momento_dano": "posterior"
   },
   {
+    "id": "ceremony",
     "nome": "Cerimônia (Ceremony)",
+    "nomeOriginal": "Ceremony",
     "nivel": 1,
     "classes": [
       "clerigo",
@@ -285,7 +303,9 @@
     "proximos_niveis": ""
   },
   {
+    "id": "comprehend-languages",
     "nome": "Compreender Idiomas (Comprehend Languages)",
+    "nomeOriginal": "Comprehend Languages",
     "nivel": 1,
     "classes": [
       "bardo",
@@ -315,7 +335,9 @@
     "proximos_niveis": ""
   },
   {
+    "id": "command",
     "nome": "Comando (Command)",
+    "nomeOriginal": "Command",
     "nivel": 1,
     "classes": [
       "clerigo",
@@ -343,7 +365,9 @@
     "proximos_niveis": "Quando você conjura esta magia usando um espaço de magia de 2º nível ou superior, você pode afetar uma criatura adicional para cada nível de espaço acima do 1º. As criaturas devem estar a até 9 m (30 ft) umas das outras quando você as alveja."
   },
   {
+    "id": "entangle",
     "nome": "Constrição (Entangle)",
+    "nomeOriginal": "Entangle",
     "nivel": 1,
     "classes": [
       "druida"
@@ -370,7 +394,9 @@
     "proximos_niveis": ""
   },
   {
+    "id": "cure-wounds",
     "nome": "Curar Ferimentos (Cure Wounds)",
+    "nomeOriginal": "Cure Wounds",
     "nivel": 1,
     "classes": [
       "artifice",
@@ -409,7 +435,9 @@
     "proximos_niveis": "Quando você conjura essa magia usando um espaço de magia de 2º nível ou superior, a cura aumenta em 1d8 para cada nível de espaço acima do 1º."
   },
   {
+    "id": "detect-magic",
     "nome": "Detectar Magia (Detect Magic)",
+    "nomeOriginal": "Detect Magic",
     "nivel": 1,
     "classes": [
       "artifice",
@@ -443,7 +471,9 @@
     "proximos_niveis": ""
   },
   {
+    "id": "detect-evil-and-good",
     "nome": "Detectar o Bem e o Mal (Detect Evil and Good)",
+    "nomeOriginal": "Detect Evil and Good",
     "nivel": 1,
     "classes": [
       "clerigo",
@@ -471,7 +501,9 @@
     "proximos_niveis": ""
   },
   {
+    "id": "detect-poison-and-disease",
     "nome": "Detectar Veneno e Doença (Detect Poison and Disease)",
+    "nomeOriginal": "Detect Poison and Disease",
     "nivel": 1,
     "classes": [
       "clerigo",
@@ -501,7 +533,9 @@
     "proximos_niveis": ""
   },
   {
+    "id": "disguise-self",
     "nome": "Disfarçar-se (Disguise Self)",
+    "nomeOriginal": "Disguise Self",
     "nivel": 1,
     "classes": [
       "bardo",
@@ -530,7 +564,9 @@
     "proximos_niveis": ""
   },
   {
+    "id": "witch-bolt",
     "nome": "Disparo de Bruxa (Witch Bolt)",
+    "nomeOriginal": "Witch Bolt",
     "nivel": 1,
     "classes": [
       "bruxo",
@@ -566,7 +602,9 @@
     "proximos_niveis": ""
   },
   {
+    "id": "charm-person",
     "nome": "Enfeitiçar Pessoa (Charm Person)",
+    "nomeOriginal": "Charm Person",
     "nivel": 1,
     "classes": [
       "bardo",
@@ -597,7 +635,9 @@
     "proximos_niveis": "Quando você conjura esta magia usando um espaço de magia de 2º nível ou superior, você pode mirar em uma criatura adicional para cada nível de espaço acima do 1º. As criaturas devem estar a 9 m (30 ft) umas das outras quando você as mirar."
   },
   {
+    "id": "illusory-script",
     "nome": "Escrita Ilusória (Illusory Script)",
+    "nomeOriginal": "Illusory Script",
     "nivel": 1,
     "classes": [
       "bardo",
@@ -626,7 +666,9 @@
     "proximos_niveis": ""
   },
   {
+    "id": "shield-of-faith",
     "nome": "Escudo da Fé (Shield of Faith)",
+    "nomeOriginal": "Shield of Faith",
     "nivel": 1,
     "classes": [
       "clerigo",
@@ -654,7 +696,9 @@
     "proximos_niveis": ""
   },
   {
+    "id": "shield",
     "nome": "Escudo Mágico (Shield)",
+    "nomeOriginal": "Shield",
     "nivel": 1,
     "classes": [
       "feiticeiro",
@@ -682,7 +726,9 @@
     "proximos_niveis": ""
   },
   {
+    "id": "faerie-fire",
     "nome": "Fogo das Fadas (Faerie Fire)",
+    "nomeOriginal": "Faerie Fire",
     "nivel": 1,
     "classes": [
       "bardo",
@@ -710,7 +756,9 @@
     "proximos_niveis": ""
   },
   {
+    "id": "ice-knife",
     "nome": "Flecha de Gelo (Ice Knife)",
+    "nomeOriginal": "Ice Knife",
     "nivel": 1,
     "classes": [
       "druida",
@@ -746,7 +794,9 @@
     "proximos_niveis": "O dano frio aumenta em 1d6 para cada nível de espaço de magia acima do 1º."
   },
   {
+    "id": "tashas-caustic-brew",
     "nome": "Gagueira Caústica de Tasha (Tasha's Caustic Brew)",
+    "nomeOriginal": "Tasha's Caustic Brew",
     "nivel": 1,
     "classes": [
       "artifice",
@@ -782,7 +832,9 @@
     "proximos_niveis": ""
   },
   {
+    "id": "heroism",
     "nome": "Heroísmo (Heroism)",
+    "nomeOriginal": "Heroism",
     "nivel": 1,
     "classes": [
       "bardo",
@@ -810,7 +862,9 @@
     "proximos_niveis": "Com um espaço de 2º nível ou superior, você pode escolher uma criatura adicional por nível do espaço acima do 1º."
   },
   {
+    "id": "silent-image",
     "nome": "Imagem Silenciosa (Silent Image)",
+    "nomeOriginal": "Silent Image",
     "nivel": 1,
     "classes": [
       "bardo",
@@ -839,7 +893,9 @@
     "proximos_niveis": ""
   },
   {
+    "id": "inflict-wounds",
     "nome": "Infringir Ferimentos (Inflict Wounds)",
+    "nomeOriginal": "Inflict Wounds",
     "nivel": 1,
     "classes": [
       "clerigo"
@@ -873,7 +929,9 @@
     "proximos_niveis": "Quando você conjura essa magia usando um espaço de magia de 2º nível ou superior, o dano aumenta em 1d10 para cada nível do espaço acima do 1º."
   },
   {
+    "id": "burning-hands",
     "nome": "Mãos Flamejantes (Burning Hands)",
+    "nomeOriginal": "Burning Hands",
     "nivel": 1,
     "classes": [
       "feiticeiro",
@@ -908,7 +966,9 @@
     "proximos_niveis": "Quando você conjura essa magia usando um espaço de magia de 2º nível ou superior, o dano aumenta em 1d6 para cada nível de espaço acima do 1º."
   },
   {
+    "id": "magic-missile",
     "nome": "Mísseis Mágicos (Magic Missile)",
+    "nomeOriginal": "Magic Missile",
     "nivel": 1,
     "classes": [
       "feiticeiro",
@@ -943,7 +1003,9 @@
     "proximos_niveis": "Quando você conjura esta magia usando um espaço de magia de 2º nível ou superior, a magia cria um dardo adicional para cada nível de espaço acima do 1º."
   },
   {
+    "id": "fog-cloud",
     "nome": "Névoa Obscurecedora (Fog Cloud)",
+    "nomeOriginal": "Fog Cloud",
     "nivel": 1,
     "classes": [
       "druida",
@@ -973,7 +1035,9 @@
     "proximos_niveis": "Quando você conjura essa magia usando um espaço de magia de 2º nível ou superior, o raio da névoa aumenta em 6 m (20 ft) para cada nível de espaço acima do 1º."
   },
   {
+    "id": "thunderwave",
     "nome": "Onda Trovante (Thunderwave)",
+    "nomeOriginal": "Thunderwave",
     "nivel": 1,
     "classes": [
       "bardo",
@@ -1010,7 +1074,9 @@
     "proximos_niveis": "Quando você conjura esta magia usando um espaço de magia de 2º nível ou superior, o dano aumenta em 1d8 para cada nível de espaço acima do 1º."
   },
   {
+    "id": "healing-word",
     "nome": "Palavra de Cura (Healing Word)",
+    "nomeOriginal": "Healing Word",
     "nivel": 1,
     "classes": [
       "bardo",
@@ -1046,7 +1112,9 @@
     "proximos_niveis": "Quando você conjura esta magia usando um espaço de magia de 2º nível ou superior, a cura aumenta em 1d4 para cada nível de espaço acima do 1º."
   },
   {
+    "id": "longstrider",
     "nome": "Passos Longos (Longstrider)",
+    "nomeOriginal": "Longstrider",
     "nivel": 1,
     "classes": [
       "bardo",
@@ -1076,7 +1144,9 @@
     "proximos_niveis": "Quando você conjura esta magia usando um espaço de magia de 2º nível ou superior, você pode escolher uma criatura adicional para cada nível do espaço acima do 1º."
   },
   {
+    "id": "bane",
     "nome": "Perdição / Suplício (Bane)",
+    "nomeOriginal": "Bane",
     "nivel": 1,
     "classes": [
       "bardo",
@@ -1104,7 +1174,9 @@
     "proximos_niveis": "Quando você conjura esta magia usando um espaço de magia de 2º nível ou superior, você pode afetar uma criatura adicional para cada nível de espaço acima do 1º."
   },
   {
+    "id": "protection-from-evil-and-good",
     "nome": "Proteção contra o Bem e o Mal (Protection from Evil and Good)",
+    "nomeOriginal": "Protection from Evil and Good",
     "nivel": 1,
     "classes": [
       "clerigo",
@@ -1134,7 +1206,9 @@
     "proximos_niveis": ""
   },
   {
+    "id": "purify-food-and-drink",
     "nome": "Purificar Alimentos e Bebidas (Purify Food and Drink)",
+    "nomeOriginal": "Purify Food and Drink",
     "nivel": 1,
     "classes": [
       "clerigo",
@@ -1163,7 +1237,9 @@
     "proximos_niveis": ""
   },
   {
+    "id": "feather-fall",
     "nome": "Queda Suave (Feather Fall)",
+    "nomeOriginal": "Feather Fall",
     "nivel": 1,
     "classes": [
       "bardo",
@@ -1192,7 +1268,9 @@
     "proximos_niveis": ""
   },
   {
+    "id": "ray-of-sickness",
     "nome": "Raio de Doença (Ray of Sickness)",
+    "nomeOriginal": "Ray of Sickness",
     "nivel": 1,
     "classes": [
       "feiticeiro",
@@ -1227,7 +1305,9 @@
     "proximos_niveis": "O dano aumenta em 1d8 para cada nível de espaço de magia acima de 1."
   },
   {
+    "id": "guiding-bolt",
     "nome": "Raio de Guia (Guiding Bolt)",
+    "nomeOriginal": "Guiding Bolt",
     "nivel": 1,
     "classes": [
       "clerigo"
@@ -1261,7 +1341,9 @@
     "proximos_niveis": "Quando você conjura esta magia usando um espaço de magia de 2º nível ou superior, o dano aumenta em 1d6 para cada nível de espaço acima do 1º."
   },
   {
+    "id": "expeditious-retreat",
     "nome": "Recuo Acelerado (Expeditious Retreat)",
+    "nomeOriginal": "Expeditious Retreat",
     "nivel": 1,
     "classes": [
       "artifice",
@@ -1291,7 +1373,9 @@
     "proximos_niveis": ""
   },
   {
+    "id": "hellish-rebuke",
     "nome": "Repreensão Infernal (Hellish Rebuke)",
+    "nomeOriginal": "Hellish Rebuke",
     "nivel": 1,
     "classes": [
       "bruxo"
@@ -1325,7 +1409,9 @@
     "proximos_niveis": "Quando você conjura esta magia usando um espaço de magia de 2º nível ou superior, o dano aumenta em 1d10 para cada nível de espaço acima do 1º."
   },
   {
+    "id": "tashas-hideous-laughter",
     "nome": "Riso Histérico de Tasha (Tasha's Hideous Laughter)",
+    "nomeOriginal": "Tasha's Hideous Laughter",
     "nivel": 1,
     "classes": [
       "bardo",
@@ -1353,7 +1439,9 @@
     "proximos_niveis": ""
   },
   {
+    "id": "jump",
     "nome": "Salto (Jump)",
+    "nomeOriginal": "Jump",
     "nivel": 1,
     "classes": [
       "artifice",
@@ -1384,7 +1472,9 @@
     "proximos_niveis": ""
   },
   {
+    "id": "sanctuary",
     "nome": "Santuário (Sanctuary)",
+    "nomeOriginal": "Sanctuary",
     "nivel": 1,
     "classes": [
       "artifice",
@@ -1412,7 +1502,9 @@
     "proximos_niveis": ""
   },
   {
+    "id": "dissonant-whispers",
     "nome": "Sussurros Dissonantes (Dissonant Whispers)",
+    "nomeOriginal": "Dissonant Whispers",
     "nivel": 1,
     "classes": [
       "bardo"
@@ -1446,7 +1538,9 @@
     "proximos_niveis": "O dano aumenta em 1d6 para cada nível de espaço de magia acima de 1."
   },
   {
+    "id": "thunderous-smite",
     "nome": "Voz Trovejante / Golpe Trovejante (Thunderous Smite)",
+    "nomeOriginal": "Thunderous Smite",
     "nivel": 1,
     "classes": [
       "paladino"

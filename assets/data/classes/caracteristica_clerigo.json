@@ -1,256 +1,1097 @@
 {
+  "id": "cleric",
+  "nomeOriginal": "Cleric",
   "nome": "Clérigo",
-
-  "TP_Subclasse": "Domínio Divino",
-  "Car_Subclasse": "Característica de Domínio",
-
-  "niveis": [
-    {"nivel":"1°","proficiencia":"+2","caracteristicas":"Conjuração, Domínio Divino","truques":3,"magias":[2]},
-    {"nivel":"2°","proficiencia":"+2","caracteristicas":"Canalizar Divindade (1/descanso), Característica de Domínio","truques":3,"magias":[3]},
-    {"nivel":"3°","proficiencia":"+2","caracteristicas":"","truques":3,"magias":[4,2]},
-    {"nivel":"4°","proficiencia":"+2","caracteristicas":"Incremento no Valor de Habilidade","truques":4,"magias":[4,3]},
-    {"nivel":"5°","proficiencia":"+3","caracteristicas":"Destruir Mortos-Vivos (ND 1/2)","truques":4,"magias":[4,3,2]},
-    {"nivel":"6°","proficiencia":"+3","caracteristicas":"Canalizar Divindade (2/descanso), Característica de Domínio","truques":4,"magias":[4,3,3]},
-    {"nivel":"7°","proficiencia":"+3","caracteristicas":"","truques":4,"magias":[4,3,3,1]},
-    {"nivel":"8°","proficiencia":"+3","caracteristicas":"Incremento no Valor de Habilidade, Destruir Mortos-Vivos (ND 1), Característica de Domínio","truques":4,"magias":[4,3,3,2]},
-    {"nivel":"9°","proficiencia":"+4","caracteristicas":"","truques":4,"magias":[4,3,3,3,1]},
-    {"nivel":"10°","proficiencia":"+4","caracteristicas":"Intervenção Divina","truques":5,"magias":[4,3,3,3,2]},
-    {"nivel":"11°","proficiencia":"+4","caracteristicas":"Destruir Mortos-Vivos (ND 2)","truques":5,"magias":[4,3,3,3,2,1]},
-    {"nivel":"12°","proficiencia":"+4","caracteristicas":"Incremento no Valor de Habilidade","truques":5,"magias":[4,3,3,3,2,1]},
-    {"nivel":"13°","proficiencia":"+5","caracteristicas":"","truques":5,"magias":[4,3,3,3,2,1,1]},
-    {"nivel":"14°","proficiencia":"+5","caracteristicas":"Destruir Mortos-Vivos (ND 3)","truques":5,"magias":[4,3,3,3,2,1,1]},
-    {"nivel":"15°","proficiencia":"+5","caracteristicas":"","truques":5,"magias":[4,3,3,3,2,1,1,1]},
-    {"nivel":"16°","proficiencia":"+5","caracteristicas":"Incremento no Valor de Habilidade","truques":5,"magias":[4,3,3,3,2,1,1,1]},
-    {"nivel":"17°","proficiencia":"+6","caracteristicas":"Destruir Mortos-Vivos (ND 4), Característica de Domínio","truques":5,"magias":[4,3,3,3,2,1,1,1,1]},
-    {"nivel":"18°","proficiencia":"+6","caracteristicas":"Canalizar Divindade (3/descanso)","truques":5,"magias":[4,3,3,3,3,1,1,1,1]},
-    {"nivel":"19°","proficiencia":"+6","caracteristicas":"Incremento no Valor de Habilidade","truques":5,"magias":[4,3,3,3,3,2,1,1,1]},
-    {"nivel":"20°","proficiencia":"+6","caracteristicas":"Aprimoramento de Intervenção Divina","truques":5,"magias":[4,3,3,3,3,2,2,1,1]}
-  ],
-
-  "subclasses": {
-    "Domínio da Vida": {
-      "1": {
-        "add": ["Discípulo da Vida", "Proficiência com Armaduras Pesadas"]
-      },
-      "2": {
-        "replace": "Característica de Domínio",
-        "value": "Preservar Vida"
-      },
-      "6": {
-        "replace": "Característica de Domínio",
-        "value": "Curandeiro Abençoado"
-      },
-      "8": {
-        "replace": "Característica de Domínio",
-        "value": "Golpe Divino (Vida)"
-      },
-      "17": {
-        "replace": "Característica de Domínio",
-        "value": "Cura Suprema"
-      }
-    },
-
-    "Domínio da Guerra": {
-      "1": {
-        "add": ["Sacerdote de Guerra", "Proficiência com Armas Marciais", "Proficiência com Armaduras Pesadas"]
-      },
-      "2": {
-        "replace": "Característica de Domínio",
-        "value": "Golpe Guiado"
-      },
-      "6": {
-        "replace": "Característica de Domínio",
-        "value": "Bênção do Deus da Guerra"
-      },
-      "8": {
-        "replace": "Característica de Domínio",
-        "value": "Golpe Divino (Guerra)"
-      },
-      "17": {
-        "replace": "Característica de Domínio",
-        "value": "Avatar da Batalha"
-      }
-    },
-
-    "Domínio da Enganação": {
-      "1": {
-        "add": ["Bênção do Trapaceiro"]
-      },
-      "2": {
-        "replace": "Característica de Domínio",
-        "value": "Invocar Duplicidade"
-      },
-      "6": {
-        "replace": "Característica de Domínio",
-        "value": "Manto de Sombras"
-      },
-      "8": {
-        "replace": "Característica de Domínio",
-        "value": "Golpe Divino (Enganação)"
-      },
-      "17": {
-        "replace": "Característica de Domínio",
-        "value": "Duplicidade Aprimorada"
-      }
-    },
-
-    "Domínio do Conhecimento": {
-      "1": {
-        "add": ["Bênçãos do Conhecimento"]
-      },
-      "2": {
-        "replace": "Característica de Domínio",
-        "value": "Canalizar Divindade: Conhecimento das Eras"
-      },
-      "6": {
-        "replace": "Característica de Domínio",
-        "value": "Ler Pensamentos"
-      },
-      "8": {
-        "replace": "Característica de Domínio",
-        "value": "Conjuração Potente"
-      },
-      "17": {
-        "replace": "Característica de Domínio",
-        "value": "Visões do Passado"
-      }
-    },
-
-    "Domínio da Luz": {
-      "1": {
-        "add": ["Truque Adicional (Luz)", "Labareda Protetora"]
-      },
-      "2": {
-        "replace": "Característica de Domínio",
-        "value": "Canalizar Divindade: Radiação do Amanhecer"
-      },
-      "6": {
-        "replace": "Característica de Domínio",
-        "value": "Labareda Aprimorada"
-      },
-      "8": {
-        "replace": "Característica de Domínio",
-        "value": "Conjuração Potente"
-      },
-      "17": {
-        "replace": "Característica de Domínio",
-        "value": "Coroa de Luz"
-      }
-    },
-
-    "Domínio da Natureza": {
-      "1": {
-        "add": ["Acólito da Natureza", "Proficiência com Armaduras Pesadas"]
-      },
-      "2": {
-        "replace": "Característica de Domínio",
-        "value": "Canalizar Divindade: Enfeitiçar Animais e Plantas"
-      },
-      "6": {
-        "replace": "Característica de Domínio",
-        "value": "Enfraquecer os Elementos"
-      },
-      "8": {
-        "replace": "Característica de Domínio",
-        "value": "Golpe Divino (Natureza)"
-      },
-      "17": {
-        "replace": "Característica de Domínio",
-        "value": "Mestre da Natureza"
-      }
-    },
-
-    "Domínio da Tempestade": {
-      "1": {
-        "add": ["Proficiência com Armas Marciais", "Proficiência com Armaduras Pesadas", "Fúria da Tempestade"]
-      },
-      "2": {
-        "replace": "Característica de Domínio",
-        "value": "Canalizar Divindade: Fúria Destrutiva"
-      },
-      "6": {
-        "replace": "Característica de Domínio",
-        "value": "Golpe de Relâmpago"
-      },
-      "8": {
-        "replace": "Característica de Domínio",
-        "value": "Golpe Divino (Tempestade)"
-      },
-      "17": {
-        "replace": "Característica de Domínio",
-        "value": "Nascido da Tempestade"
-      }
+  "sistema": "dnd5e-2024",
+  "edicao": 2024,
+  "fonte": {
+    "livro": "Player's Handbook (2024)",
+    "arquivo": "docs/PlayersHandbook2024.pdf",
+    "paginasPdf": [
+      68,
+      69,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76
+    ],
+    "referenciaOficial": "https://www.dndbeyond.com/classes/2190877-cleric",
+    "tratamento": "Resumos de regras em português; nomes originais e IDs preservados separadamente."
+  },
+  "referencias": {
+    "atributoPrincipalId": "wisdom",
+    "dadoVida": "d8",
+    "salvaguardasIds": [
+      "wisdom",
+      "charisma"
+    ],
+    "periciasEscolha": 2,
+    "periciasIds": [
+      "history",
+      "insight",
+      "medicine",
+      "persuasion",
+      "religion"
+    ],
+    "proficienciaArmasIds": [
+      "simple-weapons"
+    ],
+    "treinamentoArmaduraIds": [
+      "light-armor",
+      "medium-armor",
+      "shield"
+    ],
+    "equipamentoInicial": {
+      "opcaoA": [
+        {
+          "id": "chain-shirt",
+          "quantidade": 1
+        },
+        {
+          "id": "shield",
+          "quantidade": 1
+        },
+        {
+          "id": "mace",
+          "quantidade": 1
+        },
+        {
+          "id": "holy-symbol",
+          "quantidade": 1
+        },
+        {
+          "id": "priests-pack",
+          "quantidade": 1
+        },
+        {
+          "id": "gp",
+          "quantidade": 7
+        }
+      ],
+      "opcaoB": [
+        {
+          "id": "gp",
+          "quantidade": 110
+        }
+      ]
     }
   },
-
+  "multiclasse": {
+    "dadoVida": "d8",
+    "treinamentoArmaduraIds": [
+      "light-armor",
+      "medium-armor",
+      "shield"
+    ],
+    "observacao": "Ao entrar por multiclasse, recebe as características do nível 1; os espaços de magia seguem as regras de multiclasse."
+  },
+  "listaMagiasIds": {
+    "0": [
+      "guidance",
+      "light",
+      "mending",
+      "resistance",
+      "sacred-flame",
+      "spare-the-dying",
+      "thaumaturgy",
+      "toll-the-dead",
+      "word-of-radiance"
+    ],
+    "1": [
+      "bane",
+      "bless",
+      "command",
+      "create-or-destroy-water",
+      "cure-wounds",
+      "detect-evil-and-good",
+      "detect-magic",
+      "detect-poison-and-disease",
+      "guiding-bolt",
+      "healing-word",
+      "inflict-wounds",
+      "protection-from-evil-and-good",
+      "purify-food-and-drink",
+      "sanctuary",
+      "shield-of-faith"
+    ],
+    "2": [
+      "aid",
+      "augury",
+      "blindness-deafness",
+      "calm-emotions",
+      "continual-flame",
+      "enhance-ability",
+      "find-traps",
+      "gentle-repose",
+      "hold-person",
+      "lesser-restoration",
+      "locate-object",
+      "prayer-of-healing",
+      "protection-from-poison",
+      "silence",
+      "spiritual-weapon",
+      "warding-bond",
+      "zone-of-truth"
+    ],
+    "3": [
+      "animate-dead",
+      "aura-of-vitality",
+      "beacon-of-hope",
+      "bestow-curse",
+      "clairvoyance",
+      "create-food-and-water",
+      "daylight",
+      "dispel-magic",
+      "feign-death",
+      "glyph-of-warding",
+      "magic-circle",
+      "mass-healing-word",
+      "meld-into-stone",
+      "protection-from-energy",
+      "remove-curse",
+      "revivify",
+      "sending",
+      "speak-with-dead",
+      "spirit-guardians",
+      "tongues",
+      "water-walk"
+    ],
+    "4": [
+      "aura-of-life",
+      "aura-of-purity",
+      "banishment",
+      "control-water",
+      "death-ward",
+      "divination",
+      "freedom-of-movement",
+      "guardian-of-faith",
+      "locate-creature",
+      "stone-shape"
+    ],
+    "5": [
+      "circle-of-power",
+      "commune",
+      "contagion",
+      "dispel-evil-and-good",
+      "flame-strike",
+      "geas",
+      "greater-restoration",
+      "hallow",
+      "insect-plague",
+      "legend-lore",
+      "mass-cure-wounds",
+      "planar-binding",
+      "raise-dead",
+      "scrying",
+      "summon-celestial"
+    ],
+    "6": [
+      "blade-barrier",
+      "create-undead",
+      "find-the-path",
+      "forbiddance",
+      "harm",
+      "heal",
+      "heroes-feast",
+      "planar-ally",
+      "sunbeam",
+      "true-seeing",
+      "word-of-recall"
+    ],
+    "7": [
+      "conjure-celestial",
+      "divine-word",
+      "etherealness",
+      "fire-storm",
+      "plane-shift",
+      "power-word-fortify",
+      "regenerate",
+      "resurrection",
+      "symbol"
+    ],
+    "8": [
+      "antimagic-field",
+      "control-weather",
+      "earthquake",
+      "holy-aura",
+      "sunburst"
+    ],
+    "9": [
+      "astral-projection",
+      "gate",
+      "mass-heal",
+      "power-word-heal",
+      "true-resurrection"
+    ]
+  },
+  "TP_Subclasse": "Domínio Divino",
+  "Car_Subclasse": "Característica de Domínio",
+  "niveis": [
+    {
+      "nivel": "1°",
+      "proficiencia": "+2",
+      "caracteristicas": "Conjuração, Ordem Divina",
+      "truques": 3,
+      "magiasPreparadas": 4,
+      "usosCanalizarDivindade": 0,
+      "magias": [
+        2
+      ],
+      "caracteristicasIds": [
+        "spellcasting",
+        "divine-order"
+      ]
+    },
+    {
+      "nivel": "2°",
+      "proficiencia": "+2",
+      "caracteristicas": "Canalizar Divindade, Faísca Divina, Expulsar Mortos-Vivos",
+      "truques": 3,
+      "magiasPreparadas": 5,
+      "usosCanalizarDivindade": 2,
+      "magias": [
+        3
+      ],
+      "caracteristicasIds": [
+        "channel-divinity",
+        "divine-spark",
+        "turn-undead"
+      ]
+    },
+    {
+      "nivel": "3°",
+      "proficiencia": "+2",
+      "caracteristicas": "Domínio Divino",
+      "truques": 3,
+      "magiasPreparadas": 6,
+      "usosCanalizarDivindade": 2,
+      "magias": [
+        4,
+        2
+      ],
+      "caracteristicasIds": [
+        "cleric-subclass"
+      ]
+    },
+    {
+      "nivel": "4°",
+      "proficiencia": "+2",
+      "caracteristicas": "Incremento no Valor de Habilidade",
+      "truques": 4,
+      "magiasPreparadas": 7,
+      "usosCanalizarDivindade": 2,
+      "magias": [
+        4,
+        3
+      ],
+      "caracteristicasIds": [
+        "ability-score-improvement"
+      ]
+    },
+    {
+      "nivel": "5°",
+      "proficiencia": "+3",
+      "caracteristicas": "Cauterizar Mortos-Vivos",
+      "truques": 4,
+      "magiasPreparadas": 9,
+      "usosCanalizarDivindade": 2,
+      "magias": [
+        4,
+        3,
+        2
+      ],
+      "caracteristicasIds": [
+        "sear-undead"
+      ]
+    },
+    {
+      "nivel": "6°",
+      "proficiencia": "+3",
+      "caracteristicas": "",
+      "truques": 4,
+      "magiasPreparadas": 10,
+      "usosCanalizarDivindade": 3,
+      "magias": [
+        4,
+        3,
+        3
+      ],
+      "caracteristicasIds": []
+    },
+    {
+      "nivel": "7°",
+      "proficiencia": "+3",
+      "caracteristicas": "Golpes Abençoados",
+      "truques": 4,
+      "magiasPreparadas": 11,
+      "usosCanalizarDivindade": 3,
+      "magias": [
+        4,
+        3,
+        3,
+        1
+      ],
+      "caracteristicasIds": [
+        "blessed-strikes"
+      ]
+    },
+    {
+      "nivel": "8°",
+      "proficiencia": "+3",
+      "caracteristicas": "Incremento no Valor de Habilidade",
+      "truques": 4,
+      "magiasPreparadas": 12,
+      "usosCanalizarDivindade": 3,
+      "magias": [
+        4,
+        3,
+        3,
+        2
+      ],
+      "caracteristicasIds": [
+        "ability-score-improvement"
+      ]
+    },
+    {
+      "nivel": "9°",
+      "proficiencia": "+4",
+      "caracteristicas": "",
+      "truques": 4,
+      "magiasPreparadas": 14,
+      "usosCanalizarDivindade": 3,
+      "magias": [
+        4,
+        3,
+        3,
+        3,
+        1
+      ],
+      "caracteristicasIds": []
+    },
+    {
+      "nivel": "10°",
+      "proficiencia": "+4",
+      "caracteristicas": "Intervenção Divina",
+      "truques": 5,
+      "magiasPreparadas": 15,
+      "usosCanalizarDivindade": 3,
+      "magias": [
+        4,
+        3,
+        3,
+        3,
+        2
+      ],
+      "caracteristicasIds": [
+        "divine-intervention"
+      ]
+    },
+    {
+      "nivel": "11°",
+      "proficiencia": "+4",
+      "caracteristicas": "",
+      "truques": 5,
+      "magiasPreparadas": 16,
+      "usosCanalizarDivindade": 3,
+      "magias": [
+        4,
+        3,
+        3,
+        3,
+        2,
+        1
+      ],
+      "caracteristicasIds": []
+    },
+    {
+      "nivel": "12°",
+      "proficiencia": "+4",
+      "caracteristicas": "Incremento no Valor de Habilidade",
+      "truques": 5,
+      "magiasPreparadas": 16,
+      "usosCanalizarDivindade": 3,
+      "magias": [
+        4,
+        3,
+        3,
+        3,
+        2,
+        1
+      ],
+      "caracteristicasIds": [
+        "ability-score-improvement"
+      ]
+    },
+    {
+      "nivel": "13°",
+      "proficiencia": "+5",
+      "caracteristicas": "",
+      "truques": 5,
+      "magiasPreparadas": 17,
+      "usosCanalizarDivindade": 3,
+      "magias": [
+        4,
+        3,
+        3,
+        3,
+        2,
+        1,
+        1
+      ],
+      "caracteristicasIds": []
+    },
+    {
+      "nivel": "14°",
+      "proficiencia": "+5",
+      "caracteristicas": "Golpes Abençoados Aprimorados",
+      "truques": 5,
+      "magiasPreparadas": 17,
+      "usosCanalizarDivindade": 3,
+      "magias": [
+        4,
+        3,
+        3,
+        3,
+        2,
+        1,
+        1
+      ],
+      "caracteristicasIds": [
+        "improved-blessed-strikes"
+      ]
+    },
+    {
+      "nivel": "15°",
+      "proficiencia": "+5",
+      "caracteristicas": "",
+      "truques": 5,
+      "magiasPreparadas": 18,
+      "usosCanalizarDivindade": 3,
+      "magias": [
+        4,
+        3,
+        3,
+        3,
+        2,
+        1,
+        1,
+        1
+      ],
+      "caracteristicasIds": []
+    },
+    {
+      "nivel": "16°",
+      "proficiencia": "+5",
+      "caracteristicas": "Incremento no Valor de Habilidade",
+      "truques": 5,
+      "magiasPreparadas": 18,
+      "usosCanalizarDivindade": 3,
+      "magias": [
+        4,
+        3,
+        3,
+        3,
+        2,
+        1,
+        1,
+        1
+      ],
+      "caracteristicasIds": [
+        "ability-score-improvement"
+      ]
+    },
+    {
+      "nivel": "17°",
+      "proficiencia": "+6",
+      "caracteristicas": "",
+      "truques": 5,
+      "magiasPreparadas": 19,
+      "usosCanalizarDivindade": 3,
+      "magias": [
+        4,
+        3,
+        3,
+        3,
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "caracteristicasIds": []
+    },
+    {
+      "nivel": "18°",
+      "proficiencia": "+6",
+      "caracteristicas": "",
+      "truques": 5,
+      "magiasPreparadas": 20,
+      "usosCanalizarDivindade": 4,
+      "magias": [
+        4,
+        3,
+        3,
+        3,
+        3,
+        1,
+        1,
+        1,
+        1
+      ],
+      "caracteristicasIds": []
+    },
+    {
+      "nivel": "19°",
+      "proficiencia": "+6",
+      "caracteristicas": "Dádiva Épica",
+      "truques": 5,
+      "magiasPreparadas": 21,
+      "usosCanalizarDivindade": 4,
+      "magias": [
+        4,
+        3,
+        3,
+        3,
+        3,
+        2,
+        1,
+        1,
+        1
+      ],
+      "caracteristicasIds": [
+        "epic-boon"
+      ]
+    },
+    {
+      "nivel": "20°",
+      "proficiencia": "+6",
+      "caracteristicas": "Intervenção Divina Maior",
+      "truques": 5,
+      "magiasPreparadas": 22,
+      "usosCanalizarDivindade": 4,
+      "magias": [
+        4,
+        3,
+        3,
+        3,
+        3,
+        2,
+        2,
+        1,
+        1
+      ],
+      "caracteristicasIds": [
+        "greater-divine-intervention"
+      ]
+    }
+  ],
+  "caracteristicasClasse": [
+    {
+      "id": "spellcasting",
+      "nome": "Conjuração",
+      "nivel": 1,
+      "descricao": "Você conjura magias de Clérigo usando Sabedoria. Conhece três truques no nível 1; aprende mais um nos níveis 4 e 10. Prepara quatro magias de círculo 1 no início e segue a coluna de magias preparadas da progressão. Pode trocar a lista após um Descanso Longo, dentro dos círculos para os quais possui espaços. Recupera espaços em Descanso Longo e pode usar um Símbolo Sagrado como foco.",
+      "atributoId": "wisdom",
+      "focoId": "holy-symbol"
+    },
+    {
+      "id": "divine-order",
+      "nome": "Ordem Divina",
+      "nivel": 1,
+      "descricao": "Escolha Protetor ou Taumaturgo. Protetor concede proficiência com armas marciais e treinamento em armaduras pesadas. Taumaturgo concede um truque adicional de Clérigo e adiciona o modificador de Sabedoria (mínimo +1) a testes de Inteligência de Arcanismo ou Religião.",
+      "escolhas": [
+        {
+          "id": "protector",
+          "nome": "Protetor",
+          "proficienciaArmasIds": [
+            "martial-weapons"
+          ],
+          "treinamentoArmaduraIds": [
+            "heavy-armor"
+          ]
+        },
+        {
+          "id": "thaumaturge",
+          "nome": "Taumaturgo",
+          "periciasIds": [
+            "arcana",
+            "religion"
+          ],
+          "atributoId": "wisdom"
+        }
+      ]
+    },
+    {
+      "id": "channel-divinity",
+      "nome": "Canalizar Divindade",
+      "nivel": 2,
+      "descricao": "Você dispõe inicialmente de dois usos. Recupera um uso gasto em Descanso Curto e todos em Descanso Longo; passa a três usos no nível 6 e quatro no nível 18. A CD dos efeitos é a CD das suas magias de Clérigo. Pode escolher Faísca Divina ou Expulsar Mortos-Vivos, além dos efeitos concedidos por domínio.",
+      "usosPorNivel": {
+        "2": 2,
+        "6": 3,
+        "18": 4
+      },
+      "recuperacao": {
+        "descansoCurto": 1,
+        "descansoLongo": "todos"
+      }
+    },
+    {
+      "id": "divine-spark",
+      "nome": "Faísca Divina",
+      "nivel": 2,
+      "descricao": "Com uma ação Mágica e um Símbolo Sagrado, escolha outra criatura visível a até 9 m. Role 1d8 + modificador de Sabedoria: cure esse total ou force uma salvaguarda de Constituição. O dano necrótico ou radiante escolhido é integral na falha e metade no sucesso. Os dados aumentam para 2d8 no nível 7, 3d8 no 13 e 4d8 no 18.",
+      "focoId": "holy-symbol",
+      "atributoId": "wisdom",
+      "salvaguardaId": "constitution",
+      "tiposDanoIds": [
+        "necrotic",
+        "radiant"
+      ]
+    },
+    {
+      "id": "turn-undead",
+      "nome": "Expulsar Mortos-Vivos",
+      "nivel": 2,
+      "descricao": "Com uma ação Mágica e um Símbolo Sagrado, mortos-vivos escolhidos a até 9 m fazem salvaguarda de Sabedoria. Na falha, ficam Amedrontados e Incapacitados por até 1 minuto e tentam se afastar. O efeito termina na criatura se ela sofrer dano, se você ficar Incapacitado ou morrer.",
+      "focoId": "holy-symbol",
+      "salvaguardaId": "wisdom",
+      "condicoesIds": [
+        "frightened",
+        "incapacitated"
+      ]
+    },
+    {
+      "id": "cleric-subclass",
+      "nome": "Domínio Divino",
+      "nivel": 3,
+      "descricao": "Escolha um dos quatro domínios de 2024: Vida, Luz, Trapaça ou Guerra. Suas características são adquiridas nos níveis indicados pelo domínio."
+    },
+    {
+      "id": "ability-score-improvement",
+      "nome": "Incremento no Valor de Habilidade",
+      "nivel": 4,
+      "descricao": "Adquira o talento Incremento no Valor de Habilidade ou outro talento para o qual cumpra os pré-requisitos. Esta característica retorna nos níveis 8, 12 e 16.",
+      "talentoId": "ability-score-improvement"
+    },
+    {
+      "id": "sear-undead",
+      "nome": "Cauterizar Mortos-Vivos",
+      "nivel": 5,
+      "descricao": "Ao usar Expulsar Mortos-Vivos, role um número de d8 igual ao modificador de Sabedoria (mínimo 1d8). Cada morto-vivo que falhar na salvaguarda sofre dano radiante igual à soma, sem encerrar a expulsão.",
+      "atributoId": "wisdom",
+      "tipoDanoId": "radiant"
+    },
+    {
+      "id": "blessed-strikes",
+      "nome": "Golpes Abençoados",
+      "nivel": 7,
+      "descricao": "Escolha Golpe Divino ou Conjuração Potente. Golpe Divino acrescenta 1d8 de dano necrótico ou radiante a um ataque com arma que acerte, uma vez em cada um dos seus turnos. Conjuração Potente adiciona seu modificador de Sabedoria ao dano de truques de Clérigo.",
+      "atributoId": "wisdom",
+      "escolhasIds": [
+        "divine-strike",
+        "potent-spellcasting"
+      ],
+      "tiposDanoIds": [
+        "necrotic",
+        "radiant"
+      ]
+    },
+    {
+      "id": "divine-intervention",
+      "nome": "Intervenção Divina",
+      "nivel": 10,
+      "descricao": "Com uma ação Mágica, conjure uma magia de Clérigo de círculo 5 ou menor que não exija Reação, sem gastar espaço ou componentes materiais. Volta a ficar disponível após Descanso Longo."
+    },
+    {
+      "id": "improved-blessed-strikes",
+      "nome": "Golpes Abençoados Aprimorados",
+      "nivel": 14,
+      "descricao": "A opção escolhida no nível 7 melhora. Golpe Divino passa a causar 2d8 extras. Conjuração Potente permite conceder a você ou a outra criatura a até 18 m PV temporários iguais a duas vezes seu modificador de Sabedoria quando seu truque de Clérigo causa dano.",
+      "atributoId": "wisdom"
+    },
+    {
+      "id": "epic-boon",
+      "nome": "Dádiva Épica",
+      "nivel": 19,
+      "descricao": "Adquira um talento de Dádiva Épica ou outro talento para o qual cumpra os pré-requisitos.",
+      "categoriaTalentoId": "epic-boon"
+    },
+    {
+      "id": "greater-divine-intervention",
+      "nome": "Intervenção Divina Maior",
+      "nivel": 20,
+      "descricao": "Ao usar Intervenção Divina, você pode escolher Desejo. Nesse caso, só pode usar Intervenção Divina novamente após 2d4 Descansos Longos.",
+      "magiaId": "wish"
+    }
+  ],
+  "subclasses": {
+    "Domínio da Vida": {
+      "3": {
+        "add": [
+          "Discípulo da Vida",
+          "Magias do Domínio da Vida",
+          "Preservar Vida"
+        ]
+      },
+      "6": {
+        "add": [
+          "Curandeiro Abençoado"
+        ]
+      },
+      "17": {
+        "add": [
+          "Cura Suprema"
+        ]
+      },
+      "id": "life-domain",
+      "nomeOriginal": "Life Domain",
+      "magiasDominioIds": {
+        "3": [
+          "aid",
+          "bless",
+          "cure-wounds",
+          "lesser-restoration"
+        ],
+        "5": [
+          "mass-healing-word",
+          "revivify"
+        ],
+        "7": [
+          "aura-of-life",
+          "death-ward"
+        ],
+        "9": [
+          "greater-restoration",
+          "mass-cure-wounds"
+        ]
+      },
+      "caracteristicas": [
+        {
+          "id": "disciple-of-life",
+          "nome": "Discípulo da Vida",
+          "nivel": 3,
+          "descricao": "Quando uma magia conjurada com espaço restaura PV, o alvo recupera PV adicionais no turno da conjuração iguais a 2 + círculo do espaço usado."
+        },
+        {
+          "id": "life-domain-spells",
+          "nome": "Magias do Domínio da Vida",
+          "nivel": 3,
+          "descricao": "As magias listadas para cada nível de Clérigo ficam sempre preparadas e não contam no limite normal de magias preparadas."
+        },
+        {
+          "id": "preserve-life",
+          "nome": "Preservar Vida",
+          "nivel": 3,
+          "descricao": "Com uma ação Mágica, um Símbolo Sagrado e um uso de Canalizar Divindade, distribua até cinco vezes seu nível de Clérigo em PV entre criaturas Feridas a até 9 m, inclusive você. Nenhuma delas pode ser curada acima da metade dos PV máximos por este efeito.",
+          "focoId": "holy-symbol",
+          "condicaoId": "bloodied"
+        },
+        {
+          "id": "blessed-healer",
+          "nome": "Curandeiro Abençoado",
+          "nivel": 6,
+          "descricao": "Após conjurar com espaço uma magia que restaure PV de outra criatura, você recupera PV iguais a 2 + círculo do espaço usado."
+        },
+        {
+          "id": "supreme-healing",
+          "nome": "Cura Suprema",
+          "nivel": 17,
+          "descricao": "Ao rolar dados para restaurar PV por magia ou Canalizar Divindade, use o valor máximo de cada dado em vez de rolar."
+        }
+      ]
+    },
+    "Domínio da Luz": {
+      "3": {
+        "add": [
+          "Magias do Domínio da Luz",
+          "Resplendor da Aurora",
+          "Clarão Protetor"
+        ]
+      },
+      "6": {
+        "add": [
+          "Clarão Protetor Aprimorado"
+        ]
+      },
+      "17": {
+        "add": [
+          "Coroa de Luz"
+        ]
+      },
+      "id": "light-domain",
+      "nomeOriginal": "Light Domain",
+      "magiasDominioIds": {
+        "3": [
+          "burning-hands",
+          "faerie-fire",
+          "scorching-ray",
+          "see-invisibility"
+        ],
+        "5": [
+          "daylight",
+          "fireball"
+        ],
+        "7": [
+          "arcane-eye",
+          "wall-of-fire"
+        ],
+        "9": [
+          "flame-strike",
+          "scrying"
+        ]
+      },
+      "caracteristicas": [
+        {
+          "id": "light-domain-spells",
+          "nome": "Magias do Domínio da Luz",
+          "nivel": 3,
+          "descricao": "As magias listadas para cada nível de Clérigo ficam sempre preparadas e não contam no limite normal de magias preparadas."
+        },
+        {
+          "id": "radiance-of-the-dawn",
+          "nome": "Resplendor da Aurora",
+          "nivel": 3,
+          "descricao": "Com ação Mágica, Símbolo Sagrado e um uso de Canalizar Divindade, dissipe escuridão mágica em uma emanação de 9 m. Criaturas escolhidas na área fazem salvaguarda de Constituição; sofrem 2d10 + nível de Clérigo de dano radiante na falha, ou metade no sucesso.",
+          "focoId": "holy-symbol",
+          "salvaguardaId": "constitution",
+          "tipoDanoId": "radiant"
+        },
+        {
+          "id": "warding-flare",
+          "nome": "Clarão Protetor",
+          "nivel": 3,
+          "descricao": "Com Reação, imponha Desvantagem à jogada de ataque de uma criatura visível a até 9 m. Usos iguais ao modificador de Sabedoria (mínimo um), recuperados em Descanso Longo.",
+          "atributoId": "wisdom"
+        },
+        {
+          "id": "improved-warding-flare",
+          "nome": "Clarão Protetor Aprimorado",
+          "nivel": 6,
+          "descricao": "Recupere todos os usos de Clarão Protetor também em Descanso Curto. Sempre que o usar, o alvo do ataque pode ganhar PV temporários iguais a 2d6 + seu modificador de Sabedoria.",
+          "atributoId": "wisdom"
+        },
+        {
+          "id": "corona-of-light",
+          "nome": "Coroa de Luz",
+          "nivel": 17,
+          "descricao": "Com uma ação Mágica, emita luz plena em 18 m e penumbra por mais 9 m durante 1 minuto, até dispensar. Inimigos na luz plena têm Desvantagem em salvaguardas contra Resplendor da Aurora e magias que causem dano de fogo ou radiante. Usos iguais ao modificador de Sabedoria (mínimo um), recuperados em Descanso Longo.",
+          "atributoId": "wisdom",
+          "tiposDanoIds": [
+            "fire",
+            "radiant"
+          ]
+        }
+      ]
+    },
+    "Domínio da Trapaça": {
+      "3": {
+        "add": [
+          "Bênção do Trapaceiro",
+          "Invocar Duplicidade",
+          "Magias do Domínio da Trapaça"
+        ]
+      },
+      "6": {
+        "add": [
+          "Transposição do Trapaceiro"
+        ]
+      },
+      "17": {
+        "add": [
+          "Duplicidade Aprimorada"
+        ]
+      },
+      "id": "trickery-domain",
+      "nomeOriginal": "Trickery Domain",
+      "aliasesLegados": [
+        "Domínio da Enganação"
+      ],
+      "magiasDominioIds": {
+        "3": [
+          "charm-person",
+          "disguise-self",
+          "invisibility",
+          "pass-without-trace"
+        ],
+        "5": [
+          "hypnotic-pattern",
+          "nondetection"
+        ],
+        "7": [
+          "confusion",
+          "dimension-door"
+        ],
+        "9": [
+          "dominate-person",
+          "modify-memory"
+        ]
+      },
+      "caracteristicas": [
+        {
+          "id": "blessing-of-the-trickster",
+          "nome": "Bênção do Trapaceiro",
+          "nivel": 3,
+          "descricao": "Com uma ação Mágica, conceda a você ou a uma criatura voluntária a até 9 m Vantagem em testes de Destreza (Furtividade). A bênção dura até seu próximo Descanso Longo ou até você usá-la novamente.",
+          "periciaId": "stealth",
+          "atributoId": "dexterity"
+        },
+        {
+          "id": "invoke-duplicity",
+          "nome": "Invocar Duplicidade",
+          "nivel": 3,
+          "descricao": "Com Ação Bônus e um uso de Canalizar Divindade, crie uma ilusão visual sua em espaço desocupado visível a até 9 m. Ela dura até 1 minuto e termina se você a dispensar ou ficar Incapacitado. Você pode conjurar como se estivesse no espaço da ilusão, usando seus próprios sentidos. Se ambos estiverem a até 1,5 m de uma criatura que vê a ilusão, você tem Vantagem nos ataques contra ela. Com Ação Bônus, mova a ilusão até 9 m para um espaço desocupado visível a até 36 m de você.",
+          "condicaoId": "incapacitated"
+        },
+        {
+          "id": "trickery-domain-spells",
+          "nome": "Magias do Domínio da Trapaça",
+          "nivel": 3,
+          "descricao": "As magias listadas para cada nível de Clérigo ficam sempre preparadas e não contam no limite normal de magias preparadas."
+        },
+        {
+          "id": "tricksters-transposition",
+          "nome": "Transposição do Trapaceiro",
+          "nivel": 6,
+          "descricao": "Ao usar a Ação Bônus para criar ou mover sua ilusão de Invocar Duplicidade, você pode trocar de lugar com ela por teletransporte."
+        },
+        {
+          "id": "improved-duplicity",
+          "nome": "Duplicidade Aprimorada",
+          "nivel": 17,
+          "descricao": "Você e aliados têm Vantagem nos ataques contra criaturas a até 1,5 m da ilusão. Quando a ilusão termina, você ou uma criatura escolhida a até 1,5 m dela recupera PV iguais ao seu nível de Clérigo."
+        }
+      ]
+    },
+    "Domínio da Guerra": {
+      "3": {
+        "add": [
+          "Golpe Guiado",
+          "Magias do Domínio da Guerra",
+          "Sacerdote de Guerra"
+        ]
+      },
+      "6": {
+        "add": [
+          "Bênção do Deus da Guerra"
+        ]
+      },
+      "17": {
+        "add": [
+          "Avatar da Batalha"
+        ]
+      },
+      "id": "war-domain",
+      "nomeOriginal": "War Domain",
+      "magiasDominioIds": {
+        "3": [
+          "guiding-bolt",
+          "magic-weapon",
+          "shield-of-faith",
+          "spiritual-weapon"
+        ],
+        "5": [
+          "crusaders-mantle",
+          "spirit-guardians"
+        ],
+        "7": [
+          "fire-shield",
+          "freedom-of-movement"
+        ],
+        "9": [
+          "hold-monster",
+          "steel-wind-strike"
+        ]
+      },
+      "caracteristicas": [
+        {
+          "id": "guided-strike",
+          "nome": "Golpe Guiado",
+          "nivel": 3,
+          "descricao": "Quando você ou uma criatura a até 9 m errar uma jogada de ataque, gaste um uso de Canalizar Divindade para adicionar +10 à jogada, possivelmente transformando-a em acerto. Se beneficiar o ataque de outra criatura, use sua Reação."
+        },
+        {
+          "id": "war-domain-spells",
+          "nome": "Magias do Domínio da Guerra",
+          "nivel": 3,
+          "descricao": "As magias listadas para cada nível de Clérigo ficam sempre preparadas e não contam no limite normal de magias preparadas."
+        },
+        {
+          "id": "war-priest",
+          "nome": "Sacerdote de Guerra",
+          "nivel": 3,
+          "descricao": "Com Ação Bônus, faça um ataque com arma ou Desarmado. Usos iguais ao modificador de Sabedoria (mínimo um); recupere todos em Descanso Curto ou Longo.",
+          "atributoId": "wisdom"
+        },
+        {
+          "id": "war-gods-blessing",
+          "nome": "Bênção do Deus da Guerra",
+          "nivel": 6,
+          "descricao": "Gaste um uso de Canalizar Divindade para conjurar Escudo da Fé ou Arma Espiritual sem gastar espaço. A magia não exige Concentração e dura 1 minuto; termina antes se você a conjurar novamente, ficar Incapacitado ou morrer.",
+          "magiasIds": [
+            "shield-of-faith",
+            "spiritual-weapon"
+          ],
+          "condicaoId": "incapacitated"
+        },
+        {
+          "id": "avatar-of-battle",
+          "nome": "Avatar da Batalha",
+          "nivel": 17,
+          "descricao": "Você tem Resistência a dano contundente, perfurante e cortante.",
+          "tiposDanoIds": [
+            "bludgeoning",
+            "piercing",
+            "slashing"
+          ]
+        }
+      ]
+    }
+  },
   "descricoes": {
-    "Conjuração": "Sabedoria é seu atributo de conjuração. A CD das suas magias de Clérigo é 8 + seu bônus de proficiência + seu modificador de Sabedoria. O bônus de ataque com essas magias é sua proficiência + seu modificador de Sabedoria. Você escolhe três truques da lista de Clérigo no nível 1 e aprende mais conforme a tabela da classe.\n\nPrepare da lista de Clérigo um número de magias igual ao seu nível de Clérigo + seu modificador de Sabedoria (mínimo de uma), escolhendo apenas círculos para os quais tem espaços. Conjurar uma magia de 1º círculo ou superior normalmente gasta um espaço do círculo da magia ou maior, e a magia continua preparada. Você recupera os espaços gastos ao terminar um descanso longo. Ao fim de um descanso longo, também pode trocar a lista preparada. A nova lista exige pelo menos 1 minuto de oração e meditação por círculo de cada magia preparada.\n\nVocê pode usar um símbolo sagrado como foco e conjurar como ritual uma magia de Clérigo preparada que tenha a marca de ritual.",
-    "Domínio Divino": "No nível 1, escolha um domínio, que concede poderes nos níveis 1, 2, 6, 8 e 17 de Clérigo. O poder do nível 2 acrescenta uma opção de Canalizar Divindade. As magias de domínio ficam sempre preparadas quando você alcança os níveis indicados e ficam fora da sua cota de preparo. Para você, elas são magias de Clérigo mesmo quando estão fora da lista da classe.",
-    "Característica de Domínio": "Este marco indica que seu domínio concede um poder neste nível. Consulte a progressão do domínio escolhido.",
-    "Canalizar Divindade (1/descanso)": "Você tem 1 uso de Canalizar Divindade, compartilhado entre Expulsar Mortos-Vivos e os efeitos de Canalizar concedidos pelo domínio. Recupera todos os usos gastos ao terminar um descanso curto ou longo. Quando um efeito exigir um teste de resistência, use a CD de suas magias de Clérigo.\n\nExpulsar Mortos-Vivos. Com uma ação, apresente seu símbolo sagrado e recite uma prece. Cada morto-vivo a até 9 m de você que possa vê-lo ou ouvi-lo faz um teste de resistência de Sabedoria. Se falhar, fica expulso por até 1 minuto ou até sofrer dano. Enquanto estiver expulso, não pode usar reações nem se mover voluntariamente para um ponto a até 9 m de você. Em seu turno, tenta se afastar de você o máximo que puder e só pode usar a ação Disparada ou tentar escapar de um efeito que impeça seu movimento. Se não puder ir a lugar algum, pode usar Esquivar.",
-    "Canalizar Divindade (2/descanso)": "A partir do nível 6 de Clérigo, você pode usar Canalizar Divindade duas vezes entre descansos. Expulsar Mortos-Vivos e os efeitos de Canalizar do domínio compartilham esses dois usos. Você escolhe o efeito a cada uso e recupera todos os usos gastos ao terminar um descanso curto ou longo. Consulte Canalizar Divindade (1/descanso) para as regras de Expulsar Mortos-Vivos.",
-    "Canalizar Divindade (3/descanso)": "A partir do nível 18 de Clérigo, você pode usar Canalizar Divindade três vezes entre descansos. Expulsar Mortos-Vivos e os efeitos de Canalizar do domínio compartilham esses três usos. Você escolhe o efeito a cada uso e recupera todos os usos gastos ao terminar um descanso curto ou longo. Consulte Canalizar Divindade (1/descanso) para as regras de Expulsar Mortos-Vivos.",
-    "Incremento no Valor de Habilidade": "Aumente um valor de habilidade em 2 ou dois valores diferentes em 1 cada. Este incremento não pode elevar nenhum deles acima de 20. Você recebe essa opção nos níveis 4, 8, 12, 16 e 19 de Clérigo.",
-    "Destruir Mortos-Vivos (ND 1/2)": "A partir do nível 5 de Clérigo, um morto-vivo de ND 1/2 ou menor é destruído imediatamente se falhar no teste de resistência contra Expulsar Mortos-Vivos. O efeito faz parte da mesma ação de Canalizar Divindade e não gasta um uso extra.",
-    "Destruir Mortos-Vivos (ND 1)": "A partir do nível 8 de Clérigo, um morto-vivo de ND 1 ou menor é destruído imediatamente se falhar no teste de resistência contra Expulsar Mortos-Vivos. O efeito faz parte da mesma ação de Canalizar Divindade e não gasta um uso extra.",
-    "Destruir Mortos-Vivos (ND 2)": "A partir do nível 11 de Clérigo, um morto-vivo de ND 2 ou menor é destruído imediatamente se falhar no teste de resistência contra Expulsar Mortos-Vivos. O efeito faz parte da mesma ação de Canalizar Divindade e não gasta um uso extra.",
-    "Destruir Mortos-Vivos (ND 3)": "A partir do nível 14 de Clérigo, um morto-vivo de ND 3 ou menor é destruído imediatamente se falhar no teste de resistência contra Expulsar Mortos-Vivos. O efeito faz parte da mesma ação de Canalizar Divindade e não gasta um uso extra.",
-    "Destruir Mortos-Vivos (ND 4)": "A partir do nível 17 de Clérigo, um morto-vivo de ND 4 ou menor é destruído imediatamente se falhar no teste de resistência contra Expulsar Mortos-Vivos. O efeito faz parte da mesma ação de Canalizar Divindade e não gasta um uso extra.",
-    "Intervenção Divina": "Com uma ação, peça ajuda à sua divindade, descreva o que precisa e role 1d100. Se o resultado for igual ou inferior ao seu nível de Clérigo, a divindade intervém. O Mestre decide o efeito, que pode ser o de uma magia de Clérigo ou de domínio. Após uma intervenção bem-sucedida, espere sete dias para usar a característica de novo. Se falhar, pode tentar novamente depois de um descanso longo.",
-    "Aprimoramento de Intervenção Divina": "A partir do nível 20 de Clérigo, seu pedido de Intervenção Divina tem sucesso automático, sem rolagem de d100. Continua exigindo uma ação e o Mestre decide o efeito. Espere sete dias após a intervenção para pedir outra.",
-
-    "Domínio da Vida": "Suas magias de domínio ficam sempre preparadas a partir do nível de Clérigo indicado, fora da cota de preparo. Para você, todas contam como magias de Clérigo.\n\nNível 1 — Abençoar / Bênção e Curar Ferimentos.\nNível 3 — Restauração Menor e Arma Espiritual.\nNível 5 — Sinal de Esperança e Revivificar.\nNível 7 — Proteção contra a Morte e Guardião da Fé.\nNível 9 — Curar Ferimentos em Massa e Reviver os Mortos.",
-    "Domínio da Guerra": "Suas magias de domínio ficam sempre preparadas a partir do nível de Clérigo indicado, fora da cota de preparo. Para você, todas contam como magias de Clérigo.\n\nNível 1 — Favor Divino e Escudo da Fé.\nNível 3 — Arma Mágica e Arma Espiritual.\nNível 5 — Manto do Cruzado e Guardiões Espirituais.\nNível 7 — Movimentação Livre e Pele de Pedra.\nNível 9 — Coluna de Chamas e Imobilizar Monstro.",
-    "Domínio da Enganação": "Suas magias de domínio ficam sempre preparadas a partir do nível de Clérigo indicado, fora da cota de preparo. Para você, todas contam como magias de Clérigo.\n\nNível 1 — Enfeitiçar Pessoa e Disfarçar-se.\nNível 3 — Reflexos e Passos sem Pegadas.\nNível 5 — Piscar e Dissipar Magia.\nNível 7 — Porta Dimensional e Metamorfose.\nNível 9 — Dominar Pessoa e Modificar Memória.",
-    "Domínio do Conhecimento": "Suas magias de domínio ficam sempre preparadas a partir do nível de Clérigo indicado, fora da cota de preparo. Para você, todas contam como magias de Clérigo.\n\nNível 1 — Comando e Identificação.\nNível 3 — Augúrio e Sugestão.\nNível 5 — Indetectabilidade e Falar com os Mortos.\nNível 7 — Olho Arcano e Confusão.\nNível 9 — Conhecimento Lendário e Vidência.",
-
-    "Domínio da Luz": "Suas magias de domínio ficam sempre preparadas a partir do nível de Clérigo indicado, fora da cota de preparo. Para você, todas contam como magias de Clérigo.\n\nNível 1 — Mãos Flamejantes e Fogo das Fadas.\nNível 3 — Esfera Flamejante e Raio Ardente.\nNível 5 — Luz do Dia e Bola de Fogo.\nNível 7 — Guardião da Fé e Muralha de Fogo.\nNível 9 — Coluna de Chamas e Vidência.",
-    "Domínio da Natureza": "Suas magias de domínio ficam sempre preparadas a partir do nível de Clérigo indicado, fora da cota de preparo. Para você, todas contam como magias de Clérigo.\n\nNível 1 — Amizade Animal e Falar com Animais.\nNível 3 — Pele-Casca e Crescer Espinhos.\nNível 5 — Crescimento de Plantas e Muralha de Vento.\nNível 7 — Dominar Fera e Vinha Agarradora.\nNível 9 — Praga de Insetos e Passo Arbóreo.",
-    "Domínio da Tempestade": "Suas magias de domínio ficam sempre preparadas a partir do nível de Clérigo indicado, fora da cota de preparo. Para você, todas contam como magias de Clérigo.\n\nNível 1 — Névoa Obscurecedora e Onda Trovante.\nNível 3 — Lufada de Vento e Despedaçar.\nNível 5 — Convocar Relâmpagos e Nevasca.\nNível 7 — Controlar a Água e Tempestade de Gelo.\nNível 9 — Onda Destrutiva e Praga de Insetos.",
-
-    "Proficiência com Armaduras Pesadas": "Ao escolher este domínio no nível 1 de Clérigo, você ganha proficiência com armaduras pesadas.",
-    "Proficiência com Armas Marciais": "Ao escolher este domínio no nível 1 de Clérigo, você ganha proficiência com armas marciais.",
-
-    "Discípulo da Vida": "Quando você usa uma magia de 1º círculo ou superior para restaurar PV a uma criatura, ela recupera PV adicionais iguais a 2 + o círculo da magia.",
-    "Preservar Vida": "Com uma ação, apresente seu símbolo sagrado e gaste um uso de Canalizar Divindade. Distribua uma reserva de cura de 5 × seu nível de Clérigo entre as criaturas que escolher a até 9 m de você. A cura não pode deixar uma criatura com mais da metade de seus PV máximos. Mortos-vivos e constructos não podem receber essa cura.",
-    "Curandeiro Abençoado": "Quando você conjura uma magia de 1º círculo ou superior que restaura PV a outra criatura, também recupera PV iguais a 2 + o círculo da magia.",
-    "Golpe Divino (Vida)": "Uma vez em cada um de seus turnos, quando acertar uma criatura com um ataque com arma, você pode causar 1d8 de dano radiante adicional. Esse dano sobe para 2d8 no nível 14 de Clérigo.",
-    "Cura Suprema": "Quando uma magia sua restaurar PV por meio de uma rolagem de dados, use o valor máximo de cada dado. Por exemplo, se a cura usar 2d6, os dados restauram 12 PV antes dos modificadores.",
-
-    "Sacerdote de Guerra": "Quando realiza a ação Atacar, você pode fazer um ataque com arma como ação bônus. O número de usos é igual ao seu modificador de Sabedoria, com mínimo de um. Você recupera todos os usos gastos ao terminar um descanso longo.",
-    "Golpe Guiado": "Ao fazer uma jogada de ataque, você pode gastar um uso de Canalizar Divindade para somar +10 ao resultado. Decida depois de ver a rolagem e antes que o Mestre diga se acertou ou errou.",
-    "Bênção do Deus da Guerra": "Quando uma criatura a até 9 m de você faz uma jogada de ataque, você pode usar sua reação e gastar um uso de Canalizar Divindade para dar +10 à rolagem. Decida depois de ver a rolagem e antes que o Mestre anuncie o resultado.",
-    "Golpe Divino (Guerra)": "Uma vez em cada um de seus turnos, quando acertar uma criatura com um ataque com arma, você pode causar 1d8 de dano adicional do mesmo tipo que a arma causa. Esse dano sobe para 2d8 no nível 14 de Clérigo.",
-    "Avatar da Batalha": "Você tem resistência a dano contundente, perfurante e cortante causado por ataques não mágicos.",
-
-    "Bênção do Trapaceiro": "Com uma ação, toque outra criatura voluntária. Ela tem vantagem em testes de Destreza (Furtividade) por até 1 hora. O efeito também termina se você usar esta característica de novo.",
-    "Invocar Duplicidade": "Com uma ação, gaste um uso de Canalizar Divindade para criar uma ilusão sua em um espaço desocupado que você veja a até 9 m. Ela dura até 1 minuto e exige concentração como uma magia. Em seu turno, você pode usar uma ação bônus para movê-la até 9 m para um espaço visível, mantendo-a a até 36 m de você.\n\nVocê pode conjurar como se estivesse no espaço da ilusão, usando seus próprios sentidos. Se você e a ilusão estiverem ambos a até 1,5 m de uma criatura que possa vê-la, você tem vantagem nas jogadas de ataque contra essa criatura.",
-    "Manto de Sombras": "Com uma ação, gaste um uso de Canalizar Divindade para ficar invisível até o fim do seu próximo turno. A invisibilidade termina antes se você atacar ou conjurar uma magia.",
-    "Golpe Divino (Enganação)": "Uma vez em cada um de seus turnos, quando acertar uma criatura com um ataque com arma, você pode causar 1d8 de dano de veneno adicional. Esse dano sobe para 2d8 no nível 14 de Clérigo.",
-    "Duplicidade Aprimorada": "Ao usar Invocar Duplicidade, você pode criar até quatro duplicatas. Em seu turno, uma única ação bônus permite mover quantas dessas duplicatas quiser, mantendo as regras de movimento, alcance, duração e concentração de Invocar Duplicidade.",
-
-    "Bênçãos do Conhecimento": "Aprenda dois idiomas à sua escolha e ganhe proficiência em duas perícias entre Arcanismo, História, Natureza e Religião. Dobre seu bônus de proficiência nos testes de habilidade que usarem qualquer uma das duas perícias escolhidas.",
-    "Canalizar Divindade: Conhecimento das Eras": "Com uma ação, gaste um uso de Canalizar Divindade e escolha uma perícia ou ferramenta. Você ganha proficiência com a opção escolhida por 10 minutos.",
-    "Ler Pensamentos": "Com uma ação, gaste um uso de Canalizar Divindade e escolha uma criatura a até 18 m que você possa ver. Ela faz um teste de resistência de Sabedoria contra a CD de suas magias de Clérigo. Se passar, você não pode usar esta característica nela de novo até terminar um descanso longo. Se falhar, você tem 1 minuto para ler os pensamentos superficiais dela. A leitura funciona apenas enquanto a criatura estiver a até 18 m de você.\n\nDurante esse minuto, você pode usar uma ação para encerrar a leitura e conjurar Sugestão sobre a criatura sem gastar um espaço. Ela falha automaticamente no teste de resistência da magia.",
-    "Conjuração Potente": "Some seu modificador de Sabedoria ao dano que causar com qualquer truque de Clérigo.",
-    "Visões do Passado": "Medite e ore por pelo menos 1 minuto, mantendo concentração como se estivesse concentrando em uma magia. O total de minutos da meditação pode chegar ao seu valor de Sabedoria. Depois de usar esta característica, você precisa terminar um descanso curto ou longo para usá-la de novo.\n\nObjeto. Segure o objeto. Depois de 1 minuto, você vê como o último dono anterior obteve o objeto e o perdeu, além do acontecimento significativo mais recente envolvendo os dois. Cada minuto adicional revela o mesmo sobre um dono anterior, desde que ele tenha possuído o objeto dentro de um número de dias igual ao seu valor de Sabedoria.\n\nÁrea. Examine seus arredores em um cubo de até 15 m de lado. As visões alcançam um número de dias igual ao seu valor de Sabedoria. Cada minuto revela um acontecimento significativo, do mais recente para o mais antigo.",
-
-    "Truque Adicional (Luz)": "Ao escolher o Domínio da Luz no nível 1 de Clérigo, aprenda o truque Luz se ainda não o conhece. Ele fica fora da sua quantidade normal de truques de Clérigo conhecidos.",
-    "Labareda Protetora": "Quando uma criatura que você possa ver a até 9 m de você fizer um ataque contra você, pode usar sua reação para impor desvantagem à jogada de ataque antes de saber se acertou ou errou. Uma criatura que não possa ser cegada é imune à labareda. Você pode usar este poder um número de vezes igual ao seu modificador de Sabedoria, com mínimo de um uso, e recupera todos os usos gastos ao terminar um descanso longo.",
-    "Canalizar Divindade: Radiação do Amanhecer": "Com uma ação, apresente seu símbolo sagrado e gaste um uso de Canalizar Divindade. A luz dissipa a escuridão mágica a até 9 m de você. Cada criatura hostil nesse raio sem cobertura total em relação a você faz uma salvaguarda de Constituição contra a CD de suas magias de Clérigo. Em falha, sofre 2d10 + seu nível de Clérigo de dano radiante. Em sucesso, sofre metade. O efeito é imediato e usa a reserva compartilhada de Canalizar Divindade, recuperada ao terminar um descanso curto ou longo.",
-    "Labareda Aprimorada": "A partir do nível 6 de Clérigo, você também pode usar Labareda Protetora quando uma criatura que você possa ver a até 9 m de você atacar outra criatura. Use sua reação antes de saber se o ataque acertou para impor desvantagem àquela jogada. O alvo da labareda continua sendo o atacante, que é imune se não puder ser cegado. Este aprimoramento usa a mesma reserva de Labareda Protetora.",
-    "Coroa de Luz": "Com uma ação, emita uma aura de luz solar por 1 minuto. Ela produz luz plena em um raio de 18 m ao seu redor e penumbra por mais 9 m. Seus inimigos na luz plena têm desvantagem em salvaguardas contra magias que causem dano de fogo ou radiante, independentemente de quem as conjure. A aura dispensa concentração e você pode encerrá-la antes gastando uma ação.",
-
-    "Acólito da Natureza": "Ao escolher o Domínio da Natureza no nível 1 de Clérigo, aprenda um truque à sua escolha da lista de Druida. Ele conta como truque de Clérigo para você e fica fora da sua quantidade normal de truques conhecidos. Escolha também uma proficiência entre Lidar com Animais, Natureza e Sobrevivência.",
-    "Canalizar Divindade: Enfeitiçar Animais e Plantas": "Com uma ação, apresente seu símbolo sagrado, invoque sua divindade e gaste um uso de Canalizar Divindade. Cada fera ou criatura do tipo planta a até 9 m que possa ver você faz uma salvaguarda de Sabedoria contra a CD de suas magias de Clérigo. Em falha, fica enfeitiçada por você por até 1 minuto ou até sofrer dano. Durante esse tempo, ela é amigável a você e às criaturas que você designar. O efeito dispensa concentração e usa a reserva compartilhada de Canalizar Divindade, recuperada ao terminar um descanso curto ou longo.",
-    "Enfraquecer os Elementos": "Quando você ou uma criatura a até 9 m de você sofrer dano ácido, de frio, de fogo, elétrico ou trovejante, pode usar sua reação para conceder resistência à criatura que sofreu o dano, inclusive a você se for o alvo. A resistência vale apenas para aquela ocorrência do dano. O poder usa somente a reação, sem gastar Canalizar Divindade.",
-    "Golpe Divino (Natureza)": "Uma vez em cada um de seus turnos, quando acertar uma criatura com um ataque com arma, você pode causar 1d8 de dano adicional de frio, de fogo ou elétrico, à sua escolha naquele acerto. Esse dano sobe para 2d8 no nível 14 de Clérigo.",
-    "Mestre da Natureza": "Em seu turno, use uma ação bônus para dar ordens verbais às criaturas que ainda estejam enfeitiçadas pelo seu Enfeitiçar Animais e Plantas. Você decide o que cada uma fará no próximo turno dela. As ordens dependem do encantamento em vigor e dispensam outro gasto de Canalizar Divindade.",
-
-    "Fúria da Tempestade": "Quando uma criatura visível a até 1,5 m de você acertá-lo com um ataque, pode usar sua reação para exigir dela uma salvaguarda de Destreza. Escolha dano elétrico ou trovejante. A criatura sofre 2d8 do dano escolhido em falha ou metade em sucesso. Consulte o Mestre para a CD dessa salvaguarda. Você pode usar este poder um número de vezes igual ao seu modificador de Sabedoria, com mínimo de um uso, e recupera todos os usos gastos ao terminar um descanso longo.",
-    "Canalizar Divindade: Fúria Destrutiva": "Quando for rolar dano elétrico ou trovejante, você pode gastar um uso de Canalizar Divindade para usar o valor máximo desses dados em vez de rolá-los. A decisão ocorre no momento da rolagem de dano e dispensa uma ação própria. As demais regras do efeito que causou o dano continuam valendo. O poder usa a reserva compartilhada de Canalizar Divindade, recuperada ao terminar um descanso curto ou longo.",
-    "Golpe de Relâmpago": "Quando causar dano elétrico a uma criatura Grande ou menor, você pode empurrá-la até 3 m para longe de você. O empurrão ocorre como parte do efeito que causou o dano elétrico, sem ação adicional, salvaguarda ou gasto de Canalizar Divindade.",
-    "Golpe Divino (Tempestade)": "Uma vez em cada um de seus turnos, quando acertar uma criatura com um ataque com arma, você pode causar 1d8 de dano trovejante adicional. Esse dano sobe para 2d8 no nível 14 de Clérigo.",
-    "Nascido da Tempestade": "Você tem deslocamento de voo igual ao seu deslocamento atual de caminhada enquanto estiver fora do subterrâneo e de ambientes internos. O voo é um benefício passivo nessas condições e dispensa concentração."
-  }
+    "Conjuração": "Você conjura magias de Clérigo usando Sabedoria. Conhece três truques no nível 1; aprende mais um nos níveis 4 e 10. Prepara quatro magias de círculo 1 no início e segue a coluna de magias preparadas da progressão. Pode trocar a lista após um Descanso Longo, dentro dos círculos para os quais possui espaços. Recupera espaços em Descanso Longo e pode usar um Símbolo Sagrado como foco.",
+    "Ordem Divina": "Escolha Protetor ou Taumaturgo. Protetor concede proficiência com armas marciais e treinamento em armaduras pesadas. Taumaturgo concede um truque adicional de Clérigo e adiciona o modificador de Sabedoria (mínimo +1) a testes de Inteligência de Arcanismo ou Religião.",
+    "Canalizar Divindade": "Você dispõe inicialmente de dois usos. Recupera um uso gasto em Descanso Curto e todos em Descanso Longo; passa a três usos no nível 6 e quatro no nível 18. A CD dos efeitos é a CD das suas magias de Clérigo. Pode escolher Faísca Divina ou Expulsar Mortos-Vivos, além dos efeitos concedidos por domínio.",
+    "Faísca Divina": "Com uma ação Mágica e um Símbolo Sagrado, escolha outra criatura visível a até 9 m. Role 1d8 + modificador de Sabedoria: cure esse total ou force uma salvaguarda de Constituição. O dano necrótico ou radiante escolhido é integral na falha e metade no sucesso. Os dados aumentam para 2d8 no nível 7, 3d8 no 13 e 4d8 no 18.",
+    "Expulsar Mortos-Vivos": "Com uma ação Mágica e um Símbolo Sagrado, mortos-vivos escolhidos a até 9 m fazem salvaguarda de Sabedoria. Na falha, ficam Amedrontados e Incapacitados por até 1 minuto e tentam se afastar. O efeito termina na criatura se ela sofrer dano, se você ficar Incapacitado ou morrer.",
+    "Domínio Divino": "Escolha um dos quatro domínios de 2024: Vida, Luz, Trapaça ou Guerra. Suas características são adquiridas nos níveis indicados pelo domínio.",
+    "Incremento no Valor de Habilidade": "Adquira o talento Incremento no Valor de Habilidade ou outro talento para o qual cumpra os pré-requisitos. Esta característica retorna nos níveis 8, 12 e 16.",
+    "Cauterizar Mortos-Vivos": "Ao usar Expulsar Mortos-Vivos, role um número de d8 igual ao modificador de Sabedoria (mínimo 1d8). Cada morto-vivo que falhar na salvaguarda sofre dano radiante igual à soma, sem encerrar a expulsão.",
+    "Golpes Abençoados": "Escolha Golpe Divino ou Conjuração Potente. Golpe Divino acrescenta 1d8 de dano necrótico ou radiante a um ataque com arma que acerte, uma vez em cada um dos seus turnos. Conjuração Potente adiciona seu modificador de Sabedoria ao dano de truques de Clérigo.",
+    "Intervenção Divina": "Com uma ação Mágica, conjure uma magia de Clérigo de círculo 5 ou menor que não exija Reação, sem gastar espaço ou componentes materiais. Volta a ficar disponível após Descanso Longo.",
+    "Golpes Abençoados Aprimorados": "A opção escolhida no nível 7 melhora. Golpe Divino passa a causar 2d8 extras. Conjuração Potente permite conceder a você ou a outra criatura a até 18 m PV temporários iguais a duas vezes seu modificador de Sabedoria quando seu truque de Clérigo causa dano.",
+    "Dádiva Épica": "Adquira um talento de Dádiva Épica ou outro talento para o qual cumpra os pré-requisitos.",
+    "Intervenção Divina Maior": "Ao usar Intervenção Divina, você pode escolher Desejo. Nesse caso, só pode usar Intervenção Divina novamente após 2d4 Descansos Longos.",
+    "Discípulo da Vida": "Quando uma magia conjurada com espaço restaura PV, o alvo recupera PV adicionais no turno da conjuração iguais a 2 + círculo do espaço usado.",
+    "Magias do Domínio da Vida": "As magias listadas para cada nível de Clérigo ficam sempre preparadas e não contam no limite normal de magias preparadas.",
+    "Preservar Vida": "Com uma ação Mágica, um Símbolo Sagrado e um uso de Canalizar Divindade, distribua até cinco vezes seu nível de Clérigo em PV entre criaturas Feridas a até 9 m, inclusive você. Nenhuma delas pode ser curada acima da metade dos PV máximos por este efeito.",
+    "Curandeiro Abençoado": "Após conjurar com espaço uma magia que restaure PV de outra criatura, você recupera PV iguais a 2 + círculo do espaço usado.",
+    "Cura Suprema": "Ao rolar dados para restaurar PV por magia ou Canalizar Divindade, use o valor máximo de cada dado em vez de rolar.",
+    "Magias do Domínio da Luz": "As magias listadas para cada nível de Clérigo ficam sempre preparadas e não contam no limite normal de magias preparadas.",
+    "Resplendor da Aurora": "Com ação Mágica, Símbolo Sagrado e um uso de Canalizar Divindade, dissipe escuridão mágica em uma emanação de 9 m. Criaturas escolhidas na área fazem salvaguarda de Constituição; sofrem 2d10 + nível de Clérigo de dano radiante na falha, ou metade no sucesso.",
+    "Clarão Protetor": "Com Reação, imponha Desvantagem à jogada de ataque de uma criatura visível a até 9 m. Usos iguais ao modificador de Sabedoria (mínimo um), recuperados em Descanso Longo.",
+    "Clarão Protetor Aprimorado": "Recupere todos os usos de Clarão Protetor também em Descanso Curto. Sempre que o usar, o alvo do ataque pode ganhar PV temporários iguais a 2d6 + seu modificador de Sabedoria.",
+    "Coroa de Luz": "Com uma ação Mágica, emita luz plena em 18 m e penumbra por mais 9 m durante 1 minuto, até dispensar. Inimigos na luz plena têm Desvantagem em salvaguardas contra Resplendor da Aurora e magias que causem dano de fogo ou radiante. Usos iguais ao modificador de Sabedoria (mínimo um), recuperados em Descanso Longo.",
+    "Bênção do Trapaceiro": "Com uma ação Mágica, conceda a você ou a uma criatura voluntária a até 9 m Vantagem em testes de Destreza (Furtividade). A bênção dura até seu próximo Descanso Longo ou até você usá-la novamente.",
+    "Invocar Duplicidade": "Com Ação Bônus e um uso de Canalizar Divindade, crie uma ilusão visual sua em espaço desocupado visível a até 9 m. Ela dura até 1 minuto e termina se você a dispensar ou ficar Incapacitado. Você pode conjurar como se estivesse no espaço da ilusão, usando seus próprios sentidos. Se ambos estiverem a até 1,5 m de uma criatura que vê a ilusão, você tem Vantagem nos ataques contra ela. Com Ação Bônus, mova a ilusão até 9 m para um espaço desocupado visível a até 36 m de você.",
+    "Magias do Domínio da Trapaça": "As magias listadas para cada nível de Clérigo ficam sempre preparadas e não contam no limite normal de magias preparadas.",
+    "Transposição do Trapaceiro": "Ao usar a Ação Bônus para criar ou mover sua ilusão de Invocar Duplicidade, você pode trocar de lugar com ela por teletransporte.",
+    "Duplicidade Aprimorada": "Você e aliados têm Vantagem nos ataques contra criaturas a até 1,5 m da ilusão. Quando a ilusão termina, você ou uma criatura escolhida a até 1,5 m dela recupera PV iguais ao seu nível de Clérigo.",
+    "Golpe Guiado": "Quando você ou uma criatura a até 9 m errar uma jogada de ataque, gaste um uso de Canalizar Divindade para adicionar +10 à jogada, possivelmente transformando-a em acerto. Se beneficiar o ataque de outra criatura, use sua Reação.",
+    "Magias do Domínio da Guerra": "As magias listadas para cada nível de Clérigo ficam sempre preparadas e não contam no limite normal de magias preparadas.",
+    "Sacerdote de Guerra": "Com Ação Bônus, faça um ataque com arma ou Desarmado. Usos iguais ao modificador de Sabedoria (mínimo um); recupere todos em Descanso Curto ou Longo.",
+    "Bênção do Deus da Guerra": "Gaste um uso de Canalizar Divindade para conjurar Escudo da Fé ou Arma Espiritual sem gastar espaço. A magia não exige Concentração e dura 1 minuto; termina antes se você a conjurar novamente, ficar Incapacitado ou morrer.",
+    "Avatar da Batalha": "Você tem Resistência a dano contundente, perfurante e cortante.",
+    "Domínio da Vida": "Domínio divino de 2024: Life Domain. Características nos níveis 3, 6 e 17.",
+    "Domínio da Luz": "Domínio divino de 2024: Light Domain. Características nos níveis 3, 6 e 17.",
+    "Domínio da Trapaça": "Domínio divino de 2024: Trickery Domain. Características nos níveis 3, 6 e 17.",
+    "Domínio da Guerra": "Domínio divino de 2024: War Domain. Características nos níveis 3, 6 e 17."
+  },
+  "observacoes": [
+    "As magias de domínio usam IDs derivados do nome original inglês. Os registros existentes do catálogo de magias agora possuem IDs; ainda é necessário implementar a resolução das referências antes de automatizar a concessão.",
+    "Os campos niveis, subclasses por rótulo e descricoes mantêm compatibilidade com o card atual; os campos com sufixo Id(s) são as referências estáveis."
+  ]
 }

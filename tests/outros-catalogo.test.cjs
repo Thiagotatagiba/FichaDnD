@@ -228,7 +228,7 @@ test("seletor de ferramentas pesquisa o catálogo sem oferecer itens sem profici
     "utf8",
   );
   const html = fs.readFileSync(
-    path.join(root, "ficha/Ficha_DnD_-_Tatagiba_1.0.html"),
+    path.join(root, "ficha/FichaDnD_2024.html"),
     "utf8",
   );
   const contexto = vm.createContext({

@@ -41,7 +41,7 @@ test("Projeto 3: Disparada adiciona o deslocamento sem apagar movimento já gast
 test("Projeto 3: estrutura implementa registro manual, preparação, perícia e atalhos pendentes", () => {
   const layout = ler("js/modules/combate-layout-v2.js");
   const module = ler("js/modules/combate-outras-acoes.js");
-  const html = ler("ficha/Ficha_DnD_-_Tatagiba_1.0.html");
+  const html = ler("ficha/FichaDnD_2024.html");
   const css = ler("css/combate-2.0.css");
   assert.match(layout, /\["Ação", "Ação bônus", "Reação"\]/);
   assert.match(layout, /Ataque de Oportunidade · Reação/);

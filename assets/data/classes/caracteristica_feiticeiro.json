@@ -1,45 +1,1315 @@
 {
+  "id": "sorcerer",
+  "nomeOriginal": "Sorcerer",
   "nome": "Feiticeiro",
+  "sistema": "dnd5e-2024",
+  "edicao": 2024,
+  "fonte": {
+    "livro": "Player's Handbook (2024)",
+    "referenciaOficial": "https://www.dndbeyond.com/classes/2190884-sorcerer",
+    "listaMagiasOficial": "https://www.dndbeyond.com/sources/dnd/br-2024/character-classes",
+    "tratamento": "Paráfrases em português; IDs derivados dos nomes originais em inglês."
+  },
+  "referencias": {
+    "atributoPrincipalId": "charisma",
+    "dadoVida": "d6",
+    "salvaguardasIds": [
+      "constitution",
+      "charisma"
+    ],
+    "periciasEscolha": 2,
+    "periciasIds": [
+      "arcana",
+      "deception",
+      "insight",
+      "intimidation",
+      "persuasion",
+      "religion"
+    ],
+    "proficienciaArmasIds": [
+      "simple-weapons"
+    ],
+    "treinamentoArmaduraIds": [],
+    "equipamentoInicial": {
+      "opcaoA": [
+        {
+          "id": "spear",
+          "quantidade": 1
+        },
+        {
+          "id": "dagger",
+          "quantidade": 2
+        },
+        {
+          "id": "crystal",
+          "quantidade": 1
+        },
+        {
+          "id": "dungeoneers-pack",
+          "quantidade": 1
+        },
+        {
+          "id": "gp",
+          "quantidade": 28
+        }
+      ],
+      "opcaoB": [
+        {
+          "id": "gp",
+          "quantidade": 50
+        }
+      ]
+    }
+  },
+  "multiclasse": {
+    "dadoVida": "d6",
+    "treinamentoArmaduraIds": [],
+    "observacao": "Recebe as características de nível 1; espaços de magia seguem as regras de multiclasse."
+  },
+  "listaMagiasIds": {
+    "0": [
+      "acid-splash",
+      "blade-ward",
+      "chill-touch",
+      "dancing-lights",
+      "elementalism",
+      "fire-bolt",
+      "friends",
+      "light",
+      "mage-hand",
+      "mending",
+      "message",
+      "mind-sliver",
+      "minor-illusion",
+      "poison-spray",
+      "prestidigitation",
+      "ray-of-frost",
+      "shocking-grasp",
+      "sorcerous-burst",
+      "thunderclap",
+      "true-strike"
+    ],
+    "1": [
+      "burning-hands",
+      "charm-person",
+      "chromatic-orb",
+      "color-spray",
+      "comprehend-languages",
+      "detect-magic",
+      "disguise-self",
+      "expeditious-retreat",
+      "false-life",
+      "feather-fall",
+      "fog-cloud",
+      "grease",
+      "ice-knife",
+      "jump",
+      "mage-armor",
+      "magic-missile",
+      "ray-of-sickness",
+      "shield",
+      "silent-image",
+      "sleep",
+      "thunderwave",
+      "witch-bolt"
+    ],
+    "2": [
+      "alter-self",
+      "arcane-vigor",
+      "blindness-deafness",
+      "blur",
+      "cloud-of-daggers",
+      "crown-of-madness",
+      "darkness",
+      "darkvision",
+      "detect-thoughts",
+      "dragons-breath",
+      "enhance-ability",
+      "enlarge-reduce",
+      "flame-blade",
+      "flaming-sphere",
+      "gust-of-wind",
+      "hold-person",
+      "invisibility",
+      "knock",
+      "levitate",
+      "magic-weapon",
+      "mind-spike",
+      "mirror-image",
+      "misty-step",
+      "phantasmal-force",
+      "scorching-ray",
+      "see-invisibility",
+      "shatter",
+      "spider-climb",
+      "suggestion",
+      "web"
+    ],
+    "3": [
+      "blink",
+      "clairvoyance",
+      "counterspell",
+      "daylight",
+      "dispel-magic",
+      "fear",
+      "fireball",
+      "fly",
+      "gaseous-form",
+      "haste",
+      "hypnotic-pattern",
+      "lightning-bolt",
+      "major-image",
+      "protection-from-energy",
+      "sleet-storm",
+      "slow",
+      "stinking-cloud",
+      "tongues",
+      "vampiric-touch",
+      "water-breathing",
+      "water-walk"
+    ],
+    "4": [
+      "banishment",
+      "blight",
+      "charm-monster",
+      "confusion",
+      "dimension-door",
+      "dominate-beast",
+      "fire-shield",
+      "greater-invisibility",
+      "ice-storm",
+      "polymorph",
+      "stoneskin",
+      "vitriolic-sphere",
+      "wall-of-fire"
+    ],
+    "5": [
+      "animate-objects",
+      "bigbys-hand",
+      "cloudkill",
+      "cone-of-cold",
+      "creation",
+      "dominate-person",
+      "hold-monster",
+      "insect-plague",
+      "seeming",
+      "synaptic-static",
+      "telekinesis",
+      "teleportation-circle",
+      "wall-of-stone"
+    ],
+    "6": [
+      "arcane-gate",
+      "chain-lightning",
+      "circle-of-death",
+      "disintegrate",
+      "eyebite",
+      "flesh-to-stone",
+      "globe-of-invulnerability",
+      "mass-suggestion",
+      "move-earth",
+      "otilukes-freezing-sphere",
+      "sunbeam",
+      "true-seeing"
+    ],
+    "7": [
+      "delayed-blast-fireball",
+      "etherealness",
+      "finger-of-death",
+      "fire-storm",
+      "plane-shift",
+      "prismatic-spray",
+      "reverse-gravity",
+      "teleport"
+    ],
+    "8": [
+      "demiplane",
+      "dominate-monster",
+      "earthquake",
+      "incendiary-cloud",
+      "power-word-stun",
+      "sunburst"
+    ],
+    "9": [
+      "gate",
+      "meteor-swarm",
+      "power-word-kill",
+      "time-stop",
+      "wish"
+    ]
+  },
   "TP_Subclasse": "{Subclasse}",
+  "Car_Subclasse": "Subclasse de Feiticeiro",
   "niveis": [
-    {"nivel":1, "proficiencia":"+2", "caracteristicas":"Magia Metamórfica, Pontos de Feitiçaria, Origem Dracônica/Feitiço Selvagem/Wild Magic", "truques":"4", "magias":["2","–","–","–","–","–","–","–","–"]},
-    {"nivel":2, "proficiencia":"+2", "caracteristicas":"Magia Font", "truques":"4", "magias":["3","–","–","–","–","–","–","–","–"]},
-    {"nivel":3, "proficiencia":"+2", "caracteristicas":"{Subclasse}", "truques":"4", "magias":["4","2","–","–","–","–","–","–","–"]},
-    {"nivel":4, "proficiencia":"+2", "caracteristicas":"Melhoria de Atributo", "truques":"4", "magias":["4","3","–","–","–","–","–","–","–"]},
-    {"nivel":5, "proficiencia":"+3", "caracteristicas":"–", "truques":"4", "magias":["4","3","2","–","–","–","–","–","–"]},
-    {"nivel":6, "proficiencia":"+3", "caracteristicas":"Subclasse 6", "truques":"4", "magias":["4","3","3","–","–","–","–","–","–"]},
-    {"nivel":7, "proficiencia":"+3", "caracteristicas":"–", "truques":"4", "magias":["4","3","3","1","–","–","–","–","–"]},
-    {"nivel":8, "proficiencia":"+3", "caracteristicas":"Melhoria de Atributo", "truques":"4", "magias":["4","3","3","2","–","–","–","–","–"]},
-    {"nivel":9, "proficiencia":"+4", "caracteristicas":"–", "truques":"4", "magias":["5","3","3","2","–","–","–","–","–"]},
-    {"nivel":10, "proficiencia":"+4", "caracteristicas":"Subclasse 10, Magia Font Melhorada", "truques":"5", "magias":["5","3","3","2","–","–","–","–","–"]},
-    {"nivel":11, "proficiencia":"+4", "caracteristicas":"–", "truques":"5", "magias":["5","3","3","2","1","–","–","–","–"]},
-    {"nivel":12, "proficiencia":"+4", "caracteristicas":"Melhoria de Atributo", "truques":"5", "magias":["5","3","3","2","1","–","–","–","–"]},
-    {"nivel":13, "proficiencia":"+5", "caracteristicas":"–", "truques":"5", "magias":["5","3","3","2","2","–","–","–","–"]},
-    {"nivel":14, "proficiencia":"+5", "caracteristicas":"Subclasse 14", "truques":"5", "magias":["5","3","3","2","2","1","–","–","–"]},
-    {"nivel":15, "proficiencia":"+5", "caracteristicas":"–", "truques":"5", "magias":["5","3","3","2","2","1","–","–","–"]},
-    {"nivel":16, "proficiencia":"+5", "caracteristicas":"Melhoria de Atributo", "truques":"5", "magias":["5","3","3","2","2","1","1","–","–"]},
-    {"nivel":17, "proficiencia":"+6", "caracteristicas":"–", "truques":"5", "magias":["5","3","3","2","2","1","1","–","–"]},
-    {"nivel":18, "proficiencia":"+6", "caracteristicas":"Subclasse 18", "truques":"5", "magias":["5","3","3","2","2","1","1","1","–"]},
-    {"nivel":19, "proficiencia":"+6", "caracteristicas":"Melhoria de Atributo", "truques":"5", "magias":["5","3","3","3","2","2","2","1","1"]},
-    {"nivel":20, "proficiencia":"+6", "caracteristicas":"Feitiçaria Superior", "truques":"5", "magias":["5","3","3","3","2","2","2","2","2"]}
-  ],
-  "subclasses": {
-    "Dracônica": {
-      "1": {"add": ["Afinidade Dracônica"]},
-      "6": {"add": ["Elemento do Dragão"]},
-      "14": {"add": ["Asas do Dragão"]},
-      "18": {"add": ["Presença do Dragão"]}
+    {
+      "nivel": "1°",
+      "proficiencia": "+2",
+      "caracteristicas": "Conjuração, Feitiçaria Inata",
+      "pontosFeiticaria": 0,
+      "truques": 4,
+      "magiasPreparadas": 2,
+      "magias": [
+        2
+      ],
+      "caracteristicasIds": [
+        "spellcasting",
+        "innate-sorcery"
+      ]
     },
-    "Feitiço Selvagem": {
-      "1": {"add": ["Magia Selvagem"]},
-      "14": {"add": ["Tides of Chaos"]},
-      "18": {"add": ["Spell Bombardment"]}
+    {
+      "nivel": "2°",
+      "proficiencia": "+2",
+      "caracteristicas": "Fonte de Magia, Metamagia",
+      "pontosFeiticaria": 2,
+      "truques": 4,
+      "magiasPreparadas": 4,
+      "magias": [
+        3
+      ],
+      "caracteristicasIds": [
+        "font-of-magic",
+        "metamagic"
+      ]
+    },
+    {
+      "nivel": "3°",
+      "proficiencia": "+2",
+      "caracteristicas": "Subclasse de Feiticeiro",
+      "pontosFeiticaria": 3,
+      "truques": 4,
+      "magiasPreparadas": 6,
+      "magias": [
+        4,
+        2
+      ],
+      "caracteristicasIds": [
+        "sorcerer-subclass"
+      ]
+    },
+    {
+      "nivel": "4°",
+      "proficiencia": "+2",
+      "caracteristicas": "Aumento no Valor de Atributo",
+      "pontosFeiticaria": 4,
+      "truques": 5,
+      "magiasPreparadas": 7,
+      "magias": [
+        4,
+        3
+      ],
+      "caracteristicasIds": [
+        "ability-score-improvement"
+      ]
+    },
+    {
+      "nivel": "5°",
+      "proficiencia": "+3",
+      "caracteristicas": "Restauração Feiticeira",
+      "pontosFeiticaria": 5,
+      "truques": 5,
+      "magiasPreparadas": 9,
+      "magias": [
+        4,
+        3,
+        2
+      ],
+      "caracteristicasIds": [
+        "sorcerous-restoration"
+      ]
+    },
+    {
+      "nivel": "6°",
+      "proficiencia": "+3",
+      "caracteristicas": "Característica de Subclasse",
+      "pontosFeiticaria": 6,
+      "truques": 5,
+      "magiasPreparadas": 10,
+      "magias": [
+        4,
+        3,
+        3
+      ],
+      "caracteristicasIds": []
+    },
+    {
+      "nivel": "7°",
+      "proficiencia": "+3",
+      "caracteristicas": "Feitiçaria Encarnada",
+      "pontosFeiticaria": 7,
+      "truques": 5,
+      "magiasPreparadas": 11,
+      "magias": [
+        4,
+        3,
+        3,
+        1
+      ],
+      "caracteristicasIds": [
+        "sorcery-incarnate"
+      ]
+    },
+    {
+      "nivel": "8°",
+      "proficiencia": "+3",
+      "caracteristicas": "Aumento no Valor de Atributo",
+      "pontosFeiticaria": 8,
+      "truques": 5,
+      "magiasPreparadas": 12,
+      "magias": [
+        4,
+        3,
+        3,
+        2
+      ],
+      "caracteristicasIds": [
+        "ability-score-improvement"
+      ]
+    },
+    {
+      "nivel": "9°",
+      "proficiencia": "+4",
+      "caracteristicas": "—",
+      "pontosFeiticaria": 9,
+      "truques": 5,
+      "magiasPreparadas": 14,
+      "magias": [
+        4,
+        3,
+        3,
+        3,
+        1
+      ],
+      "caracteristicasIds": []
+    },
+    {
+      "nivel": "10°",
+      "proficiencia": "+4",
+      "caracteristicas": "Metamagia",
+      "pontosFeiticaria": 10,
+      "truques": 6,
+      "magiasPreparadas": 15,
+      "magias": [
+        4,
+        3,
+        3,
+        3,
+        2
+      ],
+      "caracteristicasIds": [
+        "metamagic"
+      ]
+    },
+    {
+      "nivel": "11°",
+      "proficiencia": "+4",
+      "caracteristicas": "—",
+      "pontosFeiticaria": 11,
+      "truques": 6,
+      "magiasPreparadas": 16,
+      "magias": [
+        4,
+        3,
+        3,
+        3,
+        2,
+        1
+      ],
+      "caracteristicasIds": []
+    },
+    {
+      "nivel": "12°",
+      "proficiencia": "+4",
+      "caracteristicas": "Aumento no Valor de Atributo",
+      "pontosFeiticaria": 12,
+      "truques": 6,
+      "magiasPreparadas": 16,
+      "magias": [
+        4,
+        3,
+        3,
+        3,
+        2,
+        1
+      ],
+      "caracteristicasIds": [
+        "ability-score-improvement"
+      ]
+    },
+    {
+      "nivel": "13°",
+      "proficiencia": "+5",
+      "caracteristicas": "—",
+      "pontosFeiticaria": 13,
+      "truques": 6,
+      "magiasPreparadas": 17,
+      "magias": [
+        4,
+        3,
+        3,
+        3,
+        2,
+        1,
+        1
+      ],
+      "caracteristicasIds": []
+    },
+    {
+      "nivel": "14°",
+      "proficiencia": "+5",
+      "caracteristicas": "Característica de Subclasse",
+      "pontosFeiticaria": 14,
+      "truques": 6,
+      "magiasPreparadas": 17,
+      "magias": [
+        4,
+        3,
+        3,
+        3,
+        2,
+        1,
+        1
+      ],
+      "caracteristicasIds": []
+    },
+    {
+      "nivel": "15°",
+      "proficiencia": "+5",
+      "caracteristicas": "—",
+      "pontosFeiticaria": 15,
+      "truques": 6,
+      "magiasPreparadas": 18,
+      "magias": [
+        4,
+        3,
+        3,
+        3,
+        2,
+        1,
+        1,
+        1
+      ],
+      "caracteristicasIds": []
+    },
+    {
+      "nivel": "16°",
+      "proficiencia": "+5",
+      "caracteristicas": "Aumento no Valor de Atributo",
+      "pontosFeiticaria": 16,
+      "truques": 6,
+      "magiasPreparadas": 18,
+      "magias": [
+        4,
+        3,
+        3,
+        3,
+        2,
+        1,
+        1,
+        1
+      ],
+      "caracteristicasIds": [
+        "ability-score-improvement"
+      ]
+    },
+    {
+      "nivel": "17°",
+      "proficiencia": "+6",
+      "caracteristicas": "Metamagia",
+      "pontosFeiticaria": 17,
+      "truques": 6,
+      "magiasPreparadas": 19,
+      "magias": [
+        4,
+        3,
+        3,
+        3,
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "caracteristicasIds": [
+        "metamagic"
+      ]
+    },
+    {
+      "nivel": "18°",
+      "proficiencia": "+6",
+      "caracteristicas": "Característica de Subclasse",
+      "pontosFeiticaria": 18,
+      "truques": 6,
+      "magiasPreparadas": 20,
+      "magias": [
+        4,
+        3,
+        3,
+        3,
+        3,
+        1,
+        1,
+        1,
+        1
+      ],
+      "caracteristicasIds": []
+    },
+    {
+      "nivel": "19°",
+      "proficiencia": "+6",
+      "caracteristicas": "Dádiva Épica",
+      "pontosFeiticaria": 19,
+      "truques": 6,
+      "magiasPreparadas": 21,
+      "magias": [
+        4,
+        3,
+        3,
+        3,
+        3,
+        2,
+        1,
+        1,
+        1
+      ],
+      "caracteristicasIds": [
+        "epic-boon"
+      ]
+    },
+    {
+      "nivel": "20°",
+      "proficiencia": "+6",
+      "caracteristicas": "Apoteose Arcana",
+      "pontosFeiticaria": 20,
+      "truques": 6,
+      "magiasPreparadas": 22,
+      "magias": [
+        4,
+        3,
+        3,
+        3,
+        3,
+        2,
+        2,
+        1,
+        1
+      ],
+      "caracteristicasIds": [
+        "arcane-apotheosis"
+      ]
+    }
+  ],
+  "caracteristicasClasse": [
+    {
+      "id": "spellcasting",
+      "nome": "Conjuração",
+      "nivel": 1,
+      "descricao": "Use Carisma para as magias de Feiticeiro. Conhece quatro truques e prepara duas magias de círculo 1 no início. A tabela da classe aumenta esses totais. Ao ganhar um nível de Feiticeiro, pode trocar um truque e uma magia preparada por opções elegíveis da lista de Feiticeiro. Recupera espaços após Descanso Longo; pode usar Foco Arcano.",
+      "atributoId": "charisma",
+      "focoItemExemploId": "crystal"
+    },
+    {
+      "id": "innate-sorcery",
+      "nome": "Feitiçaria Inata",
+      "nivel": 1,
+      "descricao": "Com Ação Bônus, libera sua magia por 1 minuto: CD de suas magias de Feiticeiro aumenta em 1 e ataques com essas magias têm Vantagem. Dois usos por Descanso Longo.",
+      "usos": 2,
+      "recuperacao": "long-rest"
+    },
+    {
+      "id": "font-of-magic",
+      "nome": "Fonte de Magia",
+      "nivel": 2,
+      "descricao": "Recebe Pontos de Feitiçaria iguais ao nível de Feiticeiro, recuperados em Descanso Longo. Sem ação, converte um espaço gasto em pontos iguais ao círculo; com Ação Bônus, gasta pontos para criar um espaço de até círculo 5. Espaços criados desaparecem no próximo Descanso Longo.",
+      "custosEspacos": {
+        "1": 2,
+        "2": 3,
+        "3": 5,
+        "4": 6,
+        "5": 7
+      }
+    },
+    {
+      "id": "metamagic",
+      "nome": "Metamagia",
+      "nivel": 2,
+      "descricao": "Escolha duas opções de Metamagia no nível 2, mais duas no nível 10 e mais duas no nível 17. Pode substituir uma opção conhecida ao ganhar nível de Feiticeiro. Em geral, apenas uma opção modifica cada conjuração, salvo exceções expressas.",
+      "opcoesPorNivel": {
+        "2": 2,
+        "10": 4,
+        "17": 6
+      }
+    },
+    {
+      "id": "sorcerer-subclass",
+      "nome": "Subclasse de Feiticeiro",
+      "nivel": 3,
+      "descricao": "Escolha uma das quatro subclasses do Player’s Handbook 2024; suas características surgem nos níveis 3, 6, 14 e 18."
+    },
+    {
+      "id": "ability-score-improvement",
+      "nome": "Aumento no Valor de Atributo",
+      "nivel": 4,
+      "descricao": "Recebe o talento Aumento no Valor de Atributo ou outro talento para o qual cumpra os pré-requisitos. Repete nos níveis 8, 12 e 16.",
+      "talentoId": "ability-score-improvement"
+    },
+    {
+      "id": "sorcerous-restoration",
+      "nome": "Restauração Feiticeira",
+      "nivel": 5,
+      "descricao": "Ao concluir um Descanso Curto, recupera até metade do nível de Feiticeiro, arredondada para baixo, em Pontos de Feitiçaria gastos. Um uso por Descanso Longo."
+    },
+    {
+      "id": "sorcery-incarnate",
+      "nome": "Feitiçaria Encarnada",
+      "nivel": 7,
+      "descricao": "Se não restam usos de Feitiçaria Inata, pode ativá-la gastando 2 Pontos de Feitiçaria. Enquanto ativa, pode aplicar até duas opções de Metamagia à mesma magia."
+    },
+    {
+      "id": "epic-boon",
+      "nome": "Dádiva Épica",
+      "nivel": 19,
+      "descricao": "Recebe um talento de Dádiva Épica ou outro talento para o qual cumpra os pré-requisitos."
+    },
+    {
+      "id": "arcane-apotheosis",
+      "nome": "Apoteose Arcana",
+      "nivel": 20,
+      "descricao": "Enquanto Feitiçaria Inata estiver ativa, uma opção de Metamagia usada em cada um de seus turnos não custa Pontos de Feitiçaria."
+    }
+  ],
+  "metamagias": [
+    {
+      "id": "careful-spell",
+      "nome": "Magia Cuidadosa",
+      "nivel": 2,
+      "descricao": "Gaste 1 ponto: até modificador de Carisma (mínimo uma) criaturas escolhidas têm sucesso automático na salvaguarda da magia e não recebem dano se o sucesso normalmente reduziria o dano pela metade.",
+      "custoPontos": 1,
+      "atributoId": "charisma"
+    },
+    {
+      "id": "distant-spell",
+      "nome": "Magia Distante",
+      "nivel": 2,
+      "descricao": "Gaste 1 ponto: dobra alcance de uma magia com alcance mínimo de 1,5 m ou altera alcance Toque para 9 m.",
+      "custoPontos": 1
+    },
+    {
+      "id": "empowered-spell",
+      "nome": "Magia Potencializada",
+      "nivel": 2,
+      "descricao": "Gaste 1 ponto: rerrole até modificador de Carisma (mínimo um) dados de dano da magia e use os novos resultados. Pode combinar com outra Metamagia.",
+      "custoPontos": 1,
+      "atributoId": "charisma",
+      "combinaComOutra": true
+    },
+    {
+      "id": "extended-spell",
+      "nome": "Magia Estendida",
+      "nivel": 2,
+      "descricao": "Gaste 1 ponto: dobra duração de magia de pelo menos 1 minuto, até 24 horas. Se exigir Concentração, recebe Vantagem nas salvaguardas para mantê-la.",
+      "custoPontos": 1
+    },
+    {
+      "id": "heightened-spell",
+      "nome": "Magia Elevada",
+      "nivel": 2,
+      "descricao": "Gaste 2 pontos: um alvo tem Desvantagem nas salvaguardas contra a magia.",
+      "custoPontos": 2
+    },
+    {
+      "id": "quickened-spell",
+      "nome": "Magia Acelerada",
+      "nivel": 2,
+      "descricao": "Gaste 2 pontos: muda tempo de conjuração de Ação para Ação Bônus. Não pode ser usada se já conjurou magia de círculo 1+ no turno, nem conjurar tal magia depois no mesmo turno.",
+      "custoPontos": 2
+    },
+    {
+      "id": "seeking-spell",
+      "nome": "Magia Perseguidora",
+      "nivel": 2,
+      "descricao": "Gaste 1 ponto após errar um ataque mágico: rerrole o d20 e use o novo resultado. Pode combinar com outra Metamagia.",
+      "custoPontos": 1,
+      "combinaComOutra": true
+    },
+    {
+      "id": "subtle-spell",
+      "nome": "Magia Sutil",
+      "nivel": 2,
+      "descricao": "Gaste 1 ponto: dispensa componentes verbais, somáticos e materiais, exceto materiais consumidos ou de custo especificado.",
+      "custoPontos": 1
+    },
+    {
+      "id": "transmuted-spell",
+      "nome": "Magia Transmutada",
+      "nivel": 2,
+      "descricao": "Gaste 1 ponto: altere dano ácido, frio, fogo, elétrico, venenoso ou trovejante da magia para outro tipo dessa lista.",
+      "custoPontos": 1,
+      "tiposDanoIds": [
+        "acid",
+        "cold",
+        "fire",
+        "lightning",
+        "poison",
+        "thunder"
+      ]
+    },
+    {
+      "id": "twinned-spell",
+      "nome": "Magia Duplicada",
+      "nivel": 2,
+      "descricao": "Gaste 1 ponto: se a magia pode atingir uma criatura adicional ao usar espaço de círculo superior, aumente seu círculo efetivo em 1 para esse fim.",
+      "custoPontos": 1
+    }
+  ],
+  "tabelas": {
+    "wild-magic-surge-2024": {
+      "id": "wild-magic-surge-2024",
+      "edicao": 2024,
+      "fonte": "https://roll20.net/compendium/dnd5e/Subclasses:Wild%20Magic%20Sorcery?expansion=32231",
+      "dado": "1d100",
+      "resultados": [
+        {
+          "faixa": "01-04",
+          "descricao": "Por 1 minuto, role novamente na tabela no começo de cada turno; ignore este resultado nas novas rolagens."
+        },
+        {
+          "faixa": "05-08",
+          "descricao": "Criatura amistosa aparece em espaço livre a até 18 m, controlada pelo Mestre, e desaparece após 1 minuto.",
+          "dado": "1d4",
+          "resultados": [
+            "modron-duodrone",
+            "flumph",
+            "modron-monodrone",
+            "unicorn"
+          ]
+        },
+        {
+          "faixa": "09-12",
+          "descricao": "No começo de cada um de seus turnos durante 1 minuto, recupere 5 PV."
+        },
+        {
+          "faixa": "13-16",
+          "descricao": "Criaturas têm Desvantagem nas salvaguardas contra a próxima magia sua que exija salvaguarda dentro de 1 minuto."
+        },
+        {
+          "faixa": "17-20",
+          "descricao": "Role 1d8 para uma manifestação que dura 1 minuto, salvo indicação diferente.",
+          "dado": "1d8",
+          "resultados": [
+            "Música etérea audível a até 1,5 m.",
+            "Seu tamanho aumenta uma categoria.",
+            "Barba de penas até espirrar.",
+            "Precisa gritar para falar.",
+            "Borboletas ilusórias a até 3 m.",
+            "Olho na testa: Vantagem em Sabedoria (Percepção).",
+            "Bolhas rosadas ao falar.",
+            "Pele azul por 24 horas ou até Remover Maldição."
+          ],
+          "periciaId": "perception",
+          "atributoId": "wisdom",
+          "magiaId": "remove-curse"
+        },
+        {
+          "faixa": "21-24",
+          "descricao": "Por 1 minuto, suas magias que exigiriam Ação passam a exigir Ação Bônus."
+        },
+        {
+          "faixa": "25-28",
+          "descricao": "Vai ao Plano Astral até o fim do próximo turno e volta ao espaço anterior ou ao mais próximo desocupado."
+        },
+        {
+          "faixa": "29-32",
+          "descricao": "Na próxima magia sua que cause dano dentro de 1 minuto, use o valor máximo de cada dado de dano, sem rolar."
+        },
+        {
+          "faixa": "33-36",
+          "descricao": "Ganha Resistência a todos os danos por 1 minuto."
+        },
+        {
+          "faixa": "37-40",
+          "descricao": "Até o início do próximo turno, transforma-se em planta num vaso: fica Incapacitado e Vulnerável a todos os danos. Ao chegar a 0 PV, retorna à forma normal.",
+          "condicaoId": "incapacitated"
+        },
+        {
+          "faixa": "41-44",
+          "descricao": "Por 1 minuto, pode teleportar-se até 6 m com Ação Bônus em cada turno."
+        },
+        {
+          "faixa": "45-48",
+          "descricao": "Você e até três criaturas escolhidas a até 9 m ficam Invisíveis por 1 minuto; para cada criatura, termina ao atacar, causar dano ou conjurar.",
+          "condicaoId": "invisible"
+        },
+        {
+          "faixa": "49-52",
+          "descricao": "Escudo espectral concede +2 CA e imunidade a Mísseis Mágicos por 1 minuto.",
+          "magiaId": "magic-missile"
+        },
+        {
+          "faixa": "53-56",
+          "descricao": "Pode realizar uma Ação adicional neste turno."
+        },
+        {
+          "faixa": "57-60",
+          "descricao": "Conjura uma magia aleatória de 1d10; Concentração normalmente exigida não se aplica a este surto.",
+          "dado": "1d10",
+          "magiasIds": [
+            "confusion",
+            "fireball",
+            "fog-cloud",
+            "fly",
+            "grease",
+            "levitate",
+            "magic-missile",
+            "mirror-image",
+            "polymorph",
+            "see-invisibility"
+          ],
+          "observacao": "Voar afeta criatura aleatória a até 18 m; Levitar e Metamorfosear afetam você; Mísseis Mágicos usa círculo 5; falhar na salvaguarda de Metamorfosear transforma você em cabra."
+        },
+        {
+          "faixa": "61-64",
+          "descricao": "Por 1 minuto, objetos inflamáveis não mágicos tocados e não vestidos/carregados por outros pegam fogo e sofrem 1d4 de dano de fogo.",
+          "tipoDanoId": "fire"
+        },
+        {
+          "faixa": "65-68",
+          "descricao": "Se morrer dentro de 1 hora, revive imediatamente como pela magia Reencarnar.",
+          "magiaId": "reincarnate"
+        },
+        {
+          "faixa": "69-72",
+          "descricao": "Fica Amedrontado até o fim do próximo turno; o Mestre determina a fonte do medo.",
+          "condicaoId": "frightened"
+        },
+        {
+          "faixa": "73-76",
+          "descricao": "Teleporta-se até 18 m para espaço desocupado visível."
+        },
+        {
+          "faixa": "77-80",
+          "descricao": "Criatura aleatória a até 18 m fica Envenenada por 1d4 horas.",
+          "condicaoId": "poisoned"
+        },
+        {
+          "faixa": "81-84",
+          "descricao": "Emite luz plena em raio de 9 m por 1 minuto; criatura que termina o turno a até 1,5 m de você fica Cega até o fim do turno seguinte.",
+          "condicaoId": "blinded"
+        },
+        {
+          "faixa": "85-88",
+          "descricao": "Até três criaturas visíveis escolhidas a até 9 m sofrem 1d10 de dano necrótico cada; você recupera PV iguais ao dano necrótico total causado.",
+          "tipoDanoId": "necrotic"
+        },
+        {
+          "faixa": "89-92",
+          "descricao": "Até três criaturas visíveis escolhidas a até 9 m sofrem 4d10 de dano elétrico cada.",
+          "tipoDanoId": "lightning"
+        },
+        {
+          "faixa": "93-96",
+          "descricao": "Você e criaturas a até 9 m têm Vulnerabilidade a dano perfurante por 1 minuto.",
+          "tipoDanoId": "piercing"
+        },
+        {
+          "faixa": "97-00",
+          "descricao": "Role 1d6 para determinar o benefício.",
+          "dado": "1d6",
+          "resultados": [
+            "Você recupera 2d10 PV.",
+            "Aliado escolhido a até 90 m recupera 2d10 PV.",
+            "Você recupera seu espaço gasto de menor círculo.",
+            "Aliado escolhido a até 90 m recupera seu espaço gasto de menor círculo.",
+            "Você recupera todos os Pontos de Feitiçaria gastos.",
+            "Todos os efeitos do resultado 17-20 afetam você ao mesmo tempo."
+          ]
+        }
+      ]
+    }
+  },
+  "subclasses": {
+    "Feitiçaria Aberrante": {
+      "3": {
+        "add": [
+          "Magias Psiônicas",
+          "Fala Telepática"
+        ]
+      },
+      "6": {
+        "add": [
+          "Feitiçaria Psiônica",
+          "Defesas Psíquicas"
+        ]
+      },
+      "14": {
+        "add": [
+          "Revelação na Carne"
+        ]
+      },
+      "18": {
+        "add": [
+          "Implosão Distorcedora"
+        ]
+      },
+      "id": "aberrant-sorcery",
+      "nomeOriginal": "Aberrant Sorcery",
+      "aliasesLegados": [
+        "Mente Aberrante"
+      ],
+      "magiasSubclasseIds": {
+        "3": [
+          "arms-of-hadar",
+          "calm-emotions",
+          "detect-thoughts",
+          "dissonant-whispers",
+          "mind-sliver"
+        ],
+        "5": [
+          "hunger-of-hadar",
+          "sending"
+        ],
+        "7": [
+          "evards-black-tentacles",
+          "summon-aberration"
+        ],
+        "9": [
+          "rarys-telepathic-bond",
+          "telekinesis"
+        ]
+      },
+      "caracteristicas": [
+        {
+          "id": "psionic-spells",
+          "nome": "Magias Psiônicas",
+          "nivel": 3,
+          "descricao": "Mantém sempre preparadas as magias da tabela desta subclasse; não contam no limite da classe."
+        },
+        {
+          "id": "telepathic-speech",
+          "nome": "Fala Telepática",
+          "nivel": 3,
+          "descricao": "Com Ação Bônus, cria ligação telepática com criatura visível a até 9 m. Comunicam-se enquanto estiverem a até modificador de Carisma (mínimo 1) quilômetros; ambos precisam pensar em idioma compartilhado. Dura minutos iguais ao nível de Feiticeiro ou até criar outra ligação.",
+          "atributoId": "charisma"
+        },
+        {
+          "id": "psionic-sorcery",
+          "nome": "Feitiçaria Psiônica",
+          "nivel": 6,
+          "descricao": "Pode conjurar magia de círculo 1+ da tabela Psiônica gastando espaço normal ou pontos de feitiçaria iguais ao círculo. Com pontos, dispensa componentes verbais e somáticos, e materiais não consumidos e sem custo especificado."
+        },
+        {
+          "id": "psychic-defenses",
+          "nome": "Defesas Psíquicas",
+          "nivel": 6,
+          "descricao": "Resistência a dano psíquico e Vantagem em salvaguardas para evitar ou encerrar Enfeitiçado e Amedrontado.",
+          "tipoDanoId": "psychic",
+          "condicoesIds": [
+            "charmed",
+            "frightened"
+          ]
+        },
+        {
+          "id": "revelation-in-flesh",
+          "nome": "Revelação na Carne",
+          "nivel": 14,
+          "descricao": "Com Ação Bônus, gaste 1 ou mais pontos para ganhar um benefício por ponto durante 10 minutos: respirar e nadar sob água, voo com pairar, ver invisíveis a até 18 m sem cobertura total ou atravessar espaços de 2,5 cm e escapar de restrições comuns."
+        },
+        {
+          "id": "warping-implosion",
+          "nome": "Implosão Distorcedora",
+          "nivel": 18,
+          "descricao": "Com ação Mágica, teleporte-se até 36 m. Criaturas a até 9 m do ponto de origem fazem salvaguarda de Força; na falha, sofrem 3d10 de dano de força e são puxadas para esse ponto; no sucesso, metade do dano. Um uso por Descanso Longo ou restaure o uso com 5 pontos.",
+          "salvaguardaId": "strength",
+          "tipoDanoId": "force"
+        }
+      ]
+    },
+    "Feitiçaria Mecânica": {
+      "3": {
+        "add": [
+          "Magias Mecânicas",
+          "Restaurar Equilíbrio"
+        ]
+      },
+      "6": {
+        "add": [
+          "Bastião da Lei"
+        ]
+      },
+      "14": {
+        "add": [
+          "Transe da Ordem"
+        ]
+      },
+      "18": {
+        "add": [
+          "Cavalgada Mecânica"
+        ]
+      },
+      "id": "clockwork-sorcery",
+      "nomeOriginal": "Clockwork Sorcery",
+      "aliasesLegados": [
+        "Alma Mecânica"
+      ],
+      "magiasSubclasseIds": {
+        "3": [
+          "aid",
+          "alarm",
+          "lesser-restoration",
+          "protection-from-evil-and-good"
+        ],
+        "5": [
+          "dispel-magic",
+          "protection-from-energy"
+        ],
+        "7": [
+          "freedom-of-movement",
+          "summon-construct"
+        ],
+        "9": [
+          "greater-restoration",
+          "wall-of-force"
+        ]
+      },
+      "caracteristicas": [
+        {
+          "id": "clockwork-spells",
+          "nome": "Magias Mecânicas",
+          "nivel": 3,
+          "descricao": "Mantém sempre preparadas as magias da tabela desta subclasse; não contam no limite da classe. Escolha uma manifestação de ordem ao conjurar magia de Feiticeiro."
+        },
+        {
+          "id": "restore-balance",
+          "nome": "Restaurar Equilíbrio",
+          "nivel": 3,
+          "descricao": "Com Reação quando criatura visível a até 18 m for rolar d20 com Vantagem ou Desvantagem, ignore ambas para essa rolagem. Usos iguais ao modificador de Carisma (mínimo um), recuperados em Descanso Longo.",
+          "atributoId": "charisma"
+        },
+        {
+          "id": "bastion-of-law",
+          "nome": "Bastião da Lei",
+          "nivel": 6,
+          "descricao": "Com ação Mágica, gaste de 1 a 5 pontos para proteger criatura visível a até 9 m com igual quantidade de d8. Ao sofrer dano, ela pode gastar dados para reduzir o dano pelo resultado. Dura até seu Descanso Longo ou nova aplicação."
+        },
+        {
+          "id": "trance-of-order",
+          "nome": "Transe da Ordem",
+          "nivel": 14,
+          "descricao": "Com Ação Bônus, por 1 minuto ataques contra você não recebem Vantagem e resultados 9 ou menos nos seus Testes de d20 contam como 10. Um uso por Descanso Longo ou restaure o uso com 5 pontos."
+        },
+        {
+          "id": "clockwork-cavalcade",
+          "nome": "Cavalgada Mecânica",
+          "nivel": 18,
+          "descricao": "Com ação Mágica, espíritos ocupam cubo de 9 m a partir de você: distribua até 100 PV de cura entre criaturas escolhidas, repare objetos inteiramente na área e encerre magias de círculo até 6 em criaturas/objetos escolhidos. Um uso por Descanso Longo ou restaure com 7 pontos."
+        }
+      ]
+    },
+    "Feitiçaria Dracônica": {
+      "3": {
+        "add": [
+          "Resiliência Dracônica",
+          "Magias Dracônicas"
+        ]
+      },
+      "6": {
+        "add": [
+          "Afinidade Elemental"
+        ]
+      },
+      "14": {
+        "add": [
+          "Asas de Dragão"
+        ]
+      },
+      "18": {
+        "add": [
+          "Companheiro Dracônico"
+        ]
+      },
+      "id": "draconic-sorcery",
+      "nomeOriginal": "Draconic Sorcery",
+      "aliasesLegados": [
+        "Linhagem Dracônica",
+        "Dracônica"
+      ],
+      "magiasSubclasseIds": {
+        "3": [
+          "alter-self",
+          "chromatic-orb",
+          "command",
+          "dragons-breath"
+        ],
+        "5": [
+          "fear",
+          "fly"
+        ],
+        "7": [
+          "arcane-eye",
+          "charm-monster"
+        ],
+        "9": [
+          "legend-lore",
+          "summon-dragon"
+        ]
+      },
+      "caracteristicas": [
+        {
+          "id": "draconic-resilience",
+          "nome": "Resiliência Dracônica",
+          "nivel": 3,
+          "descricao": "PV máximos aumentam em 3, e mais 1 por nível posterior de Feiticeiro. Sem armadura, CA base é 10 + modificadores de Destreza e Carisma.",
+          "atributosIds": [
+            "dexterity",
+            "charisma"
+          ]
+        },
+        {
+          "id": "draconic-spells",
+          "nome": "Magias Dracônicas",
+          "nivel": 3,
+          "descricao": "Mantém sempre preparadas as magias da tabela desta subclasse; não contam no limite da classe."
+        },
+        {
+          "id": "elemental-affinity",
+          "nome": "Afinidade Elemental",
+          "nivel": 6,
+          "descricao": "Escolha ácido, frio, fogo, elétrico ou venenoso: ganha Resistência ao tipo e adiciona modificador de Carisma a uma rolagem de dano de cada magia sua desse tipo.",
+          "atributoId": "charisma",
+          "tiposDanoIds": [
+            "acid",
+            "cold",
+            "fire",
+            "lightning",
+            "poison"
+          ]
+        },
+        {
+          "id": "dragon-wings",
+          "nome": "Asas de Dragão",
+          "nivel": 14,
+          "descricao": "Com Ação Bônus, manifesta asas por 1 hora, ganhando voo de 18 m. Um uso por Descanso Longo; pode gastar 3 pontos para recuperar um uso."
+        },
+        {
+          "id": "dragon-companion",
+          "nome": "Companheiro Dracônico",
+          "nivel": 18,
+          "descricao": "Pode conjurar Invocar Dragão sem componente material e uma vez por Descanso Longo sem espaço. Ao começar a conjuração, pode dispensar Concentração, reduzindo a duração dessa conjuração a 1 minuto.",
+          "magiaId": "summon-dragon"
+        }
+      ]
+    },
+    "Feitiçaria Selvagem": {
+      "3": {
+        "add": [
+          "Surto de Magia Selvagem",
+          "Marés do Caos"
+        ]
+      },
+      "6": {
+        "add": [
+          "Dobrar a Sorte"
+        ]
+      },
+      "14": {
+        "add": [
+          "Caos Controlado"
+        ]
+      },
+      "18": {
+        "add": [
+          "Surto Domado"
+        ]
+      },
+      "id": "wild-magic-sorcery",
+      "nomeOriginal": "Wild Magic Sorcery",
+      "aliasesLegados": [
+        "Magia Selvagem",
+        "Feitiço Selvagem"
+      ],
+      "magiasSubclasseIds": {},
+      "caracteristicas": [
+        {
+          "id": "wild-magic-surge",
+          "nome": "Surto de Magia Selvagem",
+          "nivel": 3,
+          "descricao": "Uma vez por turno, depois de conjurar magia de Feiticeiro com espaço, pode rolar d20. Em 20, role na tabela de Surtos de Magia Selvagem 2024. Os efeitos da tabela pertencem a esta edição.",
+          "tabelaId": "wild-magic-surge-2024"
+        },
+        {
+          "id": "tides-of-chaos",
+          "nome": "Marés do Caos",
+          "nivel": 3,
+          "descricao": "Conceda a si mesmo Vantagem em um Teste de d20. Recupera o uso em Descanso Longo; antes disso, conjurar magia de Feiticeiro com espaço provoca automaticamente um Surto de Magia Selvagem e recupera o uso."
+        },
+        {
+          "id": "bend-luck",
+          "nome": "Dobrar a Sorte",
+          "nivel": 6,
+          "descricao": "Com Reação quando criatura visível rola d20 para Teste de d20, gaste 1 ponto e role 1d4 para somar ou subtrair do resultado.",
+          "custoPontos": 1
+        },
+        {
+          "id": "controlled-chaos",
+          "nome": "Caos Controlado",
+          "nivel": 14,
+          "descricao": "Ao rolar na tabela de Surtos de Magia Selvagem, role duas vezes e escolha qual resultado aplicar."
+        },
+        {
+          "id": "tamed-surge",
+          "nome": "Surto Domado",
+          "nivel": 18,
+          "descricao": "Uma vez por Descanso Longo, escolha um resultado da tabela de Surtos de Magia Selvagem, exceto a última linha. Sub-rolagens exigidas pelo resultado ainda são aleatórias.",
+          "tabelaId": "wild-magic-surge-2024"
+        }
+      ]
     }
   },
   "descricoes": {
-    "Magia Metamórfica": "Conheça truques + magias nível. Charisma foco.",
-    "Pontos de Feitiçaria": "Gaste flexível slots.",
-    "Magia Font": "Trocar slot 1º nível ação.",
-    "Feitiçaria Superior": "Metamagia sempre nível slot."
-  }
+    "Conjuração": "Use Carisma para as magias de Feiticeiro. Conhece quatro truques e prepara duas magias de círculo 1 no início. A tabela da classe aumenta esses totais. Ao ganhar um nível de Feiticeiro, pode trocar um truque e uma magia preparada por opções elegíveis da lista de Feiticeiro. Recupera espaços após Descanso Longo; pode usar Foco Arcano.",
+    "Feitiçaria Inata": "Com Ação Bônus, libera sua magia por 1 minuto: CD de suas magias de Feiticeiro aumenta em 1 e ataques com essas magias têm Vantagem. Dois usos por Descanso Longo.",
+    "Fonte de Magia": "Recebe Pontos de Feitiçaria iguais ao nível de Feiticeiro, recuperados em Descanso Longo. Sem ação, converte um espaço gasto em pontos iguais ao círculo; com Ação Bônus, gasta pontos para criar um espaço de até círculo 5. Espaços criados desaparecem no próximo Descanso Longo.",
+    "Metamagia": "Escolha duas opções de Metamagia no nível 2, mais duas no nível 10 e mais duas no nível 17. Pode substituir uma opção conhecida ao ganhar nível de Feiticeiro. Em geral, apenas uma opção modifica cada conjuração, salvo exceções expressas.",
+    "Subclasse de Feiticeiro": "Escolha uma das quatro subclasses do Player’s Handbook 2024; suas características surgem nos níveis 3, 6, 14 e 18.",
+    "Aumento no Valor de Atributo": "Recebe o talento Aumento no Valor de Atributo ou outro talento para o qual cumpra os pré-requisitos. Repete nos níveis 8, 12 e 16.",
+    "Restauração Feiticeira": "Ao concluir um Descanso Curto, recupera até metade do nível de Feiticeiro, arredondada para baixo, em Pontos de Feitiçaria gastos. Um uso por Descanso Longo.",
+    "Feitiçaria Encarnada": "Se não restam usos de Feitiçaria Inata, pode ativá-la gastando 2 Pontos de Feitiçaria. Enquanto ativa, pode aplicar até duas opções de Metamagia à mesma magia.",
+    "Dádiva Épica": "Recebe um talento de Dádiva Épica ou outro talento para o qual cumpra os pré-requisitos.",
+    "Apoteose Arcana": "Enquanto Feitiçaria Inata estiver ativa, uma opção de Metamagia usada em cada um de seus turnos não custa Pontos de Feitiçaria.",
+    "Magia Cuidadosa": "Gaste 1 ponto: até modificador de Carisma (mínimo uma) criaturas escolhidas têm sucesso automático na salvaguarda da magia e não recebem dano se o sucesso normalmente reduziria o dano pela metade.",
+    "Magia Distante": "Gaste 1 ponto: dobra alcance de uma magia com alcance mínimo de 1,5 m ou altera alcance Toque para 9 m.",
+    "Magia Potencializada": "Gaste 1 ponto: rerrole até modificador de Carisma (mínimo um) dados de dano da magia e use os novos resultados. Pode combinar com outra Metamagia.",
+    "Magia Estendida": "Gaste 1 ponto: dobra duração de magia de pelo menos 1 minuto, até 24 horas. Se exigir Concentração, recebe Vantagem nas salvaguardas para mantê-la.",
+    "Magia Elevada": "Gaste 2 pontos: um alvo tem Desvantagem nas salvaguardas contra a magia.",
+    "Magia Acelerada": "Gaste 2 pontos: muda tempo de conjuração de Ação para Ação Bônus. Não pode ser usada se já conjurou magia de círculo 1+ no turno, nem conjurar tal magia depois no mesmo turno.",
+    "Magia Perseguidora": "Gaste 1 ponto após errar um ataque mágico: rerrole o d20 e use o novo resultado. Pode combinar com outra Metamagia.",
+    "Magia Sutil": "Gaste 1 ponto: dispensa componentes verbais, somáticos e materiais, exceto materiais consumidos ou de custo especificado.",
+    "Magia Transmutada": "Gaste 1 ponto: altere dano ácido, frio, fogo, elétrico, venenoso ou trovejante da magia para outro tipo dessa lista.",
+    "Magia Duplicada": "Gaste 1 ponto: se a magia pode atingir uma criatura adicional ao usar espaço de círculo superior, aumente seu círculo efetivo em 1 para esse fim.",
+    "Magias Psiônicas": "Mantém sempre preparadas as magias da tabela desta subclasse; não contam no limite da classe.",
+    "Fala Telepática": "Com Ação Bônus, cria ligação telepática com criatura visível a até 9 m. Comunicam-se enquanto estiverem a até modificador de Carisma (mínimo 1) quilômetros; ambos precisam pensar em idioma compartilhado. Dura minutos iguais ao nível de Feiticeiro ou até criar outra ligação.",
+    "Feitiçaria Psiônica": "Pode conjurar magia de círculo 1+ da tabela Psiônica gastando espaço normal ou pontos de feitiçaria iguais ao círculo. Com pontos, dispensa componentes verbais e somáticos, e materiais não consumidos e sem custo especificado.",
+    "Defesas Psíquicas": "Resistência a dano psíquico e Vantagem em salvaguardas para evitar ou encerrar Enfeitiçado e Amedrontado.",
+    "Revelação na Carne": "Com Ação Bônus, gaste 1 ou mais pontos para ganhar um benefício por ponto durante 10 minutos: respirar e nadar sob água, voo com pairar, ver invisíveis a até 18 m sem cobertura total ou atravessar espaços de 2,5 cm e escapar de restrições comuns.",
+    "Implosão Distorcedora": "Com ação Mágica, teleporte-se até 36 m. Criaturas a até 9 m do ponto de origem fazem salvaguarda de Força; na falha, sofrem 3d10 de dano de força e são puxadas para esse ponto; no sucesso, metade do dano. Um uso por Descanso Longo ou restaure o uso com 5 pontos.",
+    "Magias Mecânicas": "Mantém sempre preparadas as magias da tabela desta subclasse; não contam no limite da classe. Escolha uma manifestação de ordem ao conjurar magia de Feiticeiro.",
+    "Restaurar Equilíbrio": "Com Reação quando criatura visível a até 18 m for rolar d20 com Vantagem ou Desvantagem, ignore ambas para essa rolagem. Usos iguais ao modificador de Carisma (mínimo um), recuperados em Descanso Longo.",
+    "Bastião da Lei": "Com ação Mágica, gaste de 1 a 5 pontos para proteger criatura visível a até 9 m com igual quantidade de d8. Ao sofrer dano, ela pode gastar dados para reduzir o dano pelo resultado. Dura até seu Descanso Longo ou nova aplicação.",
+    "Transe da Ordem": "Com Ação Bônus, por 1 minuto ataques contra você não recebem Vantagem e resultados 9 ou menos nos seus Testes de d20 contam como 10. Um uso por Descanso Longo ou restaure o uso com 5 pontos.",
+    "Cavalgada Mecânica": "Com ação Mágica, espíritos ocupam cubo de 9 m a partir de você: distribua até 100 PV de cura entre criaturas escolhidas, repare objetos inteiramente na área e encerre magias de círculo até 6 em criaturas/objetos escolhidos. Um uso por Descanso Longo ou restaure com 7 pontos.",
+    "Resiliência Dracônica": "PV máximos aumentam em 3, e mais 1 por nível posterior de Feiticeiro. Sem armadura, CA base é 10 + modificadores de Destreza e Carisma.",
+    "Magias Dracônicas": "Mantém sempre preparadas as magias da tabela desta subclasse; não contam no limite da classe.",
+    "Afinidade Elemental": "Escolha ácido, frio, fogo, elétrico ou venenoso: ganha Resistência ao tipo e adiciona modificador de Carisma a uma rolagem de dano de cada magia sua desse tipo.",
+    "Asas de Dragão": "Com Ação Bônus, manifesta asas por 1 hora, ganhando voo de 18 m. Um uso por Descanso Longo; pode gastar 3 pontos para recuperar um uso.",
+    "Companheiro Dracônico": "Pode conjurar Invocar Dragão sem componente material e uma vez por Descanso Longo sem espaço. Ao começar a conjuração, pode dispensar Concentração, reduzindo a duração dessa conjuração a 1 minuto.",
+    "Surto de Magia Selvagem": "Uma vez por turno, depois de conjurar magia de Feiticeiro com espaço, pode rolar d20. Em 20, role na tabela de Surtos de Magia Selvagem 2024. Os efeitos da tabela pertencem a esta edição.",
+    "Marés do Caos": "Conceda a si mesmo Vantagem em um Teste de d20. Recupera o uso em Descanso Longo; antes disso, conjurar magia de Feiticeiro com espaço provoca automaticamente um Surto de Magia Selvagem e recupera o uso.",
+    "Dobrar a Sorte": "Com Reação quando criatura visível rola d20 para Teste de d20, gaste 1 ponto e role 1d4 para somar ou subtrair do resultado.",
+    "Caos Controlado": "Ao rolar na tabela de Surtos de Magia Selvagem, role duas vezes e escolha qual resultado aplicar.",
+    "Surto Domado": "Uma vez por Descanso Longo, escolha um resultado da tabela de Surtos de Magia Selvagem, exceto a última linha. Sub-rolagens exigidas pelo resultado ainda são aleatórias."
+  },
+  "observacoes": [
+    "Os IDs de magias ainda não catalogadas são referências futuras; nenhuma magia é concedida automaticamente por este JSON.",
+    "A tabela de Surtos de Magia Selvagem 2024 está em tabelas e não substitui a versão 2014.",
+    "Os IDs do equipamento inicial apontam para o catálogo atual de itens, ainda marcado como 2014; seus atributos e preços não foram migrados para 2024 nem são concedidos automaticamente por este JSON."
+  ]
 }

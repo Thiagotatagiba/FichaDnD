@@ -25,7 +25,7 @@ const equipmentSource = fs.readFileSync(
   "utf8",
 );
 const sheetHtml = fs.readFileSync(
-  path.join(root, "ficha/Ficha_DnD_-_Tatagiba_1.0.html"),
+  path.join(root, "ficha/FichaDnD_2024.html"),
   "utf8",
 );
 function contexto(extras = {}) {

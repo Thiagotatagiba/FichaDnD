@@ -1,6 +1,8 @@
 [
   {
+    "id": "teleport",
     "nome": "Teletransporte",
+    "nomeOriginal": "Teleport",
     "nivel": 7,
     "classes": ["bardo", "mago", "feiticeiro"],
     "escola": "Conjuração",
@@ -9,7 +11,9 @@
     "descricao": "Você e criaturas voluntárias viajam instantaneamente para um destino escolhido."
   },
   {
+    "id": "prismatic-spray",
     "nome": "Rajada Prismática",
+    "nomeOriginal": "Prismatic Spray",
     "nivel": 7,
     "classes": ["mago", "feiticeiro"],
     "escola": "Evocação",
@@ -19,7 +23,9 @@
     "descricao": "Raios coloridos atingem criaturas e produzem efeitos mágicos variados."
   },
   {
+    "id": "resurrection",
     "nome": "Ressurreição",
+    "nomeOriginal": "Resurrection",
     "nivel": 7,
     "classes": ["bardo", "clerigo"],
     "escola": "Necromancia",

@@ -1,9 +1,11 @@
 [
   {
-    "id": "cantrip_001",
+    "id": "true-strike",
+    "idLegado": "cantrip_001",
     "nivel": 0,
     "preparada": true,
     "nome": "Ataque Certeiro (True Strike)",
+    "nomeOriginal": "True Strike",
     "escola": "Adivinhação",
     "tempo_conjuracao": "1 ação",
     "alcance": "9 m",
@@ -26,10 +28,12 @@
     "proximos_niveis": ""
   },
   {
-    "id": "cantrip_002",
+    "id": "friends",
+    "idLegado": "cantrip_002",
     "nivel": 0,
     "preparada": true,
     "nome": "Amizade (Friends)",
+    "nomeOriginal": "Friends",
     "escola": "Encantamento",
     "tempo_conjuracao": "1 ação",
     "alcance": "Pessoal",
@@ -52,10 +56,12 @@
     "proximos_niveis": ""
   },
   {
-    "id": "cantrip_003",
+    "id": "infestation",
+    "idLegado": "cantrip_003",
     "nivel": 0,
     "preparada": true,
     "nome": "Apostasia Sombria (Infestation)",
+    "nomeOriginal": "Infestation",
     "escola": "Conjuração",
     "tempo_conjuracao": "1 ação",
     "alcance": "9 m",
@@ -85,10 +91,12 @@
     "proximos_niveis": "O dano aumenta em 1d6 no 5º nível (2d6), 11º nível (3d6) e 17º nível (4d6)."
   },
   {
-    "id": "cantrip_004",
+    "id": "mind-sliver",
+    "idLegado": "cantrip_004",
     "nivel": 0,
     "preparada": true,
     "nome": "Açoite Mental (Mind Sliver)",
+    "nomeOriginal": "Mind Sliver",
     "escola": "Encantamento",
     "tempo_conjuracao": "1 ação",
     "alcance": "18 m",
@@ -118,10 +126,12 @@
     "proximos_niveis": "O dano aumenta em 1d6 no 5º nível (2d6), 11º nível (3d6) e 17º nível (4d6)."
   },
   {
-    "id": "cantrip_005",
+    "id": "shillelagh",
+    "idLegado": "cantrip_005",
     "nivel": 0,
     "preparada": true,
     "nome": "Bordoada (Shillelagh)",
+    "nomeOriginal": "Shillelagh",
     "escola": "Transmutação",
     "tempo_conjuracao": "1 ação bônus",
     "alcance": "Toque",
@@ -151,10 +161,12 @@
     "proximos_niveis": ""
   },
   {
-    "id": "cantrip_006",
+    "id": "thorn-whip",
+    "idLegado": "cantrip_006",
     "nivel": 0,
     "preparada": true,
     "nome": "Chicotada Espinhosa (Thorn Whip)",
+    "nomeOriginal": "Thorn Whip",
     "escola": "Transmutação",
     "tempo_conjuracao": "1 ação",
     "alcance": "9 m",
@@ -184,10 +196,12 @@
     "proximos_niveis": "O dano aumenta em 1d6 no 5º nível (2d6), 11º nível (3d6) e 17º nível (4d6)."
   },
   {
-    "id": "cantrip_007",
+    "id": "lightning-lure",
+    "idLegado": "cantrip_007",
     "nivel": 0,
     "preparada": true,
     "nome": "Chicote Elétrico (Lightning Lure)",
+    "nomeOriginal": "Lightning Lure",
     "escola": "Evocação",
     "tempo_conjuracao": "1 ação",
     "alcance": "4,5 m",
@@ -217,10 +231,12 @@
     "proximos_niveis": "O dano aumenta em 1d8 no 5º nível (2d8), 11º nível (3d8) e 17º nível (4d8)."
   },
   {
-    "id": "cantrip_008",
+    "id": "sacred-flame",
+    "idLegado": "cantrip_008",
     "nivel": 0,
     "preparada": true,
     "nome": "Chama Sagrada (Sacred Flame)",
+    "nomeOriginal": "Sacred Flame",
     "escola": "Evocação",
     "tempo_conjuracao": "1 ação",
     "alcance": "18 m",
@@ -250,10 +266,12 @@
     "proximos_niveis": "O dano aumenta em 1d8 no 5º nível (2d8), 11º nível (3d8) e 17º nível (4d8)."
   },
   {
-    "id": "cantrip_009",
+    "id": "produce-flame",
+    "idLegado": "cantrip_009",
     "nivel": 0,
     "preparada": true,
     "nome": "Produzir Chama (Produce Flame)",
+    "nomeOriginal": "Produce Flame",
     "escola": "Conjuração",
     "tempo_conjuracao": "1 ação",
     "alcance": "Pessoal (9 m)",
@@ -276,10 +294,12 @@
     "proximos_niveis": "O dano aumenta em 1d8 no 5º nível (2d8), 11º nível (3d8) e 17º nível (4d8)."
   },
   {
-    "id": "cantrip_010",
+    "id": "vicious-mockery",
+    "idLegado": "cantrip_010",
     "nivel": 0,
     "preparada": true,
     "nome": "Provocação Viciosa (Vicious Mockery)",
+    "nomeOriginal": "Vicious Mockery",
     "escola": "Encantamento",
     "tempo_conjuracao": "1 ação",
     "alcance": "18 m",
@@ -309,10 +329,12 @@
     "proximos_niveis": "O dano aumenta em 1d4 no 5º nível (2d4), 11º nível (3d4) e 17º nível (4d4)."
   },
   {
-    "id": "cantrip_011",
+    "id": "mending",
+    "idLegado": "cantrip_011",
     "nivel": 0,
     "preparada": true,
     "nome": "Consertar (Mending)",
+    "nomeOriginal": "Mending",
     "escola": "Transmutação",
     "tempo_conjuracao": "1 minuto",
     "alcance": "Toque",
@@ -335,10 +357,12 @@
     "proximos_niveis": ""
   },
   {
-    "id": "cantrip_012",
+    "id": "create-bonfire",
+    "idLegado": "cantrip_012",
     "nivel": 0,
     "preparada": true,
     "nome": "Criar Chama (Create Bonfire)",
+    "nomeOriginal": "Create Bonfire",
     "escola": "Conjuração",
     "tempo_conjuracao": "1 ação",
     "alcance": "18 m",
@@ -368,10 +392,12 @@
     "proximos_niveis": "O dano aumenta em 1d8 no 5º nível (2d8), 11º nível (3d8) e 17º nível (4d8)."
   },
   {
-    "id": "cantrip_013",
+    "id": "control-flames",
+    "idLegado": "cantrip_013",
     "nivel": 0,
     "preparada": true,
     "nome": "Controlar Chamas (Control Flames)",
+    "nomeOriginal": "Control Flames",
     "escola": "Transmutação",
     "tempo_conjuracao": "1 ação",
     "alcance": "18 m",
@@ -394,10 +420,12 @@
     "proximos_niveis": ""
   },
   {
-    "id": "cantrip_014",
+    "id": "shape-water",
+    "idLegado": "cantrip_014",
     "nivel": 0,
     "preparada": true,
     "nome": "Controlar Água (Shape Water)",
+    "nomeOriginal": "Shape Water",
     "escola": "Transmutação",
     "tempo_conjuracao": "1 ação",
     "alcance": "9 m",
@@ -420,10 +448,12 @@
     "proximos_niveis": ""
   },
   {
-    "id": "cantrip_015",
+    "id": "acid-splash",
+    "idLegado": "cantrip_015",
     "nivel": 0,
     "preparada": true,
     "nome": "Espirro Ácido (Acid Splash)",
+    "nomeOriginal": "Acid Splash",
     "escola": "Conjuração",
     "tempo_conjuracao": "1 ação",
     "alcance": "18 m",
@@ -453,10 +483,12 @@
     "proximos_niveis": "O dano aumenta em 1d6 no 5º nível (2d6), 11º nível (3d6) e 17º nível (4d6)."
   },
   {
-    "id": "cantrip_016",
+    "id": "primal-savagery",
+    "idLegado": "cantrip_016",
     "nivel": 0,
     "preparada": true,
     "nome": "Decomposição Primitiva (Primal Savagery)",
+    "nomeOriginal": "Primal Savagery",
     "escola": "Transmutação",
     "tempo_conjuracao": "1 ação",
     "alcance": "Pessoal",
@@ -486,10 +518,12 @@
     "proximos_niveis": "O dano aumenta em 1d10 no 5º nível (2d10), 11º nível (3d10) e 17º nível (4d10)."
   },
   {
-    "id": "cantrip_017",
+    "id": "fire-bolt",
+    "idLegado": "cantrip_017",
     "nivel": 0,
     "preparada": true,
     "nome": "Dardo de Fogo (Fire Bolt)",
+    "nomeOriginal": "Fire Bolt",
     "escola": "Evocação",
     "tempo_conjuracao": "1 ação",
     "alcance": "36 m",
@@ -519,10 +553,12 @@
     "proximos_niveis": "O dano aumenta em 1d10 no 5º nível (2d10), 11º nível (3d10) e 17º nível (4d10)."
   },
   {
-    "id": "cantrip_018",
+    "id": "eldritch-blast",
+    "idLegado": "cantrip_018",
     "nivel": 0,
     "preparada": true,
     "nome": "Disparo Místico (Eldritch Blast)",
+    "nomeOriginal": "Eldritch Blast",
     "escola": "Evocação",
     "tempo_conjuracao": "1 ação",
     "alcance": "36 m",
@@ -552,10 +588,12 @@
     "proximos_niveis": "Você dispara dois raios no 5º nível, três raios no 11º nível e quatro raios no 17º nível (fazendo jogadas de ataque separadas)."
   },
   {
-    "id": "cantrip_019",
+    "id": "frostbite",
+    "idLegado": "cantrip_019",
     "nivel": 0,
     "preparada": true,
     "nome": "Garras de Gelo / Toque Gélido (Frostbite)",
+    "nomeOriginal": "Frostbite",
     "escola": "Evocação",
     "tempo_conjuracao": "1 ação",
     "alcance": "18 m",
@@ -585,10 +623,12 @@
     "proximos_niveis": "O dano aumenta em 1d6 no 5º nível (2d6), 11º nível (3d6) e 17º nível (4d6)."
   },
   {
-    "id": "cantrip_020",
+    "id": "green-flame-blade",
+    "idLegado": "cantrip_020",
     "nivel": 0,
     "preparada": true,
     "nome": "Golpe Verdejante (Green-Flame Blade)",
+    "nomeOriginal": "Green-Flame Blade",
     "escola": "Evocação",
     "tempo_conjuracao": "1 ação",
     "alcance": "1,5 m",
@@ -618,10 +658,12 @@
     "proximos_niveis": "No 5º nível o ataque principal causa +1d8 de fogo e o 2º alvo sofre 1d8 + mod; no 11º (+2d8 / 2d8+mod); no 17º (+3d8 / 3d8+mod)."
   },
   {
-    "id": "cantrip_021",
+    "id": "booming-blade",
+    "idLegado": "cantrip_021",
     "nivel": 0,
     "preparada": true,
     "nome": "Golpe Eletrizante (Booming Blade)",
+    "nomeOriginal": "Booming Blade",
     "escola": "Evocação",
     "tempo_conjuracao": "1 ação",
     "alcance": "1,5 m",
@@ -651,10 +693,12 @@
     "proximos_niveis": "No 5º nível o ataque causa +1d8 de trovão no acerto e +2d8 se mover. 11º nível (+2d8 / +3d8), 17º nível (+3d8 / +4d8)."
   },
   {
-    "id": "cantrip_022",
+    "id": "minor-illusion",
+    "idLegado": "cantrip_022",
     "nivel": 0,
     "preparada": true,
     "nome": "Ilusão Menor (Minor Illusion)",
+    "nomeOriginal": "Minor Illusion",
     "escola": "Ilusão",
     "tempo_conjuracao": "1 ação",
     "alcance": "9 m",
@@ -677,10 +721,12 @@
     "proximos_niveis": ""
   },
   {
-    "id": "cantrip_023",
+    "id": "light",
+    "idLegado": "cantrip_023",
     "nivel": 0,
     "preparada": true,
     "nome": "Luz (Light)",
+    "nomeOriginal": "Light",
     "escola": "Evocação",
     "tempo_conjuracao": "1 ação",
     "alcance": "Toque",
@@ -703,10 +749,12 @@
     "proximos_niveis": ""
   },
   {
-    "id": "cantrip_024",
+    "id": "dancing-lights",
+    "idLegado": "cantrip_024",
     "nivel": 0,
     "preparada": true,
     "nome": "Luzes Dançantes (Dancing Lights)",
+    "nomeOriginal": "Dancing Lights",
     "escola": "Evocação",
     "tempo_conjuracao": "1 ação",
     "alcance": "36 m",
@@ -729,10 +777,12 @@
     "proximos_niveis": ""
   },
   {
-    "id": "cantrip_025",
+    "id": "mage-hand",
+    "idLegado": "cantrip_025",
     "nivel": 0,
     "preparada": true,
     "nome": "Mãos Mágicas (Mage Hand)",
+    "nomeOriginal": "Mage Hand",
     "escola": "Conjuração",
     "tempo_conjuracao": "1 ação",
     "alcance": "9 m",
@@ -755,10 +805,12 @@
     "proximos_niveis": ""
   },
   {
-    "id": "cantrip_026",
+    "id": "message",
+    "idLegado": "cantrip_026",
     "nivel": 0,
     "preparada": true,
     "nome": "Mensagem (Message)",
+    "nomeOriginal": "Message",
     "escola": "Transmutação",
     "tempo_conjuracao": "1 ação",
     "alcance": "36 m",
@@ -781,10 +833,12 @@
     "proximos_niveis": ""
   },
   {
-    "id": "cantrip_027",
+    "id": "mold-earth",
+    "idLegado": "cantrip_027",
     "nivel": 0,
     "preparada": true,
     "nome": "Moldar Terra (Mold Earth)",
+    "nomeOriginal": "Mold Earth",
     "escola": "Transmutação",
     "tempo_conjuracao": "1 ação",
     "alcance": "9 m",
@@ -807,10 +861,12 @@
     "proximos_niveis": ""
   },
   {
-    "id": "cantrip_028",
+    "id": "poison-spray",
+    "idLegado": "cantrip_028",
     "nivel": 0,
     "preparada": true,
     "nome": "Névoa Venenosa (Poison Spray)",
+    "nomeOriginal": "Poison Spray",
     "escola": "Conjuração",
     "tempo_conjuracao": "1 ação",
     "alcance": "3 m",
@@ -840,10 +896,12 @@
     "proximos_niveis": "O dano aumenta em 1d12 no 5º nível (2d12), 11º nível (3d12) e 17º nível (4d12)."
   },
   {
-    "id": "cantrip_029",
+    "id": "word-of-radiance",
+    "idLegado": "cantrip_029",
     "nivel": 0,
     "preparada": true,
     "nome": "Palavra Radiante (Word of Radiance)",
+    "nomeOriginal": "Word of Radiance",
     "escola": "Evocação",
     "tempo_conjuracao": "1 ação",
     "alcance": "1,5 m",
@@ -873,10 +931,12 @@
     "proximos_niveis": "O dano aumenta em 1d6 no 5º nível (2d6), 11º nível (3d6) e 17º nível (4d6)."
   },
   {
-    "id": "cantrip_030",
+    "id": "prestidigitation",
+    "idLegado": "cantrip_030",
     "nivel": 0,
     "preparada": true,
     "nome": "Prestidigitação (Prestidigitation)",
+    "nomeOriginal": "Prestidigitation",
     "escola": "Transmutação",
     "tempo_conjuracao": "1 ação",
     "alcance": "3 m",
@@ -899,10 +959,12 @@
     "proximos_niveis": ""
   },
   {
-    "id": "cantrip_031",
+    "id": "blade-ward",
+    "idLegado": "cantrip_031",
     "nivel": 0,
     "preparada": true,
     "nome": "Proteção contra Lâminas (Blade Ward)",
+    "nomeOriginal": "Blade Ward",
     "escola": "Abjuração",
     "tempo_conjuracao": "1 ação",
     "alcance": "Pessoal",
@@ -925,10 +987,12 @@
     "proximos_niveis": ""
   },
   {
-    "id": "cantrip_032",
+    "id": "ray-of-frost",
+    "idLegado": "cantrip_032",
     "nivel": 0,
     "preparada": true,
     "nome": "Raio de Gelo (Ray of Frost)",
+    "nomeOriginal": "Ray of Frost",
     "escola": "Evocação",
     "tempo_conjuracao": "1 ação",
     "alcance": "18 m",
@@ -958,10 +1022,12 @@
     "proximos_niveis": "O dano aumenta em 1d8 no 5º nível (2d8), 11º nível (3d8) e 17º nível (4d8)."
   },
   {
-    "id": "cantrip_033",
+    "id": "sword-burst",
+    "idLegado": "cantrip_033",
     "nivel": 0,
     "preparada": true,
     "nome": "Explosão de Lâminas (Sword Burst)",
+    "nomeOriginal": "Sword Burst",
     "escola": "Conjuração",
     "tempo_conjuracao": "1 ação",
     "alcance": "1,5 m",
@@ -991,10 +1057,12 @@
     "proximos_niveis": "O dano aumenta em 1d6 no 5º nível (2d6), 11º nível (3d6) e 17º nível (4d6)."
   },
   {
-    "id": "cantrip_034",
+    "id": "resistance",
+    "idLegado": "cantrip_034",
     "nivel": 0,
     "preparada": true,
     "nome": "Resistência (Resistance)",
+    "nomeOriginal": "Resistance",
     "escola": "Abjuração",
     "tempo_conjuracao": "1 ação",
     "alcance": "Toque",
@@ -1017,10 +1085,12 @@
     "proximos_niveis": ""
   },
   {
-    "id": "cantrip_035",
+    "id": "toll-the-dead",
+    "idLegado": "cantrip_035",
     "nivel": 0,
     "preparada": true,
     "nome": "Ressonância Mística (Toll the Dead)",
+    "nomeOriginal": "Toll the Dead",
     "escola": "Necromancia",
     "tempo_conjuracao": "1 ação",
     "alcance": "18 m",
@@ -1050,10 +1120,12 @@
     "proximos_niveis": "O dano aumenta em 1d8/1d12 no 5º nível (2d8/2d12), 11º nível (3d8/3d12) e 17º nível (4d8/4d12)."
   },
   {
-    "id": "cantrip_036",
+    "id": "thaumaturgy",
+    "idLegado": "cantrip_036",
     "nivel": 0,
     "preparada": true,
     "nome": "Taumaturgia (Thaumaturgy)",
+    "nomeOriginal": "Thaumaturgy",
     "escola": "Transmutação",
     "tempo_conjuracao": "1 ação",
     "alcance": "9 m",
@@ -1076,10 +1148,12 @@
     "proximos_niveis": ""
   },
   {
-    "id": "cantrip_037",
+    "id": "shocking-grasp",
+    "idLegado": "cantrip_037",
     "nivel": 0,
     "preparada": true,
     "nome": "Toque Chocante (Shocking Grasp)",
+    "nomeOriginal": "Shocking Grasp",
     "escola": "Evocação",
     "tempo_conjuracao": "1 ação",
     "alcance": "Toque",
@@ -1109,10 +1183,12 @@
     "proximos_niveis": "O dano aumenta em 1d8 no 5º nível (2d8), 11º nível (3d8) e 17º nível (4d8)."
   },
   {
-    "id": "cantrip_038",
+    "id": "chill-touch",
+    "idLegado": "cantrip_038",
     "nivel": 0,
     "preparada": true,
     "nome": "Toque Gélido / Toque Macabro (Chill Touch)",
+    "nomeOriginal": "Chill Touch",
     "escola": "Necromancia",
     "tempo_conjuracao": "1 ação",
     "alcance": "36 m",
@@ -1142,10 +1218,12 @@
     "proximos_niveis": "O dano aumenta em 1d8 no 5º nível (2d8), 11º nível (3d8) e 17º nível (4d8)."
   },
   {
-    "id": "cantrip_039",
+    "id": "spare-the-dying",
+    "idLegado": "cantrip_039",
     "nivel": 0,
     "preparada": true,
     "nome": "Poupá-los da Morte (Spare the Dying)",
+    "nomeOriginal": "Spare the Dying",
     "escola": "Necromancia",
     "tempo_conjuracao": "1 ação",
     "alcance": "Toque",
@@ -1168,10 +1246,12 @@
     "proximos_niveis": ""
   },
   {
-    "id": "cantrip_040",
+    "id": "thunderclap",
+    "idLegado": "cantrip_040",
     "nivel": 0,
     "preparada": true,
     "nome": "Trovoada (Thunderclap)",
+    "nomeOriginal": "Thunderclap",
     "escola": "Evocação",
     "tempo_conjuracao": "1 ação",
     "alcance": "1,5 m",
@@ -1201,10 +1281,12 @@
     "proximos_niveis": "O dano aumenta em 1d6 no 5º nível (2d6), 11º nível (3d6) e 17º nível (4d6)."
   },
   {
-    "id": "cantrip_041",
+    "id": "druidcraft",
+    "idLegado": "cantrip_041",
     "nivel": 0,
     "preparada": true,
     "nome": "Mágica Druídica (Druidcraft)",
+    "nomeOriginal": "Druidcraft",
     "escola": "Transmutação",
     "tempo_conjuracao": "1 ação",
     "alcance": "9 m",
@@ -1227,10 +1309,12 @@
     "proximos_niveis": ""
   },
   {
-    "id": "cantrip_042",
+    "id": "gust",
+    "idLegado": "cantrip_042",
     "nivel": 0,
     "preparada": true,
     "nome": "Rajada de Vento (Gust)",
+    "nomeOriginal": "Gust",
     "escola": "Transmutação",
     "tempo_conjuracao": "1 ação",
     "alcance": "9 m",

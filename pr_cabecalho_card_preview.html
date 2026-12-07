@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Protótipo — cabeçalho em card</title>
+  <style>
+    :root { color-scheme: light; --ink:#392818; --muted:#756657; --line:#d8c9b7; --brown:#804018; --paper:#faf7f0; --cream:#eee7d9; --gold:#b9894a; }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100vh; padding:clamp(16px,4vw,52px); background:#e7e1d5; color:var(--ink); font:15px/1.45 "Segoe UI",sans-serif; }
+    button,input,select { font:inherit; }
+    button { cursor:pointer; }
+    button:focus-visible,input:focus-visible,select:focus-visible { outline:3px solid #c57b31; outline-offset:2px; }
+    .page { max-width:1080px; margin:auto; }
+    .intro { margin:0 0 20px; }
+    .eyebrow { color:var(--brown); font-size:11px; font-weight:800; letter-spacing:.16em; text-transform:uppercase; }
+    h1,h2,p { margin-top:0; }
+    h1 { margin-bottom:5px; font:700 clamp(22px,3vw,31px)/1.2 Georgia,serif; }
+    .intro p { margin-bottom:0; color:var(--muted); }
+    .card { overflow:hidden; border:1px solid #b89469; border-radius:18px; background:var(--paper); box-shadow:0 15px 36px #3a28121c; }
+    .card-top { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; padding:13px 24px; border-bottom:1px solid var(--line); background:linear-gradient(110deg,#f6eddd,#fffaf1); }
+    .card-mark { display:flex; align-items:center; gap:10px; color:var(--brown); font-size:11px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; }
+    .mark-icon { display:grid; width:28px; height:28px; place-items:center; border:1px solid #ad7a42; border-radius:50%; font:18px Georgia,serif; }
+    .top-actions { display:flex; flex-wrap:wrap; gap:7px; }
+    .top-actions button { padding:6px 10px; border:1px solid #cdb8a1; border-radius:7px; background:#fffaf2; color:#71543a; font-size:12px; }
+    .top-actions button:disabled { opacity:.65; cursor:default; }
+    .card-main { display:grid; grid-template-columns:minmax(0,1fr) 270px; gap:28px; align-items:center; padding:24px; }
+    .name-label { display:block; margin-bottom:7px; color:var(--brown); font-size:11px; font-weight:800; letter-spacing:.13em; text-transform:uppercase; }
+    .character-name { margin:0 0 6px; font:700 clamp(32px,5vw,57px)/1.06 Georgia,serif; overflow-wrap:anywhere; }
+    .character-name.empty { color:#8d8274; font-weight:400; }
+    .byline { margin:0; color:var(--muted); }
+    .byline strong { color:var(--ink); font-weight:650; }
+    .xp-box { padding:14px 16px; border:1px solid #d3bca0; border-radius:12px; background:#f5ede1; }
+    .xp-head,.xp-foot { display:flex; justify-content:space-between; align-items:center; gap:8px; }
+    .xp-head { margin-bottom:13px; color:var(--brown); font-size:11px; font-weight:800; letter-spacing:.07em; text-transform:uppercase; }
+    .level-badge { padding:3px 7px; border:1px solid #ccb89e; border-radius:99px; background:#fffaf2; font-size:10px; white-space:nowrap; }
+    .xp-track { height:11px; overflow:hidden; border:1px solid #a78c70; border-radius:99px; background:#e2ddd5; }
+    .xp-fill { width:0; height:100%; background:linear-gradient(90deg,#a05a27,#d59b45); transition:width .2s; }
+    .xp-foot { margin-top:9px; font-size:12px; color:var(--muted); }
+    .xp-foot strong { color:var(--brown); font-size:22px; line-height:1; }
+    .xp-add { flex:0 0 auto; min-height:30px; padding:4px 8px; border:1px solid #9c6737; border-radius:7px; background:#fffaf2; color:var(--brown); font-size:11px; font-weight:750; }
+    .xp-add:hover { background:#fbe5c9; }
+    .card-divider { margin:0 24px; border:0; border-top:1px solid #c9a67b; }
+    .details { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; padding:18px 24px 24px; }
+    .detail { min-width:0; padding:11px 13px; border:1px solid var(--line); border-radius:10px; background:#f3ede3; }
+    .detail-button { position:relative; width:100%; color:var(--ink); text-align:left; cursor:pointer; transition:background .15s,border-color .15s,box-shadow .15s,transform .15s; }
+    .detail-button:hover,.detail-button:focus-visible { border-color:#9c6737; background:#fff7ea; box-shadow:0 4px 12px #66370d1a; transform:translateY(-1px); }
+    .detail-button:active { transform:translateY(0); }
+    .detail-button:focus-visible { outline:3px solid #c57b31; outline-offset:2px; }
+    .detail-info { display:inline-block; width:16px; height:16px; margin-left:4px; vertical-align:-3px; opacity:0; transition:opacity .15s; }
+    .detail-button:hover .detail-info,.detail-button:focus-visible .detail-info { opacity:1; }
+    @media(hover:none) { .detail-info { opacity:1; } }
+    .detail-label { display:block; margin-bottom:4px; color:#78573b; font-size:11px; font-weight:750; }
+    .detail-value { display:block; font-weight:750; overflow-wrap:anywhere; }
+    .detail-value.placeholder { color:#897c6e; font-weight:450; }
+    .detail-sub { display:block; margin-top:3px; color:#775c42; font-size:12px; line-height:1.3; }
+    .detail-sub[hidden] { display:none; }
+    .card-bottom { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:12px 24px; border-top:1px solid var(--line); background:#f5f0e7; }
+    .readonly { color:var(--muted); font-size:12px; }
+    .primary { padding:10px 17px; border:1px solid #70320f; border-radius:8px; background:var(--brown); color:white; font-weight:750; }
+    .primary:hover { background:#69310e; }
+    .secondary { padding:10px 17px; border:1px solid #bda88f; border-radius:8px; background:#fffaf2; color:var(--ink); font-weight:650; }
+    .note { margin:15px 2px; color:var(--muted); font-size:12px; }
+    .example-row { display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-top:14px; }
+    .example-row button { padding:7px 11px; border:1px solid #bda88f; border-radius:7px; background:#fffaf2; color:var(--brown); font-size:12px; font-weight:700; }
+    .example-row span { color:var(--muted); font-size:12px; }
+    .xp-preview { margin:12px 0 0; padding:10px 12px; border:1px solid var(--line); border-radius:8px; background:#f5ede1; color:var(--brown); font-weight:650; }
+    .properties-intro { margin:0 0 15px; color:var(--muted); }
+    .properties-list { display:grid; gap:9px; }
+    .property { padding:11px 13px; border:1px solid var(--line); border-radius:9px; background:#fffaf2; }
+    .property strong { display:block; margin-bottom:3px; color:var(--brown); }
+    .property span { color:var(--ink); }
+    dialog { width:min(690px,calc(100% - 24px)); max-height:min(88vh,900px); padding:0; border:1px solid #bda88f; border-radius:16px; color:var(--ink); background:var(--paper); box-shadow:0 25px 75px #21150870; }
+    dialog::backdrop { background:#20170dbb; backdrop-filter:blur(3px); }
+    .modal-head { display:flex; align-items:start; justify-content:space-between; gap:15px; padding:22px 25px 17px; border-bottom:1px solid var(--line); background:linear-gradient(#fff9ef,#f3e7d4); }
+    .modal-head h2 { margin:4px 0 3px; font:700 25px Georgia,serif; }
+    .modal-head p { margin:0; color:var(--muted); font-size:13px; }
+    .close { width:36px; height:36px; border:1px solid var(--line); border-radius:50%; background:#fffaf2; color:var(--ink); font-size:20px; line-height:1; }
+    .modal-body { max-height:calc(88vh - 183px); overflow:auto; padding:21px 25px; }
+    fieldset { margin:0 0 19px; padding:0; border:0; }
+    legend { width:100%; margin-bottom:11px; padding-bottom:6px; border-bottom:1px solid var(--line); font:700 17px Georgia,serif; }
+    .form-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:13px; }
+    .field label { display:block; margin-bottom:5px; color:#69472c; font-size:12px; font-weight:750; }
+    .field input,.field select { width:100%; min-height:42px; padding:8px 10px; border:1px solid #bfa98f; border-radius:7px; background:white; color:var(--ink); }
+    .field input:disabled { background:#eee9e2; color:#695f55; }
+    .field small { display:block; margin-top:4px; color:var(--muted); font-size:11px; }
+    .modal-actions { display:flex; justify-content:flex-end; gap:9px; padding:15px 25px; border-top:1px solid var(--line); background:#f5f0e7; }
+    @media(max-width:690px) { .card-main { grid-template-columns:1fr; gap:18px; } .details { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+    @media(max-width:440px) { .card-top,.card-main,.details,.card-bottom { padding-left:16px; padding-right:16px; } .card-bottom { align-items:stretch; flex-direction:column; } .details { gap:7px; } .form-grid { grid-template-columns:1fr; } .modal-head,.modal-body,.modal-actions { padding-left:17px; padding-right:17px; } }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="intro"><span class="eyebrow">Prévia interativa</span><h1>Cabeçalho da ficha em um card</h1><p>Os dados ficam somente para leitura. O botão Editar abre um rascunho; Cancelar descarta e Salvar aplica apenas nesta prévia.</p></header>
+    <section class="card" aria-label="Resumo do personagem">
+      <div class="card-top"><div class="card-mark"><span class="mark-icon" aria-hidden="true">✦</span> Identidade do personagem</div><div class="top-actions" aria-label="Ações da ficha, ilustrativas"><button type="button" disabled>Backup</button><button type="button" disabled>Limpar ficha</button><button type="button" disabled>Importar</button><button type="button" disabled>Salvar ficha</button><button type="button" disabled aria-label="Configurações">⚙</button></div></div>
+      <div class="card-main"><div><span class="name-label">Personagem</span><h2 id="viewName" class="character-name empty">Nome do Personagem</h2><p class="byline">Jogador <strong id="viewPlayer">Não informado</strong></p></div><div class="xp-box" role="group" aria-label="Experiência"><div class="xp-head"><span>✦ Experiência</span><span id="viewLevelBadge" class="level-badge">NÍVEL 1</span></div><div class="xp-track"><div id="xpFill" class="xp-fill"></div></div><div class="xp-foot"><span><strong id="viewXp">0</strong> <span id="viewXpNext">/ 300 XP</span></span><button id="addXpButton" class="xp-add" type="button">＋ Adicionar XP</button></div></div></div>
+      <hr class="card-divider"><div class="details"><button id="classCard" class="detail detail-button" type="button" aria-label="Ver propriedades da classe Clérigo"><span class="detail-label">Classe e nível <img class="detail-info" src="assets/icons/interface/info-circle.svg" alt="" aria-hidden="true"></span><span id="viewClass" class="detail-value">Clérigo · Nível 1</span><span id="viewSubclass" class="detail-sub" hidden></span></button><button id="speciesCard" class="detail detail-button" type="button" aria-label="Ver propriedades da espécie"><span class="detail-label">Espécie <img class="detail-info" src="assets/icons/interface/info-circle.svg" alt="" aria-hidden="true"></span><span id="viewRace" class="detail-value placeholder">Não definida</span><span id="viewLineage" class="detail-sub" hidden></span></button><button id="backgroundCard" class="detail detail-button" type="button" aria-label="Ver propriedades do antecedente Acólito"><span class="detail-label">Antecedente <img class="detail-info" src="assets/icons/interface/info-circle.svg" alt="" aria-hidden="true"></span><span id="viewBackground" class="detail-value">Acólito</span></button><button id="alignmentCard" class="detail detail-button" type="button" aria-label="Ver detalhes do alinhamento"><span class="detail-label">Alinhamento <img class="detail-info" src="assets/icons/interface/info-circle.svg" alt="" aria-hidden="true"></span><span id="viewAlignment" class="detail-value placeholder">Não definido</span></button></div>
+      <div class="card-bottom"><span class="readonly">Visualização · campos sem edição direta</span><button id="editButton" class="primary" type="button">✎ Editar cabeçalho</button></div>
+    </section>
+    <div class="example-row"><button id="exampleButton" type="button">Ver exemplo 2024 com linhagem e subclasse</button><span>Clérigo do Domínio da Vida, nível 3 · Elfo da linhagem Alto Elfo.</span></div>
+    <p class="note">Protótipo isolado: as ações de Backup, Limpar, Importar e Salvar ficha são apenas referências visuais. Nenhum dado real é alterado.</p>
+    <p class="note">Referências do exemplo: <a href="https://www.dndbeyond.com/sources/dnd/br-2024/character-classes" target="_blank" rel="noopener noreferrer">Clérigo e Domínio da Vida (2024)</a> · <a href="https://www.dndbeyond.com/sources/dnd/br-2024/character-origins" target="_blank" rel="noopener noreferrer">linhagens élficas (2024)</a>.</p>
+  </main>
+  <dialog id="editDialog" aria-labelledby="editTitle">
+    <form id="editForm">
+      <div class="modal-head"><div><span class="eyebrow">Edição do cabeçalho</span><h2 id="editTitle">Dados do personagem</h2><p>As alterações aparecem no card somente ao salvar.</p></div><button id="closeButton" class="close" type="button" aria-label="Fechar sem salvar">×</button></div>
+      <div class="modal-body">
+        <fieldset><legend>Identidade</legend><div class="form-grid"><div class="field"><label for="nameInput">Nome do personagem</label><input id="nameInput" maxlength="80" placeholder="Nome do Personagem"></div><div class="field"><label for="playerInput">Nome do jogador</label><input id="playerInput" maxlength="80" placeholder="Nome do Jogador"></div></div></fieldset>
+        <fieldset><legend>Origem e classe</legend><div class="form-grid">
+          <div class="field"><label for="classInput">Classe</label><select id="classInput"><option>Clérigo</option><option>Guerreiro</option><option>Feiticeiro</option><option>Ladino</option></select></div>
+          <div class="field"><label for="subclassInput">Subclasse</label><select id="subclassInput"><option value="">Nenhuma</option></select><small>Opções da classe selecionada; no exemplo 2024, disponíveis a partir do nível 3.</small></div>
+          <div class="field"><label for="raceInput">Espécie (raça em 2014)</label><select id="raceInput"><option value="">Não definida</option><option>Humano</option><option>Elfo</option><option>Anão</option><option>Gnomo</option><option>Halfling</option></select></div>
+          <div class="field"><label for="lineageInput">Linhagem</label><select id="lineageInput"><option value="">Não se aplica</option></select><small>Opções conforme a espécie selecionada.</small></div>
+          <div class="field"><label for="backgroundInput">Antecedente</label><select id="backgroundInput"><option>Acólito</option><option>Artesão</option><option>Charlatão</option><option>Criminoso</option><option>Artista</option></select></div>
+          <div class="field"><label for="alignmentInput">Alinhamento</label><select id="alignmentInput"><option value="">Não definido</option><option>Leal e Bom</option><option>Neutro e Bom</option><option>Caótico e Bom</option><option>Leal e Neutro</option><option>Neutro</option><option>Caótico e Neutro</option><option>Leal e Mau</option><option>Neutro e Mau</option><option>Caótico e Mau</option></select></div>
+        </div></fieldset>
+      </div>
+      <div class="modal-actions"><button id="cancelButton" class="secondary" type="button">Cancelar</button><button class="primary" type="submit">Salvar alterações</button></div>
+    </form>
+  </dialog>
+  <dialog id="xpDialog" aria-labelledby="xpTitle">
+    <form id="xpForm">
+      <div class="modal-head"><div><span class="eyebrow">Progressão</span><h2 id="xpTitle">Adicionar XP</h2><p>O valor será somado ao XP atual apenas ao confirmar.</p></div><button id="xpCloseButton" class="close" type="button" aria-label="Fechar sem adicionar XP">×</button></div>
+      <div class="modal-body"><div class="field"><label for="xpAmount">XP a adicionar</label><input id="xpAmount" type="number" min="1" step="1" required inputmode="numeric" placeholder="Ex.: 150"></div><p id="xpPreview" class="xp-preview" aria-live="polite">XP atual: 0</p></div>
+      <div class="modal-actions"><button id="xpCancelButton" class="secondary" type="button">Cancelar</button><button class="primary" type="submit">Confirmar XP</button></div>
+    </form>
+  </dialog>
+  <dialog id="backgroundDialog" aria-labelledby="backgroundTitle">
+    <div class="modal-head"><div><span class="eyebrow">Antecedente · 2024</span><h2 id="backgroundTitle">Acólito</h2><p>Propriedades do antecedente selecionado</p></div><button id="backgroundCloseButton" class="close" type="button" aria-label="Fechar propriedades do antecedente">×</button></div>
+    <div class="modal-body"><p id="backgroundDescription" class="properties-intro"></p><div id="backgroundProperties" class="properties-list"></div></div>
+    <div class="modal-actions"><button id="backgroundDoneButton" class="secondary" type="button">Fechar</button></div>
+  </dialog>
+  <dialog id="detailDialog" aria-labelledby="detailTitle">
+    <div class="modal-head"><div><span id="detailEyebrow" class="eyebrow">Propriedades · 2024</span><h2 id="detailTitle"></h2><p id="detailSubtitle"></p></div><button id="detailCloseButton" class="close" type="button" aria-label="Fechar propriedades">×</button></div>
+    <div class="modal-body"><p id="detailDescription" class="properties-intro"></p><div id="detailProperties" class="properties-list"></div><p class="note"><a id="detailSource" target="_blank" rel="noopener noreferrer">Consultar regras oficiais de 2024</a></p></div>
+    <div class="modal-actions"><button id="detailDoneButton" class="secondary" type="button">Fechar</button></div>
+  </dialog>
+  <script>
+    const state = { name:'', player:'', className:'Clérigo', subclass:'', level:1, race:'', lineage:'', background:'Acólito', alignment:'', xp:0 };
+    const dialog = document.getElementById('editDialog');
+    const xpDialog = document.getElementById('xpDialog');
+    const backgroundDialog = document.getElementById('backgroundDialog');
+    const detailDialog = document.getElementById('detailDialog');
+    let currentDetailTrigger = null;
+    const byId = id => document.getElementById(id);
+    const subclasses2024 = { 'Clérigo':['Domínio da Vida'], 'Guerreiro':['Campeão'], 'Feiticeiro':['Feitiçaria Dracônica'], 'Ladino':['Ladrão'] };
+    const lineages2024 = { 'Elfo':['Drow','Alto Elfo','Elfo da Floresta'], 'Gnomo':['Gnomo da Floresta','Gnomo da Rocha'] };
+    const backgrounds2024 = {
+      'Acólito': { description:'Você dedicou parte da vida ao serviço de um templo, aprendendo os costumes e as responsabilidades de uma comunidade de fé.', attributes:'Inteligência, Sabedoria e Carisma', feat:'Iniciado Mágico (Clérigo)', skills:'Intuição e Religião', tools:'Suprimentos de calígrafo', equipment:'Suprimentos de calígrafo, livro de orações, símbolo sagrado, pergaminho (10 folhas), robe e 8 PO' },
+      'Artesão': { description:'Você aprendeu um ofício com prática e dedicação, transformando matéria-prima em trabalho de valor.', attributes:'Força, Destreza e Inteligência', feat:'Artesão', skills:'Investigação e Persuasão', tools:'Um tipo de ferramenta de artesão, à escolha', equipment:'Ferramentas de artesão à escolha, duas bolsas e traje de viajante' },
+      'Charlatão': { description:'Você sobreviveu usando conversa, disfarces e identidades inventadas para conquistar a confiança de outras pessoas.', attributes:'Destreza, Constituição e Carisma', feat:'Hábil', skills:'Enganação e Prestidigitação', tools:'Kit de falsificação', equipment:'Kit de falsificação, fantasia e roupas finas' },
+      'Criminoso': { description:'Você cresceu à margem da lei e aprendeu a encontrar oportunidades e sobreviver no submundo.', attributes:'Destreza, Constituição e Inteligência', feat:'Alerta', skills:'Furtividade e Prestidigitação', tools:'Ferramentas de ladrão', equipment:'Duas adagas, ferramentas de ladrão, pé de cabra, duas bolsas e traje de viajante' },
+      'Artista': { description:'Você desenvolveu seu talento se apresentando para públicos e vivendo da atenção que conquista.', attributes:'Força, Destreza e Carisma', feat:'Músico', skills:'Acrobacia e Atuação', tools:'Um instrumento musical, à escolha', equipment:'Instrumento musical à escolha, duas fantasias, espelho, perfume e traje de viajante' }
+    };
+    // Paráfrases da seção "The Nine Alignments", Player's Handbook 2024, cap. 2, p. 39.
+    const alignmentDescriptions2024 = {
+      'Leal e Bom':'Busca fazer o bem respeitando deveres e expectativas da comunidade. Costuma enfrentar injustiças e proteger quem precisa.',
+      'Neutro e Bom':'Procura ajudar as pessoas conforme suas necessidades. Segue regras quando elas ajudam, mas não se sente preso a elas.',
+      'Caótico e Bom':'Segue a própria consciência para fazer o bem, mesmo quando isso contraria costumes ou expectativas dos outros.',
+      'Leal e Neutro':'Age segundo leis, tradições ou um código pessoal e valoriza a disciplina, sem se deixar conduzir por cada apelo moral do momento.',
+      'Neutro':'Prefere não tomar partido em disputas morais ou ideológicas e decide pelo que parece mais adequado em cada situação.',
+      'Caótico e Neutro':'Valoriza a liberdade pessoal e tende a seguir seus impulsos, dando pouca importância a regras ou expectativas alheias.',
+      'Leal e Mau':'Persegue interesses egoístas de forma calculada, usando regras, hierarquias, lealdades ou tradições para conseguir o que quer.',
+      'Neutro e Mau':'Busca satisfazer os próprios desejos sem se preocupar com o dano que pode causar aos outros.',
+      'Caótico e Mau':'Age de maneira violenta e imprevisível, movido por ódio, crueldade ou desejo de causar destruição.'
+    };
+    function fillOptions(select, values, placeholder, selected) {
+      select.replaceChildren();
+      const blank = new Option(placeholder, ''); select.add(blank);
+      for (const value of values) select.add(new Option(value, value));
+      select.value = values.includes(selected) ? selected : '';
+    }
+    function refreshSubclass(selected='') {
+      const select=byId('subclassInput');
+      const available=state.level>=3;
+      fillOptions(select,available ? subclasses2024[byId('classInput').value] || [] : [],available?'Nenhuma':'Disponível no nível 3',selected);
+      select.disabled=!available;
+    }
+    function refreshLineage(selected='') {
+      const select=byId('lineageInput');
+      const options=lineages2024[byId('raceInput').value] || [];
+      fillOptions(select,options,options.length?'Selecione uma linhagem':'Não se aplica',selected);
+      select.disabled=!options.length;
+    }
+    function setValue(id, value, fallback) { const el=byId(id); el.textContent=value || fallback; el.classList.toggle('placeholder', !value); }
+    function render() {
+      setValue('viewName',state.name,'Nome do Personagem'); byId('viewName').classList.toggle('empty',!state.name);
+      setValue('viewPlayer',state.player,'Não informado');
+      setValue('viewClass',`${state.className} · Nível ${state.level}`,'Não definida');
+      setValue('viewRace',state.race,'Não definida'); setValue('viewBackground',state.background,'Não definido'); setValue('viewAlignment',state.alignment,'Não definido');
+      byId('classCard').setAttribute('aria-label',`Ver propriedades da classe ${state.className}, nível ${state.level}`);
+      byId('speciesCard').setAttribute('aria-label',`Ver propriedades da espécie ${state.race || 'não definida'}`);
+      byId('backgroundCard').setAttribute('aria-label',`Ver propriedades do antecedente ${state.background}`);
+      byId('alignmentCard').setAttribute('aria-label',`Ver detalhes do alinhamento ${state.alignment || 'não definido'}`);
+      byId('viewSubclass').textContent=state.subclass ? `Subclasse · ${state.subclass}` : '';
+      byId('viewSubclass').hidden=!state.subclass;
+      byId('viewLineage').textContent=state.lineage ? `Linhagem · ${state.lineage}` : '';
+      byId('viewLineage').hidden=!state.lineage;
+      byId('viewLevelBadge').textContent=`NÍVEL ${state.level}`; byId('viewXp').textContent=state.xp.toLocaleString('pt-BR');
+      const thresholds=[0,300,900,2700,6500,14000,23000,34000,48000,64000,85000,100000,120000,140000,165000,195000,225000,265000,305000,355000];
+      const next=thresholds[state.level] ?? thresholds.at(-1); const start=thresholds[state.level-1] ?? 0;
+      const pct=state.level>=20 ? 100 : Math.max(0,Math.min(100,Math.round((state.xp-start)/(next-start)*100)));
+      byId('xpFill').style.width=`${pct}%`; byId('viewXpNext').textContent=state.level>=20?'XP · nível máximo':`/ ${next.toLocaleString('pt-BR')} XP`;
+    }
+    function openEditor() { byId('nameInput').value=state.name; byId('playerInput').value=state.player; byId('classInput').value=state.className; refreshSubclass(state.subclass); byId('raceInput').value=state.race; refreshLineage(state.lineage); byId('backgroundInput').value=state.background; byId('alignmentInput').value=state.alignment; dialog.showModal(); byId('nameInput').focus(); }
+    function closeEditor() { dialog.close(); byId('editButton').focus(); }
+    byId('editButton').addEventListener('click',openEditor); byId('closeButton').addEventListener('click',closeEditor); byId('cancelButton').addEventListener('click',closeEditor);
+    dialog.addEventListener('cancel',event=>{ event.preventDefault(); closeEditor(); });
+    byId('classInput').addEventListener('change',()=>refreshSubclass());
+    byId('raceInput').addEventListener('change',()=>refreshLineage());
+    byId('editForm').addEventListener('submit',event=>{ event.preventDefault(); state.name=byId('nameInput').value.trim();state.player=byId('playerInput').value.trim();state.className=byId('classInput').value;state.subclass=byId('subclassInput').value;state.race=byId('raceInput').value;state.lineage=byId('lineageInput').value;state.background=byId('backgroundInput').value;state.alignment=byId('alignmentInput').value;render();closeEditor(); });
+    byId('exampleButton').addEventListener('click',()=>{ state.className='Clérigo';state.subclass='Domínio da Vida';state.level=3;state.race='Elfo';state.lineage='Alto Elfo';state.alignment='Leal e Bom';state.xp=1000;render(); });
+    function openBackgroundProperties() {
+      const data=backgrounds2024[state.background];
+      if (!data) return;
+      byId('backgroundTitle').textContent=state.background;
+      byId('backgroundDescription').textContent=data.description;
+      const list=byId('backgroundProperties');
+      list.replaceChildren();
+      for (const [title,value] of [
+        ['Aumento de atributo',data.attributes],
+        ['Talento de origem',data.feat],
+        ['Proficiências em perícias',data.skills],
+        ['Proficiência em ferramentas',data.tools],
+        ['Equipamento inicial',data.equipment]
+      ]) {
+        const card=document.createElement('div'); card.className='property';
+        const heading=document.createElement('strong'); heading.textContent=title;
+        const detail=document.createElement('span'); detail.textContent=value;
+        card.append(heading,detail); list.append(card);
+      }
+      backgroundDialog.showModal(); byId('backgroundCloseButton').focus();
+    }
+    function closeBackgroundProperties() { backgroundDialog.close(); byId('backgroundCard').focus(); }
+    byId('backgroundCard').addEventListener('click',openBackgroundProperties);
+    byId('backgroundCloseButton').addEventListener('click',closeBackgroundProperties);
+    byId('backgroundDoneButton').addEventListener('click',closeBackgroundProperties);
+    backgroundDialog.addEventListener('cancel',event=>{event.preventDefault();closeBackgroundProperties();});
+    function showDetailProperties(kind) {
+      currentDetailTrigger=byId(`${kind}Card`);
+      const properties=[];
+      let title, description, subtitle, source;
+      if (kind==='class') {
+        title=state.className; subtitle=`Classe e nível · ${state.level}`;
+        description='Prévia de consulta da classe. Na integração, este quadro abrirá as características completas da classe, preservando a edição de regras do personagem.';
+        properties.push(['Nível atual',String(state.level)],['Subclasse',state.subclass || (state.level<3?'Disponível a partir do nível 3':'Não selecionada')]);
+        source='https://www.dndbeyond.com/sources/dnd/br-2024/character-classes';
+      } else if (kind==='species') {
+        title=state.race || 'Espécie não definida'; subtitle='Espécie e linhagem';
+        description=state.race==='Elfo' ? 'Na edição 2024, Elfo é uma espécie com uma linhagem élfica à escolha.' : 'Prévia de consulta da espécie. Na integração, este quadro abrirá as características da espécie selecionada.';
+        properties.push(['Espécie',state.race || 'Não selecionada']);
+        if (state.race==='Elfo' || state.race==='Gnomo') properties.push(['Linhagem',state.lineage || 'Não selecionada']);
+        if (state.race==='Elfo') properties.push(['Características élficas','Visão no Escuro, Linhagem Élfica, Ancestralidade Feérica, Sentidos Aguçados e Transe']);
+        source='https://www.dndbeyond.com/sources/dnd/br-2024/character-origins';
+      } else {
+        title=state.alignment || 'Alinhamento não definido'; subtitle='Alinhamento';
+        description=alignmentDescriptions2024[state.alignment] || 'Escolha um alinhamento em Editar cabeçalho para ver aqui sua descrição. O alinhamento combina uma atitude em relação à ordem com uma orientação moral.';
+        const [order,morality]=state.alignment==='Neutro' ? ['Neutro','Neutro'] : state.alignment ? state.alignment.split(' e ') : ['Não selecionado','Não selecionado'];
+        properties.push(['Ordem',order],['Moralidade',morality]);
+        if (state.alignment) properties.push(['Interpretação','Esta descrição é uma orientação geral, não uma obrigação: personagens podem agir de modo diferente do padrão do seu alinhamento.']);
+        source='docs/PlayersHandbook2024.pdf#page=38';
+      }
+      byId('detailTitle').textContent=title;
+      byId('detailSubtitle').textContent=subtitle;
+      byId('detailDescription').textContent=description;
+      const list=byId('detailProperties'); list.replaceChildren();
+      for (const [heading,value] of properties) {
+        const card=document.createElement('div'); card.className='property';
+        const name=document.createElement('strong'); name.textContent=heading;
+        const text=document.createElement('span'); text.textContent=value;
+        card.append(name,text); list.append(card);
+      }
+      byId('detailSource').href=source;
+      byId('detailSource').textContent=kind==='alignment' ? 'Fonte: Player’s Handbook 2024, capítulo 2, p. 39' : 'Consultar regras oficiais de 2024';
+      detailDialog.showModal(); byId('detailCloseButton').focus();
+    }
+    function closeDetailProperties() { detailDialog.close(); currentDetailTrigger?.focus(); }
+    for (const kind of ['class','species','alignment']) byId(`${kind}Card`).addEventListener('click',()=>showDetailProperties(kind));
+    byId('detailCloseButton').addEventListener('click',closeDetailProperties);
+    byId('detailDoneButton').addEventListener('click',closeDetailProperties);
+    detailDialog.addEventListener('cancel',event=>{event.preventDefault();closeDetailProperties();});
+    function closeXpDialog() { xpDialog.close(); byId('addXpButton').focus(); }
+    byId('addXpButton').addEventListener('click',()=>{ byId('xpAmount').value='';byId('xpPreview').textContent=`XP atual: ${state.xp.toLocaleString('pt-BR')}`;xpDialog.showModal();byId('xpAmount').focus(); });
+    byId('xpCloseButton').addEventListener('click',closeXpDialog);byId('xpCancelButton').addEventListener('click',closeXpDialog);
+    xpDialog.addEventListener('cancel',event=>{ event.preventDefault(); closeXpDialog(); });
+    byId('xpAmount').addEventListener('input',()=>{const amount=Number(byId('xpAmount').value);byId('xpPreview').textContent=Number.isSafeInteger(amount)&&amount>0&&Number.isSafeInteger(state.xp+amount)?`${state.xp.toLocaleString('pt-BR')} + ${amount.toLocaleString('pt-BR')} = ${(state.xp+amount).toLocaleString('pt-BR')} XP`:`XP atual: ${state.xp.toLocaleString('pt-BR')}`;});
+    byId('xpForm').addEventListener('submit',event=>{event.preventDefault();const input=byId('xpAmount');const amount=Number(input.value);if(!Number.isSafeInteger(amount)||amount<1||!Number.isSafeInteger(state.xp+amount)){input.setCustomValidity('Informe um XP inteiro positivo dentro do limite seguro.');input.reportValidity();input.setCustomValidity('');return;}state.xp+=amount;render();closeXpDialog();});
+    render();
+  </script>
+</body>
+</html>

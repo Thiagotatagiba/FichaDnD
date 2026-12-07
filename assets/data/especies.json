@@ -1,0 +1,237 @@
+{
+  "versaoSchema": 1,
+  "versaoCatalogo": 1,
+  "sistema": "dnd5e-2024",
+  "status": "catalogo-independente",
+  "fonte": {
+    "nome": "Player's Handbook (2024), capítulo 4 — Species Descriptions",
+    "arquivo": "docs/PlayersHandbook2024.pdf",
+    "paginasImpressas": "186–197",
+    "urlReferenciaOficial": "https://www.dndbeyond.com/sources/dnd/br-2024/character-origins",
+    "observacao": "Descrições em português são paráfrases das regras; o catálogo não altera fichas existentes nem os IDs legados de raça."
+  },
+  "especies": [
+    {
+      "id": "aasimar",
+      "nomeOriginal": "Aasimar",
+      "nome": "Aasimar",
+      "descricao": "Mortais com uma centelha dos Planos Superiores. Sua herança celestial pode se revelar como luz, cura e manifestações sobrenaturais.",
+      "propriedades": [
+        { "id": "aasimar-creature-type", "nomeOriginal": "Creature Type", "nome": "Tipo de criatura", "descricao": "Humanoide.", "valor": "humanoid" },
+        { "id": "aasimar-size", "nomeOriginal": "Size", "nome": "Tamanho", "descricao": "Médio ou Pequeno, escolhido ao selecionar a espécie.", "opcoes": ["medium", "small"] },
+        { "id": "aasimar-speed", "nomeOriginal": "Speed", "nome": "Deslocamento", "descricao": "Deslocamento de 30 pés.", "pes": 30 },
+        { "id": "aasimar-celestial-resistance", "nomeOriginal": "Celestial Resistance", "nome": "Resistência Celestial", "descricao": "Resistência a dano necrótico e radiante.", "resistencias": ["necrotic", "radiant"] },
+        { "id": "aasimar-darkvision", "nomeOriginal": "Darkvision", "nome": "Visão no Escuro", "descricao": "Visão no Escuro até 60 pés.", "alcancePes": 60 },
+        { "id": "aasimar-healing-hands", "nomeOriginal": "Healing Hands", "nome": "Mãos Curativas", "descricao": "Com uma ação Mágica, toca uma criatura e restaura PV iguais à soma de um número de d4s igual ao bônus de proficiência. Recupera o uso após descanso longo.", "uso": "1/descanso longo" },
+        { "id": "aasimar-light-bearer", "nomeOriginal": "Light Bearer", "nome": "Portador da Luz", "descricao": "Conhece o truque Luz; Carisma é o atributo de conjuração.", "magiaId": "light" },
+        { "id": "aasimar-celestial-revelation", "nomeOriginal": "Celestial Revelation", "nome": "Revelação Celestial", "descricao": "A partir do nível 3, usa uma ação bônus para se transformar por até 1 minuto, uma vez por descanso longo. Escolhe a manifestação a cada transformação. Uma vez por turno, ao causar dano com ataque ou magia, pode causar dano extra igual ao bônus de proficiência: necrótico com Manto Necrótico ou radiante com as demais opções.", "nivel": 3, "uso": "1/descanso longo", "opcoes": [
+          { "id": "heavenly-wings", "nomeOriginal": "Heavenly Wings", "nome": "Asas Celestiais", "descricao": "Durante a transformação, ganha deslocamento de voo igual ao próprio deslocamento." },
+          { "id": "inner-radiance", "nomeOriginal": "Inner Radiance", "nome": "Radiância Interior", "descricao": "Emite luz plena por 10 pés e penumbra por mais 10 pés; ao fim de cada turno, criaturas a até 10 pés sofrem dano radiante igual ao bônus de proficiência." },
+          { "id": "necrotic-shroud", "nomeOriginal": "Necrotic Shroud", "nome": "Manto Necrótico", "descricao": "Criaturas não aliadas a até 10 pés fazem salvaguarda de Carisma (CD 8 + modificador de Carisma + bônus de proficiência) ou ficam Amedrontadas até o fim do próximo turno do aasimar." }
+        ] }
+      ]
+    },
+    {
+      "id": "dragonborn",
+      "nomeOriginal": "Dragonborn",
+      "nome": "Draconato",
+      "descricao": "Humanoides de aparência dracônica, ligados a ancestrais cromáticos ou metálicos. A ascendência determina a energia de seu sopro e sua resistência.",
+      "propriedades": [
+        { "id": "dragonborn-creature-type", "nomeOriginal": "Creature Type", "nome": "Tipo de criatura", "descricao": "Humanoide.", "valor": "humanoid" },
+        { "id": "dragonborn-size", "nomeOriginal": "Size", "nome": "Tamanho", "descricao": "Médio.", "valor": "medium" },
+        { "id": "dragonborn-speed", "nomeOriginal": "Speed", "nome": "Deslocamento", "descricao": "Deslocamento de 30 pés.", "pes": 30 },
+        { "id": "dragonborn-draconic-ancestry", "nomeOriginal": "Draconic Ancestry", "nome": "Ascendência Dracônica", "descricao": "Escolhe um tipo de dragão; a escolha define o tipo de dano do Sopro e da Resistência a Dano, além de influenciar a aparência.", "escolha": "uma linhagem" },
+        { "id": "dragonborn-breath-weapon", "nomeOriginal": "Breath Weapon", "nome": "Arma de Sopro", "descricao": "Ao realizar a ação Atacar, substitui um ataque por um sopro em cone de 15 pés ou linha de 30 por 5 pés. Alvos fazem salvaguarda de Destreza (CD 8 + modificador de Constituição + bônus de proficiência); recebem dano integral na falha ou metade no sucesso. Dano: 1d10, aumentando para 2d10 no nível 5, 3d10 no 11 e 4d10 no 17. O tipo de dano vem da ascendência. Usos iguais ao bônus de proficiência por descanso longo.", "usos": "bonus-de-proficiencia/descanso longo" },
+        { "id": "dragonborn-damage-resistance", "nomeOriginal": "Damage Resistance", "nome": "Resistência a Dano", "descricao": "Resistência ao tipo de dano determinado pela ascendência dracônica." },
+        { "id": "dragonborn-darkvision", "nomeOriginal": "Darkvision", "nome": "Visão no Escuro", "descricao": "Visão no Escuro até 60 pés.", "alcancePes": 60 },
+        { "id": "dragonborn-draconic-flight", "nomeOriginal": "Draconic Flight", "nome": "Voo Dracônico", "descricao": "A partir do nível 5, com uma ação bônus manifesta asas espectrais por até 10 minutos e ganha deslocamento de voo igual ao próprio deslocamento. Termina antes se recolher as asas ou ficar Incapacitado. Recupera o uso após descanso longo.", "nivel": 5, "uso": "1/descanso longo" }
+      ],
+      "linhagens": [
+        { "id": "black-dragon", "nomeOriginal": "Black Dragon", "nome": "Dragão Negro", "descricao": "Ascendência de dragão negro: dano de ácido.", "tipoDano": "acid" },
+        { "id": "blue-dragon", "nomeOriginal": "Blue Dragon", "nome": "Dragão Azul", "descricao": "Ascendência de dragão azul: dano elétrico.", "tipoDano": "lightning" },
+        { "id": "brass-dragon", "nomeOriginal": "Brass Dragon", "nome": "Dragão de Latão", "descricao": "Ascendência de dragão de latão: dano de fogo.", "tipoDano": "fire" },
+        { "id": "bronze-dragon", "nomeOriginal": "Bronze Dragon", "nome": "Dragão de Bronze", "descricao": "Ascendência de dragão de bronze: dano elétrico.", "tipoDano": "lightning" },
+        { "id": "copper-dragon", "nomeOriginal": "Copper Dragon", "nome": "Dragão de Cobre", "descricao": "Ascendência de dragão de cobre: dano de ácido.", "tipoDano": "acid" },
+        { "id": "gold-dragon", "nomeOriginal": "Gold Dragon", "nome": "Dragão de Ouro", "descricao": "Ascendência de dragão de ouro: dano de fogo.", "tipoDano": "fire" },
+        { "id": "green-dragon", "nomeOriginal": "Green Dragon", "nome": "Dragão Verde", "descricao": "Ascendência de dragão verde: dano venenoso.", "tipoDano": "poison" },
+        { "id": "red-dragon", "nomeOriginal": "Red Dragon", "nome": "Dragão Vermelho", "descricao": "Ascendência de dragão vermelho: dano de fogo.", "tipoDano": "fire" },
+        { "id": "silver-dragon", "nomeOriginal": "Silver Dragon", "nome": "Dragão de Prata", "descricao": "Ascendência de dragão de prata: dano de frio.", "tipoDano": "cold" },
+        { "id": "white-dragon", "nomeOriginal": "White Dragon", "nome": "Dragão Branco", "descricao": "Ascendência de dragão branco: dano de frio.", "tipoDano": "cold" }
+      ]
+    },
+    {
+      "id": "dwarf",
+      "nomeOriginal": "Dwarf",
+      "nome": "Anão",
+      "descricao": "Povo ligado à pedra, ao metal e às forjas, conhecido pela resistência física e por tradições que remontam a fortalezas subterrâneas.",
+      "propriedades": [
+        { "id": "dwarf-creature-type", "nomeOriginal": "Creature Type", "nome": "Tipo de criatura", "descricao": "Humanoide.", "valor": "humanoid" },
+        { "id": "dwarf-size", "nomeOriginal": "Size", "nome": "Tamanho", "descricao": "Médio.", "valor": "medium" },
+        { "id": "dwarf-speed", "nomeOriginal": "Speed", "nome": "Deslocamento", "descricao": "Deslocamento de 30 pés.", "pes": 30 },
+        { "id": "dwarf-darkvision", "nomeOriginal": "Darkvision", "nome": "Visão no Escuro", "descricao": "Visão no Escuro até 120 pés.", "alcancePes": 120 },
+        { "id": "dwarf-dwarven-resilience", "nomeOriginal": "Dwarven Resilience", "nome": "Resiliência Anã", "descricao": "Resistência a dano venenoso e vantagem em salvaguardas para evitar ou encerrar a condição Envenenado." },
+        { "id": "dwarf-dwarven-toughness", "nomeOriginal": "Dwarven Toughness", "nome": "Tenacidade Anã", "descricao": "PV máximos aumentam em 1 e aumentam em mais 1 a cada nível recebido." },
+        { "id": "dwarf-stonecunning", "nomeOriginal": "Stonecunning", "nome": "Conhecimento das Pedras", "descricao": "Com uma ação bônus, ganha Percepção Sísmica de 60 pés por 10 minutos enquanto estiver sobre pedra ou tocá-la, natural ou trabalhada. Usos iguais ao bônus de proficiência por descanso longo.", "usos": "bonus-de-proficiencia/descanso longo" }
+      ]
+    },
+    {
+      "id": "elf",
+      "nomeOriginal": "Elf",
+      "nome": "Elfo",
+      "descricao": "Povo de origem feérica, transformado por ambientes e tradições mágicas. Elfos descansam em transe e podem pertencer às linhagens drow, alta ou silvestre.",
+      "propriedades": [
+        { "id": "elf-creature-type", "nomeOriginal": "Creature Type", "nome": "Tipo de criatura", "descricao": "Humanoide.", "valor": "humanoid" },
+        { "id": "elf-size", "nomeOriginal": "Size", "nome": "Tamanho", "descricao": "Médio.", "valor": "medium" },
+        { "id": "elf-speed", "nomeOriginal": "Speed", "nome": "Deslocamento", "descricao": "Deslocamento de 30 pés, salvo alteração da linhagem.", "pes": 30 },
+        { "id": "elf-darkvision", "nomeOriginal": "Darkvision", "nome": "Visão no Escuro", "descricao": "Visão no Escuro até 60 pés, salvo alteração da linhagem.", "alcancePes": 60 },
+        { "id": "elf-elven-lineage", "nomeOriginal": "Elven Lineage", "nome": "Linhagem Élfica", "descricao": "Escolhe uma linhagem e recebe seu benefício inicial. Nos níveis 3 e 5, sempre mantém preparadas as magias indicadas. Cada uma pode ser conjurada uma vez sem espaço de magia por descanso longo ou com espaços apropriados. Escolhe Inteligência, Sabedoria ou Carisma como atributo de conjuração ao selecionar a linhagem." },
+        { "id": "elf-fey-ancestry", "nomeOriginal": "Fey Ancestry", "nome": "Ancestralidade Feérica", "descricao": "Vantagem em salvaguardas para evitar ou encerrar a condição Enfeitiçado." },
+        { "id": "elf-keen-senses", "nomeOriginal": "Keen Senses", "nome": "Sentidos Aguçados", "descricao": "Proficiência à escolha em Intuição, Percepção ou Sobrevivência.", "periciasIds": ["insight", "perception", "survival"] },
+        { "id": "elf-trance", "nomeOriginal": "Trance", "nome": "Transe", "descricao": "Não precisa dormir e não pode ser adormecido por magia. Pode concluir descanso longo em 4 horas de meditação consciente." }
+      ],
+      "linhagens": [
+        { "id": "drow", "nomeOriginal": "Drow", "nome": "Drow", "descricao": "Linhagem associada à Umbraescura, com visão ampliada e magia de luzes e escuridão.", "propriedades": [
+          { "id": "drow-darkvision", "nomeOriginal": "Darkvision", "nome": "Visão no Escuro", "descricao": "Aumenta o alcance da Visão no Escuro para 120 pés.", "alcancePes": 120 },
+          { "id": "drow-dancing-lights", "nomeOriginal": "Dancing Lights", "nome": "Luzes Dançantes", "descricao": "Conhece o truque Luzes Dançantes desde o nível 1.", "nivel": 1, "magiaId": "dancing-lights" },
+          { "id": "drow-faerie-fire", "nomeOriginal": "Faerie Fire", "nome": "Fogo das Fadas", "descricao": "Aprende Fogo das Fadas no nível 3 conforme as regras de Linhagem Élfica.", "nivel": 3, "magiaId": "faerie-fire" },
+          { "id": "drow-darkness", "nomeOriginal": "Darkness", "nome": "Escuridão", "descricao": "Aprende Escuridão no nível 5 conforme as regras de Linhagem Élfica.", "nivel": 5, "magiaId": "darkness" }
+        ] },
+        { "id": "high-elf", "nomeOriginal": "High Elf", "nome": "Alto Elfo", "descricao": "Linhagem tocada pela magia das passagens entre a Agrestia das Fadas e o Plano Material.", "propriedades": [
+          { "id": "high-elf-prestidigitation", "nomeOriginal": "Prestidigitation", "nome": "Prestidigitação", "descricao": "Conhece Prestidigitação desde o nível 1; ao terminar um descanso longo, pode substituí-la por outro truque da lista de Mago.", "nivel": 1, "magiaId": "prestidigitation" },
+          { "id": "high-elf-detect-magic", "nomeOriginal": "Detect Magic", "nome": "Detectar Magia", "descricao": "Aprende Detectar Magia no nível 3 conforme as regras de Linhagem Élfica.", "nivel": 3, "magiaId": "detect-magic" },
+          { "id": "high-elf-misty-step", "nomeOriginal": "Misty Step", "nome": "Passo Nebuloso", "descricao": "Aprende Passo Nebuloso no nível 5 conforme as regras de Linhagem Élfica.", "nivel": 5, "magiaId": "misty-step" }
+        ] },
+        { "id": "wood-elf", "nomeOriginal": "Wood Elf", "nome": "Elfo Silvestre", "descricao": "Linhagem marcada pela magia de florestas primordiais.", "propriedades": [
+          { "id": "wood-elf-speed", "nomeOriginal": "Speed", "nome": "Deslocamento", "descricao": "Aumenta o deslocamento para 35 pés.", "pes": 35 },
+          { "id": "wood-elf-druidcraft", "nomeOriginal": "Druidcraft", "nome": "Arte Druídica", "descricao": "Conhece o truque Arte Druídica desde o nível 1.", "nivel": 1, "magiaId": "druidcraft" },
+          { "id": "wood-elf-longstrider", "nomeOriginal": "Longstrider", "nome": "Passos Longos", "descricao": "Aprende Passos Longos no nível 3 conforme as regras de Linhagem Élfica.", "nivel": 3, "magiaId": "longstrider" },
+          { "id": "wood-elf-pass-without-trace", "nomeOriginal": "Pass without Trace", "nome": "Passos sem Pegadas", "descricao": "Aprende Passos sem Pegadas no nível 5 conforme as regras de Linhagem Élfica.", "nivel": 5, "magiaId": "pass-without-trace" }
+        ] }
+      ]
+    },
+    {
+      "id": "gnome",
+      "nomeOriginal": "Gnome",
+      "nome": "Gnomo",
+      "descricao": "Pequeno povo de inventores e ilusionistas, associado à magia das florestas ou à engenhosidade de dispositivos mecânicos.",
+      "propriedades": [
+        { "id": "gnome-creature-type", "nomeOriginal": "Creature Type", "nome": "Tipo de criatura", "descricao": "Humanoide.", "valor": "humanoid" },
+        { "id": "gnome-size", "nomeOriginal": "Size", "nome": "Tamanho", "descricao": "Pequeno.", "valor": "small" },
+        { "id": "gnome-speed", "nomeOriginal": "Speed", "nome": "Deslocamento", "descricao": "Deslocamento de 30 pés.", "pes": 30 },
+        { "id": "gnome-darkvision", "nomeOriginal": "Darkvision", "nome": "Visão no Escuro", "descricao": "Visão no Escuro até 60 pés.", "alcancePes": 60 },
+        { "id": "gnome-gnomish-cunning", "nomeOriginal": "Gnomish Cunning", "nome": "Astúcia Gnômica", "descricao": "Vantagem em salvaguardas de Inteligência, Sabedoria e Carisma." },
+        { "id": "gnome-gnomish-lineage", "nomeOriginal": "Gnomish Lineage", "nome": "Linhagem Gnômica", "descricao": "Escolhe Gnomo da Floresta ou Gnomo das Rochas. Para as magias desta linhagem, escolhe Inteligência, Sabedoria ou Carisma como atributo de conjuração ao selecionar a linhagem." }
+      ],
+      "linhagens": [
+        { "id": "forest-gnome", "nomeOriginal": "Forest Gnome", "nome": "Gnomo da Floresta", "descricao": "Linhagem de magia natural e comunicação com animais.", "propriedades": [
+          { "id": "forest-gnome-minor-illusion", "nomeOriginal": "Minor Illusion", "nome": "Ilusão Menor", "descricao": "Conhece o truque Ilusão Menor.", "magiaId": "minor-illusion" },
+          { "id": "forest-gnome-speak-with-animals", "nomeOriginal": "Speak with Animals", "nome": "Falar com Animais", "descricao": "Sempre tem Falar com Animais preparada. Pode conjurá-la sem espaço de magia um número de vezes igual ao bônus de proficiência por descanso longo, ou usar espaços apropriados.", "magiaId": "speak-with-animals" }
+        ] },
+        { "id": "rock-gnome", "nomeOriginal": "Rock Gnome", "nome": "Gnomo das Rochas", "descricao": "Linhagem de pequenos dispositivos e truques de reparo e ilusão.", "propriedades": [
+          { "id": "rock-gnome-mending", "nomeOriginal": "Mending", "nome": "Consertar", "descricao": "Conhece o truque Consertar.", "magiaId": "mending" },
+          { "id": "rock-gnome-prestidigitation", "nomeOriginal": "Prestidigitation", "nome": "Prestidigitação", "descricao": "Conhece o truque Prestidigitação.", "magiaId": "prestidigitation" },
+          { "id": "rock-gnome-clockwork-device", "nomeOriginal": "Clockwork Device", "nome": "Dispositivo Mecânico", "descricao": "Ao conjurar Prestidigitação durante 10 minutos, cria um dispositivo Minúsculo (CA 5, 1 PV) que reproduz um efeito escolhido desse truque quando ativado por toque com ação bônus. Pode manter até três dispositivos; cada um se desfaz após 8 horas ou ao desmontá-lo por toque com ação Utilizar." }
+        ] }
+      ]
+    },
+    {
+      "id": "goliath",
+      "nomeOriginal": "Goliath",
+      "nome": "Golias",
+      "descricao": "Descendentes distantes de gigantes, altos e marcados por dons sobrenaturais de sua ancestralidade; podem assumir uma forma temporariamente Grande.",
+      "propriedades": [
+        { "id": "goliath-creature-type", "nomeOriginal": "Creature Type", "nome": "Tipo de criatura", "descricao": "Humanoide.", "valor": "humanoid" },
+        { "id": "goliath-size", "nomeOriginal": "Size", "nome": "Tamanho", "descricao": "Médio.", "valor": "medium" },
+        { "id": "goliath-speed", "nomeOriginal": "Speed", "nome": "Deslocamento", "descricao": "Deslocamento de 35 pés.", "pes": 35 },
+        { "id": "goliath-giant-ancestry", "nomeOriginal": "Giant Ancestry", "nome": "Ancestralidade Gigante", "descricao": "Escolhe um dos seis dons de ancestralidade gigante. Pode usar o dom escolhido um número de vezes igual ao bônus de proficiência por descanso longo.", "usos": "bonus-de-proficiencia/descanso longo" },
+        { "id": "goliath-large-form", "nomeOriginal": "Large Form", "nome": "Forma Grande", "descricao": "A partir do nível 5, com uma ação bônus torna-se Grande se houver espaço suficiente. Por até 10 minutos, tem vantagem em testes de Força e deslocamento aumentado em 10 pés. Pode encerrar a forma sem ação. Recupera o uso após descanso longo.", "nivel": 5, "uso": "1/descanso longo" },
+        { "id": "goliath-powerful-build", "nomeOriginal": "Powerful Build", "nome": "Constituição Poderosa", "descricao": "Vantagem em salvaguardas para encerrar a condição Agarrado. Conta como uma categoria de tamanho maior para determinar capacidade de carga." }
+      ],
+      "linhagens": [
+        { "id": "cloud-giant", "nomeOriginal": "Cloud Giant", "nome": "Gigante das Nuvens", "descricao": "Dom associado a gigantes das nuvens.", "propriedades": [{ "id": "cloud-giant-clouds-jaunt", "nomeOriginal": "Cloud's Jaunt", "nome": "Salto das Nuvens", "descricao": "Com ação bônus, teleporta-se magicamente até 30 pés para espaço desocupado que consiga ver." }] },
+        { "id": "fire-giant", "nomeOriginal": "Fire Giant", "nome": "Gigante do Fogo", "descricao": "Dom associado a gigantes do fogo.", "propriedades": [{ "id": "fire-giant-fires-burn", "nomeOriginal": "Fire's Burn", "nome": "Queimadura do Fogo", "descricao": "Ao acertar um alvo com uma jogada de ataque e causar dano, pode causar 1d10 de dano de fogo adicional." }] },
+        { "id": "frost-giant", "nomeOriginal": "Frost Giant", "nome": "Gigante do Gelo", "descricao": "Dom associado a gigantes do gelo.", "propriedades": [{ "id": "frost-giant-frosts-chill", "nomeOriginal": "Frost's Chill", "nome": "Frio do Gelo", "descricao": "Ao acertar um alvo com uma jogada de ataque e causar dano, pode causar 1d6 de dano de frio adicional e reduzir o deslocamento dele em 10 pés até o início de seu próximo turno." }] },
+        { "id": "hill-giant", "nomeOriginal": "Hill Giant", "nome": "Gigante das Colinas", "descricao": "Dom associado a gigantes das colinas.", "propriedades": [{ "id": "hill-giant-hills-tumble", "nomeOriginal": "Hill's Tumble", "nome": "Queda da Colina", "descricao": "Ao acertar com uma jogada de ataque e causar dano a criatura Grande ou menor, pode deixá-la Caída." }] },
+        { "id": "stone-giant", "nomeOriginal": "Stone Giant", "nome": "Gigante da Pedra", "descricao": "Dom associado a gigantes da pedra.", "propriedades": [{ "id": "stone-giant-stones-endurance", "nomeOriginal": "Stone's Endurance", "nome": "Resistência da Pedra", "descricao": "Ao sofrer dano, pode usar reação, rolar 1d12, somar o modificador de Constituição e reduzir o dano por esse total." }] },
+        { "id": "storm-giant", "nomeOriginal": "Storm Giant", "nome": "Gigante da Tempestade", "descricao": "Dom associado a gigantes da tempestade.", "propriedades": [{ "id": "storm-giant-storms-thunder", "nomeOriginal": "Storm's Thunder", "nome": "Trovão da Tempestade", "descricao": "Ao sofrer dano de criatura a até 60 pés, pode usar reação para causar 1d8 de dano trovejante a ela." }] }
+      ]
+    },
+    {
+      "id": "halfling",
+      "nomeOriginal": "Halfling",
+      "nome": "Halfling",
+      "descricao": "Povo pequeno, ligado a lares e comunidades, cuja coragem, discrição e sorte ajudam tanto na vida cotidiana quanto em aventuras.",
+      "propriedades": [
+        { "id": "halfling-creature-type", "nomeOriginal": "Creature Type", "nome": "Tipo de criatura", "descricao": "Humanoide.", "valor": "humanoid" },
+        { "id": "halfling-size", "nomeOriginal": "Size", "nome": "Tamanho", "descricao": "Pequeno.", "valor": "small" },
+        { "id": "halfling-speed", "nomeOriginal": "Speed", "nome": "Deslocamento", "descricao": "Deslocamento de 30 pés.", "pes": 30 },
+        { "id": "halfling-brave", "nomeOriginal": "Brave", "nome": "Corajoso", "descricao": "Vantagem em salvaguardas para evitar ou encerrar a condição Amedrontado." },
+        { "id": "halfling-halfling-nimbleness", "nomeOriginal": "Halfling Nimbleness", "nome": "Agilidade Halfling", "descricao": "Pode atravessar o espaço de criatura maior que si, mas não pode parar nele." },
+        { "id": "halfling-luck", "nomeOriginal": "Luck", "nome": "Sorte", "descricao": "Ao obter 1 no d20 de um teste de d20, pode rolar novamente e deve usar o novo resultado." },
+        { "id": "halfling-naturally-stealthy", "nomeOriginal": "Naturally Stealthy", "nome": "Naturalmente Furtivo", "descricao": "Pode realizar a ação Esconder-se mesmo quando estiver obscurecido apenas por uma criatura ao menos uma categoria de tamanho maior." }
+      ]
+    },
+    {
+      "id": "human",
+      "nomeOriginal": "Human",
+      "nome": "Humano",
+      "descricao": "Presentes em todo o multiverso, humanos são diversos em aparência e cultura e se destacam pela inventividade e versatilidade.",
+      "propriedades": [
+        { "id": "human-creature-type", "nomeOriginal": "Creature Type", "nome": "Tipo de criatura", "descricao": "Humanoide.", "valor": "humanoid" },
+        { "id": "human-size", "nomeOriginal": "Size", "nome": "Tamanho", "descricao": "Médio ou Pequeno, escolhido ao selecionar a espécie.", "opcoes": ["medium", "small"] },
+        { "id": "human-speed", "nomeOriginal": "Speed", "nome": "Deslocamento", "descricao": "Deslocamento de 30 pés.", "pes": 30 },
+        { "id": "human-resourceful", "nomeOriginal": "Resourceful", "nome": "Engenhoso", "descricao": "Recebe Inspiração Heroica sempre que termina um descanso longo." },
+        { "id": "human-skillful", "nomeOriginal": "Skillful", "nome": "Habilidoso", "descricao": "Ganha proficiência em uma perícia à escolha." },
+        { "id": "human-versatile", "nomeOriginal": "Versatile", "nome": "Versátil", "descricao": "Ganha um talento de Origem à escolha; o livro recomenda Habilidoso (Skilled)." }
+      ]
+    },
+    {
+      "id": "orc",
+      "nomeOriginal": "Orc",
+      "nome": "Orc",
+      "descricao": "Povo associado ao deus Gruumsh e a longas jornadas, dotado de vigor, determinação e capacidade de enxergar na escuridão.",
+      "propriedades": [
+        { "id": "orc-creature-type", "nomeOriginal": "Creature Type", "nome": "Tipo de criatura", "descricao": "Humanoide.", "valor": "humanoid" },
+        { "id": "orc-size", "nomeOriginal": "Size", "nome": "Tamanho", "descricao": "Médio.", "valor": "medium" },
+        { "id": "orc-speed", "nomeOriginal": "Speed", "nome": "Deslocamento", "descricao": "Deslocamento de 30 pés.", "pes": 30 },
+        { "id": "orc-adrenaline-rush", "nomeOriginal": "Adrenaline Rush", "nome": "Surto de Adrenalina", "descricao": "Pode realizar Disparada com ação bônus e, ao fazê-lo, recebe PV temporários iguais ao bônus de proficiência. Usos iguais ao bônus de proficiência, recuperados em descanso curto ou longo.", "usos": "bonus-de-proficiencia/descanso curto ou longo" },
+        { "id": "orc-darkvision", "nomeOriginal": "Darkvision", "nome": "Visão no Escuro", "descricao": "Visão no Escuro até 120 pés.", "alcancePes": 120 },
+        { "id": "orc-relentless-endurance", "nomeOriginal": "Relentless Endurance", "nome": "Resistência Implacável", "descricao": "Ao cair a 0 PV sem morrer imediatamente, pode ficar com 1 PV. Recupera o uso após descanso longo.", "uso": "1/descanso longo" }
+      ]
+    },
+    {
+      "id": "tiefling",
+      "nomeOriginal": "Tiefling",
+      "nome": "Tiefling",
+      "descricao": "Povo com vínculo ancestral ou natal com os Planos Inferiores. Seu legado sobrenatural pode ser Abissal, Ctônico ou Infernal, sem determinar sua conduta moral.",
+      "propriedades": [
+        { "id": "tiefling-creature-type", "nomeOriginal": "Creature Type", "nome": "Tipo de criatura", "descricao": "Humanoide.", "valor": "humanoid" },
+        { "id": "tiefling-size", "nomeOriginal": "Size", "nome": "Tamanho", "descricao": "Médio ou Pequeno, escolhido ao selecionar a espécie.", "opcoes": ["medium", "small"] },
+        { "id": "tiefling-speed", "nomeOriginal": "Speed", "nome": "Deslocamento", "descricao": "Deslocamento de 30 pés.", "pes": 30 },
+        { "id": "tiefling-darkvision", "nomeOriginal": "Darkvision", "nome": "Visão no Escuro", "descricao": "Visão no Escuro até 60 pés.", "alcancePes": 60 },
+        { "id": "tiefling-fiendish-legacy", "nomeOriginal": "Fiendish Legacy", "nome": "Legado Infernal", "descricao": "Escolhe um legado e recebe seus benefícios iniciais. Nos níveis 3 e 5, sempre mantém preparadas as magias indicadas; cada uma pode ser conjurada uma vez sem espaço de magia por descanso longo ou com espaços apropriados. Escolhe Inteligência, Sabedoria ou Carisma como atributo de conjuração ao selecionar o legado." },
+        { "id": "tiefling-otherworldly-presence", "nomeOriginal": "Otherworldly Presence", "nome": "Presença Sobrenatural", "descricao": "Conhece o truque Taumaturgia, usando o mesmo atributo de conjuração escolhido para Legado Infernal.", "magiaId": "thaumaturgy" }
+      ],
+      "linhagens": [
+        { "id": "abyssal", "nomeOriginal": "Abyssal", "nome": "Abissal", "descricao": "Legado associado ao Abismo e a outras regiões caóticas ou desesperadoras dos Planos Inferiores.", "propriedades": [
+          { "id": "abyssal-poison-resistance", "nomeOriginal": "Poison Resistance", "nome": "Resistência a Veneno", "descricao": "Resistência a dano venenoso desde o nível 1.", "nivel": 1 },
+          { "id": "abyssal-poison-spray", "nomeOriginal": "Poison Spray", "nome": "Rajada de Veneno", "descricao": "Conhece o truque Rajada de Veneno desde o nível 1.", "nivel": 1, "magiaId": "poison-spray" },
+          { "id": "abyssal-ray-of-sickness", "nomeOriginal": "Ray of Sickness", "nome": "Raio de Enfermidade", "descricao": "Aprende Raio de Enfermidade no nível 3 conforme as regras de Legado Infernal.", "nivel": 3, "magiaId": "ray-of-sickness" },
+          { "id": "abyssal-hold-person", "nomeOriginal": "Hold Person", "nome": "Imobilizar Pessoa", "descricao": "Aprende Imobilizar Pessoa no nível 5 conforme as regras de Legado Infernal.", "nivel": 5, "magiaId": "hold-person" }
+        ] },
+        { "id": "chthonic", "nomeOriginal": "Chthonic", "nome": "Ctônico", "descricao": "Legado relacionado a ancestrais ínferos e aos planos de Carceri, Gehenna e Hades.", "propriedades": [
+          { "id": "chthonic-necrotic-resistance", "nomeOriginal": "Necrotic Resistance", "nome": "Resistência Necrótica", "descricao": "Resistência a dano necrótico desde o nível 1.", "nivel": 1 },
+          { "id": "chthonic-chill-touch", "nomeOriginal": "Chill Touch", "nome": "Toque Arrepiante", "descricao": "Conhece o truque Toque Arrepiante desde o nível 1.", "nivel": 1, "magiaId": "chill-touch" },
+          { "id": "chthonic-false-life", "nomeOriginal": "False Life", "nome": "Vida Falsa", "descricao": "Aprende Vida Falsa no nível 3 conforme as regras de Legado Infernal.", "nivel": 3, "magiaId": "false-life" },
+          { "id": "chthonic-ray-of-enfeeblement", "nomeOriginal": "Ray of Enfeeblement", "nome": "Raio de Enfraquecimento", "descricao": "Aprende Raio de Enfraquecimento no nível 5 conforme as regras de Legado Infernal.", "nivel": 5, "magiaId": "ray-of-enfeeblement" }
+        ] },
+        { "id": "infernal", "nomeOriginal": "Infernal", "nome": "Infernal", "descricao": "Legado ligado sobretudo aos Nove Infernos e a outras regiões belicosas dos Planos Inferiores.", "propriedades": [
+          { "id": "infernal-fire-resistance", "nomeOriginal": "Fire Resistance", "nome": "Resistência a Fogo", "descricao": "Resistência a dano de fogo desde o nível 1.", "nivel": 1 },
+          { "id": "infernal-fire-bolt", "nomeOriginal": "Fire Bolt", "nome": "Raio de Fogo", "descricao": "Conhece o truque Raio de Fogo desde o nível 1.", "nivel": 1, "magiaId": "fire-bolt" },
+          { "id": "infernal-hellish-rebuke", "nomeOriginal": "Hellish Rebuke", "nome": "Repreensão Infernal", "descricao": "Aprende Repreensão Infernal no nível 3 conforme as regras de Legado Infernal.", "nivel": 3, "magiaId": "hellish-rebuke" },
+          { "id": "infernal-darkness", "nomeOriginal": "Darkness", "nome": "Escuridão", "descricao": "Aprende Escuridão no nível 5 conforme as regras de Legado Infernal.", "nivel": 5, "magiaId": "darkness" }
+        ] }
+      ]
+    }
+  ]
+}

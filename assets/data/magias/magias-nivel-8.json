@@ -1,6 +1,8 @@
 [
   {
+    "id": "dominate-monster",
     "nome": "Dominar Monstro",
+    "nomeOriginal": "Dominate Monster",
     "nivel": 8,
     "classes": ["bardo", "bruxo", "mago"],
     "escola": "Encantamento",
@@ -10,7 +12,9 @@
     "descricao": "Você tenta controlar uma criatura que falhar no teste de resistência."
   },
   {
+    "id": "sunburst",
     "nome": "Explosão Solar",
+    "nomeOriginal": "Sunburst",
     "nivel": 8,
     "classes": ["druida", "mago", "feiticeiro"],
     "escola": "Evocação",
@@ -20,7 +24,9 @@
     "descricao": "Uma luz solar intensa causa dano e pode cegar criaturas na área."
   },
   {
+    "id": "mind-blank",
     "nome": "Mente em Branco",
+    "nomeOriginal": "Mind Blank",
     "nivel": 8,
     "classes": ["bardo", "mago"],
     "escola": "Abjuração",

@@ -5,7 +5,7 @@ const { test } = require("node:test");
 
 const root = path.resolve(__dirname, "..");
 const fonte = fs.readFileSync(path.join(root, "js/modules/ordenacao-itens.js"), "utf8");
-const ficha = fs.readFileSync(path.join(root, "ficha/Ficha_DnD_-_Tatagiba_1.0.html"), "utf8");
+const ficha = fs.readFileSync(path.join(root, "ficha/FichaDnD_2024.html"), "utf8");
 const equipamentos = fs.readFileSync(path.join(root, "js/modules/equipamentos.js"), "utf8");
 const municoes = fs.readFileSync(path.join(root, "js/modules/municoes-catalogo.js"), "utf8");
 

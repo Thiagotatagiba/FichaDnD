@@ -164,7 +164,7 @@ Oferecer seleção contextual para uma rolagem e registro persistente por ataque
 
 **Escopo:** painel compacto; iniciativa/posição conforme os dois estados aprovados; Arma/Magia/Poder/Testes; histórico separado; equipamentos recolhíveis; integração de poções quando o catálogo estiver definido.
 
-**Arquivos prováveis:** `ficha/Ficha_DnD_-_Tatagiba_1.0.html`, `js/modules/combate.js`, `js/modules/magias.js`, CSS.
+**Arquivos prováveis:** `ficha/FichaDnD_2024.html`, `js/modules/combate.js`, `js/modules/magias.js`, CSS.
 
 **Aceite:** estados da iniciativa corretos; posição editável; cancelamento do modal não inicia combate; acessibilidade e responsividade aprovadas.
 

@@ -1,0 +1,601 @@
+{
+  "id": "sorcerer",
+  "nomeOriginal": "Sorcerer",
+  "nome": "Feiticeiro",
+  "sistema": "dnd5e-2014",
+  "edicao": 2014,
+  "fonte": {
+    "livro": "Player's Handbook (2014)",
+    "referenciaOficial": "https://www.dndbeyond.com/classes/6-sorcerer",
+    "tratamento": "Paráfrases em português para preservar as regras legadas; pré-migração preservada em arquivo separado."
+  },
+  "referencias": {
+    "atributoPrincipalId": "charisma",
+    "dadoVida": "d6",
+    "salvaguardasIds": [
+      "constitution",
+      "charisma"
+    ],
+    "periciasEscolha": 2,
+    "periciasIds": [
+      "arcana",
+      "deception",
+      "insight",
+      "intimidation",
+      "persuasion",
+      "religion"
+    ],
+    "proficienciaArmasIds": [
+      "dagger",
+      "dart",
+      "sling",
+      "quarterstaff",
+      "light-crossbow"
+    ],
+    "treinamentoArmaduraIds": []
+  },
+  "TP_Subclasse": "{Subclasse}",
+  "Car_Subclasse": "Origem Feiticeira",
+  "niveis": [
+    {
+      "nivel": "1°",
+      "proficiencia": "+2",
+      "caracteristicas": "Conjuração, Origem Feiticeira",
+      "pontosFeiticaria": 0,
+      "truques": 4,
+      "magiasConhecidas": 2,
+      "magias": [
+        2
+      ],
+      "caracteristicasIds": [
+        "spellcasting",
+        "sorcerous-origin"
+      ]
+    },
+    {
+      "nivel": "2°",
+      "proficiencia": "+2",
+      "caracteristicas": "Fonte de Magia",
+      "pontosFeiticaria": 2,
+      "truques": 4,
+      "magiasConhecidas": 3,
+      "magias": [
+        3
+      ],
+      "caracteristicasIds": [
+        "font-of-magic"
+      ]
+    },
+    {
+      "nivel": "3°",
+      "proficiencia": "+2",
+      "caracteristicas": "Metamagia",
+      "pontosFeiticaria": 3,
+      "truques": 4,
+      "magiasConhecidas": 4,
+      "magias": [
+        4,
+        2
+      ],
+      "caracteristicasIds": [
+        "metamagic"
+      ]
+    },
+    {
+      "nivel": "4°",
+      "proficiencia": "+2",
+      "caracteristicas": "Aumento no Valor de Atributo",
+      "pontosFeiticaria": 4,
+      "truques": 5,
+      "magiasConhecidas": 5,
+      "magias": [
+        4,
+        3
+      ],
+      "caracteristicasIds": [
+        "ability-score-improvement"
+      ]
+    },
+    {
+      "nivel": "5°",
+      "proficiencia": "+3",
+      "caracteristicas": "—",
+      "pontosFeiticaria": 5,
+      "truques": 5,
+      "magiasConhecidas": 6,
+      "magias": [
+        4,
+        3,
+        2
+      ],
+      "caracteristicasIds": []
+    },
+    {
+      "nivel": "6°",
+      "proficiencia": "+3",
+      "caracteristicas": "Característica de Origem",
+      "pontosFeiticaria": 6,
+      "truques": 5,
+      "magiasConhecidas": 7,
+      "magias": [
+        4,
+        3,
+        3
+      ],
+      "caracteristicasIds": []
+    },
+    {
+      "nivel": "7°",
+      "proficiencia": "+3",
+      "caracteristicas": "—",
+      "pontosFeiticaria": 7,
+      "truques": 5,
+      "magiasConhecidas": 8,
+      "magias": [
+        4,
+        3,
+        3,
+        1
+      ],
+      "caracteristicasIds": []
+    },
+    {
+      "nivel": "8°",
+      "proficiencia": "+3",
+      "caracteristicas": "Aumento no Valor de Atributo",
+      "pontosFeiticaria": 8,
+      "truques": 5,
+      "magiasConhecidas": 9,
+      "magias": [
+        4,
+        3,
+        3,
+        2
+      ],
+      "caracteristicasIds": [
+        "ability-score-improvement"
+      ]
+    },
+    {
+      "nivel": "9°",
+      "proficiencia": "+4",
+      "caracteristicas": "—",
+      "pontosFeiticaria": 9,
+      "truques": 5,
+      "magiasConhecidas": 10,
+      "magias": [
+        4,
+        3,
+        3,
+        3,
+        1
+      ],
+      "caracteristicasIds": []
+    },
+    {
+      "nivel": "10°",
+      "proficiencia": "+4",
+      "caracteristicas": "Metamagia",
+      "pontosFeiticaria": 10,
+      "truques": 6,
+      "magiasConhecidas": 11,
+      "magias": [
+        4,
+        3,
+        3,
+        3,
+        2
+      ],
+      "caracteristicasIds": [
+        "metamagic"
+      ]
+    },
+    {
+      "nivel": "11°",
+      "proficiencia": "+4",
+      "caracteristicas": "—",
+      "pontosFeiticaria": 11,
+      "truques": 6,
+      "magiasConhecidas": 12,
+      "magias": [
+        4,
+        3,
+        3,
+        3,
+        2,
+        1
+      ],
+      "caracteristicasIds": []
+    },
+    {
+      "nivel": "12°",
+      "proficiencia": "+4",
+      "caracteristicas": "Aumento no Valor de Atributo",
+      "pontosFeiticaria": 12,
+      "truques": 6,
+      "magiasConhecidas": 12,
+      "magias": [
+        4,
+        3,
+        3,
+        3,
+        2,
+        1
+      ],
+      "caracteristicasIds": [
+        "ability-score-improvement"
+      ]
+    },
+    {
+      "nivel": "13°",
+      "proficiencia": "+5",
+      "caracteristicas": "—",
+      "pontosFeiticaria": 13,
+      "truques": 6,
+      "magiasConhecidas": 13,
+      "magias": [
+        4,
+        3,
+        3,
+        3,
+        2,
+        1,
+        1
+      ],
+      "caracteristicasIds": []
+    },
+    {
+      "nivel": "14°",
+      "proficiencia": "+5",
+      "caracteristicas": "Característica de Origem",
+      "pontosFeiticaria": 14,
+      "truques": 6,
+      "magiasConhecidas": 13,
+      "magias": [
+        4,
+        3,
+        3,
+        3,
+        2,
+        1,
+        1
+      ],
+      "caracteristicasIds": []
+    },
+    {
+      "nivel": "15°",
+      "proficiencia": "+5",
+      "caracteristicas": "—",
+      "pontosFeiticaria": 15,
+      "truques": 6,
+      "magiasConhecidas": 14,
+      "magias": [
+        4,
+        3,
+        3,
+        3,
+        2,
+        1,
+        1,
+        1
+      ],
+      "caracteristicasIds": []
+    },
+    {
+      "nivel": "16°",
+      "proficiencia": "+5",
+      "caracteristicas": "Aumento no Valor de Atributo",
+      "pontosFeiticaria": 16,
+      "truques": 6,
+      "magiasConhecidas": 14,
+      "magias": [
+        4,
+        3,
+        3,
+        3,
+        2,
+        1,
+        1,
+        1
+      ],
+      "caracteristicasIds": [
+        "ability-score-improvement"
+      ]
+    },
+    {
+      "nivel": "17°",
+      "proficiencia": "+6",
+      "caracteristicas": "Metamagia",
+      "pontosFeiticaria": 17,
+      "truques": 6,
+      "magiasConhecidas": 15,
+      "magias": [
+        4,
+        3,
+        3,
+        3,
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "caracteristicasIds": [
+        "metamagic"
+      ]
+    },
+    {
+      "nivel": "18°",
+      "proficiencia": "+6",
+      "caracteristicas": "Característica de Origem",
+      "pontosFeiticaria": 18,
+      "truques": 6,
+      "magiasConhecidas": 15,
+      "magias": [
+        4,
+        3,
+        3,
+        3,
+        3,
+        1,
+        1,
+        1,
+        1
+      ],
+      "caracteristicasIds": []
+    },
+    {
+      "nivel": "19°",
+      "proficiencia": "+6",
+      "caracteristicas": "Aumento no Valor de Atributo",
+      "pontosFeiticaria": 19,
+      "truques": 6,
+      "magiasConhecidas": 15,
+      "magias": [
+        4,
+        3,
+        3,
+        3,
+        3,
+        2,
+        1,
+        1,
+        1
+      ],
+      "caracteristicasIds": [
+        "ability-score-improvement"
+      ]
+    },
+    {
+      "nivel": "20°",
+      "proficiencia": "+6",
+      "caracteristicas": "Restauração Feiticeira",
+      "pontosFeiticaria": 20,
+      "truques": 6,
+      "magiasConhecidas": 15,
+      "magias": [
+        4,
+        3,
+        3,
+        3,
+        3,
+        2,
+        2,
+        1,
+        1
+      ],
+      "caracteristicasIds": [
+        "sorcerous-restoration"
+      ]
+    }
+  ],
+  "caracteristicasClasse": [
+    {
+      "id": "spellcasting",
+      "nome": "Conjuração",
+      "nivel": 1,
+      "descricao": "Carisma rege as magias. Conhece quatro truques e duas magias de círculo 1; os totais seguintes são os da coluna Magias Conhecidas de 2014. Ao subir de nível, pode trocar uma magia conhecida por outra magia de Feiticeiro de círculo acessível.",
+      "atributoId": "charisma"
+    },
+    {
+      "id": "sorcerous-origin",
+      "nome": "Origem Feiticeira",
+      "nivel": 1,
+      "descricao": "Escolha Linhagem Dracônica ou Magia Selvagem no nível 1."
+    },
+    {
+      "id": "font-of-magic",
+      "nome": "Fonte de Magia",
+      "nivel": 2,
+      "descricao": "Recebe Pontos de Feitiçaria iguais ao nível, recuperados em Descanso Longo. Com Ação Bônus, converte espaços em pontos ou pontos em espaços de até círculo 5.",
+      "custosEspacos": {
+        "1": 2,
+        "2": 3,
+        "3": 5,
+        "4": 6,
+        "5": 7
+      }
+    },
+    {
+      "id": "metamagic",
+      "nome": "Metamagia",
+      "nivel": 3,
+      "descricao": "Escolha duas opções no nível 3, outra no 10 e outra no 17. Normalmente somente uma opção pode modificar cada magia."
+    },
+    {
+      "id": "ability-score-improvement",
+      "nome": "Aumento no Valor de Atributo",
+      "nivel": 4,
+      "descricao": "Aumente um atributo em 2 ou dois atributos em 1, respeitando máximo 20; repete nos níveis 8, 12, 16 e 19.",
+      "talentoId": "ability-score-improvement"
+    },
+    {
+      "id": "sorcerous-restoration",
+      "nome": "Restauração Feiticeira",
+      "nivel": 20,
+      "descricao": "Recupera 4 Pontos de Feitiçaria gastos ao concluir Descanso Curto."
+    }
+  ],
+  "subclasses": {
+    "Linhagem Dracônica": {
+      "1": {
+        "add": [
+          "Ancestral Dracônico",
+          "Resiliência Dracônica"
+        ]
+      },
+      "6": {
+        "add": [
+          "Afinidade Elemental"
+        ]
+      },
+      "14": {
+        "add": [
+          "Asas de Dragão"
+        ]
+      },
+      "18": {
+        "add": [
+          "Presença Dracônica"
+        ]
+      },
+      "id": "draconic-bloodline",
+      "nomeOriginal": "Draconic Bloodline",
+      "aliasesLegados": [
+        "Dracônica"
+      ],
+      "caracteristicas": [
+        {
+          "id": "dragon-ancestor",
+          "nome": "Ancestral Dracônico",
+          "nivel": 1,
+          "descricao": "Escolha um tipo de dragão. Aprende idioma Dracônico e dobra seu bônus de proficiência em testes de Carisma para interagir com dragões, quando aplicável.",
+          "atributoId": "charisma",
+          "idiomaId": "draconic",
+          "tiposDanoIds": [
+            "acid",
+            "cold",
+            "fire",
+            "lightning",
+            "poison"
+          ]
+        },
+        {
+          "id": "draconic-resilience",
+          "nome": "Resiliência Dracônica",
+          "nivel": 1,
+          "descricao": "PV máximo aumenta em 1 e mais 1 a cada nível posterior de Feiticeiro. Sem armadura, CA é 13 + modificador de Destreza.",
+          "atributoId": "dexterity"
+        },
+        {
+          "id": "elemental-affinity",
+          "nome": "Afinidade Elemental",
+          "nivel": 6,
+          "descricao": "Adiciona modificador de Carisma a uma rolagem de dano de magia do tipo ligado ao ancestral. Pode gastar 1 ponto para ganhar resistência a esse tipo por 1 hora.",
+          "atributoId": "charisma"
+        },
+        {
+          "id": "dragon-wings",
+          "nome": "Asas de Dragão",
+          "nivel": 14,
+          "descricao": "Com Ação Bônus, cria asas de dragão e ganha deslocamento de voo igual ao deslocamento atual; pode dispensá-las com Ação Bônus. Armadura e vestuário podem limitar o uso."
+        },
+        {
+          "id": "draconic-presence",
+          "nome": "Presença Dracônica",
+          "nivel": 18,
+          "descricao": "Com Ação e 5 pontos, cria aura de 18 m de admiração ou medo por até 1 minuto, com Concentração. Inimigos na aura fazem salvaguarda de Sabedoria ou ficam Enfeitiçados/Amedrontados; sucesso concede imunidade por 24 horas.",
+          "salvaguardaId": "wisdom",
+          "condicoesIds": [
+            "charmed",
+            "frightened"
+          ]
+        }
+      ]
+    },
+    "Magia Selvagem": {
+      "1": {
+        "add": [
+          "Surto de Magia Selvagem",
+          "Marés do Caos"
+        ]
+      },
+      "6": {
+        "add": [
+          "Dobrar a Sorte"
+        ]
+      },
+      "14": {
+        "add": [
+          "Caos Controlado"
+        ]
+      },
+      "18": {
+        "add": [
+          "Bombardeio Mágico"
+        ]
+      },
+      "id": "wild-magic",
+      "nomeOriginal": "Wild Magic",
+      "aliasesLegados": [
+        "Feitiço Selvagem"
+      ],
+      "caracteristicas": [
+        {
+          "id": "wild-magic-surge",
+          "nome": "Surto de Magia Selvagem",
+          "nivel": 1,
+          "descricao": "Uma vez por turno após conjurar magia de Feiticeiro de círculo 1+, o Mestre pode pedir d20; em 1, role na tabela de Surtos de Magia Selvagem 2014.",
+          "tabelaId": "wild-magic-surge-2014"
+        },
+        {
+          "id": "tides-of-chaos",
+          "nome": "Marés do Caos",
+          "nivel": 1,
+          "descricao": "Ganha Vantagem em uma jogada de ataque, teste de atributo ou salvaguarda. Recupera em Descanso Longo; o Mestre pode provocar um surto após uma magia de Feiticeiro de círculo 1+ para restaurar o uso."
+        },
+        {
+          "id": "bend-luck",
+          "nome": "Dobrar a Sorte",
+          "nivel": 6,
+          "descricao": "Com Reação, após outra criatura visível fazer teste, ataque ou salvaguarda, gaste 2 pontos e role 1d4 para somar ou subtrair do resultado.",
+          "custoPontos": 2
+        },
+        {
+          "id": "controlled-chaos",
+          "nome": "Caos Controlado",
+          "nivel": 14,
+          "descricao": "Ao rolar na tabela de Surtos de Magia Selvagem, role duas vezes e escolha um dos resultados."
+        },
+        {
+          "id": "spell-bombardment",
+          "nome": "Bombardeio Mágico",
+          "nivel": 18,
+          "descricao": "Uma vez por turno, ao rolar o dano de uma magia e obter o máximo em um dos dados, role esse dado novamente e some o resultado ao dano."
+        }
+      ]
+    }
+  },
+  "descricoes": {
+    "Conjuração": "Carisma rege as magias. Conhece quatro truques e duas magias de círculo 1; os totais seguintes são os da coluna Magias Conhecidas de 2014. Ao subir de nível, pode trocar uma magia conhecida por outra magia de Feiticeiro de círculo acessível.",
+    "Origem Feiticeira": "Escolha Linhagem Dracônica ou Magia Selvagem no nível 1.",
+    "Fonte de Magia": "Recebe Pontos de Feitiçaria iguais ao nível, recuperados em Descanso Longo. Com Ação Bônus, converte espaços em pontos ou pontos em espaços de até círculo 5.",
+    "Metamagia": "Escolha duas opções no nível 3, outra no 10 e outra no 17. Normalmente somente uma opção pode modificar cada magia.",
+    "Aumento no Valor de Atributo": "Aumente um atributo em 2 ou dois atributos em 1, respeitando máximo 20; repete nos níveis 8, 12, 16 e 19.",
+    "Restauração Feiticeira": "Recupera 4 Pontos de Feitiçaria gastos ao concluir Descanso Curto.",
+    "Ancestral Dracônico": "Escolha um tipo de dragão. Aprende idioma Dracônico e dobra seu bônus de proficiência em testes de Carisma para interagir com dragões, quando aplicável.",
+    "Resiliência Dracônica": "PV máximo aumenta em 1 e mais 1 a cada nível posterior de Feiticeiro. Sem armadura, CA é 13 + modificador de Destreza.",
+    "Afinidade Elemental": "Adiciona modificador de Carisma a uma rolagem de dano de magia do tipo ligado ao ancestral. Pode gastar 1 ponto para ganhar resistência a esse tipo por 1 hora.",
+    "Asas de Dragão": "Com Ação Bônus, cria asas de dragão e ganha deslocamento de voo igual ao deslocamento atual; pode dispensá-las com Ação Bônus. Armadura e vestuário podem limitar o uso.",
+    "Presença Dracônica": "Com Ação e 5 pontos, cria aura de 18 m de admiração ou medo por até 1 minuto, com Concentração. Inimigos na aura fazem salvaguarda de Sabedoria ou ficam Enfeitiçados/Amedrontados; sucesso concede imunidade por 24 horas.",
+    "Surto de Magia Selvagem": "Uma vez por turno após conjurar magia de Feiticeiro de círculo 1+, o Mestre pode pedir d20; em 1, role na tabela de Surtos de Magia Selvagem 2014.",
+    "Marés do Caos": "Ganha Vantagem em uma jogada de ataque, teste de atributo ou salvaguarda. Recupera em Descanso Longo; o Mestre pode provocar um surto após uma magia de Feiticeiro de círculo 1+ para restaurar o uso.",
+    "Dobrar a Sorte": "Com Reação, após outra criatura visível fazer teste, ataque ou salvaguarda, gaste 2 pontos e role 1d4 para somar ou subtrair do resultado.",
+    "Caos Controlado": "Ao rolar na tabela de Surtos de Magia Selvagem, role duas vezes e escolha um dos resultados.",
+    "Bombardeio Mágico": "Uma vez por turno, ao rolar o dano de uma magia e obter o máximo em um dos dados, role esse dado novamente e some o resultado ao dano."
+  },
+  "observacoes": [
+    "Este backup é para fichas da edição 2014. A tabela de Surtos 2014 não deve ser substituída pela de 2024.",
+    "A cópia literal do arquivo antes da migração está em feiticeiro-pre-migracao.backup.json."
+  ]
+}

@@ -10,7 +10,7 @@ const moduloIdiomas = fs.readFileSync(
   "utf8",
 );
 const htmlFicha = fs.readFileSync(
-  path.join(raiz, "ficha/Ficha_DnD_-_Tatagiba_1.0.html"),
+  path.join(raiz, "ficha/FichaDnD_2024.html"),
   "utf8",
 );
 

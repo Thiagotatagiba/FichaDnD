@@ -29,7 +29,7 @@ function validarPayloadCriacao(personagem) {
   if (!personagem || typeof personagem !== "object" || Array.isArray(personagem)) return "O conteúdo temporário não tem o formato de personagem esperado.";
   const dados = window.DND_PERSONAGEM_OPTIONS;
   const textos = ["nomePersonagem", "jogador", "antecedenteID"];
-  const chaves = [...textos, "racaID", "subraca", "classeNomeID", "subclasse", "alinhamentoID", "for", "des", "con", "int", "sab", "car"];
+  const chaves = [...textos, "racaID", "subraca", "classeNomeID", "classeRegrasEdicao", "subclasse", "alinhamentoID", "for", "des", "con", "int", "sab", "car"];
   if (Object.keys(personagem).some((chave) => !chaves.includes(chave))) return "O conteúdo temporário contém campos não reconhecidos.";
   for (const chave of textos) {
     if (Object.prototype.hasOwnProperty.call(personagem, chave) && (typeof personagem[chave] !== "string" || !personagem[chave].trim())) return "O campo " + chave + " está inválido.";
@@ -40,6 +40,10 @@ function validarPayloadCriacao(personagem) {
     if (!raca || !(dados.subracas[raca[2]] || []).includes(personagem.subraca)) return "A sub-raça não corresponde à raça escolhida.";
   }
   if (Object.prototype.hasOwnProperty.call(personagem, "classeNomeID") && !dados.classes.some(([valor]) => valor === personagem.classeNomeID)) return "A classe escolhida não está mais disponível.";
+  if (Object.prototype.hasOwnProperty.call(personagem, "classeRegrasEdicao") &&
+      (!["clerigo", "feiticeiro", "guerreiro"].includes(personagem.classeNomeID) || personagem.classeRegrasEdicao !== "2024")) {
+    return "A edição de regras da classe está inválida.";
+  }
   if (Object.prototype.hasOwnProperty.call(personagem, "subclasse")) {
     const classe = personagem.classeNomeID;
     const regra = dados.regrasSubclasse[classe];
@@ -50,6 +54,37 @@ function validarPayloadCriacao(personagem) {
     if (!Object.prototype.hasOwnProperty.call(personagem, chave) || typeof personagem[chave] !== "number" || !Number.isInteger(personagem[chave]) || personagem[chave] < 3 || personagem[chave] > 20) return "O atributo " + chave + " precisa ser um número inteiro de 3 a 20.";
   }
   return "";
+}
+
+function prepararPayloadCriacaoComEquipamento(personagem) {
+  if (personagem.classeNomeID !== "clerigo" || personagem.classeRegrasEdicao !== "2024") {
+    return personagem;
+  }
+  return {
+    ...personagem,
+    outros: [{
+      id: gerarId(),
+      outro_catalogo_id: "holy-symbol",
+      outro_catalogo_tipo: "focos-conjuracao",
+      outro_nome: "Símbolo Sagrado (genérico)",
+      outro_tipo: "Outros",
+      outro_categoria: "Símbolo sagrado",
+      outro_raridade: "comum",
+      outro_quantidade: "1",
+      outro_quantidade_maxima: "",
+      outro_preco: "",
+      outro_moeda: "po",
+      outro_preco_definido: "false",
+      outro_peso: "",
+      outro_peso_definido: "false",
+      outro_descricao: "Foco divino genérico. Escolha ou personalize a forma do símbolo sagrado.",
+      outro_consumivel: "false",
+      outro_proficiencia_id: "",
+      outro_pode_ser_foco_arcano: "",
+      outro_item_magico: false,
+      outro_sintonizado: false,
+    }],
+  };
 }
 
 async function processarModoEntradaCriacao() {
@@ -107,7 +142,7 @@ async function processarModoEntradaCriacao() {
     return true;
   }
   try {
-    if ((await aplicarDadosFicha(transporte.payload)) !== true) {
+    if ((await aplicarDadosFicha(prepararPayloadCriacaoComEquipamento(transporte.payload))) !== true) {
       throw new Error("A aplicação do personagem não foi concluída.");
     }
     window.__salvarRascunhoAtivoFichaAgora?.();

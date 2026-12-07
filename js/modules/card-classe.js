@@ -309,10 +309,16 @@ function fecharConsultaCaracteristicaClasse() {
 }
 
 function nomeArquivoAtual() {
-  return "Ficha_DnD_-_Tatagiba_1.0.html";
+  return "FichaDnD_2024.html";
 }
 
 async function carregarJSONClasse(caminho, classe = "") {
+  const classeLegada = String(caminho || "").match(
+    /(?:^|\/)(clerigo|feiticeiro|guerreiro)-2014\.backup\.json(?:$|[?#])/i,
+  )?.[1]?.toLowerCase();
+  if (classeLegada && window.CLASSES_LEGADAS_2014?.[classeLegada]) {
+    return window.CLASSES_LEGADAS_2014[classeLegada];
+  }
   const classeNormalizada =
     normalizarTextoClasse(classe) ||
     obterSlugArquivoCaracteristica(
@@ -320,7 +326,7 @@ async function carregarJSONClasse(caminho, classe = "") {
         .split("/")
         .pop(),
     );
-  const dadosEmbutidos = classeNormalizada
+  const dadosEmbutidos = classeNormalizada && !classeLegada
     ? window.CLASSES_EMBUTIDAS?.[classeNormalizada]
     : null;
 
@@ -424,7 +430,11 @@ function importarJSONNoCard(conteudoJSON, origem = "JSON", classe = "") {
     definirSubclasseCaracteristica(subclasseEncontrada);
     aplicarSubclasse();
   } else {
-    definirSubclasseCaracteristica("");
+    const valorLegado = document.getElementById("classeRegrasEdicao")?.value === "2014"
+      ? subclasseSalva || subclasseFicha
+      : "";
+    definirSubclasseCaracteristica(valorLegado);
+    if (valorLegado) aplicarSubclasse();
   }
 
   const totalNiveis = Array.isArray(data.niveis) ? data.niveis.length : 0;
@@ -786,11 +796,23 @@ function carregarSubclasses() {
   const select = document.getElementById("selectSubclasse");
   if (!select || !dadosClasse) return;
 
-  const subclasseSelecionada = select.value;
+  const subclasseSelecionada =
+    select.value || document.getElementById("caracteristicaClasseSubclasse")?.value || "";
   select.innerHTML = `<option value="">Subclasse</option>`;
 
   for (let nome in dadosClasse.subclasses || {}) {
     select.innerHTML += `<option value="${nome}">${nome}</option>`;
+  }
+
+  if (
+    subclasseSelecionada &&
+    ![...select.options].some((opcao) => opcao.value === subclasseSelecionada) &&
+    document.getElementById("classeRegrasEdicao")?.value === "2014"
+  ) {
+    const opcaoLegada = document.createElement("option");
+    opcaoLegada.value = subclasseSelecionada;
+    opcaoLegada.textContent = `${subclasseSelecionada} (sem regras neste catálogo)`;
+    select.appendChild(opcaoLegada);
   }
 
   if ([...select.options].some((opcao) => opcao.value === subclasseSelecionada)) {

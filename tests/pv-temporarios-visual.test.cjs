@@ -4,7 +4,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 
 const { calcularCoberturaCamadaPvTemporario: cobertura } = require("../js/domain/pv-temporarios-visual.js");
-const html = fs.readFileSync(path.join(__dirname, "../ficha/Ficha_DnD_-_Tatagiba_1.0.html"), "utf8");
+const html = fs.readFileSync(path.join(__dirname, "../ficha/FichaDnD_2024.html"), "utf8");
 const eventos = fs.readFileSync(path.join(__dirname, "../js/core/events.js"), "utf8");
 const layoutCombate = fs.readFileSync(path.join(__dirname, "../js/modules/combate-layout-v2.js"), "utf8");
 

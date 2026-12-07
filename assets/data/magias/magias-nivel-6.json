@@ -1,6 +1,8 @@
 [
   {
+    "id": "chain-lightning",
     "nome": "Corrente de Raios",
+    "nomeOriginal": "Chain Lightning",
     "nivel": 6,
     "classes": ["mago", "feiticeiro"],
     "escola": "Evocação",
@@ -12,7 +14,9 @@
     "descricao": "Um raio salta de um alvo para outras criaturas próximas."
   },
   {
+    "id": "disintegrate",
     "nome": "Desintegrar",
+    "nomeOriginal": "Disintegrate",
     "nivel": 6,
     "classes": ["mago", "feiticeiro"],
     "escola": "Transmutação",
@@ -24,7 +28,9 @@
     "descricao": "Um fino raio verde causa grande dano a uma criatura ou objeto."
   },
   {
+    "id": "heal",
     "nome": "Cura Completa",
+    "nomeOriginal": "Heal",
     "nivel": 6,
     "classes": ["clerigo", "druida"],
     "escola": "Evocação",

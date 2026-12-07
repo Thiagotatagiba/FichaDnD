@@ -132,6 +132,7 @@ async function aplicarDadosFicha(dados, opcoes = {}) {
   if (!opcoes.transacional) {
     const aplicado = await aplicarDadosFichaSemTransacao(dados, opcoes);
     if (aplicado === true) {
+      window.dispatchEvent(new Event("ficha:dados-aplicados"));
       window.__salvarRascunhoAtivoFichaAgora?.();
       marcarFichaComoSalva();
     }
@@ -278,6 +279,7 @@ async function aplicarDadosFicha(dados, opcoes = {}) {
         erroBackup,
       );
     }
+    window.dispatchEvent(new Event("ficha:dados-aplicados"));
     window.__salvarRascunhoAtivoFichaAgora?.();
     marcarFichaComoSalva();
     return aplicado;
@@ -2135,6 +2137,7 @@ async function aplicarDadosFichaSemTransacao(dados, opcoes = {}) {
             {
               importacaoFichaToken: opcoes.transacao?.id,
               subclasseCaracteristicaSalva,
+              edicaoSalva: dados.classeRegrasEdicao,
               dadosImportados: {
                 classeData:
                   typeof dados.classeData === "string" ? dados.classeData : "",
