@@ -1549,7 +1549,7 @@ async function aplicarDadosFichaSemTransacao(dados, opcoes = {}) {
     // 🔹 FUNÇÃO AUXILIAR
     function preencherCampo(campo, valor) {
       if (campo.type === "checkbox") {
-        campo.checked = valor;
+        campo.checked = campo.id === "incluirPesoMoedasNoPesoAtual" ? valor === true : valor;
       } else if (campo.type === "number") {
         const num = parseInt(String(valor ?? "").replace(/[^\d-]/g, ""), 10);
         campo.value = Number.isNaN(num) ? "" : Math.abs(num);

@@ -382,24 +382,27 @@ function atualizarPesoAtualInventario() {
   const campoPesoAtual = document.getElementById("pesoAtual");
   if (!campoPesoAtual) return;
 
-  const totalArmas = coletarArmas().reduce(
+  const armas = coletarArmas();
+  const armaduras = coletarArmaduras();
+  const escudos = coletarEscudos();
+  const outros = coletarOutros().filter(
+    (outro) => String(outro.outro_tipo || "").toLowerCase() !== "municao",
+  );
+  const totalArmas = armas.reduce(
     (soma, arma) => soma + getValorPesoItem(arma.arma_peso),
     0,
   );
-  const totalArmaduras = coletarArmaduras().reduce(
+  const totalArmaduras = armaduras.reduce(
     (soma, armadura) => soma + getValorPesoItem(armadura.armadura_peso),
     0,
   );
-  const totalEscudos = coletarEscudos().reduce(
+  const totalEscudos = escudos.reduce(
     (soma, escudo) => soma + getValorPesoItem(escudo.escudo_peso),
     0,
   );
-  const totalOutros = coletarOutros()
-    .filter(
-      (outro) => String(outro.outro_tipo || "").toLowerCase() !== "municao",
-    )
-    .reduce((soma, outro) => {
-      const quantidade = Math.max(1, parseInt(outro.outro_quantidade, 10) || 1);
+  const totalOutros = outros.reduce((soma, outro) => {
+      const quantidadeInformada = parseInt(outro.outro_quantidade, 10);
+      const quantidade = Number.isNaN(quantidadeInformada) ? 1 : Math.max(0, quantidadeInformada);
       return soma + getValorPesoItem(outro.outro_peso) * quantidade;
     }, 0);
   const totalMunicoes =
@@ -416,13 +419,57 @@ function atualizarPesoAtualInventario() {
           );
         }, 0)
       : 0;
+  const totalMoedas = document.getElementById("incluirPesoMoedasNoPesoAtual")?.checked
+    ? calcularPesoMoedasKg(["moedaPC", "moedaPP", "moedaPE", "moedaPO", "moedaPL"].map((id) => document.getElementById(id)?.value))
+    : 0;
   const total =
-    totalArmas + totalArmaduras + totalEscudos + totalOutros + totalMunicoes;
+    totalArmas + totalArmaduras + totalEscudos + totalOutros + totalMunicoes + totalMoedas;
 
   campoPesoAtual.value = Number.isInteger(total)
     ? total
     : total.toFixed(2).replace(/\.?0+$/, "");
+  const formatarKg = (valor) => valor.toLocaleString("pt-BR", { maximumFractionDigits: 2 });
+  const capacidade = document.getElementById("pesoCapacidadeResumo");
+  const pesoMax = Number(document.getElementById("pesoMax")?.value);
+  if (capacidade) {
+    capacidade.textContent = Number.isFinite(pesoMax) && pesoMax > 0
+      ? total <= pesoMax
+        ? `Restam ${formatarKg(pesoMax - total)} kg de capacidade`
+        : `Excede em ${formatarKg(total - pesoMax)} kg a capacidade`
+      : "Defina o peso máximo para ver a capacidade restante.";
+    capacidade.classList.toggle("itens-peso-excedido", pesoMax > 0 && total > pesoMax);
+  }
+  const semPeso = [
+    ...armas.map((item) => item.arma_peso),
+    ...armaduras.map((item) => item.armadura_peso),
+    ...escudos.map((item) => item.escudo_peso),
+    ...outros.filter((item) => item.outro_quantidade === "" || item.outro_quantidade == null || Number(item.outro_quantidade) > 0)
+      .map((item) => item.outro_peso_definido === "false" ? "" : item.outro_peso),
+  ].filter((valor) => valor === "" || valor == null).length;
+  const aviso = document.getElementById("pesoSemInformacaoAviso");
+  if (aviso) {
+    aviso.hidden = semPeso === 0;
+    aviso.textContent = semPeso ? `${semPeso} item(ns) sem peso informado` : "";
+  }
 }
+
+// Regra 2024: 50 moedas por libra. Convenção de peso do catálogo: 1 libra = 0,5 kg.
+function calcularPesoMoedasKg(quantidades) {
+  return quantidades.reduce((peso, valor) => {
+    const quantidade = Number(valor);
+    return peso + (Number.isFinite(quantidade) ? Math.max(0, Math.floor(quantidade)) : 0) * 0.01;
+  }, 0);
+}
+
+document.addEventListener("input", (evento) => {
+  if (["moedaPC", "moedaPP", "moedaPE", "moedaPO", "moedaPL", "pesoMax"].includes(evento.target.id))
+    atualizarPesoAtualInventario();
+});
+document.addEventListener("change", (evento) => {
+  if (evento.target.id === "incluirPesoMoedasNoPesoAtual" ||
+      ["moedaPC", "moedaPP", "moedaPE", "moedaPO", "moedaPL"].includes(evento.target.id))
+    atualizarPesoAtualInventario();
+});
 
 function atualizarListaArmasEquipamento() {
   const armasAtuais = coletarArmas();

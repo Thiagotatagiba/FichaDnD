@@ -20,7 +20,9 @@
     "starting-equipment": "Equipamento do antecedente",
   };
   const catalogoUrl = "../assets/data/antecedentes-2024.json?v=antecedentes-descricao-1";
+  const talentosUrl = "../assets/data/talentos-2024.json?v=talentos-origem-resumos-2";
   let catalogo = null;
+  let catalogoTalentos = null;
   let carregamento = null;
   let dialogo = null;
   let dialogoDetalhe = null;
@@ -38,6 +40,15 @@
 
   function obterAntecedente(id = idSelecionado()) {
     return catalogo?.antecedentes?.find((item) => item.id === id) || null;
+  }
+
+  function talentoDoAntecedente(antecedente) {
+    const referencia = antecedente?.talentoOrigem;
+    if (!referencia || !Array.isArray(catalogoTalentos?.talentos)) return null;
+    return catalogoTalentos.talentos.find((talento) =>
+      talento.id === referencia.id || talento.aliases?.includes(referencia.id) ||
+      talento.nomeOriginal === referencia.nomeOriginal
+    ) || null;
   }
 
   function registrosImportados() {
@@ -102,9 +113,18 @@
     if (!carregamento) carregamento = fetch(catalogoUrl).then((resposta) => {
       if (!resposta.ok) throw new Error("Não foi possível carregar os antecedentes.");
       return resposta.json();
-    }).then((dados) => {
+    }).then(async (dados) => {
       if (dados?.sistema !== "dnd5e-2024" || !Array.isArray(dados.antecedentes)) throw new Error("Catálogo de antecedentes inválido ou incompatível.");
       catalogo = dados;
+      try {
+        const respostaTalentos = await fetch(talentosUrl);
+        if (!respostaTalentos.ok) throw new Error("Não foi possível carregar o catálogo de talentos de 2024.");
+        const dadosTalentos = await respostaTalentos.json();
+        if (dadosTalentos?.sistema !== "dnd5e-2024" || !Array.isArray(dadosTalentos.talentos)) throw new Error("Catálogo de talentos inválido ou incompatível.");
+        catalogoTalentos = dadosTalentos;
+      } catch (erro) {
+        console.warn("O catálogo de talentos não está disponível; a importação do Talento de Origem ficará desabilitada.", erro);
+      }
       return dados;
     }).finally(() => { carregamento = null; });
     return carregamento;
@@ -152,6 +172,35 @@
         listaFicha.insertBefore(botao, botaoAdicionar || null);
       });
     }
+
+    const listaTalentos = document.getElementById("talentoOutroLista");
+    if (!listaTalentos) return;
+    const botaoNovoTalento = listaTalentos.querySelector(".talento-botao-add");
+    listaTalentos.querySelectorAll("[data-talento-antecedente]").forEach((item) => item.remove());
+    const registroTalento = registros.find((registro) => {
+      const tipo = Object.keys(antecedente?.caracteristicasIds || {}).find((chave) => antecedente.caracteristicasIds[chave] === registro.id);
+      return tipo === "origin-feat" && registro.talentoId;
+    });
+    const talento = antecedente && registroTalento ? talentoDoAntecedente(antecedente) : null;
+    if (!talento || talento.id !== registroTalento.talentoId || window.FichaDnDTalentos?.contemId?.(talento.id)) return;
+    const botaoTalento = document.createElement("button");
+    botaoTalento.type = "button";
+    botaoTalento.className = "talento-item imported-item-button antecedente-talento-item";
+    botaoTalento.dataset.talentoAntecedente = registroTalento.id;
+    botaoTalento.textContent = talento.nome;
+    botaoTalento.title = `Talento de Origem do antecedente ${antecedente.nome}`;
+    botaoTalento.addEventListener("click", () => window.FichaDnDTalentos?.abrirConsultaOrigin?.({
+      ...talento,
+      descricao: `Você recebeu este talento por meio do antecedente ${antecedente.nome}.`,
+      tipo: "Talento de Origem",
+      origemAntecedente: antecedente.nome,
+      listaMagias: ({
+        "magic-initiate-cleric": "Clérigo",
+        "magic-initiate-druid": "Druida",
+        "magic-initiate-wizard": "Mago",
+      })[antecedente.talentoOrigem?.id] || null,
+    }));
+    listaTalentos.insertBefore(botaoTalento, botaoNovoTalento || null);
   }
 
   function renderizarCaracteristicas(antecedente) {
@@ -195,7 +244,8 @@
       const importado = !!registroExistente;
       const botao = document.createElement("button"); botao.type = "button";
       botao.textContent = importado ? "Importado" : "Importar";
-      botao.disabled = importado || tipo !== "ability-score-increase";
+      const talentoOrigem = tipo === "origin-feat" ? talentoDoAntecedente(antecedente) : null;
+      botao.disabled = importado || (tipo !== "ability-score-increase" && !(tipo === "origin-feat" && talentoOrigem));
       if (tipo === "ability-score-increase") {
         botao.disabled = importado;
         const valores = Object.fromEntries((antecedente.atributos || []).map((atributo) => [atributo, 0]));
@@ -223,6 +273,8 @@
         });
         atualizarEstado();
         botao.addEventListener("click", () => importarAtributos(id, antecedente, valores));
+      } else if (tipo === "origin-feat" && talentoOrigem) {
+        botao.addEventListener("click", () => importarTalentoOrigem(id, antecedente, talentoOrigem));
       } else {
         botao.textContent = "Em breve";
         botao.title = "A importação desta característica será habilitada quando sua aplicação e reversão estiverem conectadas.";
@@ -277,24 +329,39 @@
   }
 
   function excluirCaracteristica() {
-    if (!detalheAtual || detalheAtual.tipo !== "ability-score-increase") {
+    if (!detalheAtual || !["ability-score-increase", "origin-feat"].includes(detalheAtual.tipo)) {
       window.alert("A exclusão reversível desta característica ainda não está conectada. Nenhum efeito foi alterado.");
       return;
     }
     const { registro } = detalheAtual;
-    if (!window.confirm("Excluir o aumento de atributo? Os pontos concedidos por esta característica serão removidos da ficha.")) return;
-    Object.entries(registro.atributos || {}).forEach(([atributo, aumento]) => {
-      const campo = document.getElementById(atributo);
-      if (!campo) return;
-      const valorAnterior = Number(registro.atributosAntes?.[atributo]);
-      campo.value = String(Number.isFinite(valorAnterior) ? valorAnterior : Math.max(0, (Number(campo.value) || 0) - Number(aumento || 0)));
-      campo.dispatchEvent(new Event("input", { bubbles: true }));
-      campo.dispatchEvent(new Event("change", { bubbles: true }));
-    });
+    if (detalheAtual.tipo === "ability-score-increase") {
+      if (!window.confirm("Excluir o aumento de atributo? Os pontos concedidos por esta característica serão removidos da ficha.")) return;
+      Object.entries(registro.atributos || {}).forEach(([atributo, aumento]) => {
+        const campo = document.getElementById(atributo);
+        if (!campo) return;
+        const valorAnterior = Number(registro.atributosAntes?.[atributo]);
+        campo.value = String(Number.isFinite(valorAnterior) ? valorAnterior : Math.max(0, (Number(campo.value) || 0) - Number(aumento || 0)));
+        campo.dispatchEvent(new Event("input", { bubbles: true }));
+        campo.dispatchEvent(new Event("change", { bubbles: true }));
+      });
+    } else if (!window.confirm("Excluir o Talento de Origem? Ele deixará de aparecer na seção Talento da aba Status.")) return;
+    const antecedente = detalheAtual.antecedente;
     window.FichaDnDAntecedenteIdentidade?.removerCaracteristica(registro.id);
     fecharDetalhe();
     atualizarListaImportada();
-    if (dialogo?.open) renderizarCaracteristicas(detalheAtual?.antecedente || obterAntecedente());
+    if (dialogo?.open) renderizarCaracteristicas(antecedente || obterAntecedente());
+  }
+
+  function importarTalentoOrigem(id, antecedente, talento) {
+    try {
+      if (typeof window.FichaDnDAntecedenteIdentidade?.registrarCaracteristica !== "function") throw new Error("Não foi possível registrar a característica do antecedente.");
+      window.FichaDnDAntecedenteIdentidade.registrarCaracteristica(id, { talentoId: talento.id });
+    } catch (erro) {
+      window.alert(erro.message || "Não foi possível importar o Talento de Origem.");
+      return;
+    }
+    atualizarListaImportada();
+    renderizarCaracteristicas(antecedente);
   }
 
   function importarAtributos(id, antecedente, valores) {

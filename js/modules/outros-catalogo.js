@@ -124,6 +124,7 @@ function rotuloCategoriaOutro(item) {
     "componentes-materiais": "Componente",
     "equipamento-geral": "Equipamento",
     "tesouros-valores": "Tesouro",
+    "gemas-tesouro-2024": "Gema",
     outros: "Outro",
   }[item.tipo];
   return tipo || "Outro";
@@ -192,7 +193,7 @@ async function carregarCatalogoOutros() {
       const dados = await resposta.json();
       if (
         dados.versaoSchema !== 1 ||
-        dados.sistema !== "dnd5e-2014" ||
+        dados.sistema !== (entrada.sistema || registro.sistema) ||
         !Array.isArray(dados.itens)
       )
         throw new Error(`Catálogo inválido: ${entrada.nome}.`);
@@ -552,6 +553,7 @@ function tipoLegadoOutro(tipo) {
       "componentes-materiais": "Ingrediente",
       "equipamento-geral": "Outros",
       "tesouros-valores": "Outros",
+      "gemas-tesouro-2024": "Outros",
       outros: "Outros",
     }[tipo] || "Outros"
   );
@@ -823,6 +825,7 @@ function estadoCatalogoOutrosTipos() {
     ["componentes-materiais", "Componentes materiais"],
     ["equipamento-geral", "Equipamento geral"],
     ["tesouros-valores", "Tesouros e valores"],
+    ["gemas-tesouro-2024", "Gemas (Tesouro 2024)"],
     ["outros", "Outros"],
   ];
   return (

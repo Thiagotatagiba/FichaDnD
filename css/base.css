@@ -2750,6 +2750,120 @@ body.tema-escuro #descansoCurtoDialogo input {
   font-style: italic;
 }
 
+.talento-modal-origem-detalhe {
+  width: min(100%, 680px);
+  max-height: min(84vh, 760px);
+}
+
+.talento-modal-origem-detalhe .talento-modal-header {
+  background: linear-gradient(180deg, #fff9ef 0%, #f6ead2 100%);
+}
+
+.talento-modal-origem-detalhe .talento-modal-titulo {
+  font-size: clamp(24px, 4vw, 30px);
+}
+
+.talento-modal-origem-conteudo {
+  gap: 12px;
+}
+
+.talento-modal-origem-resumo,
+.talento-modal-origem-beneficios {
+  padding: 14px 16px;
+  border: 1px solid #dfc9a9;
+  border-radius: 12px;
+  background: #fffaf2;
+}
+
+.talento-modal-origem-resumo {
+  border-left: 4px solid #a75b21;
+}
+
+.talento-modal-origem-resumo span {
+  color: #8b4513;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .09em;
+}
+
+.talento-modal-origem-resumo p {
+  margin: 5px 0 0;
+  color: #3f2712;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.talento-modal-origem-beneficios h3 {
+  margin: 0 0 8px;
+  color: #6f3610;
+  font-size: 15px;
+}
+
+.talento-modal-origem-beneficios ul {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding-left: 21px;
+  color: #59432d;
+}
+
+.talento-modal-origem-beneficios li::marker {
+  color: #a75b21;
+}
+
+.talento-modal-origem-escolha {
+  margin: 12px 0 0;
+  padding: 9px 11px;
+  border-radius: 8px;
+  background: #f6ead2;
+  color: #603313;
+  font-weight: 700;
+}
+
+.talento-modal-origem-aviso {
+  margin: 0;
+  color: #75634e;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.talento-modal-fonte-oficial.talento-modal-origem-fonte {
+  align-self: flex-start;
+  padding: 8px 12px;
+  border: 1px solid #c9aa83;
+  border-radius: 8px;
+  background: #f6ead2;
+  text-decoration: none;
+}
+
+.talento-modal-fonte-oficial.talento-modal-origem-fonte:hover,
+.talento-modal-fonte-oficial.talento-modal-origem-fonte:focus-visible {
+  background: #edd8b6;
+  text-decoration: underline;
+}
+
+body.tema-escuro .talento-modal-origem-detalhe .talento-modal-header {
+  background: var(--modal-bg);
+}
+
+body.tema-escuro .talento-modal-origem-resumo,
+body.tema-escuro .talento-modal-origem-beneficios {
+  border-color: var(--cor-borda-suave);
+  background: var(--cor-campo);
+}
+
+body.tema-escuro .talento-modal-origem-resumo p,
+body.tema-escuro .talento-modal-origem-beneficios ul,
+body.tema-escuro .talento-modal-origem-aviso {
+  color: var(--cor-texto);
+}
+
+body.tema-escuro .talento-modal-origem-escolha,
+body.tema-escuro .talento-modal-fonte-oficial.talento-modal-origem-fonte {
+  background: var(--cor-card);
+  color: var(--cor-texto);
+}
+
 :root {
   --modal-bg: linear-gradient(180deg, #fff9ef 0%, #f6ead2 100%);
   --modal-border: 2px solid #8b4513;
@@ -3126,6 +3240,23 @@ body.tema-escuro #descansoCurtoDialogo input {
   background: rgba(255, 250, 242, 0.62);
   color: #7b664f;
 }
+
+.config-automacao-opcao {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid #d8c3a5;
+  border-radius: 10px;
+  background: #fffaf2;
+  color: #603313;
+  cursor: pointer;
+}
+.config-automacao-opcao input { width: 18px; height: 18px; margin: 1px 0 0; accent-color: #8b4513; }
+.config-automacao-opcao span { display: grid; gap: 4px; }
+.config-automacao-opcao small { color: #7a5a38; line-height: 1.35; }
+body.tema-escuro .config-automacao-opcao { background: var(--cor-campo); border-color: var(--cor-borda-suave); color: var(--cor-texto); }
+body.tema-escuro .config-automacao-opcao small { color: var(--cor-texto-suave); }
 
 /* ===== Aba de combate ===== */
 .combate-grid {
@@ -4043,6 +4174,37 @@ body.tema-escuro #descansoCurtoDialogo input {
   font-size: 16px;
   font-weight: bold;
 }
+
+.itens-painel-unidade {
+  color: #7a5a38;
+  font-size: 12px;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+.itens-gemas-resumo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin-top: 9px;
+  color: #705138;
+  font-size: 11px;
+}
+.itens-gemas-resumo strong { color: #603313; font-variant-numeric: tabular-nums; }
+.itens-peso-resumo {
+  display: grid;
+  gap: 3px;
+  margin-top: 9px;
+  color: #705138;
+  font-size: 11px;
+}
+.itens-peso-resumo [hidden] { display: none; }
+.itens-peso-resumo .itens-peso-excedido,
+#pesoSemInformacaoAviso { color: #a43d27; }
+.itens-painel-dinheiro label[for="moedaGemas"] { white-space: normal; }
+body.tema-escuro .itens-painel-unidade,
+body.tema-escuro .itens-gemas-resumo { color: var(--cor-texto-suave); }
+body.tema-escuro .itens-gemas-resumo strong { color: var(--cor-texto); }
+body.tema-escuro .itens-peso-resumo { color: var(--cor-texto-suave); }
 
 .itens-total-moedas {
   display: inline-flex;

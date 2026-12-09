@@ -25,6 +25,14 @@
     .top-actions button { padding:6px 10px; border:1px solid #cdb8a1; border-radius:7px; background:#fffaf2; color:#71543a; font-size:12px; }
     .top-actions button:disabled { opacity:.65; cursor:default; }
     .card-main { display:grid; grid-template-columns:minmax(0,1fr) 270px; gap:28px; align-items:center; padding:24px; }
+    .identity-summary { display:flex; align-items:center; gap:18px; min-width:0; }
+    .identity-copy { min-width:0; }
+    .portrait { display:grid; width:82px; height:98px; flex:0 0 82px; place-items:center; overflow:hidden; border:1px solid #bfa98f; border-radius:10px; background:linear-gradient(145deg,#e7d8c4,#f8f1e6); color:#7c5738; }
+    .portrait-placeholder { display:grid; width:100%; height:100%; place-items:center; }
+    .portrait-placeholder[hidden] { display:none; }
+    .portrait-placeholder svg { width:82%; height:88%; }
+    .portrait img { width:100%; height:100%; object-fit:cover; }
+    .portrait img[hidden] { display:none; }
     .name-label { display:block; margin-bottom:7px; color:var(--brown); font-size:11px; font-weight:800; letter-spacing:.13em; text-transform:uppercase; }
     .character-name { margin:0 0 6px; font:700 clamp(32px,5vw,57px)/1.06 Georgia,serif; overflow-wrap:anywhere; }
     .character-name.empty { color:#8d8274; font-weight:400; }
@@ -55,8 +63,13 @@
     .detail-value.placeholder { color:#897c6e; font-weight:450; }
     .detail-sub { display:block; margin-top:3px; color:#775c42; font-size:12px; line-height:1.3; }
     .detail-sub[hidden] { display:none; }
-    .card-bottom { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:12px 24px; border-top:1px solid var(--line); background:#f5f0e7; }
-    .readonly { color:var(--muted); font-size:12px; }
+    .settings-tabs { display:flex; flex-wrap:wrap; gap:7px; margin-bottom:15px; border-bottom:1px solid var(--line); }
+    .settings-tabs span { padding:7px 10px; color:var(--muted); font-size:12px; }
+    .settings-tabs .active { border-bottom:2px solid var(--brown); color:var(--brown); font-weight:750; }
+    .name-heading { display:flex; align-items:center; gap:5px; margin-bottom:7px; }
+    .name-heading .name-label { margin:0; }
+    .name-edit-icon { display:grid; width:21px; height:21px; place-items:center; padding:0; border:0; border-radius:4px; background:transparent; color:#9a7855; font-size:13px; cursor:pointer; }
+    .name-edit-icon:hover,.name-edit-icon:focus-visible { background:#f0e2cf; color:var(--brown); }
     .primary { padding:10px 17px; border:1px solid #70320f; border-radius:8px; background:var(--brown); color:white; font-weight:750; }
     .primary:hover { background:#69310e; }
     .secondary { padding:10px 17px; border:1px solid #bda88f; border-radius:8px; background:#fffaf2; color:var(--ink); font-weight:650; }
@@ -67,6 +80,8 @@
     .xp-preview { margin:12px 0 0; padding:10px 12px; border:1px solid var(--line); border-radius:8px; background:#f5ede1; color:var(--brown); font-weight:650; }
     .properties-intro { margin:0 0 15px; color:var(--muted); }
     .properties-list { display:grid; gap:9px; }
+    .properties-list.alignment-properties { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .alignment-properties .property:last-child { grid-column:1 / -1; }
     .property { padding:11px 13px; border:1px solid var(--line); border-radius:9px; background:#fffaf2; }
     .property strong { display:block; margin-bottom:3px; color:var(--brown); }
     .property span { color:var(--ink); }
@@ -84,29 +99,33 @@
     .field input,.field select { width:100%; min-height:42px; padding:8px 10px; border:1px solid #bfa98f; border-radius:7px; background:white; color:var(--ink); }
     .field input:disabled { background:#eee9e2; color:#695f55; }
     .field small { display:block; margin-top:4px; color:var(--muted); font-size:11px; }
+    .field-wide { grid-column:1 / -1; }
+    .field-error { color:#a5261b !important; }
     .modal-actions { display:flex; justify-content:flex-end; gap:9px; padding:15px 25px; border-top:1px solid var(--line); background:#f5f0e7; }
     @media(max-width:690px) { .card-main { grid-template-columns:1fr; gap:18px; } .details { grid-template-columns:repeat(2,minmax(0,1fr)); } }
-    @media(max-width:440px) { .card-top,.card-main,.details,.card-bottom { padding-left:16px; padding-right:16px; } .card-bottom { align-items:stretch; flex-direction:column; } .details { gap:7px; } .form-grid { grid-template-columns:1fr; } .modal-head,.modal-body,.modal-actions { padding-left:17px; padding-right:17px; } }
+    @media(max-width:440px) { .card-top,.card-main,.details { padding-left:16px; padding-right:16px; } .details { gap:7px; } .form-grid { grid-template-columns:1fr; } .modal-head,.modal-body,.modal-actions { padding-left:17px; padding-right:17px; } }
+    @media(max-width:440px) { .properties-list.alignment-properties { grid-template-columns:1fr; } .alignment-properties .property:last-child { grid-column:auto; } }
+    @media(max-width:440px) { .identity-summary { gap:12px; } .portrait { width:68px; height:82px; flex-basis:68px; } }
   </style>
 </head>
 <body>
   <main class="page">
-    <header class="intro"><span class="eyebrow">Prévia interativa</span><h1>Cabeçalho da ficha em um card</h1><p>Os dados ficam somente para leitura. O botão Editar abre um rascunho; Cancelar descarta e Salvar aplica apenas nesta prévia.</p></header>
+    <header class="intro"><span class="eyebrow">Prévia interativa</span><h1>Cabeçalho da ficha em um card</h1><p>Os dados ficam somente para leitura. Para uma correção ocasional, abra Configurações → Geral ou use o lápis discreto ao lado de Personagem.</p></header>
     <section class="card" aria-label="Resumo do personagem">
-      <div class="card-top"><div class="card-mark"><span class="mark-icon" aria-hidden="true">✦</span> Identidade do personagem</div><div class="top-actions" aria-label="Ações da ficha, ilustrativas"><button type="button" disabled>Backup</button><button type="button" disabled>Limpar ficha</button><button type="button" disabled>Importar</button><button type="button" disabled>Salvar ficha</button><button type="button" disabled aria-label="Configurações">⚙</button></div></div>
-      <div class="card-main"><div><span class="name-label">Personagem</span><h2 id="viewName" class="character-name empty">Nome do Personagem</h2><p class="byline">Jogador <strong id="viewPlayer">Não informado</strong></p></div><div class="xp-box" role="group" aria-label="Experiência"><div class="xp-head"><span>✦ Experiência</span><span id="viewLevelBadge" class="level-badge">NÍVEL 1</span></div><div class="xp-track"><div id="xpFill" class="xp-fill"></div></div><div class="xp-foot"><span><strong id="viewXp">0</strong> <span id="viewXpNext">/ 300 XP</span></span><button id="addXpButton" class="xp-add" type="button">＋ Adicionar XP</button></div></div></div>
+      <div class="card-top"><div class="card-mark"><span class="mark-icon" aria-hidden="true">✦</span> Identidade do personagem</div><div class="top-actions" aria-label="Ações da ficha"><button type="button" disabled>Backup</button><button type="button" disabled>Limpar ficha</button><button type="button" disabled>Importar</button><button type="button" disabled>Salvar ficha</button><button id="settingsButton" type="button" aria-label="Configurações" title="Configurações">⚙</button></div></div>
+      <div class="card-main"><div class="identity-summary"><div class="portrait" role="img" aria-label="Retrato não definido"><span id="portraitPlaceholder" class="portrait-placeholder" aria-hidden="true"><svg viewBox="0 0 88 104" fill="currentColor" focusable="false" aria-hidden="true"><path d="M30 67c-3 5-11 7-18 11C5 82 3 90 3 102h82c0-12-2-20-9-24-7-4-15-6-18-11l-7-11H37z"/><path d="M23 42 7 30l9 24 10-3zm42 0 16-12-9 24-10-3z"/><path d="M44 13c-13 0-21 10-21 25 0 18 9 31 21 31s21-13 21-31c0-15-8-25-21-25Z"/><path d="M44 7C28 7 18 19 18 36c0 7 0 15-1 23-1 9-3 18-7 27 8-2 14-8 18-15 3-8 3-18 2-29l2-18c4-5 8-8 12-8s8 3 12 8l2 18c-1 11-1 21 2 29 4 7 10 13 18 15-4-9-6-18-7-27-1-8-1-16-1-23C70 19 60 7 44 7Z"/></svg></span><img id="viewPortrait" alt="" hidden></div><div class="identity-copy"><div class="name-heading"><span class="name-label">Personagem</span><button id="editButton" class="name-edit-icon" type="button" aria-label="Corrigir dados do personagem" title="Corrigir dados do personagem">✎</button></div><h2 id="viewName" class="character-name empty">Nome do Personagem</h2><p class="byline">Jogador <strong id="viewPlayer">Não informado</strong></p></div></div><div class="xp-box" role="group" aria-label="Experiência"><div class="xp-head"><span>✦ Experiência</span><span id="viewLevelBadge" class="level-badge">NÍVEL 1</span></div><div class="xp-track"><div id="xpFill" class="xp-fill"></div></div><div class="xp-foot"><span><strong id="viewXp">0</strong> <span id="viewXpNext">/ 300 XP</span></span><button id="addXpButton" class="xp-add" type="button">＋ Adicionar XP</button></div></div></div>
       <hr class="card-divider"><div class="details"><button id="classCard" class="detail detail-button" type="button" aria-label="Ver propriedades da classe Clérigo"><span class="detail-label">Classe e nível <img class="detail-info" src="assets/icons/interface/info-circle.svg" alt="" aria-hidden="true"></span><span id="viewClass" class="detail-value">Clérigo · Nível 1</span><span id="viewSubclass" class="detail-sub" hidden></span></button><button id="speciesCard" class="detail detail-button" type="button" aria-label="Ver propriedades da espécie"><span class="detail-label">Espécie <img class="detail-info" src="assets/icons/interface/info-circle.svg" alt="" aria-hidden="true"></span><span id="viewRace" class="detail-value placeholder">Não definida</span><span id="viewLineage" class="detail-sub" hidden></span></button><button id="backgroundCard" class="detail detail-button" type="button" aria-label="Ver propriedades do antecedente Acólito"><span class="detail-label">Antecedente <img class="detail-info" src="assets/icons/interface/info-circle.svg" alt="" aria-hidden="true"></span><span id="viewBackground" class="detail-value">Acólito</span></button><button id="alignmentCard" class="detail detail-button" type="button" aria-label="Ver detalhes do alinhamento"><span class="detail-label">Alinhamento <img class="detail-info" src="assets/icons/interface/info-circle.svg" alt="" aria-hidden="true"></span><span id="viewAlignment" class="detail-value placeholder">Não definido</span></button></div>
-      <div class="card-bottom"><span class="readonly">Visualização · campos sem edição direta</span><button id="editButton" class="primary" type="button">✎ Editar cabeçalho</button></div>
     </section>
     <div class="example-row"><button id="exampleButton" type="button">Ver exemplo 2024 com linhagem e subclasse</button><span>Clérigo do Domínio da Vida, nível 3 · Elfo da linhagem Alto Elfo.</span></div>
-    <p class="note">Protótipo isolado: as ações de Backup, Limpar, Importar e Salvar ficha são apenas referências visuais. Nenhum dado real é alterado.</p>
+    <p class="note">Protótipo isolado: Backup, Limpar, Importar e Salvar ficha são apenas referências visuais. Configurações demonstra o acesso à correção dos dados. Nenhum dado real é alterado.</p>
     <p class="note">Referências do exemplo: <a href="https://www.dndbeyond.com/sources/dnd/br-2024/character-classes" target="_blank" rel="noopener noreferrer">Clérigo e Domínio da Vida (2024)</a> · <a href="https://www.dndbeyond.com/sources/dnd/br-2024/character-origins" target="_blank" rel="noopener noreferrer">linhagens élficas (2024)</a>.</p>
   </main>
-  <dialog id="editDialog" aria-labelledby="editTitle">
+  <dialog id="settingsDialog" aria-labelledby="settingsTitle">
+    <div class="modal-head"><div><span class="eyebrow">Configurações</span><h2 id="settingsTitle">Configurações da ficha</h2><p>Alterações no personagem só aparecem ao salvar.</p></div><button id="settingsCloseButton" class="close" type="button" aria-label="Fechar configurações sem salvar">×</button></div>
     <form id="editForm">
-      <div class="modal-head"><div><span class="eyebrow">Edição do cabeçalho</span><h2 id="editTitle">Dados do personagem</h2><p>As alterações aparecem no card somente ao salvar.</p></div><button id="closeButton" class="close" type="button" aria-label="Fechar sem salvar">×</button></div>
       <div class="modal-body">
-        <fieldset><legend>Identidade</legend><div class="form-grid"><div class="field"><label for="nameInput">Nome do personagem</label><input id="nameInput" maxlength="80" placeholder="Nome do Personagem"></div><div class="field"><label for="playerInput">Nome do jogador</label><input id="playerInput" maxlength="80" placeholder="Nome do Jogador"></div></div></fieldset>
+        <div class="settings-tabs" aria-label="Abas de configurações ilustrativas"><span class="active">⚙ Geral</span><span>Customização</span><span>Automação</span><span>Combate</span></div>
+        <fieldset><legend>Identidade</legend><div class="form-grid"><div class="field"><label for="nameInput">Nome do personagem</label><input id="nameInput" maxlength="80" placeholder="Nome do Personagem"></div><div class="field"><label for="playerInput">Nome do jogador</label><input id="playerInput" maxlength="80" placeholder="Nome do Jogador"></div><div class="field field-wide"><label for="photoUrlInput">Link da foto do personagem</label><input id="photoUrlInput" type="url" maxlength="2048" inputmode="url" placeholder="https://exemplo.com/retrato.jpg" aria-describedby="photoHint photoError"><small id="photoHint">Use o endereço direto de uma imagem. Deixe vazio para remover o retrato.</small><small id="photoError" class="field-error" role="alert" hidden></small></div></div></fieldset>
         <fieldset><legend>Origem e classe</legend><div class="form-grid">
           <div class="field"><label for="classInput">Classe</label><select id="classInput"><option>Clérigo</option><option>Guerreiro</option><option>Feiticeiro</option><option>Ladino</option></select></div>
           <div class="field"><label for="subclassInput">Subclasse</label><select id="subclassInput"><option value="">Nenhuma</option></select><small>Opções da classe selecionada; no exemplo 2024, disponíveis a partir do nível 3.</small></div>
@@ -126,6 +145,7 @@
       <div class="modal-actions"><button id="xpCancelButton" class="secondary" type="button">Cancelar</button><button class="primary" type="submit">Confirmar XP</button></div>
     </form>
   </dialog>
+  <!-- Integração futura: reutilizar os modais existentes de Classe e Antecedente; Espécie fica para a etapa do catálogo; Alinhamento é apenas orientativo e não deve levar o link do PDF para a ficha. -->
   <dialog id="backgroundDialog" aria-labelledby="backgroundTitle">
     <div class="modal-head"><div><span class="eyebrow">Antecedente · 2024</span><h2 id="backgroundTitle">Acólito</h2><p>Propriedades do antecedente selecionado</p></div><button id="backgroundCloseButton" class="close" type="button" aria-label="Fechar propriedades do antecedente">×</button></div>
     <div class="modal-body"><p id="backgroundDescription" class="properties-intro"></p><div id="backgroundProperties" class="properties-list"></div></div>
@@ -137,12 +157,14 @@
     <div class="modal-actions"><button id="detailDoneButton" class="secondary" type="button">Fechar</button></div>
   </dialog>
   <script>
-    const state = { name:'', player:'', className:'Clérigo', subclass:'', level:1, race:'', lineage:'', background:'Acólito', alignment:'', xp:0 };
-    const dialog = document.getElementById('editDialog');
+    const state = { name:'', player:'', photoUrl:'', className:'Clérigo', subclass:'', level:1, race:'', lineage:'', background:'Acólito', alignment:'', xp:0 };
+    const settingsDialog = document.getElementById('settingsDialog');
     const xpDialog = document.getElementById('xpDialog');
     const backgroundDialog = document.getElementById('backgroundDialog');
     const detailDialog = document.getElementById('detailDialog');
     let currentDetailTrigger = null;
+    let settingsTrigger = null;
+    let editorSaveAttempt = 0;
     const byId = id => document.getElementById(id);
     const subclasses2024 = { 'Clérigo':['Domínio da Vida'], 'Guerreiro':['Campeão'], 'Feiticeiro':['Feitiçaria Dracônica'], 'Ladino':['Ladrão'] };
     const lineages2024 = { 'Elfo':['Drow','Alto Elfo','Elfo da Floresta'], 'Gnomo':['Gnomo da Floresta','Gnomo da Rocha'] };
@@ -187,6 +209,11 @@
     function render() {
       setValue('viewName',state.name,'Nome do Personagem'); byId('viewName').classList.toggle('empty',!state.name);
       setValue('viewPlayer',state.player,'Não informado');
+      const portrait=byId('viewPortrait');
+      portrait.hidden=!state.photoUrl;
+      byId('portraitPlaceholder').hidden=!!state.photoUrl;
+      portrait.parentElement.setAttribute('aria-label',state.photoUrl ? `Retrato de ${state.name || 'personagem'}` : 'Retrato não definido');
+      if (state.photoUrl) portrait.src=state.photoUrl; else portrait.removeAttribute('src');
       setValue('viewClass',`${state.className} · Nível ${state.level}`,'Não definida');
       setValue('viewRace',state.race,'Não definida'); setValue('viewBackground',state.background,'Não definido'); setValue('viewAlignment',state.alignment,'Não definido');
       byId('classCard').setAttribute('aria-label',`Ver propriedades da classe ${state.className}, nível ${state.level}`);
@@ -203,13 +230,30 @@
       const pct=state.level>=20 ? 100 : Math.max(0,Math.min(100,Math.round((state.xp-start)/(next-start)*100)));
       byId('xpFill').style.width=`${pct}%`; byId('viewXpNext').textContent=state.level>=20?'XP · nível máximo':`/ ${next.toLocaleString('pt-BR')} XP`;
     }
-    function openEditor() { byId('nameInput').value=state.name; byId('playerInput').value=state.player; byId('classInput').value=state.className; refreshSubclass(state.subclass); byId('raceInput').value=state.race; refreshLineage(state.lineage); byId('backgroundInput').value=state.background; byId('alignmentInput').value=state.alignment; dialog.showModal(); byId('nameInput').focus(); }
-    function closeEditor() { dialog.close(); byId('editButton').focus(); }
-    byId('editButton').addEventListener('click',openEditor); byId('closeButton').addEventListener('click',closeEditor); byId('cancelButton').addEventListener('click',closeEditor);
-    dialog.addEventListener('cancel',event=>{ event.preventDefault(); closeEditor(); });
+    function openEditor(event) { settingsTrigger=event.currentTarget; byId('nameInput').value=state.name; byId('playerInput').value=state.player; byId('photoUrlInput').value=state.photoUrl; byId('photoError').hidden=true; byId('classInput').value=state.className; refreshSubclass(state.subclass); byId('raceInput').value=state.race; refreshLineage(state.lineage); byId('backgroundInput').value=state.background; byId('alignmentInput').value=state.alignment; settingsDialog.showModal(); byId('nameInput').focus(); }
+    function closeEditor() { editorSaveAttempt++; settingsDialog.close(); settingsTrigger?.focus(); }
+    byId('settingsButton').addEventListener('click',openEditor);
+    byId('editButton').addEventListener('click',openEditor);
+    byId('settingsCloseButton').addEventListener('click',closeEditor);
+    byId('cancelButton').addEventListener('click',closeEditor);
+    settingsDialog.addEventListener('cancel',event=>{ event.preventDefault(); closeEditor(); });
     byId('classInput').addEventListener('change',()=>refreshSubclass());
     byId('raceInput').addEventListener('change',()=>refreshLineage());
-    byId('editForm').addEventListener('submit',event=>{ event.preventDefault(); state.name=byId('nameInput').value.trim();state.player=byId('playerInput').value.trim();state.className=byId('classInput').value;state.subclass=byId('subclassInput').value;state.race=byId('raceInput').value;state.lineage=byId('lineageInput').value;state.background=byId('backgroundInput').value;state.alignment=byId('alignmentInput').value;render();closeEditor(); });
+    byId('photoUrlInput').addEventListener('input',()=>{ byId('photoError').hidden=true; });
+    byId('editForm').addEventListener('submit',async event=>{
+      event.preventDefault();
+      const attempt=++editorSaveAttempt;
+      const photoUrl=byId('photoUrlInput').value.trim();
+      if (photoUrl) {
+        let url;
+        try { url=new URL(photoUrl); } catch { url=null; }
+        if (!url || !['http:','https:'].includes(url.protocol)) { byId('photoError').textContent='Informe um link HTTP ou HTTPS para a imagem.'; byId('photoError').hidden=false; byId('photoUrlInput').focus(); return; }
+        const loaded=await new Promise(resolve=>{ const image=new Image(); const timeout=setTimeout(()=>resolve(false),7000); image.onload=()=>{ clearTimeout(timeout); resolve(true); }; image.onerror=()=>{ clearTimeout(timeout); resolve(false); }; image.src=photoUrl; });
+        if (attempt!==editorSaveAttempt || !settingsDialog.open) return;
+        if (!loaded) { byId('photoError').textContent='Não foi possível carregar essa imagem. Confira se o link é direto e público.'; byId('photoError').hidden=false; byId('photoUrlInput').focus(); return; }
+      }
+      state.name=byId('nameInput').value.trim();state.player=byId('playerInput').value.trim();state.photoUrl=photoUrl;state.className=byId('classInput').value;state.subclass=byId('subclassInput').value;state.race=byId('raceInput').value;state.lineage=byId('lineageInput').value;state.background=byId('backgroundInput').value;state.alignment=byId('alignmentInput').value;render();closeEditor();
+    });
     byId('exampleButton').addEventListener('click',()=>{ state.className='Clérigo';state.subclass='Domínio da Vida';state.level=3;state.race='Elfo';state.lineage='Alto Elfo';state.alignment='Leal e Bom';state.xp=1000;render(); });
     function openBackgroundProperties() {
       const data=backgrounds2024[state.background];
@@ -265,6 +309,7 @@
       byId('detailSubtitle').textContent=subtitle;
       byId('detailDescription').textContent=description;
       const list=byId('detailProperties'); list.replaceChildren();
+      list.classList.toggle('alignment-properties',kind==='alignment');
       for (const [heading,value] of properties) {
         const card=document.createElement('div'); card.className='property';
         const name=document.createElement('strong'); name.textContent=heading;

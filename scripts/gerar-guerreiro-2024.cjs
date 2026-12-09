@@ -114,7 +114,9 @@ const marcos = {
 };
 const todos = [...classe, ...subclasses.flatMap((s) => s.caracteristicas)];
 const catalogo = {
-  id: 'fighter', nomeOriginal: 'Fighter', nome: 'Guerreiro', sistema: 'dnd5e-2024', edicao: 2024,
+  id: 'fighter', nomeOriginal: 'Fighter', nome: 'Guerreiro',
+  descricao: 'Especialista em combate que domina armas, armaduras e técnicas para adaptar-se a diferentes desafios e funções no grupo.',
+  sistema: 'dnd5e-2024', edicao: 2024,
   fonte: { livro: "Player's Handbook (2024)", referenciaOficial: 'https://www.dndbeyond.com/classes/2190879-fighter', subclasses: 'https://www.dndbeyond.com/posts/1746-2024-fighter-vs-2014-fighter-whats-new', tratamento: 'Paráfrases em português; IDs derivados de nomes originais ingleses.' },
   referencias: { atributosPrincipaisIds: ['strength', 'dexterity'], dadoVida: 'd10', salvaguardasIds: ['strength', 'constitution'], periciasEscolha: 2, periciasIds: ['acrobatics', 'animal-handling', 'athletics', 'history', 'insight', 'intimidation', 'persuasion', 'perception', 'survival'], proficienciaArmasIds: ['simple-weapons', 'martial-weapons'], treinamentoArmaduraIds: ['light-armor', 'medium-armor', 'heavy-armor', 'shield'], equipamentoInicial: { opcaoA: [{ id: 'chain-mail', quantidade: 1 }, { id: 'greatsword', quantidade: 1 }, { id: 'flail', quantidade: 1 }, { id: 'javelin', quantidade: 8 }, { id: 'dungeoneers-pack', quantidade: 1 }, { id: 'gp', quantidade: 4 }], opcaoB: [{ id: 'studded-leather', quantidade: 1 }, { id: 'scimitar', quantidade: 1 }, { id: 'shortsword', quantidade: 1 }, { id: 'longbow', quantidade: 1 }, { id: 'arrow', quantidade: 20 }, { id: 'quiver', quantidade: 1 }, { id: 'dungeoneers-pack', quantidade: 1 }, { id: 'gp', quantidade: 11 }], opcaoC: [{ id: 'gp', quantidade: 155 }] } },
   multiclasse: { dadoVida: 'd10', proficienciaArmasIds: ['martial-weapons'], treinamentoArmaduraIds: ['light-armor', 'medium-armor', 'shield'], observacao: 'Na multiclasse, armadura pesada não é concedida por esta entrada.' },

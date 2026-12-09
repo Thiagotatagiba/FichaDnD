@@ -12,7 +12,8 @@
       href="https://fonts.googleapis.com/css2?family=Metamorphous&family=MedievalSharp&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="../css/base.css?v=armas-proficiencias-2&pv-temporarios-visual-1&modal-fechar-1&antecedente-info-2&antecedente-lista-1&atributos-card-5&bonus-grid-3&atributos-editor-2&salvaguarda-prof-4" />
+    <link rel="stylesheet" href="../css/base.css?v=armas-proficiencias-2&pv-temporarios-visual-1&modal-fechar-1&antecedente-info-2&antecedente-lista-1&atributos-card-5&bonus-grid-3&atributos-editor-2&salvaguarda-prof-4&inventario-gemas-peso-1&talento-origem-modal-1" />
+    <link rel="stylesheet" href="../css/cabecalho-card.css?v=1" />
     <link rel="stylesheet" href="../css/layout.css" />
     <link rel="stylesheet" href="../css/componentes.css" />
     <link rel="stylesheet" href="../css/abas.css" />
@@ -21,6 +22,7 @@
     <link rel="stylesheet" href="../css/xp-modal.css" />
     <link rel="stylesheet" href="../css/card-itens.css?v=card-itens-14" />
     <link rel="stylesheet" href="../css/combate-2.0.css?v=combate-v2-40" />
+    <link rel="stylesheet" href="../css/temas-ficha.css?v=1" />
   </head>
 
   <body class="tema-padrao">
@@ -899,6 +901,23 @@
 
           <div class="config-conteudo">
             <div class="config-aba ativa" id="aba-geral">
+              <section id="cabecalhoEditor" class="config-bloco" aria-labelledby="cabecalhoEditorTitulo">
+                <h3 id="cabecalhoEditorTitulo">Dados do personagem</h3>
+                <p>As alterações no cabeçalho só são aplicadas ao salvar.</p>
+                <div class="cabecalho-editor-grid">
+                  <label class="cabecalho-editor-field">Nome do personagem<input id="cabecalhoEditNome" maxlength="80" /></label>
+                  <label class="cabecalho-editor-field">Nome do jogador<input id="cabecalhoEditJogador" maxlength="80" /></label>
+                  <label class="cabecalho-editor-field cabecalho-editor-wide">Link da foto<input id="cabecalhoEditFoto" type="url" maxlength="2048" placeholder="https://exemplo.com/retrato.jpg" /></label>
+                  <label class="cabecalho-editor-field">Classe<select id="cabecalhoEditClasse"></select></label>
+                  <label class="cabecalho-editor-field">Subclasse<select id="cabecalhoEditSubclasse"></select></label>
+                  <label class="cabecalho-editor-field">Espécie (raça em 2014)<select id="cabecalhoEditEspecie"></select></label>
+                  <label class="cabecalho-editor-field">Linhagem<select id="cabecalhoEditLinhagem"></select></label>
+                  <label class="cabecalho-editor-field">Antecedente<select id="cabecalhoEditAntecedente"></select></label>
+                  <label class="cabecalho-editor-field">Alinhamento<select id="cabecalhoEditAlinhamento"></select></label>
+                </div>
+                <p id="cabecalhoEditErro" role="alert" hidden></p>
+                <div class="cabecalho-editor-actions"><button id="cabecalhoEditCancelar" type="button">Cancelar</button><button id="cabecalhoEditSalvar" type="button">Salvar alterações</button></div>
+              </section>
               <div class="config-bloco">
                 <h3>Tema</h3>
 
@@ -962,8 +981,12 @@
             </div>
 
             <div class="config-aba" id="aba-automacao">
-              <div class="config-aba-placeholder">
-                Espaço reservado para automações futuras da ficha.
+              <div class="config-bloco">
+                <h3>Peso do inventário</h3>
+                <label class="config-automacao-opcao" for="incluirPesoMoedasNoPesoAtual">
+                  <input id="incluirPesoMoedasNoPesoAtual" type="checkbox" />
+                  <span><strong>Incluir peso das moedas</strong><small>Desativado por padrão. Cada 50 moedas acrescentam 0,5 kg ao peso atual. Esta escolha é salva no JSON do personagem.</small></span>
+                </label>
               </div>
             </div>
 
@@ -1058,7 +1081,7 @@
     <!-- ========================= -->
     <!-- CLASSES / LEVEL UP -->
     <!-- ========================= -->
-    <script src="../js/modules/classe.js?v=feiticeiro-2024-1"></script>
+    <script src="../js/modules/classe.js?v=guerreiro-2024-1"></script>
 
     <div class="ficha">
       <!-- BOTÕES -->
@@ -1155,7 +1178,31 @@
         </div>
       </dialog>
 
-      <div class="topo">
+      <section id="cabecalhoCard" class="cabecalho-card" aria-label="Resumo do personagem">
+        <div class="cabecalho-card-top"><span>IDENTIDADE DO PERSONAGEM</span></div>
+        <div class="cabecalho-card-main"><div class="cabecalho-identidade">
+          <div class="cabecalho-retrato" role="img" aria-label="Retrato não definido"><img id="cabecalhoRetratoImg" alt="" hidden /><svg id="cabecalhoRetratoVazio" viewBox="0 0 88 104" fill="currentColor" aria-hidden="true"><path d="M30 67c-3 5-11 7-18 11C5 82 3 90 3 102h82c0-12-2-20-9-24-7-4-15-6-18-11l-7-11H37z"/><path d="M23 42 7 30l9 24 10-3zm42 0 16-12-9 24-10-3z"/><path d="M44 13c-13 0-21 10-21 25 0 18 9 31 21 31s21-13 21-31c0-15-8-25-21-25Z"/><path d="M44 7C28 7 18 19 18 36c0 7 0 15-1 23-1 9-3 18-7 27 8-2 14-8 18-15 3-8 3-18 2-29l2-18c4-5 8-8 12-8s8 3 12 8l2 18c-1 11-1 21 2 29 4 7 10 13 18 15-4-9-6-18-7-27-1-8-1-16-1-23C70 19 60 7 44 7Z"/></svg></div>
+          <div><div class="cabecalho-nome-label">PERSONAGEM <button id="cabecalhoEditarAcesso" type="button" aria-label="Editar dados do personagem" title="Editar dados do personagem">✎</button></div><h1 id="cabecalhoNome" class="cabecalho-nome">Nome do Personagem</h1><p>Jogador <strong id="cabecalhoJogador">Não informado</strong></p></div>
+        </div><div id="cabecalhoXpHost"></div></div>
+        <div class="cabecalho-card-details">
+          <button id="cabecalhoClasseCard" class="cabecalho-detail" type="button"><span class="cabecalho-detail-label">Classe e nível <img class="cabecalho-detail-info" src="../assets/icons/interface/info-circle.svg" alt="" aria-hidden="true" /></span><strong id="cabecalhoClasse" class="cabecalho-detail-value">Não definida</strong><small id="cabecalhoSubclasse"></small></button>
+          <div class="cabecalho-detail"><span class="cabecalho-detail-label">Espécie</span><strong id="cabecalhoEspecie" class="cabecalho-detail-value">Não definida</strong><small id="cabecalhoLinhagem"></small></div>
+          <button id="cabecalhoAntecedenteCard" class="cabecalho-detail" type="button"><span class="cabecalho-detail-label">Antecedente <img class="cabecalho-detail-info" src="../assets/icons/interface/info-circle.svg" alt="" aria-hidden="true" /></span><strong id="cabecalhoAntecedente" class="cabecalho-detail-value">Não definido</strong></button>
+          <button id="cabecalhoAlinhamentoCard" class="cabecalho-detail" type="button"><span class="cabecalho-detail-label">Alinhamento <img class="cabecalho-detail-info" src="../assets/icons/interface/info-circle.svg" alt="" aria-hidden="true" /></span><strong id="cabecalhoAlinhamento" class="cabecalho-detail-value">Não definido</strong></button>
+        </div>
+      </section>
+      <dialog id="cabecalhoAlinhamentoDialog" class="cabecalho-alinhamento-dialog" aria-labelledby="cabecalhoAlinhamentoTitulo" aria-describedby="cabecalhoAlinhamentoDescricao">
+        <div class="cabecalho-alinhamento-topo"><div><span>PROPRIEDADES · 2024</span><h2 id="cabecalhoAlinhamentoTitulo">Alinhamento</h2><p>Orientação para interpretar o personagem</p></div><button id="cabecalhoAlinhamentoFecharX" type="button" aria-label="Fechar alinhamento">×</button></div>
+        <div class="cabecalho-alinhamento-corpo">
+          <p id="cabecalhoAlinhamentoDescricao"></p>
+          <div class="cabecalho-alinhamento-eixos" role="group" aria-label="Os dois aspectos do alinhamento"><p><strong>Ordem</strong><span id="cabecalhoAlinhamentoOrdem"></span></p><p><strong>Moralidade</strong><span id="cabecalhoAlinhamentoMoralidade"></span></p></div>
+          <div class="cabecalho-alinhamento-nota"><strong>Interpretação</strong><p>O alinhamento descreve uma tendência geral, não uma obrigação. Um personagem pode agir de modo diferente em cada situação.</p></div>
+          <p id="cabecalhoAlinhamentoAvisoMau" class="cabecalho-alinhamento-aviso" hidden>O livro de 2024 pressupõe personagens dos jogadores não maus. Converse com o mestre antes de escolher um alinhamento mau.</p>
+        </div>
+        <div class="cabecalho-alinhamento-acoes"><button id="cabecalhoAlinhamentoFechar" type="button">Fechar</button></div>
+      </dialog>
+      <input id="personagemFotoUrl" type="hidden" />
+      <div class="topo cabecalho-editor-originais">
         <div class="nome-personagem">
           <input id="nomePersonagem" placeholder="Nome do Personagem" />
         </div>
@@ -1217,7 +1264,7 @@
         </div>
       </div>
 
-      <div class="linha-personagem">
+      <div class="linha-personagem cabecalho-editor-originais">
         <div class="campo">
           <div class="campo-titulo campo-titulo-caracteristica">
             Classe e Nível
@@ -3469,14 +3516,19 @@
                     <input id="moedaPL" type="number" min="0" value="0" />
                   </div>
                   <div class="item-campo">
-                    <label for="moedaGemas">Gemas</label>
+                    <label for="moedaGemas">Gemas sem avaliação</label>
                     <input id="moedaGemas" type="number" min="0" value="0" />
                   </div>
+                </div>
+                <div class="itens-gemas-resumo" aria-live="polite">
+                  <span>Gemas possuídas: <strong id="gemasQuantidadeTotal">0</strong></span>
+                  <span>Valor das gemas cadastradas: <strong id="gemasValorEstimado">0 PO</strong></span>
                 </div>
               </section>
               <section class="itens-painel itens-painel-peso" aria-label="Peso carregado pelo personagem">
                 <div class="itens-painel-cabecalho">
                   <div class="itens-painel-titulo"><span class="itens-painel-icone" aria-hidden="true">⚖️</span> Peso</div>
+                  <span class="itens-painel-unidade">kg</span>
                 </div>
                 <div class="itens-painel-campos">
                   <div class="item-campo">
@@ -3493,6 +3545,10 @@
                     <label for="pesoMax">Peso Max</label>
                     <input id="pesoMax" type="number" min="0" value="0" />
                   </div>
+                </div>
+                <div class="itens-peso-resumo" aria-live="polite">
+                  <span id="pesoCapacidadeResumo"></span>
+                  <span id="pesoSemInformacaoAviso" hidden></span>
                 </div>
               </section>
             </div>
@@ -4425,8 +4481,8 @@
     <!-- ========================= -->
     <!-- CLASSES / LEVEL UP -->
     <!-- ========================= -->
-    <script src="../js/data/personagem-opcoes.js?v=feiticeiro-2024-1"></script>
-    <script src="../js/data/racas-subclasses.js?v=feiticeiro-2024-1"></script>
+    <script src="../js/data/personagem-opcoes.js?v=guerreiro-2024-1"></script>
+    <script src="../js/data/racas-subclasses.js?v=guerreiro-2024-1"></script>
 
     <!-- ========================= -->
     <!-- UTILITÁRIOS -->
@@ -4676,21 +4732,22 @@
     <!-- ========================= -->
     <!-- INVENTÁRIO / EQUIPAMENTOS -->
     <!-- ========================= -->
-    <script src="../js/modules/equipamentos.js?v=outros-catalogo-2&combate-v2-4&seletor-municao=1&escudos=1&armas-arremessadas-itens=1&inventario-modal=1"></script>
+    <script src="../js/modules/equipamentos.js?v=outros-catalogo-2&combate-v2-4&seletor-municao=1&escudos=1&armas-arremessadas-itens=1&inventario-modal=1&gemas-peso=1"></script>
     <script src="../js/modules/municoes-catalogo.js?v=municoes-card-14&inventario-modal=1"></script>
     <script src="../js/modules/armas-catalogo.js?v=tags-abaixo-cabecalho-1&seletor-municao=1&inventario-modal=1"></script>
     <script src="../js/modules/armaduras-catalogo.js?v=tags-abaixo-cabecalho-1&inventario-modal=1"></script>
     <script src="../js/modules/escudos-catalogo.js?v=tags-abaixo-cabecalho-1&escudos=1&inventario-modal=1"></script>
     <script src="../js/modules/vestimentas-catalogo.js?v=vestimentas-review-polish-1&inventario-modal=1"></script>
-    <script src="../js/modules/outros-catalogo.js?v=tags-abaixo-cabecalho-1&inventario-modal=1"></script>
+    <script src="../js/modules/outros-catalogo.js?v=tags-abaixo-cabecalho-1&inventario-modal=1&gemas-peso=1"></script>
     <script src="../js/modules/ordenacao-itens.js?v=ordenacao-itens-1"></script>
     <script src="../js/modules/busca-inventario.js?v=1"></script>
     <script src="../js/modules/total-moedas.js?v=1"></script>
+    <script src="../js/modules/resumo-gemas.js?v=1"></script>
 
     <!-- ========================= -->
     <!-- IMPORTAÇÃO / EXPORTAÇÃO -->
     <!-- ========================= -->
-    <script src="../js/core/storage.js?v=municoes-3&rascunho-1"></script>
+    <script src="../js/core/storage.js?v=municoes-3&rascunho-1&gemas-peso=1"></script>
     <script src="../js/modules/idiomas.js?v=idiomas-modal-3"></script>
     <script src="../js/modules/armaduras-proficiencias.js?v=armaduras-proficiencias-1"></script>
     <script src="../js/modules/ferramentas-proficiencias.js?v=ferramentas-proficiencias-2"></script>
@@ -4727,7 +4784,7 @@
     <!-- ========================= -->
     <!-- MAGIAS -->
     <!-- ========================= -->
-    <script src="../js/modules/magias.js?v=modal-backdrop-policy-1&antecedente-select-1&antecedente-lista-1"></script>
+    <script src="../js/modules/magias.js?v=modal-backdrop-policy-1&antecedente-select-1&antecedente-lista-1&talento-origem-1&talento-modal-info-2"></script>
 
     <!-- ========================= -->
     <!-- COMBATE -->
@@ -4751,10 +4808,11 @@
     <!-- ========================= -->
     <!-- IMPORTAÇÃO / EXPORTAÇÃO -->
     <!-- ========================= -->
-    <script src="../js/modules/importacao.js?v=outros-catalogo-2&escudos=1&rascunho-1"></script>
+    <script src="../js/modules/importacao.js?v=outros-catalogo-2&escudos=1&rascunho-1&gemas-peso=1"></script>
     <script src="../js/modules/antecedente-identidade.js?v=antecedente-id-1"></script>
-    <script src="../js/modules/antecedentes-ficha.js?v=antecedentes-ficha-8"></script>
-    <script src="../js/modules/entrada-criacao.js?v=feiticeiro-2024-1"></script>
+    <script src="../js/modules/antecedentes-ficha.js?v=antecedentes-ficha-10&talento-origem-2"></script>
+    <script src="../js/modules/entrada-criacao.js?v=guerreiro-2024-1"></script>
+    <script src="../js/modules/cabecalho-card.js?v=1"></script>
     <script src="../js/core/backup-local.js?v=e1-6-3&retomar-1"></script>
 
     <script>
@@ -4800,8 +4858,8 @@
     <!-- ========================= -->
     <!-- UI / MODAIS / TABS -->
     <!-- ========================= -->
-    <script src="../js/data/classes.js?v=feiticeiro-2024-1"></script>
-    <script src="../js/modules/card-classe.js?v=feiticeiro-2024-1"></script>
+    <script src="../js/data/classes.js?v=guerreiro-2024-1"></script>
+    <script src="../js/modules/card-classe.js?v=guerreiro-2024-1"></script>
 
     <footer class="meu-rodape">
       <div class="footer-content">

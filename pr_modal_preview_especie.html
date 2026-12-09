@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Protótipo — Propriedades da espécie</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #e7e1d5;
+        --panel: #f6f2ea;
+        --paper: #fffaf2;
+        --text: #3f2712;
+        --muted: #715e48;
+        --line: #bda68c;
+        --accent: #8b4513;
+        --accent-dark: #6f3610;
+      }
+      * { box-sizing: border-box; }
+      body { margin: 0; min-height: 100vh; padding: clamp(18px, 5vw, 64px); color: var(--text); background: radial-gradient(ellipse at top, #fff9ef, var(--bg) 65%); font: 16px/1.5 "Segoe UI", Tahoma, sans-serif; }
+      button, select { font: inherit; }
+      button:focus-visible, select:focus-visible { outline: 3px solid #c57b31; outline-offset: 2px; }
+      .page { width: min(900px, 100%); margin: auto; }
+      .eyebrow { margin: 0; color: var(--accent); font-size: .75rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+      h1, h2, h3, h4, p { margin-top: 0; }
+      h1 { margin: 8px 0; font: 700 clamp(1.7rem, 4vw, 2.4rem)/1.15 Georgia, serif; }
+      .lead { max-width: 700px; margin-bottom: 26px; color: var(--muted); }
+      .sheet, .preview-box { border: 1px solid var(--line); border-radius: 16px; background: var(--panel); box-shadow: 0 8px 24px #3f27120d; }
+      .sheet { padding: clamp(20px, 4vw, 34px); }
+      .field-title { display: block; margin-bottom: 8px; font-weight: 750; }
+      .select-row { display: flex; align-items: center; gap: 10px; }
+      select { min-width: 0; min-height: 46px; padding: 9px 12px; border: 1px solid var(--line); border-radius: 9px; color: var(--text); background: var(--paper); }
+      .select-row select { flex: 1; }
+      .info-button { display: inline-grid; width: 36px; height: 36px; flex: 0 0 36px; place-items: center; padding: 0; border: 0; border-radius: 50%; background: transparent; cursor: pointer; }
+      .info-button[hidden] { display: none; }
+      .info-button:hover { transform: translateY(-1px); }
+      .info-button img { display: block; width: 20px; height: 20px; filter: drop-shadow(0 1px 1.5px #3f27125c); }
+      .hint { margin: 9px 0 0; color: var(--muted); font-size: .9rem; }
+      .preview-box { margin-top: 18px; padding: 20px; }
+      .preview-box h2 { margin-bottom: 5px; font: 700 1.2rem Georgia, serif; }
+      .preview-lineage { margin: 0 0 14px; color: var(--muted); font-size: .89rem; }
+      .empty { margin: 0; color: var(--muted); }
+      .imported-list { display: grid; gap: 0; margin: 12px 0 0; padding: 0; border: 1px solid #d8c7ae; border-radius: 9px; overflow: hidden; background: var(--paper); list-style: none; }
+      .imported-list[hidden] { display: none; }
+      .imported-list li + li { border-top: 1px solid #e7d8c4; }
+      .imported-item-button { width: 100%; padding: 10px 12px; border: 0; color: var(--text); background: transparent; font-weight: 650; text-align: left; cursor: pointer; }
+      .imported-item-button:hover { background: #f5ead8; }
+      .prototype-note { margin: 16px 0 0; color: var(--muted); font-size: .82rem; }
+      dialog { width: min(760px, calc(100% - 28px)); max-width: none; max-height: min(88vh, 900px); padding: 0; overflow: hidden; border: 1px solid #cbb79d; border-radius: 18px; color: var(--text); background: var(--panel); box-shadow: 0 18px 60px #21130a44; }
+      dialog::backdrop { background: #21170dcc; backdrop-filter: blur(3px); }
+      .modal-shell { display: flex; max-height: min(88vh, 900px); flex-direction: column; }
+      .modal-head { padding: 20px 24px 16px; border-bottom: 1px solid #dfd0bb; background: linear-gradient(180deg, #fff9ef, #f6ead2); }
+      .modal-head-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+      .modal-head h2 { margin: 4px 0 3px; font: 700 clamp(1.4rem, 3vw, 1.9rem) Georgia, serif; }
+      .modal-subtitle { margin: 0; color: var(--muted); font-size: .88rem; }
+      .close-button { width: 38px; height: 38px; flex: 0 0 38px; border: 1px solid var(--line); border-radius: 50%; color: var(--text); background: var(--paper); font-size: 1.2rem; cursor: pointer; }
+      .modal-body { padding: 18px 24px; overflow: auto; }
+      .species-description { margin: 0 0 17px; padding: 0 0 16px; border-bottom: 1px solid #dfd0bb; color: #59432d; line-height: 1.55; }
+      .section-heading { display: flex; align-items: center; gap: 9px; margin: 0 0 9px; font: 700 1.03rem Georgia, serif; }
+      .number { display: grid; width: 25px; height: 25px; flex: 0 0 25px; place-items: center; border-radius: 50%; color: white; background: var(--accent); font: 700 .78rem "Segoe UI", sans-serif; }
+      .section-help { margin: 0 0 12px; color: var(--muted); font-size: .87rem; }
+      .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 20px; }
+      .fact { padding: 8px 10px; border: 1px solid #d8c7ae; border-radius: 9px; background: var(--paper); }
+      .fact strong { display: block; color: var(--accent-dark); font-size: .69rem; letter-spacing: .05em; text-transform: uppercase; }
+      .fact span { display: block; margin-top: 2px; font-size: .86rem; }
+      .lineage-box { margin: 0 0 20px; padding: 12px; border: 1px solid #cbb79d; border-radius: 10px; background: #f1e8d9; }
+      .lineage-box[hidden] { display: none; }
+      .lineage-box label { display: block; margin-bottom: 6px; font-weight: 750; }
+      .lineage-box select { width: 100%; background: #fffdf8; }
+      .lineage-box p { margin: 8px 0 0; color: var(--muted); font-size: .85rem; }
+      .choices { display: grid; gap: 9px; }
+      .feature-card { padding: 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); }
+      .feature-card.lineage-card { border-left: 4px solid #ab7246; }
+      .feature-card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+      .feature-card h4 { margin: 0; font: 700 1rem "Segoe UI", sans-serif; }
+      .feature-origin { flex: 0 0 auto; color: var(--accent-dark); font-size: .68rem; font-weight: 750; letter-spacing: .04em; text-transform: uppercase; }
+      .feature-description { margin: 7px 0 10px; color: var(--muted); font-size: .9rem; line-height: 1.47; }
+      .feature-options { display: grid; gap: 7px; margin: 0 0 11px; padding: 10px; border: 1px solid #dfd0bb; border-radius: 8px; background: #fbf5ea; }
+      .feature-options div + div { padding-top: 7px; border-top: 1px solid #e7d8c4; }
+      .feature-options strong { display: block; font-size: .82rem; }
+      .feature-options span { display: block; color: var(--muted); font-size: .79rem; line-height: 1.4; }
+      .feature-actions { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+      .feature-id { min-width: 0; overflow: hidden; color: #88745d; font-size: .71rem; text-overflow: ellipsis; white-space: nowrap; }
+      .import-button { min-width: 105px; padding: 6px 13px; border: 1px solid var(--accent); border-radius: 8px; color: white; background: linear-gradient(180deg, var(--accent), var(--accent-dark)); font-weight: 750; cursor: pointer; }
+      .import-button:hover:not(:disabled) { filter: brightness(1.08); }
+      .import-button:disabled { border-color: #b7a893; color: #746654; background: #e7dfd3; cursor: default; }
+      .modal-foot { padding: 12px 24px 16px; border-top: 1px solid #dfd0bb; }
+      .modal-status { min-height: 1.3em; margin: 0; color: var(--muted); font-size: .84rem; }
+      .detail-actions { display: flex; justify-content: flex-end; }
+      .remove-button { padding: 7px 13px; border: 1px solid #a74831; border-radius: 8px; color: white; background: #a74831; font-weight: 700; cursor: pointer; }
+      .remove-button:hover { background: #873a28; }
+      @media (max-width: 560px) {
+        body { padding: 22px 14px; }
+        .modal-head, .modal-body, .modal-foot { padding-right: 16px; padding-left: 16px; }
+        .facts { grid-template-columns: 1fr; }
+        .feature-card-top { flex-wrap: wrap; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <p class="eyebrow">Protótipo de interface · Ficha D&amp;D</p>
+      <h1>Escolha a espécie</h1>
+      <p class="lead">A seleção identifica a espécie. O botão de informação abre suas propriedades, incluindo a linhagem quando houver, para você escolher o que levar à prévia da ficha.</p>
+      <section class="sheet" aria-labelledby="especieLabel">
+        <label class="field-title" id="especieLabel" for="especieSelect">Espécie</label>
+        <div class="select-row">
+          <select id="especieSelect" aria-describedby="especieHint"><option value="">Carregando espécies…</option></select>
+          <button id="abrirEspecie" class="info-button" type="button" aria-label="Ver propriedades da espécie" title="Ver propriedades da espécie" hidden><img src="assets/icons/interface/info-circle.svg" alt="" aria-hidden="true" /></button>
+        </div>
+        <p class="hint" id="especieHint">Selecione uma espécie. O botão ao lado abre suas propriedades.</p>
+      </section>
+      <section class="preview-box" aria-labelledby="importadosTitulo" aria-live="polite">
+        <h2 id="importadosTitulo">Espécie: <span id="previewNome">—</span></h2>
+        <p class="preview-lineage" id="previewLinhagem">Linhagem: —</p>
+        <p class="empty" id="importadosVazio">Ainda não há propriedades importadas.</p>
+        <ul class="imported-list" id="importadosLista" hidden></ul>
+        <p class="prototype-note">Esta página demonstra o fluxo. Importar ou excluir altera somente esta prévia; nenhuma ficha ou personagem é salvo.</p>
+      </section>
+    </main>
+
+    <dialog id="modalEspecie" aria-labelledby="modalTitulo" aria-describedby="modalDescricao">
+      <div class="modal-shell">
+        <header class="modal-head">
+          <div class="modal-head-row">
+            <div><p class="eyebrow">Propriedades da espécie</p><h2 id="modalTitulo">Espécie</h2><p class="modal-subtitle" id="modalDescricao">Consulte as propriedades e escolha quais importar.</p></div>
+            <button class="close-button" id="fecharModal" type="button" aria-label="Fechar">×</button>
+          </div>
+        </header>
+        <div class="modal-body">
+          <p class="species-description" id="descricaoEspecie"></p>
+          <section aria-labelledby="dadosTitulo"><h3 class="section-heading" id="dadosTitulo"><span class="number">i</span>Dados da espécie</h3><div class="facts" id="dadosEspecie"></div></section>
+          <section class="lineage-box" id="linhagemBloco" aria-labelledby="linhagemTitulo" hidden>
+            <label id="linhagemTitulo" for="linhagemSelect">Escolha a linhagem</label>
+            <select id="linhagemSelect"></select>
+            <p id="linhagemDescricao">As propriedades da linhagem escolhida aparecem entre os cartões abaixo.</p>
+          </section>
+          <section aria-labelledby="propriedadesTitulo">
+            <h3 class="section-heading" id="propriedadesTitulo"><span class="number">1</span>Propriedades</h3>
+            <p class="section-help">Cada cartão corresponde a um ID do catálogo. A importação nesta página é apenas demonstrativa.</p>
+            <div class="choices" id="propriedadesLista"></div>
+          </section>
+        </div>
+        <footer class="modal-foot"><p class="modal-status" id="modalStatus" role="status" aria-live="polite">Escolha uma propriedade para importá-la à prévia.</p></footer>
+      </div>
+    </dialog>
+
+    <dialog id="modalPropriedade" aria-labelledby="detalheTitulo" aria-describedby="detalheDescricao">
+      <div class="modal-shell">
+        <header class="modal-head"><div class="modal-head-row"><div><p class="eyebrow">Propriedade da espécie</p><h2 id="detalheTitulo">Propriedade</h2><p class="modal-subtitle" id="detalheOrigem"></p></div><button class="close-button" id="fecharDetalhe" type="button" aria-label="Fechar">×</button></div></header>
+        <div class="modal-body"><p class="feature-description" id="detalheDescricao"></p></div>
+        <footer class="modal-foot"><div class="detail-actions"><button class="remove-button" id="excluirPropriedade" type="button">Excluir</button></div></footer>
+      </div>
+    </dialog>
+
+    <script>
+      const select = document.getElementById('especieSelect');
+      const infoButton = document.getElementById('abrirEspecie');
+      const dialogo = document.getElementById('modalEspecie');
+      const detalhe = document.getElementById('modalPropriedade');
+      const selectLinhagem = document.getElementById('linhagemSelect');
+      const lista = document.getElementById('propriedadesLista');
+      const status = document.getElementById('modalStatus');
+      const importadas = new Map();
+      const linhagensEscolhidas = new Map();
+      let catalogo = [];
+      let focoAnterior = null;
+      let focoAnteriorDetalhe = null;
+      let detalheId = null;
+
+      function especieAtual() { return catalogo.find((item) => item.id === select.value); }
+      function linhagemAtual(especie) { return especie?.linhagens?.find((item) => item.id === selectLinhagem.value); }
+      function registros(especieId) { if (!importadas.has(especieId)) importadas.set(especieId, new Map()); return importadas.get(especieId); }
+
+      function criarFato(propriedade) {
+        const box = document.createElement('div');
+        box.className = 'fact';
+        const rotulo = document.createElement('strong');
+        rotulo.textContent = propriedade.nome;
+        const valor = document.createElement('span');
+        valor.textContent = propriedade.descricao;
+        box.append(rotulo, valor);
+        return box;
+      }
+
+      function criarCartao(especie, propriedade, linhagem) {
+        const cartao = document.createElement('article');
+        cartao.className = 'feature-card' + (linhagem ? ' lineage-card' : '');
+        cartao.dataset.propriedadeId = propriedade.id;
+        const topo = document.createElement('div');
+        topo.className = 'feature-card-top';
+        const titulo = document.createElement('h4');
+        titulo.textContent = propriedade.nome;
+        const origem = document.createElement('span');
+        origem.className = 'feature-origin';
+        origem.textContent = linhagem ? linhagem.nome : propriedade.nivel ? `Nível ${propriedade.nivel}` : 'Espécie';
+        topo.append(titulo, origem);
+        const descricao = document.createElement('p');
+        descricao.className = 'feature-description';
+        descricao.textContent = propriedade.descricao;
+        const escolhas = ['dragonborn-draconic-ancestry', 'elf-elven-lineage', 'gnome-gnomish-lineage', 'goliath-giant-ancestry', 'tiefling-fiendish-legacy'];
+        const requerLinhagem = escolhas.includes(propriedade.id);
+        const opcoes = (propriedade.opcoes || []).filter((opcao) => typeof opcao === 'object');
+        const listaOpcoes = document.createElement('div');
+        listaOpcoes.className = 'feature-options';
+        for (const opcao of opcoes) {
+          const linha = document.createElement('div');
+          const nome = document.createElement('strong');
+          nome.textContent = opcao.nome;
+          const texto = document.createElement('span');
+          texto.textContent = opcao.descricao;
+          linha.append(nome, texto);
+          listaOpcoes.append(linha);
+        }
+        const acoes = document.createElement('div');
+        acoes.className = 'feature-actions';
+        const id = document.createElement('span');
+        id.className = 'feature-id';
+        id.textContent = propriedade.id;
+        const botao = document.createElement('button');
+        botao.type = 'button';
+        botao.className = 'import-button';
+        const jaImportado = registros(especie.id).has(propriedade.id);
+        botao.textContent = jaImportado ? 'Importado' : 'Importar';
+        botao.disabled = jaImportado || (requerLinhagem && !linhagemAtual(especie));
+        botao.addEventListener('click', () => {
+          const escolha = linhagem || (requerLinhagem ? linhagemAtual(especie) : null);
+          registros(especie.id).set(propriedade.id, { ...propriedade, linhagemId: escolha?.id || null, origemNome: escolha?.nome || especie.nome });
+          botao.textContent = 'Importado';
+          botao.disabled = true;
+          status.textContent = `“${propriedade.nome}” foi adicionada à prévia.`;
+          renderizarPrevia();
+        });
+        acoes.append(id, botao);
+        cartao.append(topo, descricao);
+        if (opcoes.length) cartao.append(listaOpcoes);
+        cartao.append(acoes);
+        return cartao;
+      }
+
+      function renderizarModal() {
+        const especie = especieAtual();
+        if (!especie) return;
+        document.getElementById('modalTitulo').textContent = especie.nome;
+        document.getElementById('modalDescricao').textContent = `Nome original: ${especie.nomeOriginal}`;
+        document.getElementById('descricaoEspecie').textContent = especie.descricao;
+        const basicas = especie.propriedades.slice(0, 3);
+        document.getElementById('dadosEspecie').replaceChildren(...basicas.map(criarFato));
+        const bloco = document.getElementById('linhagemBloco');
+        bloco.hidden = !especie.linhagens?.length;
+        if (especie.linhagens?.length) {
+          selectLinhagem.replaceChildren(new Option('Selecione uma linhagem', ''));
+          for (const linhagem of especie.linhagens) selectLinhagem.add(new Option(linhagem.nome, linhagem.id));
+          selectLinhagem.value = linhagensEscolhidas.get(especie.id) || '';
+        }
+        renderizarCartoes();
+      }
+
+      function renderizarCartoes() {
+        const especie = especieAtual();
+        if (!especie) return;
+        const linhagem = linhagemAtual(especie);
+        const descricao = document.getElementById('linhagemDescricao');
+        descricao.textContent = linhagem?.descricao || 'Escolha uma linhagem para visualizar seus benefícios específicos.';
+        const propriedades = especie.propriedades.slice(3).map((p) => criarCartao(especie, p, null));
+        if (linhagem) propriedades.push(...(linhagem.propriedades || []).map((p) => criarCartao(especie, p, linhagem)));
+        lista.replaceChildren(...propriedades);
+      }
+
+      function renderizarPrevia() {
+        const especie = especieAtual();
+        document.getElementById('previewNome').textContent = especie?.nome || '—';
+        const linhagem = especie?.linhagens?.find((item) => item.id === linhagensEscolhidas.get(especie.id));
+        const linhaLinhagem = document.getElementById('previewLinhagem');
+        linhaLinhagem.hidden = !especie?.linhagens?.length;
+        linhaLinhagem.textContent = `Linhagem: ${linhagem?.nome || '—'}`;
+        const itens = especie ? [...registros(especie.id).values()] : [];
+        const vazia = document.getElementById('importadosVazio');
+        const listaImportadas = document.getElementById('importadosLista');
+        vazia.hidden = itens.length > 0;
+        listaImportadas.hidden = itens.length === 0;
+        listaImportadas.replaceChildren(...itens.map((item) => {
+          const li = document.createElement('li');
+          const botao = document.createElement('button');
+          botao.type = 'button';
+          botao.className = 'imported-item-button';
+          botao.textContent = item.nome;
+          botao.addEventListener('click', () => {
+            detalheId = item.id;
+            focoAnteriorDetalhe = botao;
+            document.getElementById('detalheTitulo').textContent = item.nome;
+            document.getElementById('detalheOrigem').textContent = item.origemNome;
+            document.getElementById('detalheDescricao').textContent = item.descricao;
+            detalhe.showModal();
+            document.getElementById('fecharDetalhe').focus();
+          });
+          li.append(botao);
+          return li;
+        }));
+      }
+
+      select.addEventListener('change', () => {
+        infoButton.hidden = !especieAtual();
+        renderizarPrevia();
+      });
+      infoButton.addEventListener('click', () => {
+        if (!especieAtual()) return;
+        focoAnterior = document.activeElement;
+        renderizarModal();
+        status.textContent = 'Escolha uma propriedade para importá-la à prévia.';
+        dialogo.showModal();
+        document.getElementById('fecharModal').focus();
+      });
+      selectLinhagem.addEventListener('change', () => {
+        const especie = especieAtual();
+        const anterior = linhagensEscolhidas.get(especie.id);
+        const afetadas = [...registros(especie.id).values()].filter((item) => item.linhagemId && item.linhagemId !== selectLinhagem.value);
+        if (afetadas.length && !window.confirm('Trocar a linhagem removerá da prévia as propriedades importadas da linhagem anterior. Deseja continuar?')) {
+          selectLinhagem.value = anterior || '';
+          return;
+        }
+        for (const item of afetadas) registros(especie.id).delete(item.id);
+        if (selectLinhagem.value) linhagensEscolhidas.set(especie.id, selectLinhagem.value);
+        else linhagensEscolhidas.delete(especie.id);
+        renderizarCartoes();
+        renderizarPrevia();
+        status.textContent = afetadas.length ? 'Linhagem alterada; as propriedades anteriores foram removidas da prévia.' : 'Linhagem selecionada para a prévia.';
+      });
+      document.getElementById('fecharModal').addEventListener('click', () => dialogo.close());
+      document.getElementById('fecharDetalhe').addEventListener('click', () => detalhe.close());
+      dialogo.addEventListener('close', () => focoAnterior?.focus?.());
+      detalhe.addEventListener('close', () => (focoAnteriorDetalhe?.isConnected ? focoAnteriorDetalhe : document.getElementById('importadosTitulo')).focus());
+      document.getElementById('excluirPropriedade').addEventListener('click', () => {
+        const especie = especieAtual();
+        const item = registros(especie.id).get(detalheId);
+        if (!item || !window.confirm(`Excluir “${item.nome}” da prévia?`)) return;
+        registros(especie.id).delete(detalheId);
+        detalheId = null;
+        focoAnteriorDetalhe = document.getElementById('abrirEspecie');
+        detalhe.close();
+        renderizarPrevia();
+        if (dialogo.open) renderizarCartoes();
+      });
+
+      fetch('assets/data/especies.json?v=1', { cache: 'no-store' })
+        .then((response) => { if (!response.ok) throw new Error('Catálogo indisponível'); return response.json(); })
+        .then((data) => {
+          catalogo = data.especies || [];
+          select.replaceChildren(new Option('Selecione uma espécie', ''));
+          for (const especie of catalogo) select.add(new Option(especie.nome, especie.id));
+        })
+        .catch(() => {
+          select.replaceChildren(new Option('Catálogo indisponível — abra pela raiz do projeto', ''));
+          select.disabled = true;
+          document.getElementById('especieHint').textContent = 'O protótipo precisa acessar assets/data/especies.json por um servidor local.';
+        });
+    </script>
+  </body>
+</html>

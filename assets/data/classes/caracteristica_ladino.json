@@ -1,5 +1,6 @@
 {
   "nome": "Ladino",
+  "descricao": "Especialista ágil e engenhoso que usa furtividade, precisão e oportunidade para superar obstáculos e atingir pontos vulneráveis.",
   "TP_Subclasse": "{Subclasse}",
   "niveis": [
     {"nivel":1, "proficiencia":"+2", "caracteristicas":"Perícias (4), Especialização Ladina, Ataque Furtivo, Furto com Finesse", "truques":"–", "magias":["–","–","–","–","–","–","–","–","–"]},

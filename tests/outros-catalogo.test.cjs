@@ -50,11 +50,48 @@ test("registro de Outros carrega catálogos separados e cada item pertence ao ti
   );
   for (const { entrada, dados } of catalogos) {
     assert.equal(dados.versaoSchema, 1, entrada.arquivo);
-    assert.equal(dados.sistema, "dnd5e-2014", entrada.arquivo);
+    assert.equal(
+      dados.sistema,
+      entrada.tipo === "gemas-tesouro-2024" ? "dnd5e-2024" : "dnd5e-2014",
+      entrada.arquivo,
+    );
     assert.ok(Array.isArray(dados.itens), entrada.arquivo);
     for (const item of dados.itens)
       assert.equal(item.tipo, entrada.tipo, `${entrada.arquivo}: ${item.id}`);
   }
+});
+
+test("catálogo 2024 contém todas as 52 gemas por faixa de valor, com IDs ingleses", () => {
+  const gemas = catalogos.find((c) => c.entrada.tipo === "gemas-tesouro-2024")?.dados;
+  assert.ok(gemas, "categoria de gemas ausente");
+  assert.equal(gemas.itens.length, 52);
+  const faixas = new Map([[10, 12], [50, 12], [100, 10], [500, 6], [1000, 8], [5000, 4]]);
+  for (const [valor, quantidade] of faixas) {
+    assert.equal(gemas.itens.filter((item) => item.custo.valor === valor).length, quantidade);
+  }
+  for (const item of gemas.itens) {
+    assert.equal(item.tipo, "gemas-tesouro-2024");
+    assert.equal(item.custo.moeda, "po");
+    assert.equal(item.pesoKg, null);
+    assert.match(item.id, /^[a-z0-9]+(?:-[a-z0-9]+)*$/);
+    assert.ok(item.nomeOriginal && item.nome);
+  }
+  assert.equal(gemas.itens.find((item) => item.id === "diamond")?.custo.valor, 5000);
+});
+
+test("carregador aceita a edição 2024 declarada na categoria de gemas", async () => {
+  const fonte = fs.readFileSync(path.join(root, "js/modules/outros-catalogo.js"), "utf8");
+  const inicio = fonte.indexOf("async function carregarCatalogoOutros()");
+  const fim = fonte.indexOf("\nfunction atualizarResumosOutros()", inicio);
+  assert.ok(inicio >= 0 && fim > inicio);
+  const estadoCatalogoOutros = { registro: null, itens: [] };
+  const fetch = async (url) => {
+    const arquivo = url.split("/").at(-1).split("?")[0];
+    return { ok: true, json: async () => JSON.parse(fs.readFileSync(path.join(dir, arquivo), "utf8")) };
+  };
+  const carregar = vm.runInNewContext(`${fonte.slice(inicio, fim)}; carregarCatalogoOutros`, { estadoCatalogoOutros, fetch });
+  await carregar();
+  assert.equal(estadoCatalogoOutros.itens.filter((item) => item.tipo === "gemas-tesouro-2024").length, 52);
 });
 
 test("catálogos têm IDs únicos, valores rastreáveis e somente itens comuns", () => {

@@ -214,6 +214,7 @@ const estadoModalTalento = {
   modo: "visualizar",
   itemOriginal: null,
   novoItem: false,
+  somenteLeitura: false,
 };
 let ultimoFocoModalMagia = null;
 let ultimoFocoModalTalento = null;
@@ -487,21 +488,82 @@ function renderizarVisualizacaoTalento(talento) {
   const corpo = document.getElementById("talentoModalCorpo");
   if (!corpo) return;
 
-  corpo.innerHTML = `
-                <div class="talento-modal-conteudo">
-                    <div class="talento-modal-bloco">
-                        <div id="talentoModalDescricaoTexto"></div>
-                    </div>
-                </div>
-            `;
+  const possuiResumo = typeof talento?.resumo === "string" && talento.resumo.trim();
+  const beneficios = Array.isArray(talento?.beneficiosResumo) ? talento.beneficiosResumo.filter((item) => typeof item === "string" && item.trim()) : [];
+  if (talento?.origemAntecedente && possuiResumo && beneficios.length) {
+    corpo.replaceChildren();
+    const visualizacao = document.createElement("div");
+    visualizacao.className = "talento-modal-conteudo talento-modal-origem-conteudo";
 
-  const descricao = corpo.querySelector("#talentoModalDescricaoTexto");
-  if (!descricao) return;
-  if (talento?.descricao) {
-    descricao.textContent = talento.descricao;
+    const resumo = document.createElement("section");
+    resumo.className = "talento-modal-origem-resumo";
+    const rotuloResumo = document.createElement("span");
+    rotuloResumo.textContent = "RESUMO DO BENEFÍCIO";
+    const textoResumo = document.createElement("p");
+    textoResumo.textContent = talento.resumo;
+    resumo.append(rotuloResumo, textoResumo);
+
+    const secaoBeneficios = document.createElement("section");
+    secaoBeneficios.className = "talento-modal-origem-beneficios";
+    const tituloBeneficios = document.createElement("h3");
+    tituloBeneficios.textContent = "O que este talento concede";
+    const listaBeneficios = document.createElement("ul");
+    beneficios.forEach((beneficio) => {
+      const item = document.createElement("li");
+      item.textContent = beneficio;
+      listaBeneficios.appendChild(item);
+    });
+    secaoBeneficios.append(tituloBeneficios, listaBeneficios);
+
+    if (talento.listaMagias) {
+      const listaMagias = document.createElement("p");
+      listaMagias.className = "talento-modal-origem-escolha";
+      listaMagias.textContent = `Lista de magias concedida por este antecedente: ${talento.listaMagias}.`;
+      secaoBeneficios.appendChild(listaMagias);
+    }
+
+    const aviso = document.createElement("p");
+    aviso.className = "talento-modal-origem-aviso";
+    aviso.textContent = "Esta consulta explica o benefício; escolhas e efeitos ainda não são aplicados automaticamente pela ficha.";
+
+    visualizacao.append(resumo, secaoBeneficios, aviso);
+    corpo.appendChild(visualizacao);
   } else {
-    descricao.className = "talento-modal-sem-descricao";
-    descricao.textContent = "Sem descrição cadastrada.";
+    corpo.innerHTML = `
+                  <div class="talento-modal-conteudo">
+                      <div class="talento-modal-bloco">
+                          <div id="talentoModalDescricaoTexto"></div>
+                      </div>
+                  </div>
+              `;
+
+    const descricao = corpo.querySelector("#talentoModalDescricaoTexto");
+    if (!descricao) return;
+    if (talento?.descricao) {
+      descricao.textContent = talento.descricao;
+    } else {
+      descricao.className = "talento-modal-sem-descricao";
+      descricao.textContent = "Sem descrição cadastrada.";
+    }
+  }
+
+  if (typeof talento?.fonteOficial === "string" && talento.fonteOficial.startsWith("https://")) {
+    const link = document.createElement("a");
+    link.href = talento.fonteOficial;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.textContent = "Consultar referência oficial";
+    link.className = "talento-modal-fonte-oficial";
+    link.style.display = "inline-block";
+    link.style.marginTop = "10px";
+    link.style.color = "#8b4513";
+    link.style.fontWeight = "700";
+    if (talento?.origemAntecedente) {
+      link.classList.add("talento-modal-origem-fonte");
+      corpo.querySelector(".talento-modal-origem-conteudo")?.appendChild(link);
+    } else {
+      corpo.querySelector(".talento-modal-bloco")?.appendChild(link);
+    }
   }
 }
 
@@ -546,9 +608,11 @@ function abrirModalTalento(
   categoria,
   indice = null,
   modo = "visualizar",
+  opcoes = {},
 ) {
   const overlay = document.getElementById("talentoModalOverlay");
   if (!overlay) return;
+  const cartaoModal = overlay.querySelector(".talento-modal");
 
   ultimoFocoModalTalento =
     document.activeElement instanceof HTMLElement
@@ -559,6 +623,8 @@ function abrirModalTalento(
   estadoModalTalento.modo = modo;
   estadoModalTalento.itemOriginal = normalizarItemTalento(talento, categoria);
   estadoModalTalento.novoItem = indice === null;
+  estadoModalTalento.somenteLeitura = opcoes.somenteLeitura === true;
+  cartaoModal?.classList.toggle("talento-modal-origem-detalhe", Boolean(talento?.origemAntecedente));
 
   const titulo = document.getElementById("talentoModalTitulo");
   const subtitulo = document.getElementById("talentoModalSubtitulo");
@@ -570,13 +636,15 @@ function abrirModalTalento(
     titulo.textContent =
       talento?.nome || (categoria === "outros" ? "Talento" : "Característica");
   if (subtitulo)
-    subtitulo.textContent = obterSubtituloTalento(categoria, talento);
+    subtitulo.textContent = talento?.origemAntecedente
+      ? `Talento de Origem · ${talento.origemAntecedente}`
+      : obterSubtituloTalento(categoria, talento);
   if (botaoSalvar)
     botaoSalvar.style.display = modo === "editar" ? "inline-flex" : "none";
   if (botaoEditar)
-    botaoEditar.style.display = modo === "visualizar" ? "inline-flex" : "none";
+    botaoEditar.style.display = modo === "visualizar" && !estadoModalTalento.somenteLeitura ? "inline-flex" : "none";
   if (botaoExcluir)
-    botaoExcluir.style.display = modo === "visualizar" ? "inline-flex" : "none";
+    botaoExcluir.style.display = modo === "visualizar" && !estadoModalTalento.somenteLeitura ? "inline-flex" : "none";
   if (modo === "editar") renderizarFormularioTalento(talento);
   else renderizarVisualizacaoTalento(talento);
 
@@ -586,6 +654,17 @@ function abrirModalTalento(
     document.getElementById("talentoModalNomeInput")?.focus();
   else document.getElementById("talentoModalFechar")?.focus();
 }
+
+window.FichaDnDTalentos = Object.freeze({
+  abrirConsultaOrigin(talento) {
+    abrirModalTalento(talento, "outros", null, "visualizar", { somenteLeitura: true });
+  },
+  contemId(id) {
+    return Object.values(talentosEstruturados || {}).some((itens) =>
+      Array.isArray(itens) && itens.some((item) => item?.id === id)
+    );
+  },
+});
 
 function modalTalentoTemAlteracoes() {
   if (estadoModalTalento.modo !== "editar") return false;
@@ -739,6 +818,7 @@ function fecharModalTalento() {
   estadoModalTalento.modo = "visualizar";
   estadoModalTalento.itemOriginal = null;
   estadoModalTalento.novoItem = false;
+  estadoModalTalento.somenteLeitura = false;
 }
 
 function adicionarNovaCaracteristica(categoria) {

@@ -1,5 +1,6 @@
 {
   "nome": "Druida",
+  "descricao": "Guardião da natureza que conjura forças primordiais, transforma-se em formas naturais e mantém o equilíbrio do mundo vivo.",
   "TP_Subclasse": "{Subclasse}",
   "niveis": [
     {"nivel":1, "proficiencia":"+2", "caracteristicas":"Proficiência armadura leve, média, escudos(não metal); armas de druida, mace, scimitar; Inteligência saves, Sabedoria saves; Forma Selvagem, Magia Druídica, Círculo da Terra/Lua", "truques":"2", "magias":["2","–","–","–","–","–","–","–","–"]},

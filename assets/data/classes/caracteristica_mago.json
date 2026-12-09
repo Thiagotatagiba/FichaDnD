@@ -1,5 +1,6 @@
 {
   "nome": "Mago",
+  "descricao": "Estudioso da magia arcana que amplia seu repertório por pesquisa e prepara soluções mágicas para cada situação.",
   "TP_Subclasse": "{Subclasse}",
   "niveis": [
     {"nivel":1, "proficiencia":"+2", "caracteristicas":"Proficiência Destreza saves, Inteligência saves; Recuperação Arcana, Ritual Casting, Escolha de Escola (Evocação/Abjuração/etc)", "truques":"3", "magias":["2","–","–","–","–","–","–","–","–"]},

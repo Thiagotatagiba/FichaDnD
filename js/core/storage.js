@@ -892,6 +892,8 @@ window.obterArmaduraSeguro = window.obterArmaduraSeguro || obterArmaduraSeguro;
 function campoEhPersistenteDaFicha(campo) {
   if (!campo || !campo.id) return false;
   if (campo.type === "file" || campo.id === "importarFichaInput") return false;
+  // A automação pertence ao personagem, mesmo estando no diálogo Configurações.
+  if (campo.id === "incluirPesoMoedasNoPesoAtual") return true;
   if (["modalIniciativaDado", "modalPosicaoIniciativa"].includes(campo.id)) {
     return false;
   }

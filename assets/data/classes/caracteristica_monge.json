@@ -1,5 +1,6 @@
 {
   "nome": "Monge",
+  "descricao": "Combatente disciplinado que aprimora corpo e mente, convertendo treinamento e energia interior em mobilidade e técnicas marciais.",
   "TP_Subclasse": "{Subclasse}",
   "niveis": [
     {"nivel":1, "proficiencia":"+2", "caracteristicas":"Proficiência armas simples, espadas curtas; Destreza saves, Força saves; Artes Marciais, Ki, Ataque Desarmado", "truques":"–", "magias":["–","–","–","–","–","–","–","–","–"]},

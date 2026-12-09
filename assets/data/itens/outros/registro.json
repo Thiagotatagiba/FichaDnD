@@ -50,6 +50,12 @@
       "arquivo": "tesouros-valores.json"
     },
     {
+      "tipo": "gemas-tesouro-2024",
+      "nome": "Gemas (Tesouro 2024)",
+      "arquivo": "gemas-tesouro-2024.json",
+      "sistema": "dnd5e-2024"
+    },
+    {
       "tipo": "outros",
       "nome": "Outros",
       "arquivo": "outros.json"

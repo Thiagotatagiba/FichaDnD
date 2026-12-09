@@ -1,5 +1,6 @@
 {
   "nome": "Patrulheiro",
+  "descricao": "Explorador e caçador que une perícia marcial, conhecimento do ambiente e magia da natureza para perseguir ameaças.",
   "TP_Subclasse": "{Subclasse}",
   "niveis": [
     {"nivel":1, "proficiencia":"+2", "caracteristicas":"Proficiência armadura leve, média, escudos; armas simples, marciais; Destreza saves, Sabedoria saves; Inimigo Favorito, Explorador Natural", "truques":"–", "magias":["–","–","–","–","–","–","–","–","–"]},

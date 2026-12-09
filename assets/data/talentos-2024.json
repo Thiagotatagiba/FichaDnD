@@ -34,6 +34,11 @@
       "url": "https://www.dndbeyond.com/sources/dnd/br-2024/feats"
     },
     {
+      "id": "origin-feats-overview-2024",
+      "nome": "D&D Beyond — Backgrounds and Origin Feats (2024 Player’s Handbook)",
+      "url": "https://www.dndbeyond.com/posts/1785-the-backgrounds-and-origin-feats-in-the-2024"
+    },
+    {
       "id": "phb-2024-errata",
       "nome": "Errata oficial do Player’s Handbook (2024)",
       "url": "https://media.dndbeyond.com/compendium-images/errata/PHB-24/PHB-2024_v1.pdf"
@@ -82,6 +87,11 @@
       "id": "alert",
       "nome": "Alerta",
       "nomeOriginal": "Alert",
+      "resumo": "Você fica pronto para agir antes dos perigos e pode coordenar a ordem de ação com um aliado.",
+      "beneficiosResumo": [
+        "Iniciativa: some seu bônus de proficiência ao resultado.",
+        "Troca de iniciativa: depois da rolagem, pode trocar seu resultado com o de um aliado voluntário no mesmo combate; nenhum dos dois pode estar incapacitado."
+      ],
       "categoria": "origin",
       "fonteId": "players-handbook-2024",
       "fonteOficial": "https://www.dndbeyond.com/feats/1789101-alert"
@@ -226,6 +236,12 @@
       "id": "crafter",
       "nome": "Artesão",
       "nomeOriginal": "Crafter",
+      "resumo": "Você tem prática com ferramentas, consegue melhores preços e fabrica certos itens com rapidez.",
+      "beneficiosResumo": [
+        "Escolha três tipos diferentes de ferramentas de artesão para receber proficiência.",
+        "Itens não mágicos custam 20% menos quando você os compra.",
+        "Você pode fabricar um item da tabela de Fabricação Rápida; ele dura até você terminar um Descanso Longo."
+      ],
       "categoria": "origin",
       "fonteId": "players-handbook-2024",
       "fonteOficial": "https://www.dndbeyond.com/feats/1789124-crafter"
@@ -330,6 +346,11 @@
       "id": "healer",
       "nome": "Curandeiro",
       "nomeOriginal": "Healer",
+      "resumo": "Você usa um kit de curandeiro para recuperar pontos de vida e melhora a cura recebida.",
+      "beneficiosResumo": [
+        "Com uma ação e um uso do kit de curandeiro, uma criatura pode gastar um Dado de Vida para recuperar pontos de vida; some seu bônus de proficiência à rolagem.",
+        "Ao rolar cura para uma magia ou para esse benefício, você pode rerrolar qualquer dado que resulte em 1 e deve usar o novo resultado."
+      ],
       "categoria": "origin",
       "fonteId": "players-handbook-2024",
       "fonteOficial": "https://www.dndbeyond.com/feats/1789152-healer"
@@ -386,6 +407,11 @@
       "id": "lucky",
       "nome": "Sortudo",
       "nomeOriginal": "Lucky",
+      "resumo": "Sua sorte pode favorecer suas próprias rolagens ou atrapalhar um ataque feito contra você.",
+      "beneficiosResumo": [
+        "Após um Descanso Longo, você recupera Pontos de Sorte em quantidade igual ao seu bônus de proficiência.",
+        "Gaste 1 ponto para ganhar vantagem em um Teste de d20 seu ou impor desvantagem em uma rolagem de ataque feita contra você."
+      ],
       "categoria": "origin",
       "fonteId": "players-handbook-2024",
       "fonteOficial": "https://www.dndbeyond.com/feats/1789160-lucky"
@@ -402,6 +428,13 @@
       "id": "magic-initiate",
       "nome": "Iniciado Mágico",
       "nomeOriginal": "Magic Initiate",
+      "resumo": "Você aprende truques e uma magia de 1º círculo da lista associada ao seu antecedente.",
+      "beneficiosResumo": [
+        "Aprenda dois truques e escolha uma magia de 1º círculo da mesma lista de classe.",
+        "Escolha Inteligência, Sabedoria ou Carisma como atributo de conjuração dessas magias.",
+        "Você pode conjurar a magia de 1º círculo uma vez por Descanso Longo sem gastar espaço; também pode conjurá-la usando espaços de magia.",
+        "Ao ganhar um nível, pode trocar uma das magias escolhidas por outra da mesma lista e círculo."
+      ],
       "categoria": "origin",
       "fonteId": "players-handbook-2024",
       "fonteOficial": "https://www.dndbeyond.com/feats/1789162-magic-initiate",
@@ -447,6 +480,11 @@
       "id": "musician",
       "nome": "Músico",
       "nomeOriginal": "Musician",
+      "resumo": "Sua música inspira o grupo durante as pausas da aventura.",
+      "beneficiosResumo": [
+        "Escolha três instrumentos musicais para receber proficiência.",
+        "Ao terminar um Descanso Curto ou Longo, toque um instrumento para conceder Inspiração Heroica a aliados em quantidade igual ao seu bônus de proficiência."
+      ],
       "categoria": "origin",
       "fonteId": "players-handbook-2024",
       "fonteOficial": "https://www.dndbeyond.com/feats/1789172-musician"
@@ -511,6 +549,10 @@
       "id": "savage-attacker",
       "nome": "Atacante Selvagem",
       "nomeOriginal": "Savage Attacker",
+      "resumo": "Uma vez por turno, você pode escolher o melhor resultado para o dano de um acerto com arma.",
+      "beneficiosResumo": [
+        "Quando acertar um alvo com uma arma, role os dados de dano da arma duas vezes e use qualquer um dos resultados."
+      ],
       "categoria": "origin",
       "fonteId": "players-handbook-2024",
       "fonteOficial": "https://www.dndbeyond.com/feats/1789183-savage-attacker"
@@ -559,6 +601,11 @@
       "id": "skilled",
       "nome": "Habilidoso",
       "nomeOriginal": "Skilled",
+      "resumo": "Você amplia suas capacidades com novas perícias e ferramentas à sua escolha.",
+      "beneficiosResumo": [
+        "Escolha qualquer combinação de três perícias e/ou ferramentas para receber proficiência.",
+        "Este talento pode ser escolhido mais de uma vez."
+      ],
       "categoria": "origin",
       "fonteId": "players-handbook-2024",
       "fonteOficial": "https://www.dndbeyond.com/feats/1789189-skilled"
@@ -599,6 +646,12 @@
       "id": "tavern-brawler",
       "nome": "Brigão de Taverna",
       "nomeOriginal": "Tavern Brawler",
+      "resumo": "Você luta bem desarmado, improvisa armas e consegue empurrar os adversários.",
+      "beneficiosResumo": [
+        "Seus golpes desarmados podem causar 1d4 + seu modificador de Força de dano contundente.",
+        "Uma vez por turno, ao acertar com um golpe desarmado, pode empurrar o alvo 1,5 m (5 pés).",
+        "Você tem proficiência com armas improvisadas e pode rerrolar um dado de dano desarmado que resulte em 1, usando o novo resultado."
+      ],
       "categoria": "origin",
       "fonteId": "players-handbook-2024",
       "fonteOficial": "https://www.dndbeyond.com/feats/1789202-tavern-brawler"
@@ -631,6 +684,11 @@
       "id": "tough",
       "nome": "Robusto",
       "nomeOriginal": "Tough",
+      "resumo": "Seu limite de pontos de vida aumenta conforme você avança de nível.",
+      "beneficiosResumo": [
+        "Ao receber este talento, aumente seus pontos de vida máximos em duas vezes seu nível atual.",
+        "A cada nível de personagem que ganhar depois disso, aumente seus pontos de vida máximos em mais 2."
+      ],
       "categoria": "origin",
       "fonteId": "players-handbook-2024",
       "fonteOficial": "https://www.dndbeyond.com/feats/1789206-tough"

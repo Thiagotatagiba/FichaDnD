@@ -1,0 +1,132 @@
+/* Ajustes de tema para componentes que ainda têm cores próprias.
+   Carregado por último para manter a paleta padrão inalterada. */
+body.tema-classico { color-scheme: light; }
+body.tema-escuro { color-scheme: dark; }
+
+body:is(.tema-classico, .tema-escuro) .cabecalho-card,
+body:is(.tema-classico, .tema-escuro) .cabecalho-alinhamento-dialog {
+  background: var(--cor-painel);
+  border-color: var(--cor-borda-suave);
+  color: var(--cor-texto);
+}
+body:is(.tema-classico, .tema-escuro) .cabecalho-card-top,
+body:is(.tema-classico, .tema-escuro) .cabecalho-alinhamento-topo {
+  background: var(--cor-campo-secundario);
+  border-color: var(--cor-borda-suave);
+}
+body:is(.tema-classico, .tema-escuro) .cabecalho-retrato {
+  background: var(--cor-campo-secundario);
+  color: var(--cor-texto-suave);
+}
+body:is(.tema-classico, .tema-escuro) .cabecalho-card-details {
+  border-color: var(--cor-borda-suave);
+}
+body:is(.tema-classico, .tema-escuro) .cabecalho-detail,
+body:is(.tema-classico, .tema-escuro) .cabecalho-card-details button.cabecalho-detail {
+  background: var(--cor-campo-secundario) !important;
+  border-color: var(--cor-borda-suave) !important;
+  color: var(--cor-texto) !important;
+}
+body:is(.tema-classico, .tema-escuro) .cabecalho-card-details button.cabecalho-detail:hover,
+body:is(.tema-classico, .tema-escuro) .cabecalho-card-details button.cabecalho-detail:focus-visible {
+  background: var(--cor-hover) !important;
+  border-color: var(--cor-borda) !important;
+}
+body:is(.tema-classico, .tema-escuro) .cabecalho-nome-label #cabecalhoEditarAcesso {
+  color: var(--cor-titulo) !important;
+}
+body:is(.tema-classico, .tema-escuro) .cabecalho-nome-label #cabecalhoEditarAcesso:hover,
+body:is(.tema-classico, .tema-escuro) .cabecalho-nome-label #cabecalhoEditarAcesso:focus-visible {
+  background: var(--cor-hover) !important;
+}
+body:is(.tema-classico, .tema-escuro) .cabecalho-card-main .xp-add-button,
+body:is(.tema-classico, .tema-escuro) .anotacoes-diario-botao {
+  background: var(--cor-botao) !important;
+  color: var(--cor-botao-texto) !important;
+}
+body.tema-classico .cabecalho-card-main .xp-add-button,
+body.tema-classico .anotacoes-diario-botao {
+  background: #e5e5e5 !important;
+}
+body:is(.tema-classico, .tema-escuro) .cabecalho-alinhamento-topo span,
+body:is(.tema-classico, .tema-escuro) .cabecalho-alinhamento-eixos strong,
+body:is(.tema-classico, .tema-escuro) .cabecalho-alinhamento-nota strong {
+  color: var(--cor-titulo);
+}
+body:is(.tema-classico, .tema-escuro) .cabecalho-alinhamento-topo p,
+body:is(.tema-classico, .tema-escuro) .cabecalho-alinhamento-corpo > p {
+  color: var(--cor-texto-suave);
+}
+body:is(.tema-classico, .tema-escuro) .cabecalho-alinhamento-eixos p,
+body:is(.tema-classico, .tema-escuro) .cabecalho-alinhamento-nota,
+body:is(.tema-classico, .tema-escuro) #cabecalhoAlinhamentoFecharX,
+body:is(.tema-classico, .tema-escuro) .cabecalho-alinhamento-acoes button {
+  background: var(--cor-campo);
+  border-color: var(--cor-borda-suave);
+  color: var(--cor-texto);
+}
+body:is(.tema-classico, .tema-escuro) .cabecalho-alinhamento-acoes {
+  background: var(--cor-campo-secundario);
+  border-color: var(--cor-borda-suave);
+}
+body:is(.tema-classico, .tema-escuro) .cabecalho-alinhamento-aviso {
+  background: var(--cor-hover);
+  border-color: var(--cor-borda);
+  color: var(--cor-texto) !important;
+}
+
+/* A aba Combate 2.0 tem uma paleta interna: sincronizá-la com o tema ativo. */
+body.tema-classico #combate.combate-v2 {
+  --v2-paper: #fff;
+  --v2-ink: #000;
+  --v2-muted: #4a4a4a;
+  --v2-bronze: #333;
+  --v2-line: #777;
+  --v2-wash: #f0f0f0;
+}
+body.tema-escuro #combate.combate-v2 {
+  --v2-paper: #242424;
+  --v2-ink: #f2f2f2;
+  --v2-muted: #c7c7c7;
+  --v2-bronze: #dedede;
+  --v2-line: #6f6f6f;
+  --v2-wash: #303030;
+}
+body:is(.tema-classico, .tema-escuro) #combate.combate-v2 .combat-v2-panel,
+body:is(.tema-classico, .tema-escuro) #combate.combate-v2 .combat-v2-live-label,
+body:is(.tema-classico, .tema-escuro) #combate.combate-v2 .combat-v2-hands-panel .equipados-slot-com-emoji {
+  background: var(--v2-paper);
+  border-color: var(--v2-line);
+  color: var(--v2-ink);
+}
+body:is(.tema-classico, .tema-escuro) #combate.combate-v2 .combat-v2-inventory-hint,
+body:is(.tema-classico, .tema-escuro) #combate.combate-v2 .combat-v2-hand-name {
+  color: var(--v2-ink);
+}
+body:is(.tema-classico, .tema-escuro) #combate.combate-v2 .combat-v2-hp-controls .ataque-botao {
+  background: var(--v2-wash);
+  border-color: var(--v2-line);
+  color: var(--v2-ink);
+}
+
+body.tema-escuro .status-titulo,
+body.tema-escuro #combate.combate-v2 .combat-v2-title,
+body.tema-escuro #combate.combate-v2 .combat-v2-subtitle,
+body.tema-escuro #combate.combate-v2 .equipados-subtitulo {
+  background: var(--cor-campo-secundario) !important;
+  color: var(--cor-titulo) !important;
+}
+body.tema-escuro :is(.idiomas-vazio, .armas-individuais-vazio, .armaduras-vazio, .ferramentas-vazio) {
+  color: var(--cor-texto-suave);
+}
+body.tema-escuro :is(#inventarioContagemArmas, #inventarioContagemMunicoes, #inventarioContagemArmaduras, #inventarioContagemEscudos, #inventarioContagemVestimentas, #inventarioContagemOutros) {
+  color: var(--cor-texto);
+}
+body:is(.tema-classico, .tema-escuro) :is(.talento-modal-origem-resumo, .talento-modal-origem-beneficios, .config-automacao-opcao) {
+  background: var(--cor-campo);
+  border-color: var(--cor-borda-suave);
+  color: var(--cor-texto);
+}
+body:is(.tema-classico, .tema-escuro) :is(.talento-modal-origem-resumo p, .talento-modal-origem-beneficios ul, .talento-modal-origem-beneficios h3, .config-automacao-opcao small) {
+  color: var(--cor-texto);
+}

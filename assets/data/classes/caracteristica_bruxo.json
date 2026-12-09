@@ -1,5 +1,6 @@
 {
   "nome": "Bruxo",
+  "descricao": "Conjurador que obtém poderes mágicos por meio de um pacto com uma entidade sobrenatural e os amplia com dons e invocações.",
   "TP_Subclasse": "{Subclasse}",
   "niveis": [
     {"nivel":1, "proficiencia":"+2", "caracteristicas":"Patrono (Fiend/Celestial/Great Old One), Pacto Mágico, 1º pacto; Sabedoria saves, Carisma saves", "truques":"2", "magias":["1","–","–","–","–","–","–","–","–"]},

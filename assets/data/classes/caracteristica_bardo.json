@@ -1,5 +1,6 @@
 {
   "nome": "Bardo",
+  "descricao": "Artista e conjurador cuja música, eloquência e magia inspiram aliados, confundem adversários e abrem caminhos.",
   "TP_Subclasse": "{Subclasse}",
   "niveis": [
     {"nivel":1, "proficiencia":"+2", "caracteristicas":"Proficiência armadura leve; armas simples, besta leve, espada longa, rapieira, armas marciais (subclasse); Destreza saves, Carisma saves; Inspiração Bárdica, Perícias Especializadas (3)", "truques":"2", "magias":["2","–","–","–","–","–","–","–","–"]},

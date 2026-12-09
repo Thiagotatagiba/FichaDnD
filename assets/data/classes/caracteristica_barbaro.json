@@ -1,5 +1,6 @@
 {
   "nome": "Bárbaro",
+  "descricao": "Combatente que transforma fúria primordial em força, resistência e ferocidade para proteger aliados e superar perigos.",
   "TP_Subclasse": "{Subclasse}",
   "niveis": [
     {"nivel":1, "proficiencia":"+2", "caracteristicas":"Proficiência com armadura leve, média, escudos; Armas simples, marciais; Força salvamentos, Constituição salvamentos; fúria, cansaço; Caminho da Totem/Berserker/etc", "truques":"–", "magias":["–","–","–","–","–","–","–","–","–"]},

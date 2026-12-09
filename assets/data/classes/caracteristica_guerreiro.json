@@ -2,6 +2,7 @@
   "id": "fighter",
   "nomeOriginal": "Fighter",
   "nome": "Guerreiro",
+  "descricao": "Especialista em combate que domina armas, armaduras e técnicas para adaptar-se a diferentes desafios e funções no grupo.",
   "sistema": "dnd5e-2024",
   "edicao": 2024,
   "fonte": {

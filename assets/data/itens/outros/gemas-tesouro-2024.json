@@ -1,0 +1,950 @@
+{
+  "versaoSchema": 1,
+  "versaoCatalogo": 1,
+  "sistema": "dnd5e-2024",
+  "status": "catalogo-2024",
+  "unidadePeso": "kg",
+  "observacao": "Valores de referência das seis tabelas de gemas do capítulo Tesouro do Dungeon Master's Guide (2024). Peso não especificado; valores podem ser editados nas instâncias do personagem. IDs usam o nome original inglês. Não converte automaticamente gemas legadas em moedas.",
+  "fontes": [
+    "https://www.dndbeyond.com/sources/dnd/dmg-2024",
+    "https://roll20.net/compendium/dnd5e/Rules%3AGemstones?expansion=33359&iframe=true"
+  ],
+  "itens": [
+    {
+      "id": "azurite",
+      "tipo": "gemas-tesouro-2024",
+      "nome": "Azurita",
+      "nomeOriginal": "Azurite",
+      "raridade": "comum",
+      "categoria": "Gema",
+      "faixaValorPO": 10,
+      "resultadoTabela": 1,
+      "quantidadeInicial": 1,
+      "quantidadeMaxima": null,
+      "consumivel": false,
+      "custo": {
+        "valor": 10,
+        "moeda": "po"
+      },
+      "pesoKg": null
+    },
+    {
+      "id": "banded-agate",
+      "tipo": "gemas-tesouro-2024",
+      "nome": "Ágata listrada",
+      "nomeOriginal": "Banded agate",
+      "raridade": "comum",
+      "categoria": "Gema",
+      "faixaValorPO": 10,
+      "resultadoTabela": 2,
+      "quantidadeInicial": 1,
+      "quantidadeMaxima": null,
+      "consumivel": false,
+      "custo": {
+        "valor": 10,
+        "moeda": "po"
+      },
+      "pesoKg": null
+    },
+    {
+      "id": "blue-quartz",
+      "tipo": "gemas-tesouro-2024",
+      "nome": "Quartzo azul",
+      "nomeOriginal": "Blue quartz",
+      "raridade": "comum",
+      "categoria": "Gema",
+      "faixaValorPO": 10,
+      "resultadoTabela": 3,
+      "quantidadeInicial": 1,
+      "quantidadeMaxima": null,
+      "consumivel": false,
+      "custo": {
+        "valor": 10,
+        "moeda": "po"
+      },
+      "pesoKg": null
+    },
+    {
+      "id": "eye-agate",
+      "tipo": "gemas-tesouro-2024",
+      "nome": "Ágata olho",
+      "nomeOriginal": "Eye agate",
+      "raridade": "comum",
+      "categoria": "Gema",
+      "faixaValorPO": 10,
+      "resultadoTabela": 4,
+      "quantidadeInicial": 1,
+      "quantidadeMaxima": null,
+      "consumivel": false,
+      "custo": {
+        "valor": 10,
+        "moeda": "po"
+      },
+      "pesoKg": null
+    },
+    {
+      "id": "hematite",
+      "tipo": "gemas-tesouro-2024",
+      "nome": "Hematita",
+      "nomeOriginal": "Hematite",
+      "raridade": "comum",
+      "categoria": "Gema",
+      "faixaValorPO": 10,
+      "resultadoTabela": 5,
+      "quantidadeInicial": 1,
+      "quantidadeMaxima": null,
+      "consumivel": false,
+      "custo": {
+        "valor": 10,
+        "moeda": "po"
+      },
+      "pesoKg": null
+    },
+    {
+      "id": "lapis-lazuli",
+      "tipo": "gemas-tesouro-2024",
+      "nome": "Lápis-lazúli",
+      "nomeOriginal": "Lapis lazuli",
+      "raridade": "comum",
+      "categoria": "Gema",
+      "faixaValorPO": 10,
+      "resultadoTabela": 6,
+      "quantidadeInicial": 1,
+      "quantidadeMaxima": null,
+      "consumivel": false,
+      "custo": {
+        "valor": 10,
+        "moeda": "po"
+      },
+      "pesoKg": null
+    },
+    {
+      "id": "malachite",
+      "tipo": "gemas-tesouro-2024",
+      "nome": "Malaquita",
+      "nomeOriginal": "Malachite",
+      "raridade": "comum",
+      "categoria": "Gema",
+      "faixaValorPO": 10,
+      "resultadoTabela": 7,
+      "quantidadeInicial": 1,
+      "quantidadeMaxima": null,
+      "consumivel": false,
+      "custo": {
+        "valor": 10,
+        "moeda": "po"
+      },
+      "pesoKg": null
+    },
+    {
+      "id": "moss-agate",
+      "tipo": "gemas-tesouro-2024",
+      "nome": "Ágata musgosa",
+      "nomeOriginal": "Moss agate",
+      "raridade": "comum",
+      "categoria": "Gema",
+      "faixaValorPO": 10,
+      "resultadoTabela": 8,
+      "quantidadeInicial": 1,
+      "quantidadeMaxima": null,
+      "consumivel": false,
+      "custo": {
+        "valor": 10,
+        "moeda": "po"
+      },
+      "pesoKg": null
+    },
+    {
+      "id": "obsidian",
+      "tipo": "gemas-tesouro-2024",
+      "nome": "Obsidiana",
+      "nomeOriginal": "Obsidian",
+      "raridade": "comum",
+      "categoria": "Gema",
+      "faixaValorPO": 10,
+      "resultadoTabela": 9,
+      "quantidadeInicial": 1,
+      "quantidadeMaxima": null,
+      "consumivel": false,
+      "custo": {
+        "valor": 10,
+        "moeda": "po"
+      },
+      "pesoKg": null
+    },
+    {
+      "id": "rhodochrosite",
+      "tipo": "gemas-tesouro-2024",
+      "nome": "Rodocrosita",
+      "nomeOriginal": "Rhodochrosite",
+      "raridade": "comum",
+      "categoria": "Gema",
+      "faixaValorPO": 10,
+      "resultadoTabela": 10,
+      "quantidadeInicial": 1,
+      "quantidadeMaxima": null,
+      "consumivel": false,
+      "custo": {
+        "valor": 10,
+        "moeda": "po"
+      },
+      "pesoKg": null
+    },
+    {
+      "id": "tiger-eye",
+      "tipo": "gemas-tesouro-2024",
+      "nome": "Olho de tigre",
+      "nomeOriginal": "Tiger eye",
+      "raridade": "comum",
+      "categoria": "Gema",
+      "faixaValorPO": 10,
+      "resultadoTabela": 11,
+      "quantidadeInicial": 1,
+      "quantidadeMaxima": null,
+      "consumivel": false,
+      "custo": {
+        "valor": 10,
+        "moeda": "po"
+      },
+      "pesoKg": null
+    },
+    {
+      "id": "turquoise",
+      "tipo": "gemas-tesouro-2024",
+      "nome": "Turquesa",
+      "nomeOriginal": "Turquoise",
+      "raridade": "comum",
+      "categoria": "Gema",
+      "faixaValorPO": 10,
+      "resultadoTabela": 12,
+      "quantidadeInicial": 1,
+      "quantidadeMaxima": null,
+      "consumivel": false,
+      "custo": {
+        "valor": 10,
+        "moeda": "po"
+      },
+      "pesoKg": null
+    },
+    {
+      "id": "bloodstone",
+      "tipo": "gemas-tesouro-2024",
+      "nome": "Heliotrópio",
+      "nomeOriginal": "Bloodstone",
+      "raridade": "comum",
+      "categoria": "Gema",
+      "faixaValorPO": 50,
+      "resultadoTabela": 1,
+      "quantidadeInicial": 1,
+      "quantidadeMaxima": null,
+      "consumivel": false,
+      "custo": {
+        "valor": 50,
+        "moeda": "po"
+      },
+      "pesoKg": null
+    },
+    {
+      "id": "carnelian",
+      "tipo": "gemas-tesouro-2024",
+      "nome": "Cornalina",
+      "nomeOriginal": "Carnelian",
+      "raridade": "comum",
+      "categoria": "Gema",
+      "faixaValorPO": 50,
+      "resultadoTabela": 2,
+      "quantidadeInicial": 1,
+      "quantidadeMaxima": null,
+      "consumivel": false,
+      "custo": {
+        "valor": 50,
+        "moeda": "po"
+      },
+      "pesoKg": null
+    },
+    {
+      "id": "chalcedony",
+      "tipo": "gemas-tesouro-2024",
+      "nome": "Calcedônia",
+      "nomeOriginal": "Chalcedony",
+      "raridade": "comum",
+      "categoria": "Gema",
+      "faixaValorPO": 50,
+      "resultadoTabela": 3,
+      "quantidadeInicial": 1,
+      "quantidadeMaxima": null,
+      "consumivel": false,
+      "custo": {
+        "valor": 50,
+        "moeda": "po"
+      },
+      "pesoKg": null
+    },
+    {
+      "id": "chrysoprase",
+      "tipo": "gemas-tesouro-2024",
+      "nome": "Crisoprásio",
+      "nomeOriginal": "Chrysoprase",
+      "raridade": "comum",
+      "categoria": "Gema",
+      "faixaValorPO": 50,
+      "resultadoTabela": 4,
+      "quantidadeInicial": 1,
+      "quantidadeMaxima": null,
+      "consumivel": false,
+      "custo": {
+        "valor": 50,
+        "moeda": "po"
+      },
+      "pesoKg": null
+    },
+    {
+      "id": "citrine",
+      "tipo": "gemas-tesouro-2024",
+      "nome": "Citrino",
+      "nomeOriginal": "Citrine",
+      "raridade": "comum",
+      "categoria": "Gema",
+      "faixaValorPO": 50,
+      "resultadoTabela": 5,
+      "quantidadeInicial": 1,
+      "quantidadeMaxima": null,
+      "consumivel": false,
+      "custo": {
+        "valor": 50,
+        "moeda": "po"
+      },
+      "pesoKg": null
+    },
+    {
+      "id": "jasper",
+      "tipo": "gemas-tesouro-2024",
+      "nome": "Jaspe",
+      "nomeOriginal": "Jasper",
+      "raridade": "comum",
+      "categoria": "Gema",
+      "faixaValorPO": 50,
+      "resultadoTabela": 6,
+      "quantidadeInicial": 1,
+      "quantidadeMaxima": null,
+      "consumivel": false,
+      "custo": {
+        "valor": 50,
+        "moeda": "po"
+      },
+      "pesoKg": null
+    },
+    {
+      "id": "moonstone",
+      "tipo": "gemas-tesouro-2024",
+      "nome": "Pedra da lua",
+      "nomeOriginal": "Moonstone",
+      "raridade": "comum",
+      "categoria": "Gema",
+      "faixaValorPO": 50,
+      "resultadoTabela": 7,
+      "quantidadeInicial": 1,
+      "quantidadeMaxima": null,
+      "consumivel": false,
+      "custo": {
+        "valor": 50,
+        "moeda": "po"
+      },
+      "pesoKg": null
+    },
+    {
+      "id": "onyx",
+      "tipo": "gemas-tesouro-2024",
+      "nome": "Ônix",
+      "nomeOriginal": "Onyx",
+      "raridade": "comum",
+      "categoria": "Gema",
+      "faixaValorPO": 50,
+      "resultadoTabela": 8,
+      "quantidadeInicial": 1,
+      "quantidadeMaxima": null,
+      "consumivel": false,
+      "custo": {
+        "valor": 50,
+        "moeda": "po"
+      },
+      "pesoKg": null
+    },
+    {
+      "id": "quartz",
+      "tipo": "gemas-tesouro-2024",
+      "nome": "Quartzo",
+      "nomeOriginal": "Quartz",
+      "raridade": "comum",
+      "categoria": "Gema",
+      "faixaValorPO": 50,
+      "resultadoTabela": 9,
+      "quantidadeInicial": 1,
+      "quantidadeMaxima": null,
+      "consumivel": false,
+      "custo": {
+        "valor": 50,
+        "moeda": "po"
+      },
+      "pesoKg": null
+    },
+    {
+      "id": "sardonyx",
+      "tipo": "gemas-tesouro-2024",
+      "nome": "Sardônica",
+      "nomeOriginal": "Sardonyx",
+      "raridade": "comum",
+      "categoria": "Gema",
+      "faixaValorPO": 50,
+      "resultadoTabela": 10,
+      "quantidadeInicial": 1,
+      "quantidadeMaxima": null,
+      "consumivel": false,
+      "custo": {
+        "valor": 50,
+        "moeda": "po"
+      },
+      "pesoKg": null
+    },
+    {
+      "id": "star-rose-quartz",
+      "tipo": "gemas-tesouro-2024",
+      "nome": "Quartzo rosa estrelado",
+      "nomeOriginal": "Star rose quartz",
+      "raridade": "comum",
+      "categoria": "Gema",
+      "faixaValorPO": 50,
+      "resultadoTabela": 11,
+      "quantidadeInicial": 1,
+      "quantidadeMaxima": null,
+      "consumivel": false,
+      "custo": {
+        "valor": 50,
+        "moeda": "po"
+      },
+      "pesoKg": null
+    },
+    {
+      "id": "zircon",
+      "tipo": "gemas-tesouro-2024",
+      "nome": "Zircão",
+      "nomeOriginal": "Zircon",
+      "raridade": "comum",
+      "categoria": "Gema",
+      "faixaValorPO": 50,
+      "resultadoTabela": 12,
+      "quantidadeInicial": 1,
+      "quantidadeMaxima": null,
+      "consumivel": false,
+      "custo": {
+        "valor": 50,
+        "moeda": "po"
+      },
+      "pesoKg": null
+    },
+    {
+      "id": "amber",
+      "tipo": "gemas-tesouro-2024",
+      "nome": "Âmbar",
+      "nomeOriginal": "Amber",
+      "raridade": "comum",
+      "categoria": "Gema",
+      "faixaValorPO": 100,
+      "resultadoTabela": 1,
+      "quantidadeInicial": 1,
+      "quantidadeMaxima": null,
+      "consumivel": false,
+      "custo": {
+        "valor": 100,
+        "moeda": "po"
+      },
+      "pesoKg": null
+    },
+    {
+      "id": "amethyst",
+      "tipo": "gemas-tesouro-2024",
+      "nome": "Ametista",
+      "nomeOriginal": "Amethyst",
+      "raridade": "comum",
+      "categoria": "Gema",
+      "faixaValorPO": 100,
+      "resultadoTabela": 2,
+      "quantidadeInicial": 1,
+      "quantidadeMaxima": null,
+      "consumivel": false,
+      "custo": {
+        "valor": 100,
+        "moeda": "po"
+      },
+      "pesoKg": null
+    },
+    {
+      "id": "chrysoberyl",
+      "tipo": "gemas-tesouro-2024",
+      "nome": "Crisoberilo",
+      "nomeOriginal": "Chrysoberyl",
+      "raridade": "comum",
+      "categoria": "Gema",
+      "faixaValorPO": 100,
+      "resultadoTabela": 3,
+      "quantidadeInicial": 1,
+      "quantidadeMaxima": null,
+      "consumivel": false,
+      "custo": {
+        "valor": 100,
+        "moeda": "po"
+      },
+      "pesoKg": null
+    },
+    {
+      "id": "coral",
+      "tipo": "gemas-tesouro-2024",
+      "nome": "Coral",
+      "nomeOriginal": "Coral",
+      "raridade": "comum",
+      "categoria": "Gema",
+      "faixaValorPO": 100,
+      "resultadoTabela": 4,
+      "quantidadeInicial": 1,
+      "quantidadeMaxima": null,
+      "consumivel": false,
+      "custo": {
+        "valor": 100,
+        "moeda": "po"
+      },
+      "pesoKg": null
+    },
+    {
+      "id": "garnet",
+      "tipo": "gemas-tesouro-2024",
+      "nome": "Granada",
+      "nomeOriginal": "Garnet",
+      "raridade": "comum",
+      "categoria": "Gema",
+      "faixaValorPO": 100,
+      "resultadoTabela": 5,
+      "quantidadeInicial": 1,
+      "quantidadeMaxima": null,
+      "consumivel": false,
+      "custo": {
+        "valor": 100,
+        "moeda": "po"
+      },
+      "pesoKg": null
+    },
+    {
+      "id": "jade",
+      "tipo": "gemas-tesouro-2024",
+      "nome": "Jade",
+      "nomeOriginal": "Jade",
+      "raridade": "comum",
+      "categoria": "Gema",
+      "faixaValorPO": 100,
+      "resultadoTabela": 6,
+      "quantidadeInicial": 1,
+      "quantidadeMaxima": null,
+      "consumivel": false,
+      "custo": {
+        "valor": 100,
+        "moeda": "po"
+      },
+      "pesoKg": null
+    },
+    {
+      "id": "jet",
+      "tipo": "gemas-tesouro-2024",
+      "nome": "Azeviche",
+      "nomeOriginal": "Jet",
+      "raridade": "comum",
+      "categoria": "Gema",
+      "faixaValorPO": 100,
+      "resultadoTabela": 7,
+      "quantidadeInicial": 1,
+      "quantidadeMaxima": null,
+      "consumivel": false,
+      "custo": {
+        "valor": 100,
+        "moeda": "po"
+      },
+      "pesoKg": null
+    },
+    {
+      "id": "pearl",
+      "tipo": "gemas-tesouro-2024",
+      "nome": "Pérola",
+      "nomeOriginal": "Pearl",
+      "raridade": "comum",
+      "categoria": "Gema",
+      "faixaValorPO": 100,
+      "resultadoTabela": 8,
+      "quantidadeInicial": 1,
+      "quantidadeMaxima": null,
+      "consumivel": false,
+      "custo": {
+        "valor": 100,
+        "moeda": "po"
+      },
+      "pesoKg": null
+    },
+    {
+      "id": "spinel",
+      "tipo": "gemas-tesouro-2024",
+      "nome": "Espinélio",
+      "nomeOriginal": "Spinel",
+      "raridade": "comum",
+      "categoria": "Gema",
+      "faixaValorPO": 100,
+      "resultadoTabela": 9,
+      "quantidadeInicial": 1,
+      "quantidadeMaxima": null,
+      "consumivel": false,
+      "custo": {
+        "valor": 100,
+        "moeda": "po"
+      },
+      "pesoKg": null
+    },
+    {
+      "id": "tourmaline",
+      "tipo": "gemas-tesouro-2024",
+      "nome": "Turmalina",
+      "nomeOriginal": "Tourmaline",
+      "raridade": "comum",
+      "categoria": "Gema",
+      "faixaValorPO": 100,
+      "resultadoTabela": 10,
+      "quantidadeInicial": 1,
+      "quantidadeMaxima": null,
+      "consumivel": false,
+      "custo": {
+        "valor": 100,
+        "moeda": "po"
+      },
+      "pesoKg": null
+    },
+    {
+      "id": "alexandrite",
+      "tipo": "gemas-tesouro-2024",
+      "nome": "Alexandrita",
+      "nomeOriginal": "Alexandrite",
+      "raridade": "comum",
+      "categoria": "Gema",
+      "faixaValorPO": 500,
+      "resultadoTabela": 1,
+      "quantidadeInicial": 1,
+      "quantidadeMaxima": null,
+      "consumivel": false,
+      "custo": {
+        "valor": 500,
+        "moeda": "po"
+      },
+      "pesoKg": null
+    },
+    {
+      "id": "aquamarine",
+      "tipo": "gemas-tesouro-2024",
+      "nome": "Água-marinha",
+      "nomeOriginal": "Aquamarine",
+      "raridade": "comum",
+      "categoria": "Gema",
+      "faixaValorPO": 500,
+      "resultadoTabela": 2,
+      "quantidadeInicial": 1,
+      "quantidadeMaxima": null,
+      "consumivel": false,
+      "custo": {
+        "valor": 500,
+        "moeda": "po"
+      },
+      "pesoKg": null
+    },
+    {
+      "id": "black-pearl",
+      "tipo": "gemas-tesouro-2024",
+      "nome": "Pérola negra",
+      "nomeOriginal": "Black pearl",
+      "raridade": "comum",
+      "categoria": "Gema",
+      "faixaValorPO": 500,
+      "resultadoTabela": 3,
+      "quantidadeInicial": 1,
+      "quantidadeMaxima": null,
+      "consumivel": false,
+      "custo": {
+        "valor": 500,
+        "moeda": "po"
+      },
+      "pesoKg": null
+    },
+    {
+      "id": "blue-spinel",
+      "tipo": "gemas-tesouro-2024",
+      "nome": "Espinélio azul",
+      "nomeOriginal": "Blue spinel",
+      "raridade": "comum",
+      "categoria": "Gema",
+      "faixaValorPO": 500,
+      "resultadoTabela": 4,
+      "quantidadeInicial": 1,
+      "quantidadeMaxima": null,
+      "consumivel": false,
+      "custo": {
+        "valor": 500,
+        "moeda": "po"
+      },
+      "pesoKg": null
+    },
+    {
+      "id": "peridot",
+      "tipo": "gemas-tesouro-2024",
+      "nome": "Peridoto",
+      "nomeOriginal": "Peridot",
+      "raridade": "comum",
+      "categoria": "Gema",
+      "faixaValorPO": 500,
+      "resultadoTabela": 5,
+      "quantidadeInicial": 1,
+      "quantidadeMaxima": null,
+      "consumivel": false,
+      "custo": {
+        "valor": 500,
+        "moeda": "po"
+      },
+      "pesoKg": null
+    },
+    {
+      "id": "topaz",
+      "tipo": "gemas-tesouro-2024",
+      "nome": "Topázio",
+      "nomeOriginal": "Topaz",
+      "raridade": "comum",
+      "categoria": "Gema",
+      "faixaValorPO": 500,
+      "resultadoTabela": 6,
+      "quantidadeInicial": 1,
+      "quantidadeMaxima": null,
+      "consumivel": false,
+      "custo": {
+        "valor": 500,
+        "moeda": "po"
+      },
+      "pesoKg": null
+    },
+    {
+      "id": "black-opal",
+      "tipo": "gemas-tesouro-2024",
+      "nome": "Opala negra",
+      "nomeOriginal": "Black opal",
+      "raridade": "comum",
+      "categoria": "Gema",
+      "faixaValorPO": 1000,
+      "resultadoTabela": 1,
+      "quantidadeInicial": 1,
+      "quantidadeMaxima": null,
+      "consumivel": false,
+      "custo": {
+        "valor": 1000,
+        "moeda": "po"
+      },
+      "pesoKg": null
+    },
+    {
+      "id": "blue-sapphire",
+      "tipo": "gemas-tesouro-2024",
+      "nome": "Safira azul",
+      "nomeOriginal": "Blue sapphire",
+      "raridade": "comum",
+      "categoria": "Gema",
+      "faixaValorPO": 1000,
+      "resultadoTabela": 2,
+      "quantidadeInicial": 1,
+      "quantidadeMaxima": null,
+      "consumivel": false,
+      "custo": {
+        "valor": 1000,
+        "moeda": "po"
+      },
+      "pesoKg": null
+    },
+    {
+      "id": "emerald",
+      "tipo": "gemas-tesouro-2024",
+      "nome": "Esmeralda",
+      "nomeOriginal": "Emerald",
+      "raridade": "comum",
+      "categoria": "Gema",
+      "faixaValorPO": 1000,
+      "resultadoTabela": 3,
+      "quantidadeInicial": 1,
+      "quantidadeMaxima": null,
+      "consumivel": false,
+      "custo": {
+        "valor": 1000,
+        "moeda": "po"
+      },
+      "pesoKg": null
+    },
+    {
+      "id": "fire-opal",
+      "tipo": "gemas-tesouro-2024",
+      "nome": "Opala de fogo",
+      "nomeOriginal": "Fire opal",
+      "raridade": "comum",
+      "categoria": "Gema",
+      "faixaValorPO": 1000,
+      "resultadoTabela": 4,
+      "quantidadeInicial": 1,
+      "quantidadeMaxima": null,
+      "consumivel": false,
+      "custo": {
+        "valor": 1000,
+        "moeda": "po"
+      },
+      "pesoKg": null
+    },
+    {
+      "id": "opal",
+      "tipo": "gemas-tesouro-2024",
+      "nome": "Opala",
+      "nomeOriginal": "Opal",
+      "raridade": "comum",
+      "categoria": "Gema",
+      "faixaValorPO": 1000,
+      "resultadoTabela": 5,
+      "quantidadeInicial": 1,
+      "quantidadeMaxima": null,
+      "consumivel": false,
+      "custo": {
+        "valor": 1000,
+        "moeda": "po"
+      },
+      "pesoKg": null
+    },
+    {
+      "id": "star-ruby",
+      "tipo": "gemas-tesouro-2024",
+      "nome": "Rubi estrelado",
+      "nomeOriginal": "Star ruby",
+      "raridade": "comum",
+      "categoria": "Gema",
+      "faixaValorPO": 1000,
+      "resultadoTabela": 6,
+      "quantidadeInicial": 1,
+      "quantidadeMaxima": null,
+      "consumivel": false,
+      "custo": {
+        "valor": 1000,
+        "moeda": "po"
+      },
+      "pesoKg": null
+    },
+    {
+      "id": "star-sapphire",
+      "tipo": "gemas-tesouro-2024",
+      "nome": "Safira estrelada",
+      "nomeOriginal": "Star sapphire",
+      "raridade": "comum",
+      "categoria": "Gema",
+      "faixaValorPO": 1000,
+      "resultadoTabela": 7,
+      "quantidadeInicial": 1,
+      "quantidadeMaxima": null,
+      "consumivel": false,
+      "custo": {
+        "valor": 1000,
+        "moeda": "po"
+      },
+      "pesoKg": null
+    },
+    {
+      "id": "yellow-sapphire",
+      "tipo": "gemas-tesouro-2024",
+      "nome": "Safira amarela",
+      "nomeOriginal": "Yellow sapphire",
+      "raridade": "comum",
+      "categoria": "Gema",
+      "faixaValorPO": 1000,
+      "resultadoTabela": 8,
+      "quantidadeInicial": 1,
+      "quantidadeMaxima": null,
+      "consumivel": false,
+      "custo": {
+        "valor": 1000,
+        "moeda": "po"
+      },
+      "pesoKg": null
+    },
+    {
+      "id": "black-sapphire",
+      "tipo": "gemas-tesouro-2024",
+      "nome": "Safira negra",
+      "nomeOriginal": "Black sapphire",
+      "raridade": "comum",
+      "categoria": "Gema",
+      "faixaValorPO": 5000,
+      "resultadoTabela": 1,
+      "quantidadeInicial": 1,
+      "quantidadeMaxima": null,
+      "consumivel": false,
+      "custo": {
+        "valor": 5000,
+        "moeda": "po"
+      },
+      "pesoKg": null
+    },
+    {
+      "id": "diamond",
+      "tipo": "gemas-tesouro-2024",
+      "nome": "Diamante",
+      "nomeOriginal": "Diamond",
+      "raridade": "comum",
+      "categoria": "Gema",
+      "faixaValorPO": 5000,
+      "resultadoTabela": 2,
+      "quantidadeInicial": 1,
+      "quantidadeMaxima": null,
+      "consumivel": false,
+      "custo": {
+        "valor": 5000,
+        "moeda": "po"
+      },
+      "pesoKg": null
+    },
+    {
+      "id": "jacinth",
+      "tipo": "gemas-tesouro-2024",
+      "nome": "Jacinto",
+      "nomeOriginal": "Jacinth",
+      "raridade": "comum",
+      "categoria": "Gema",
+      "faixaValorPO": 5000,
+      "resultadoTabela": 3,
+      "quantidadeInicial": 1,
+      "quantidadeMaxima": null,
+      "consumivel": false,
+      "custo": {
+        "valor": 5000,
+        "moeda": "po"
+      },
+      "pesoKg": null
+    },
+    {
+      "id": "ruby",
+      "tipo": "gemas-tesouro-2024",
+      "nome": "Rubi",
+      "nomeOriginal": "Ruby",
+      "raridade": "comum",
+      "categoria": "Gema",
+      "faixaValorPO": 5000,
+      "resultadoTabela": 4,
+      "quantidadeInicial": 1,
+      "quantidadeMaxima": null,
+      "consumivel": false,
+      "custo": {
+        "valor": 5000,
+        "moeda": "po"
+      },
+      "pesoKg": null
+    }
+  ]
+}

@@ -1,5 +1,6 @@
 {
   "nome": "Paladino",
+  "descricao": "Campeão juramentado que combina treinamento marcial e poder sagrado para defender ideais e combater forças ameaçadoras.",
   "TP_Subclasse": "{Subclasse}",
   "niveis": [
     {"nivel":1, "proficiencia":"+2", "caracteristicas":"Proficiência com armadura leve, média, pesada, escudos; Armas simples, marciais; Sabedoria salvamentos, Carisma salvamentos; Detectar bem/mal (ação), Impor mãos, Juramento (Devoto/Vingança/Antigo)", "truques":"–", "magias":["1","–","–","–","–","–","–","–","–"]},

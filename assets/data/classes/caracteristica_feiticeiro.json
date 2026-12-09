@@ -2,6 +2,7 @@
   "id": "sorcerer",
   "nomeOriginal": "Sorcerer",
   "nome": "Feiticeiro",
+  "descricao": "Conjurador cuja magia nasce de uma fonte inata e é moldada por instinto, presença e poder pessoal.",
   "sistema": "dnd5e-2024",
   "edicao": 2024,
   "fonte": {
