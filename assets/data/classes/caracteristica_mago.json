@@ -1,47 +1,866 @@
 {
+  "id": "wizard",
+  "nomeOriginal": "Wizard",
   "nome": "Mago",
-  "descricao": "Estudioso da magia arcana que amplia seu repertório por pesquisa e prepara soluções mágicas para cada situação.",
+  "descricao": "Estudioso da magia arcana que amplia seu grimório e prepara conjurações para cada desafio.",
+  "sistema": "dnd5e-2024",
+  "edicao": 2024,
+  "fonte": {
+    "livro": "Player's Handbook (2024)",
+    "arquivo": "docs/PlayersHandbook2024.pdf",
+    "paginasPdf": [
+      164,
+      174
+    ],
+    "referenciaOficial": "https://www.dndbeyond.com/sources/dnd/br-2024/character-classes",
+    "tratamento": "Resumo/paráfrase em português; nomes originais e IDs preservados em inglês."
+  },
+  "referencias": {
+    "atributosPrincipaisIds": [
+      "intelligence"
+    ],
+    "dadoVida": "d6",
+    "salvaguardasIds": [
+      "intelligence",
+      "wisdom"
+    ],
+    "periciasEscolha": 2,
+    "periciasIds": [
+      "arcana",
+      "history",
+      "insight",
+      "investigation",
+      "medicine",
+      "nature",
+      "religion"
+    ],
+    "proficienciaArmasIds": [
+      "simple-weapons"
+    ],
+    "treinamentoArmaduraIds": [],
+    "proficienciaFerramentasIds": []
+  },
+  "multiclasse": {
+    "dadoVida": "d6"
+  },
+  "listaMagiasIds": {
+    "0": [
+      "acid-splash",
+      "chill-touch",
+      "dancing-lights",
+      "fire-bolt",
+      "light",
+      "mage-hand",
+      "mending",
+      "message",
+      "minor-illusion",
+      "poison-spray",
+      "prestidigitation",
+      "ray-of-frost",
+      "shocking-grasp",
+      "thunderclap",
+      "true-strike"
+    ],
+    "1": [
+      "alarm",
+      "burning-hands",
+      "charm-person",
+      "color-spray",
+      "comprehend-languages",
+      "detect-magic",
+      "disguise-self",
+      "expeditious-retreat",
+      "false-life",
+      "feather-fall",
+      "find-familiar",
+      "fog-cloud",
+      "grease",
+      "identify",
+      "illusory-script",
+      "jump",
+      "longstrider",
+      "mage-armor",
+      "magic-missile",
+      "protection-from-evil-and-good",
+      "shield",
+      "silent-image",
+      "sleep",
+      "thunderwave",
+      "unseen-servant"
+    ],
+    "2": [
+      "alter-self",
+      "arcane-lock",
+      "augury",
+      "blindness-deafness",
+      "blur",
+      "continual-flame",
+      "darkness",
+      "darkvision",
+      "detect-thoughts",
+      "enhance-ability",
+      "enlarge-reduce",
+      "flaming-sphere",
+      "gentle-repose",
+      "gust-of-wind",
+      "hold-person",
+      "invisibility",
+      "knock",
+      "levitate",
+      "locate-object",
+      "magic-mouth",
+      "magic-weapon",
+      "mirror-image",
+      "misty-step",
+      "ray-of-enfeeblement",
+      "rope-trick",
+      "scorching-ray",
+      "see-invisibility",
+      "shatter",
+      "spider-climb",
+      "suggestion",
+      "web"
+    ],
+    "3": [
+      "animate-dead",
+      "bestow-curse",
+      "blink",
+      "clairvoyance",
+      "counterspell",
+      "dispel-magic",
+      "fear",
+      "fireball",
+      "fly",
+      "gaseous-form",
+      "glyph-of-warding",
+      "haste",
+      "hypnotic-pattern",
+      "lightning-bolt",
+      "magic-circle",
+      "major-image",
+      "nondetection",
+      "phantom-steed",
+      "protection-from-energy",
+      "remove-curse",
+      "sending",
+      "sleet-storm",
+      "slow",
+      "speak-with-dead",
+      "stinking-cloud",
+      "tongues",
+      "vampiric-touch",
+      "water-breathing"
+    ],
+    "4": [
+      "arcane-eye",
+      "banishment",
+      "blight",
+      "confusion",
+      "conjure-minor-elementals",
+      "control-water",
+      "dimension-door",
+      "divination",
+      "fabricate",
+      "fire-shield",
+      "greater-invisibility",
+      "hallucinatory-terrain",
+      "ice-storm",
+      "locate-creature",
+      "phantasmal-killer",
+      "polymorph",
+      "stone-shape",
+      "stoneskin",
+      "wall-of-fire"
+    ],
+    "5": [
+      "animate-objects",
+      "cloudkill",
+      "cone-of-cold",
+      "conjure-elemental",
+      "contact-other-plane",
+      "creation",
+      "dominate-person",
+      "dream",
+      "geas",
+      "hold-monster",
+      "legend-lore",
+      "mislead",
+      "modify-memory",
+      "passwall",
+      "planar-binding",
+      "scrying",
+      "seeming",
+      "telekinesis",
+      "teleportation-circle",
+      "wall-of-force",
+      "wall-of-stone"
+    ],
+    "6": [
+      "chain-lightning",
+      "circle-of-death",
+      "contingency",
+      "create-undead",
+      "disintegrate",
+      "eyebite",
+      "flesh-to-stone",
+      "globe-of-invulnerability",
+      "guards-and-wards",
+      "magic-jar",
+      "mass-suggestion",
+      "move-earth",
+      "programmed-illusion",
+      "sunbeam",
+      "true-seeing",
+      "wall-of-ice"
+    ],
+    "7": [
+      "delayed-blast-fireball",
+      "etherealness",
+      "finger-of-death",
+      "forcecage",
+      "mirage-arcane",
+      "plane-shift",
+      "prismatic-spray",
+      "project-image",
+      "reverse-gravity",
+      "sequester",
+      "simulacrum",
+      "symbol",
+      "teleport"
+    ],
+    "8": [
+      "antimagic-field",
+      "antipathy-sympathy",
+      "clone",
+      "control-weather",
+      "demiplane",
+      "dominate-monster",
+      "incendiary-cloud",
+      "maze",
+      "mind-blank",
+      "power-word-stun",
+      "sunburst"
+    ],
+    "9": [
+      "astral-projection",
+      "foresight",
+      "gate",
+      "imprisonment",
+      "meteor-swarm",
+      "power-word-kill",
+      "prismatic-wall",
+      "shapechange",
+      "time-stop",
+      "true-polymorph",
+      "weird",
+      "wish"
+    ]
+  },
   "TP_Subclasse": "{Subclasse}",
+  "Car_Subclasse": "Subclasse de Mago",
   "niveis": [
-    {"nivel":1, "proficiencia":"+2", "caracteristicas":"Proficiência Destreza saves, Inteligência saves; Recuperação Arcana, Ritual Casting, Escolha de Escola (Evocação/Abjuração/etc)", "truques":"3", "magias":["2","–","–","–","–","–","–","–","–"]},
-    {"nivel":2, "proficiencia":"+2", "caracteristicas":"Escola de Magia", "truques":"3", "magias":["3","–","–","–","–","–","–","–","–"]},
-    {"nivel":3, "proficiencia":"+2", "caracteristicas":"–", "truques":"3", "magias":["4","2","–","–","–","–","–","–","–"]},
-    {"nivel":4, "proficiencia":"+2", "caracteristicas":"Melhoria de Atributo", "truques":"4", "magias":["4","3","–","–","–","–","–","–","–"]},
-    {"nivel":5, "proficiencia":"+3", "caracteristicas":"–", "truques":"4", "magias":["4","3","2","–","–","–","–","–","–"]},
-    {"nivel":6, "proficiencia":"+3", "caracteristicas":"Escola 6", "truques":"4", "magias":["4","3","3","–","–","–","–","–","–"]},
-    {"nivel":7, "proficiencia":"+3", "caracteristicas":"–", "truques":"4", "magias":["4","3","3","1","–","–","–","–","–"]},
-    {"nivel":8, "proficiencia":"+3", "caracteristicas":"Melhoria de Atributo", "truques":"4", "magias":["4","3","3","2","–","–","–","–","–"]},
-    {"nivel":9, "proficiencia":"+4", "caracteristicas":"–", "truques":"4", "magias":["5","3","3","2","–","–","–","–","–"]},
-    {"nivel":10, "proficiencia":"+4", "caracteristicas":"Escola 10", "truques":"5", "magias":["5","3","3","2","–","–","–","–","–"]},
-    {"nivel":11, "proficiencia":"+4", "caracteristicas":"–", "truques":"5", "magias":["5","3","3","2","1","–","–","–","–"]},
-    {"nivel":12, "proficiencia":"+4", "caracteristicas":"Melhoria de Atributo", "truques":"5", "magias":["5","3","3","2","1","–","–","–","–"]},
-    {"nivel":13, "proficiencia":"+5", "caracteristicas":"–", "truques":"5", "magias":["5","3","3","2","2","–","–","–","–"]},
-    {"nivel":14, "proficiencia":"+5", "caracteristicas":"Escola 14", "truques":"5", "magias":["5","3","3","2","2","1","–","–","–"]},
-    {"nivel":15, "proficiencia":"+5", "caracteristicas":"–", "truques":"5", "magias":["5","3","3","2","2","1","–","–","–"]},
-    {"nivel":16, "proficiencia":"+5", "caracteristicas":"Melhoria de Atributo", "truques":"5", "magias":["5","3","3","2","2","1","1","–","–"]},
-    {"nivel":17, "proficiencia":"+6", "caracteristicas":"–", "truques":"5", "magias":["5","3","3","2","2","1","1","–","–"]},
-    {"nivel":18, "proficiencia":"+6", "caracteristicas":"Escola 18", "truques":"5", "magias":["5","3","3","2","2","1","1","1","–"]},
-    {"nivel":19, "proficiencia":"+6", "caracteristicas":"Melhoria de Atributo", "truques":"5", "magias":["5","3","3","3","2","2","2","1","1"]},
-    {"nivel":20, "proficiencia":"+6", "caracteristicas":"Mestre Arcano", "truques":"5", "magias":["5","3","3","3","2","2","2","2","2"]}
+    {
+      "nivel": "1°",
+      "proficiencia": "+2",
+      "caracteristicas": "—",
+      "truques": "3",
+      "magias": [
+        2
+      ],
+      "caracteristicasIds": [],
+      "magiasPreparadas": 4
+    },
+    {
+      "nivel": "2°",
+      "proficiencia": "+2",
+      "caracteristicas": "—",
+      "truques": "3",
+      "magias": [
+        3
+      ],
+      "caracteristicasIds": [],
+      "magiasPreparadas": 5
+    },
+    {
+      "nivel": "3°",
+      "proficiencia": "+2",
+      "caracteristicas": "—",
+      "truques": "3",
+      "magias": [
+        4,
+        2
+      ],
+      "caracteristicasIds": [],
+      "magiasPreparadas": 6
+    },
+    {
+      "nivel": "4°",
+      "proficiencia": "+2",
+      "caracteristicas": "—",
+      "truques": "4",
+      "magias": [
+        4,
+        3
+      ],
+      "caracteristicasIds": [],
+      "magiasPreparadas": 7
+    },
+    {
+      "nivel": "5°",
+      "proficiencia": "+3",
+      "caracteristicas": "—",
+      "truques": "4",
+      "magias": [
+        4,
+        3,
+        2
+      ],
+      "caracteristicasIds": [],
+      "magiasPreparadas": 9
+    },
+    {
+      "nivel": "6°",
+      "proficiencia": "+3",
+      "caracteristicas": "—",
+      "truques": "4",
+      "magias": [
+        4,
+        3,
+        3
+      ],
+      "caracteristicasIds": [],
+      "magiasPreparadas": 10
+    },
+    {
+      "nivel": "7°",
+      "proficiencia": "+3",
+      "caracteristicas": "—",
+      "truques": "4",
+      "magias": [
+        4,
+        3,
+        3,
+        1
+      ],
+      "caracteristicasIds": [],
+      "magiasPreparadas": 11
+    },
+    {
+      "nivel": "8°",
+      "proficiencia": "+3",
+      "caracteristicas": "—",
+      "truques": "4",
+      "magias": [
+        4,
+        3,
+        3,
+        2
+      ],
+      "caracteristicasIds": [
+        "ability-score-improvement"
+      ],
+      "magiasPreparadas": 12
+    },
+    {
+      "nivel": "9°",
+      "proficiencia": "+4",
+      "caracteristicas": "—",
+      "truques": "4",
+      "magias": [
+        4,
+        3,
+        3,
+        3,
+        1
+      ],
+      "caracteristicasIds": [],
+      "magiasPreparadas": 14
+    },
+    {
+      "nivel": "10°",
+      "proficiencia": "+4",
+      "caracteristicas": "—",
+      "truques": "5",
+      "magias": [
+        4,
+        3,
+        3,
+        3,
+        2
+      ],
+      "caracteristicasIds": [],
+      "magiasPreparadas": 15
+    },
+    {
+      "nivel": "11°",
+      "proficiencia": "+4",
+      "caracteristicas": "—",
+      "truques": "5",
+      "magias": [
+        4,
+        3,
+        3,
+        3,
+        2,
+        1
+      ],
+      "caracteristicasIds": [],
+      "magiasPreparadas": 16
+    },
+    {
+      "nivel": "12°",
+      "proficiencia": "+4",
+      "caracteristicas": "—",
+      "truques": "5",
+      "magias": [
+        4,
+        3,
+        3,
+        3,
+        2,
+        1
+      ],
+      "caracteristicasIds": [
+        "ability-score-improvement"
+      ],
+      "magiasPreparadas": 16
+    },
+    {
+      "nivel": "13°",
+      "proficiencia": "+5",
+      "caracteristicas": "—",
+      "truques": "5",
+      "magias": [
+        4,
+        3,
+        3,
+        3,
+        2,
+        1,
+        1
+      ],
+      "caracteristicasIds": [],
+      "magiasPreparadas": 17
+    },
+    {
+      "nivel": "14°",
+      "proficiencia": "+5",
+      "caracteristicas": "—",
+      "truques": "5",
+      "magias": [
+        4,
+        3,
+        3,
+        3,
+        2,
+        1,
+        1
+      ],
+      "caracteristicasIds": [],
+      "magiasPreparadas": 18
+    },
+    {
+      "nivel": "15°",
+      "proficiencia": "+5",
+      "caracteristicas": "—",
+      "truques": "5",
+      "magias": [
+        4,
+        3,
+        3,
+        3,
+        2,
+        1,
+        1,
+        1
+      ],
+      "caracteristicasIds": [],
+      "magiasPreparadas": 19
+    },
+    {
+      "nivel": "16°",
+      "proficiencia": "+5",
+      "caracteristicas": "—",
+      "truques": "5",
+      "magias": [
+        4,
+        3,
+        3,
+        3,
+        2,
+        1,
+        1,
+        1
+      ],
+      "caracteristicasIds": [
+        "ability-score-improvement"
+      ],
+      "magiasPreparadas": 20
+    },
+    {
+      "nivel": "17°",
+      "proficiencia": "+6",
+      "caracteristicas": "—",
+      "truques": "5",
+      "magias": [
+        4,
+        3,
+        3,
+        3,
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "caracteristicasIds": [],
+      "magiasPreparadas": 21
+    },
+    {
+      "nivel": "18°",
+      "proficiencia": "+6",
+      "caracteristicas": "—",
+      "truques": "5",
+      "magias": [
+        4,
+        3,
+        3,
+        3,
+        3,
+        1,
+        1,
+        1,
+        1
+      ],
+      "caracteristicasIds": [],
+      "magiasPreparadas": 22
+    },
+    {
+      "nivel": "19°",
+      "proficiencia": "+6",
+      "caracteristicas": "—",
+      "truques": "5",
+      "magias": [
+        4,
+        3,
+        3,
+        3,
+        3,
+        2,
+        1,
+        1,
+        1
+      ],
+      "caracteristicasIds": [],
+      "magiasPreparadas": 23
+    },
+    {
+      "nivel": "20°",
+      "proficiencia": "+6",
+      "caracteristicas": "—",
+      "truques": "5",
+      "magias": [
+        4,
+        3,
+        3,
+        3,
+        3,
+        2,
+        2,
+        1,
+        1
+      ],
+      "caracteristicasIds": [],
+      "magiasPreparadas": 25
+    }
+  ],
+  "caracteristicasClasse": [
+    {
+      "id": "spellcasting",
+      "nomeOriginal": "Spellcasting",
+      "nome": "Conjuração",
+      "nivel": "1",
+      "descricao": "Conjura magias de Mago usando Inteligência, prepara magias do grimório e recupera espaços após Descanso Longo.",
+      "atributoId": "intelligence",
+      "listaMagiasId": "wizard"
+    },
+    {
+      "id": "ritual-adept",
+      "nomeOriginal": "Ritual Adept",
+      "nome": "Perito em Rituais",
+      "nivel": "1",
+      "descricao": "Pode conjurar como Ritual qualquer magia com essa propriedade que esteja no grimório, sem prepará-la."
+    },
+    {
+      "id": "arcane-recovery",
+      "nomeOriginal": "Arcane Recovery",
+      "nome": "Recuperação Arcana",
+      "nivel": "1",
+      "descricao": "Ao concluir Descanso Curto, recupera espaços gastos de círculos inferiores a 6, até um total combinado igual à metade do nível de Mago arredondada para cima."
+    },
+    {
+      "id": "scholar",
+      "nomeOriginal": "Scholar",
+      "nome": "Erudito",
+      "nivel": "2",
+      "descricao": "Escolha uma perícia proficiente entre Arcanismo, História, Investigação, Medicina, Natureza ou Religião para receber Especialização."
+    },
+    {
+      "id": "wizard-subclass",
+      "nomeOriginal": "Wizard Subclass",
+      "nome": "Subclasse de Mago",
+      "nivel": "3",
+      "descricao": "Escolha uma tradição arcana; recebe características nos níveis 3, 6, 10 e 14."
+    },
+    {
+      "id": "ability-score-improvement",
+      "nomeOriginal": "Ability Score Improvement",
+      "nome": "Aumento no Valor de Atributo",
+      "nivel": "4",
+      "descricao": "Recebe o talento Aumento no Valor de Atributo ou outro talento elegível. Repete nos níveis 8, 12 e 16.",
+      "talentoId": "ability-score-improvement"
+    },
+    {
+      "id": "memorize-spell",
+      "nomeOriginal": "Memorize Spell",
+      "nome": "Memorizar Magia",
+      "nivel": "5",
+      "descricao": "Ao concluir Descanso Curto, pode trocar uma magia preparada de círculo 1+ por outra magia de Mago do grimório."
+    },
+    {
+      "id": "spell-mastery",
+      "nomeOriginal": "Spell Mastery",
+      "nome": "Maestria em Magia",
+      "nivel": "18",
+      "descricao": "Escolhe uma magia de Mago de círculo 1 e uma de círculo 2 com tempo de conjuração de uma ação; mantém preparadas e pode conjurá-las sem espaço no círculo mínimo."
+    },
+    {
+      "id": "epic-boon",
+      "nomeOriginal": "Epic Boon",
+      "nome": "Dádiva Épica",
+      "nivel": "19",
+      "descricao": "Recebe um talento de Dádiva Épica ou outro talento elegível.",
+      "talentoId": "epic-boon"
+    },
+    {
+      "id": "signature-spells",
+      "nomeOriginal": "Signature Spells",
+      "nome": "Magias Características",
+      "nivel": "20",
+      "descricao": "Escolhe duas magias de Mago de círculo 3 do grimório; mantém preparadas e pode conjurar cada uma uma vez sem espaço por descanso."
+    }
   ],
   "subclasses": {
-    "Evocação": {
-      "2": {"add": ["Esculpir Feitiço", "Sculpt Spells"]},
-      "6": {"add": ["Potente Evocação"]},
-      "10": {"add": ["Feitiço de Impacto"]},
-      "14": {"add": ["Sobre-Evocação"]}
+    "Abjurador": {
+      "id": "abjurer",
+      "nomeOriginal": "Abjurer",
+      "aliasesLegados": [
+        "Abjuração"
+      ],
+      "caracteristicas": [
+        {
+          "id": "abjuration-savant",
+          "nomeOriginal": "Abjuration Savant",
+          "nome": "Erudito da Abjuração",
+          "nivel": "3",
+          "descricao": "Adiciona magias de Abjuração ao grimório sem custo quando alcança novos círculos."
+        },
+        {
+          "id": "arcane-ward",
+          "nomeOriginal": "Arcane Ward",
+          "nome": "Proteção Arcana",
+          "nivel": "3",
+          "descricao": "Cria uma proteção mágica que absorve dano; recupera pontos ao conjurar magias de Abjuração."
+        },
+        {
+          "id": "projected-ward",
+          "nomeOriginal": "Projected Ward",
+          "nome": "Proteção Projetada",
+          "nivel": "6",
+          "descricao": "Com Reação, faz sua Proteção Arcana absorver dano sofrido por criatura próxima."
+        },
+        {
+          "id": "spell-breaker",
+          "nomeOriginal": "Spell Breaker",
+          "nome": "Quebrar Magia",
+          "nivel": "10",
+          "descricao": "Mantém Contramágica e Dissipar Magia preparadas; aprimora Dissipar Magia e pode não gastar espaço se falhar."
+        },
+        {
+          "id": "spell-resistance",
+          "nomeOriginal": "Spell Resistance",
+          "nome": "Resistência a Magias",
+          "nivel": "14",
+          "descricao": "Tem Vantagem em salvaguardas contra magias e resistência ao dano delas."
+        }
+      ]
     },
-    "Abjuração": {
-      "2": {"add": ["Escudo Arcano"]},
-      "6": {"add": ["Proteção Aprimorada"]},
-      "10": {"add": ["Proteção Aprimorada Melhorada"]},
-      "14": {"add": ["Feitiço de Defesa"]}
+    "Adivinho": {
+      "id": "diviner",
+      "nomeOriginal": "Diviner",
+      "aliasesLegados": [
+        "Adivinhação"
+      ],
+      "caracteristicas": [
+        {
+          "id": "divination-savant",
+          "nomeOriginal": "Divination Savant",
+          "nome": "Erudito da Adivinhação",
+          "nivel": "3",
+          "descricao": "Adiciona magias de Adivinhação ao grimório sem custo quando alcança novos círculos."
+        },
+        {
+          "id": "portent",
+          "nomeOriginal": "Portent",
+          "nome": "Presságio",
+          "nivel": "3",
+          "descricao": "Após Descanso Longo, registra dois resultados de d20 e pode substituir por eles testes feitos por si ou criaturas visíveis."
+        },
+        {
+          "id": "expert-divination",
+          "nomeOriginal": "Expert Divination",
+          "nome": "Adivinhação Especializada",
+          "nivel": "6",
+          "descricao": "Ao conjurar magia de Adivinhação de círculo 2+, recupera espaço gasto de círculo menor, até 5."
+        },
+        {
+          "id": "third-eye",
+          "nomeOriginal": "The Third Eye",
+          "nome": "Terceiro Olho",
+          "nivel": "10",
+          "descricao": "Como Ação Bônus, recebe Visão no Escuro, compreensão de idiomas ou visão de criaturas invisíveis até descanso."
+        },
+        {
+          "id": "greater-portent",
+          "nomeOriginal": "Greater Portent",
+          "nome": "Presságio Maior",
+          "nivel": "14",
+          "descricao": "Rola três d20 para Presságio, em vez de dois."
+        }
+      ]
+    },
+    "Evocador": {
+      "id": "evoker",
+      "nomeOriginal": "Evoker",
+      "aliasesLegados": [
+        "Evocação"
+      ],
+      "caracteristicas": [
+        {
+          "id": "evocation-savant",
+          "nomeOriginal": "Evocation Savant",
+          "nome": "Erudito da Evocação",
+          "nivel": "3",
+          "descricao": "Adiciona magias de Evocação ao grimório sem custo quando alcança novos círculos."
+        },
+        {
+          "id": "potent-cantrip",
+          "nomeOriginal": "Potent Cantrip",
+          "nome": "Truque Potente",
+          "nivel": "3",
+          "descricao": "Truques de dano ainda causam metade do dano quando o alvo evita o efeito ou você erra o ataque."
+        },
+        {
+          "id": "sculpt-spells",
+          "nomeOriginal": "Sculpt Spells",
+          "nome": "Moldar Magias",
+          "nivel": "6",
+          "descricao": "Escolhe criaturas para terem sucesso automático em salvaguardas contra suas magias de Evocação e não sofrerem dano residual."
+        },
+        {
+          "id": "empowered-evocation",
+          "nomeOriginal": "Empowered Evocation",
+          "nome": "Evocação Potencializada",
+          "nivel": "10",
+          "descricao": "Adiciona modificador de Inteligência a uma rolagem de dano de uma magia de Evocação."
+        },
+        {
+          "id": "overchannel",
+          "nomeOriginal": "Overchannel",
+          "nome": "Sobrecarga",
+          "nivel": "14",
+          "descricao": "Pode maximizar dano de magia de Mago de círculo 1–5; usos repetidos causam dano necrótico crescente."
+        }
+      ]
+    },
+    "Ilusionista": {
+      "id": "illusionist",
+      "nomeOriginal": "Illusionist",
+      "aliasesLegados": [
+        "Ilusão"
+      ],
+      "caracteristicas": [
+        {
+          "id": "illusion-savant",
+          "nomeOriginal": "Illusion Savant",
+          "nome": "Erudito da Ilusão",
+          "nivel": "3",
+          "descricao": "Adiciona magias de Ilusão ao grimório sem custo quando alcança novos círculos."
+        },
+        {
+          "id": "improved-illusions",
+          "nomeOriginal": "Improved Illusions",
+          "nome": "Ilusões Aprimoradas",
+          "nivel": "3",
+          "descricao": "Conjura magias de Ilusão sem componentes verbais, amplia alcance e aprimora o truque Ilusão Menor."
+        },
+        {
+          "id": "phantasmal-creatures",
+          "nomeOriginal": "Phantasmal Creatures",
+          "nome": "Criaturas Fantasmagóricas",
+          "nivel": "6",
+          "descricao": "Ao conjurar uma magia de Ilusão, pode torná-la parcialmente real e causar dano ou impor condições."
+        },
+        {
+          "id": "illusory-self",
+          "nomeOriginal": "Illusory Self",
+          "nome": "Eu Ilusório",
+          "nivel": "10",
+          "descricao": "Com Reação, cria uma duplicata ilusória para fazer um ataque errar; recupera após Descanso Curto ou Longo."
+        },
+        {
+          "id": "illusory-reality",
+          "nomeOriginal": "Illusory Reality",
+          "nome": "Realidade Ilusória",
+          "nivel": "14",
+          "descricao": "Torna real por curto período um objeto inanimado criado por magia de Ilusão."
+        }
+      ]
     }
   },
   "descricoes": {
-    "Recuperação Arcana": "Descanso curto, recuperar slots = nível/2 (arredonda baixo). 1x/dia.",
-    "Ritual Casting": "Magias ritual sem preparar (livro).",
-    "Mestre Arcano": "Escolha 2 magias aprendidas, prepare sem contar no limite. Ignora requisitos componentes matériais <100gp.",
-    "Esculpir Feitiço": "Evocação, proteger 6+ aliados DEX save contra feitiço."
-  }
+    "Conjuração": "Conjura magias de Mago usando Inteligência, prepara magias do grimório e recupera espaços após Descanso Longo.",
+    "Perito em Rituais": "Pode conjurar como Ritual qualquer magia com essa propriedade que esteja no grimório, sem prepará-la.",
+    "Recuperação Arcana": "Ao concluir Descanso Curto, recupera espaços gastos de círculos inferiores a 6, até um total combinado igual à metade do nível de Mago arredondada para cima.",
+    "Erudito": "Escolha uma perícia proficiente entre Arcanismo, História, Investigação, Medicina, Natureza ou Religião para receber Especialização.",
+    "Subclasse de Mago": "Escolha uma tradição arcana; recebe características nos níveis 3, 6, 10 e 14.",
+    "Aumento no Valor de Atributo": "Recebe o talento Aumento no Valor de Atributo ou outro talento elegível. Repete nos níveis 8, 12 e 16.",
+    "Memorizar Magia": "Ao concluir Descanso Curto, pode trocar uma magia preparada de círculo 1+ por outra magia de Mago do grimório.",
+    "Maestria em Magia": "Escolhe uma magia de Mago de círculo 1 e uma de círculo 2 com tempo de conjuração de uma ação; mantém preparadas e pode conjurá-las sem espaço no círculo mínimo.",
+    "Dádiva Épica": "Recebe um talento de Dádiva Épica ou outro talento elegível.",
+    "Magias Características": "Escolhe duas magias de Mago de círculo 3 do grimório; mantém preparadas e pode conjurar cada uma uma vez sem espaço por descanso.",
+    "Erudito da Abjuração": "Adiciona magias de Abjuração ao grimório sem custo quando alcança novos círculos.",
+    "Proteção Arcana": "Cria uma proteção mágica que absorve dano; recupera pontos ao conjurar magias de Abjuração.",
+    "Proteção Projetada": "Com Reação, faz sua Proteção Arcana absorver dano sofrido por criatura próxima.",
+    "Quebrar Magia": "Mantém Contramágica e Dissipar Magia preparadas; aprimora Dissipar Magia e pode não gastar espaço se falhar.",
+    "Resistência a Magias": "Tem Vantagem em salvaguardas contra magias e resistência ao dano delas.",
+    "Erudito da Adivinhação": "Adiciona magias de Adivinhação ao grimório sem custo quando alcança novos círculos.",
+    "Presságio": "Após Descanso Longo, registra dois resultados de d20 e pode substituir por eles testes feitos por si ou criaturas visíveis.",
+    "Adivinhação Especializada": "Ao conjurar magia de Adivinhação de círculo 2+, recupera espaço gasto de círculo menor, até 5.",
+    "Terceiro Olho": "Como Ação Bônus, recebe Visão no Escuro, compreensão de idiomas ou visão de criaturas invisíveis até descanso.",
+    "Presságio Maior": "Rola três d20 para Presságio, em vez de dois.",
+    "Erudito da Evocação": "Adiciona magias de Evocação ao grimório sem custo quando alcança novos círculos.",
+    "Truque Potente": "Truques de dano ainda causam metade do dano quando o alvo evita o efeito ou você erra o ataque.",
+    "Moldar Magias": "Escolhe criaturas para terem sucesso automático em salvaguardas contra suas magias de Evocação e não sofrerem dano residual.",
+    "Evocação Potencializada": "Adiciona modificador de Inteligência a uma rolagem de dano de uma magia de Evocação.",
+    "Sobrecarga": "Pode maximizar dano de magia de Mago de círculo 1–5; usos repetidos causam dano necrótico crescente.",
+    "Erudito da Ilusão": "Adiciona magias de Ilusão ao grimório sem custo quando alcança novos círculos.",
+    "Ilusões Aprimoradas": "Conjura magias de Ilusão sem componentes verbais, amplia alcance e aprimora o truque Ilusão Menor.",
+    "Criaturas Fantasmagóricas": "Ao conjurar uma magia de Ilusão, pode torná-la parcialmente real e causar dano ou impor condições.",
+    "Eu Ilusório": "Com Reação, cria uma duplicata ilusória para fazer um ataque errar; recupera após Descanso Curto ou Longo.",
+    "Realidade Ilusória": "Torna real por curto período um objeto inanimado criado por magia de Ilusão."
+  },
+  "observacoes": [
+    "A lista de magias usa IDs ingleses do livro 2024; os detalhes completos de magias continuam no catálogo geral."
+  ]
 }

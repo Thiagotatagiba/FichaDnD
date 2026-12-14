@@ -1,0 +1,47 @@
+{
+  "nomePersonagem": "Teste Compacto 2024",
+  "jogador": "FichaDnD QA",
+  "racaID": "Humano",
+  "classeNivelID": 5,
+  "for": 16,
+  "des": 14,
+  "con": 14,
+  "int": 10,
+  "sab": 12,
+  "car": 8,
+  "propriedadesClasse": {
+    "classeId": "fighter",
+    "edicao": 2024,
+    "subclasseId": "champion",
+    "caracteristicasIds": [
+      "fighting-style",
+      "second-wind",
+      "weapon-mastery",
+      "action-surge",
+      "tactical-mind",
+      "fighter-subclass",
+      "ability-score-improvement",
+      "extra-attack",
+      "tactical-shift"
+    ],
+    "caracteristicasSubclasseIds": [
+      "improved-critical",
+      "remarkable-athlete"
+    ],
+    "escolhas": {
+      "fighting-style": ["defense"]
+    },
+    "textosPersonalizados": {
+      "second-wind": {
+        "descricao": "Versão de teste personalizada: recupera 1d10 + nível de Guerreiro em Pontos de Vida."
+      }
+    },
+    "caracteristicasPersonalizadas": [
+      {
+        "id": "custom-fighter-test-maneuver",
+        "nome": "Manobra de Teste",
+        "descricao": "Característica personalizada fictícia para conferir preservação no JSON compacto."
+      }
+    ]
+  }
+}

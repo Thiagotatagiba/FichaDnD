@@ -198,6 +198,26 @@
       },
       "pesoKg": 0.5,
       "podeSerFocoArcano": true
+    },
+    {
+      "id": "other-musical-instrument",
+      "idLegado": "instrumento-outros",
+      "tipo": "instrumentos-musicais",
+      "nome": "Outros",
+      "nomeOriginal": "Other musical instrument",
+      "raridade": "comum",
+      "proficienciaId": "other-musical-instrument",
+      "descricao": "Instrumento musical genérico; descreva o instrumento escolhido. Pode ser usado como foco de conjuração por um bardo.",
+      "quantidadeInicial": 1,
+      "quantidadeMaxima": null,
+      "consumivel": false,
+      "custo": {
+        "valor": null,
+        "moeda": "po"
+      },
+      "pesoKg": null,
+      "podeSerFocoArcano": true,
+      "modeloPersonalizavel": true
     }
   ]
 }

@@ -44,7 +44,7 @@ test('importação 2024 usa marcador explícito ou metadado do catálogo', () =>
 test('clérigo novo segue 2024 e seleção antiga na sessão segue 2014', () => {
   assert.equal(determinar('clerigo'), '2024');
   assert.equal(determinar('clerigo', {}, '2014'), '2014');
-  assert.equal(determinar('mago'), '');
+  assert.equal(determinar('mago'), '2024');
 });
 
 test('seletor oferece quatro domínios de 2024 no nível 3 e mantém sete legados separados', () => {
@@ -62,6 +62,7 @@ test('card 2024 apresenta características de cada domínio nos níveis 3, 6 e 1
   const fim = card.indexOf('\nfunction ', inicio + 1);
   assert.ok(inicio >= 0 && fim > inicio);
   const contexto = {
+    window: {},
     dadosClasse: catalogo2024,
     nivelCaracteristicaValor: (valor) => parseInt(String(valor), 10),
   };
@@ -175,10 +176,11 @@ test('payload de criação do Clérigo aceita marcador 2024 e rejeita edição i
   const base = { classeNomeID: 'clerigo', classeRegrasEdicao: '2024',
     for: 10, des: 10, con: 10, int: 10, sab: 10, car: 10 };
   assert.equal(contexto.validarPayloadCriacao(base), '');
-  assert.match(contexto.validarPayloadCriacao({ ...base, classeRegrasEdicao: '2014' }), /edição/);
-  assert.match(contexto.validarPayloadCriacao({ ...base, classeNomeID: 'mago' }), /edição/);
+  assert.equal(contexto.validarPayloadCriacao({ ...base, classeRegrasEdicao: '2014' }), '');
+  assert.equal(contexto.validarPayloadCriacao({ ...base, classeNomeID: 'mago' }), '');
+  assert.match(contexto.validarPayloadCriacao({ ...base, classeNomeID: 'classe-inexistente' }), /classe escolhida/);
   assert.match(fs.readFileSync(path.join(root, 'js/modules/criar-personagem.js'), 'utf8'),
-    /classe\.value === "clerigo"[\s\S]*?personagem\.classeRegrasEdicao = "2024"/);
+    /else if \(classeValida\) \{\s*personagem\.classeRegrasEdicao = "2024"/);
 });
 
 test('página de criação solicita scripts versionados sem reaproveitar cache legado', () => {
@@ -186,6 +188,7 @@ test('página de criação solicita scripts versionados sem reaproveitar cache l
   const inicio = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
   const versao = inicio.match(/CAMINHO_CRIACAO = "criar-personagem\.html\?v=([a-z0-9-]+)"/)?.[1];
   assert.ok(versao);
-  assert.ok(html.includes(`src="js/data/personagem-opcoes.js?v=${versao}"`));
-  assert.ok(html.includes(`src="js/modules/criar-personagem.js?v=${versao}"`));
+  assert.ok(versao.startsWith('classes-phb-2024-3'));
+  assert.match(html, /src="js\/data\/personagem-opcoes\.js\?v=classes-phb-2024-1/);
+  assert.match(html, /src="js\/modules\/criar-personagem\.js\?v=classes-phb-2024-3/);
 });

@@ -1,5 +1,158 @@
 # Estado de execução — Codex FichaDnD
 
+## Grade de criação com espécie/linhagem à esquerda e classe à direita (2026-12-14)
+
+O bloco de Espécie/Linhagem foi ajustado para ocupar somente a primeira coluna
+da grade principal quando a linhagem existe. A Classe ocupa a segunda coluna na
+mesma linha; Antecedente e Alinhamento permanecem na linha seguinte, um em cada
+coluna. Sem linhagem, o bloco continua participando da grade como conteúdo
+normal, preservando o mesmo alinhamento.
+
+Arquivos: `css/criar-personagem.css` e este estado. As alterações locais
+preexistentes foram preservadas.
+
+Validações: `node --check js/modules/criar-personagem.js`; `node --test
+tests/clerigo-edicoes.test.cjs` passou 10/10; `git diff --check` sem erros. No
+navegador, com Elfo 2024, Espécie/Linhagem mediram metade da grade na coluna
+esquerda e Classe ficou na coluna direita da mesma linha.
+
+## Agrupamento de espécie e linhagem na criação (2026-12-14)
+
+Quando a espécie possui linhagem, os campos Espécie e Linhagem agora são
+renderizados dentro de um bloco que ocupa a linha inteira da grade e os mantém
+lado a lado. Quando não há linhagem, o bloco volta a participar normalmente da
+grade, evitando uma coluna vazia. Em telas estreitas, o bloco usa uma coluna.
+
+Arquivos: `criar-personagem.html`, `js/modules/criar-personagem.js`,
+`css/criar-personagem.css` e este estado. Alterações locais preexistentes foram
+preservadas.
+
+Validações: `node --check js/modules/criar-personagem.js`; `node --test
+tests/clerigo-edicoes.test.cjs` passou 10/10; `git diff --check` sem erros. No
+navegador, com Elfo 2024 o bloco mediu a largura da grade e os dois selects
+ficaram na mesma linha; com Humano o bloco voltou ao fluxo normal e a linhagem
+permaneceu oculta.
+
+## Linhagem condicional na criação de personagem (2026-12-14)
+
+O campo de linhagem/sub-raça da criação agora começa oculto e só aparece após
+a escolha de uma espécie/raça que possua opções no catálogo. Ao trocar para uma
+espécie sem linhagem, o campo volta a ficar oculto e desabilitado. A regra vale
+para as listas 2024 e 2014, sem alterar os IDs ou o payload persistido.
+
+Arquivos: `criar-personagem.html`, `js/modules/criar-personagem.js` e este
+estado. As alterações locais preexistentes foram preservadas.
+
+Validações: `node --check js/modules/criar-personagem.js`; `node --test
+tests/clerigo-edicoes.test.cjs` passou 10/10; `git diff --check` não apontou
+erros. No navegador: estado inicial oculto; Elfo 2024 exibiu a linhagem; Humano
+2024 ocultou novamente o campo.
+
+## Seletor de edição discreto no cabeçalho da criação (2026-12-14)
+
+O seletor `edicaoRegras` foi removido da grade de informações e reposicionado
+no canto superior direito do cabeçalho de `criar-personagem.html`. Ele mantém a
+seleção 2024/2014 e o mesmo ID usado pelo módulo de criação, mas agora exibe
+apenas o rótulo curto “Edição” e controles compactos. O layout responsivo mantém
+o seletor no cabeçalho sem criar uma nova linha no formulário.
+
+Arquivos: `criar-personagem.html`, `css/criar-personagem.css` e este estado.
+As alterações locais preexistentes foram preservadas.
+
+Validações: `node --check js/modules/criar-personagem.js`; `node --test
+tests/clerigo-edicoes.test.cjs` passou 10/10; `git diff --check` não apontou
+erros. No navegador, após recarregar a página, o controle apareceu no topo à
+direita, com 2024 selecionado, e os campos iniciais permaneceram alinhados.
+
+## Consistência do cache no ponto de entrada da criação (2026-12-14)
+
+Antes de editar a criação, o fluxo foi conferido entre `index.html` e
+`criar-personagem.html`. O ponto de entrada funcionava, mas apontava para
+`criar-personagem.html?v=classes-phb-2024-1`, enquanto o módulo de criação ativo
+usa `classes-phb-2024-3`. O índice foi alinhado à versão ativa; o teste existente
+foi atualizado para verificar esse contrato sem alterar a fonte de opções.
+
+Arquivos desta subetapa: `index.html`, `tests/clerigo-edicoes.test.cjs` e este
+estado. As demais alterações locais preexistentes foram preservadas.
+
+Validações: `node --test tests/clerigo-edicoes.test.cjs` passou 10/10; `git diff
+--check -- index.html tests/clerigo-edicoes.test.cjs criar-personagem.html` não
+apontou erros. No navegador, “Abrir Nova Ficha” abriu a criação com `?v=classes-phb-2024-3`,
+e o formulário carregou com D&D 2024 selecionado. Nenhuma ficha JSON, munição,
+poção ou regra de expiração foi alterada.
+
+## Reidratação das perícias de Traços Básicos (2026-12-14)
+
+Correção: ao reconstruir/reabrir o card de nível 1, os selects de perícia restauram os IDs persistidos em `periciasEscolhidasIds` depois de os controles estarem conectados ao DOM. Também aceitam a representação anterior em `escolhas["class-basics"]`, sem converter nomes de exibição em IDs. A sincronização de classe agora prefere as propriedades atuais da mesma classe ao snapshot antigo de importação, evitando que `tracosBasicosImportados` sobreviva enquanto `periciasEscolhidasIds` é descartado. O botão e os campos preservam o estado de importação.
+
+Arquivos: [js/modules/card-classe.js](../../js/modules/card-classe.js), [js/modules/classe.js](../../js/modules/classe.js), [ficha/FichaDnD_2024.html](../../ficha/FichaDnD_2024.html), [tests/classes-importacao.test.cjs](../../tests/classes-importacao.test.cjs).
+
+Validações: `node --check` em `js/modules/card-classe.js`, `js/modules/classe.js` e `tests/classes-importacao.test.cjs`; `node --test tests/classes-importacao.test.cjs tests/clerigo-ordem-divina-automacao.test.cjs` passou 15/15; `git diff --check` passou. O navegador integrado ficou acessível para leitura, mas a aba compartilhada estava com a ficha sem classe e sem o modal aberto; por isso não foi possível conferir o caso visual do usuário nesta etapa.
+
+## Correção visual — selects perdem os valores ao clonar o modal de classe (2026-12-14)
+
+Reprodução na ficha principal: selecionei `history` e `insight` nos Traços Básicos do Clérigo, importei e confirmei que os IDs e proficiências foram registrados. Ao fechar e reabrir o modal, a origem ainda tinha os valores, mas os selects clonados apareciam vazios. Causa: `cloneNode(true)` copia atributos/estrutura, não o estado vivo de `select.value` e `input.checked`.
+
+Correção: `copiarEstadoControlesCloneClasse` transfere valores, checks, estado de múltipla seleção e `disabled` da navegação/card originais para as cópias que vão ao modal. O script recebeu a chave de cache `class-basic-select-clone-1`. Teste unitário cobre selects e radio; no navegador, o fluxo real selecionou as duas perícias, importou, fechou e reabriu, mantendo `history` e `insight` selecionados, IDs salvos e botão “Importado” bloqueado. A proficiência também foi conferida na ficha. O teste foi temporário em memória; o rascunho local foi restaurado ao estado sem classe e sem a importação de teste. Nenhum JSON de personagem foi alterado.
+
+Arquivos desta correção: `js/modules/card-classe.js`, `ficha/FichaDnD_2024.html`, `tests/classes-importacao.test.cjs` e este estado.
+
+Verificação: `node --check` nos dois JS/testes; `node --test tests/classes-importacao.test.cjs tests/clerigo-ordem-divina-automacao.test.cjs` passou 16/16; `git diff --check` passou. Próximo passo: recarregar a ficha principal para buscar a chave nova do módulo; abrir a consulta da classe com os traços importados deve mostrar as perícias selecionadas.
+
+## QA funcional — Traços Básicos e Equipamento Inicial da Classe (2026-12-14)
+
+Pedido do usuário: exercitar importar/excluir, perícias distintas/ausentes e equipamento só com ouro, verificando o inventário ao excluir. Ambiente: Windows, Node e navegador integrado na ficha principal; execução temporária em memória com interceptação dos writes de armazenamento e restauração do rascunho ao final.
+
+Resultado dos Traços Básicos: sem seleção, o endpoint rejeita `[]` e o botão está desabilitado; após uma escolha, a mesma perícia fica desabilitada no segundo select; duas escolhas distintas (`history`, `insight`) habilitam a importação, persistem como IDs e concedem as duas proficiências. A exclusão da referência `class-basics` remove a característica importada, mas mantém as proficiências da ficha — consistente com a ficha tratar proficiência como estado do personagem, independente da exibição da referência. Foi corrigido o botão, que antes ficava visualmente habilitado sem escolhas, apesar de o clique rejeitar a importação.
+
+Resultado do equipamento: a opção B do Clérigo adicionou 110 PO e nenhum item/arma. A opção A adicionou 1 arma, 1 armadura, 1 escudo e 2 itens de Outros; ao excluir `starting-equipment`, os itens e o ouro permanecem no inventário/moedas, enquanto a referência deixa de constar como importada. O inventário é estado independente da propriedade de classe; não há vínculo persistido por instância entre itens concedidos e característica. Portanto, a exclusão **não** desfaz a concessão. Isso foi observado e documentado, sem apagar itens automaticamente nem alterar esquemas/personalizações. Se a intenção for revogar os itens, será necessária uma decisão de produto e um mecanismo de proveniência por instância para não remover itens preexistentes do jogador.
+
+Validações: `node --check js/modules/card-classe.js` e `node --check tests/classes-importacao.test.cjs`; `node --test tests/classes-importacao.test.cjs tests/clerigo-ordem-divina-automacao.test.cjs` passou 17/17; `git diff --check` passou. No navegador foram verificados botão sem seleção, repetição bloqueada, importação distinta, remoção da referência, opção B e opção A; rascunho restaurado e recarregado sem o personagem temporário. Próxima decisão: manter a concessão de equipamento após excluir apenas a referência ou projetar revogação segura por instância.
+
+## Traços Básicos e equipamento inicial de classe na ficha principal (2026-12-14)
+
+Entrega solicitada: validar e integrar na ficha principal os cards de nível 1 **Traços Básicos** e **Equipamento Inicial da Classe**. A interface já estava presente; corrigi os fluxos para registrar as escolhas no formato compacto por IDs e efetivar a concessão do equipamento pelo inventário e seus catálogos existentes. Os traços exibem atributos primários, dado de vida, salvaguardas, perícias, armas e armaduras; as perícias selecionadas são distintas. A escolha de equipamento (A/B/C, conforme declarado no catálogo) e os IDs da classe/características permanecem em `propriedadesClasse`.
+
+O importador de equipamento agora resolve itens pelos catálogos de armas, armaduras, escudos, munições e outros; adiciona ouro à ficha; traduz a referência `arrow` ao ID `arrows`; usa o pacote padrão do catálogo (20 flechas como Aljava de Flechas); e não adiciona uma aljava duplicada quando a munição já representa o recipiente. A importação preflighta referências, faz rollback dos cartões recém-criados/moedas em falha e impede a concessão duplicada após excluir e reimportar a característica, preservando `equipamentoInicialInventarioOpcaoId`. A opção fica bloqueada depois de concedida. A escolha não altera os esquemas JSON de munições nem poções.
+
+Arquivos desta entrega: [ficha/FichaDnD_2024.html](../../ficha/FichaDnD_2024.html), [js/modules/card-classe.js](../../js/modules/card-classe.js), [js/modules/classe-identidade.js](../../js/modules/classe-identidade.js), [tests/classes-importacao.test.cjs](../../tests/classes-importacao.test.cjs), [docs/TODO.md](../TODO.md).
+
+Validações: `node --check` em `js/modules/classe-identidade.js`, `js/modules/card-classe.js`, `js/modules/magias.js` e `tests/classes-importacao.test.cjs`; `node --test tests/classes-importacao.test.cjs tests/clerigo-ordem-divina-automacao.test.cjs` passou 13/13, incluindo importação de 20 flechas em um pacote, soma de 11 PO, remoção/reimportação sem duplicação, rollback de falha parcial, bloqueio de troca de opção após concessão, opção C e resolução de todas as referências de equipamento atuais nos catálogos; `git diff --check` passou nos arquivos desta entrega. A validação visual no navegador não foi executada nesta etapa; a mudança foi validada por testes automatizados e inspeção estática.
+
+## Ordem Divina exige escolha antes da importação (2026-12-11)
+
+Correção solicitada pelo usuário: o botão de importação de características com escolhas obrigatórias, incluindo Ordem Divina, permanece desabilitado enquanto a seleção estiver vazia ou inválida. O fluxo de importação também valida a escolha antes de alterar a ficha, protegendo chamadas diretas. Após escolher Protetor ou Taumaturgo, o botão é habilitado normalmente.
+
+Arquivos: [js/modules/card-classe.js](../../js/modules/card-classe.js), [docs/codex/EXECUTION_STATE.md](./EXECUTION_STATE.md).
+
+Validações: `node --check js/modules/card-classe.js`, `node --test tests/clerigo-ordem-divina-automacao.test.cjs` passou 4/4 e `git diff --check` passou. No navegador, sem escolha o botão apresentou `disabled: true` e o título “Escolha uma opção de Ordem Divina antes de importar”; com Protetor, ficou habilitado e a importação aplicou armas marciais e armaduras pesadas.
+
+## Exclusão da característica desfaz proficiências automáticas do Clérigo (2026-12-11)
+
+Correção autorizada pelo relato do usuário: excluir uma característica de classe pelo modal de Status agora identifica itens importados da classe e chama `definirCaracteristicaImportada(id, false)`. Assim, a exclusão atualiza `caracteristicasImportadasIds`, limpa `efeitosAutomaticos` e desfaz as proficiências automáticas de armas e armaduras antes de reconstruir a lista de características. A exclusão de características manuais continua usando o fluxo genérico.
+
+Arquivos: [js/modules/magias.js](../../js/modules/magias.js), [docs/codex/EXECUTION_STATE.md](./EXECUTION_STATE.md).
+
+Validações: `node --check js/modules/magias.js`, `node --check js/modules/classe-identidade.js`, `node --test tests/clerigo-ordem-divina-automacao.test.cjs` passou 4/4 e `git diff --check` passou. No navegador, importei Ordem Divina: Protetor, usei `Excluir da ficha` no modal da característica e confirmei `caracteristicasImportadasIds: []`, lista de classe vazia, `efeitosAutomaticos.divine-order: {}`, armas marciais desmarcadas e armaduras pesadas desmarcadas.
+
+## Integração das propriedades da espécie 2024 na ficha (2026-12-09)
+
+Autorização: usuário pediu continuar e integrar o modal aprovado à [ficha/FichaDnD_2024.html](../../ficha/FichaDnD_2024.html). O seletor de raça preserva as opções e valores legados e recebe as dez espécies 2024 com IDs originais em inglês; a linhagem usa `especieLinhagemId`. O novo módulo registra `especieId`, `especieRegrasEdicao`, `especieLinhagemId` e `propriedadesEspecie` sem sobrescrever campos personalizados. O modal consulta [assets/data/especies.json](../../assets/data/especies.json), mostra descrição, fatos básicos, propriedades e linhagens, permite registrar/remover propriedades, bloqueia troca de espécie/linhagem enquanto houver registros incompatíveis e não fecha por backdrop. A lista é reconciliada após o módulo de talentos reconstruí-la. Efeitos mecânicos de PV, magias, resistências e combate continuam explicitamente fora desta entrega; o modal informa essa limitação.
+
+Arquivos: [ficha/FichaDnD_2024.html](../../ficha/FichaDnD_2024.html), [css/especies-ficha.css](../../css/especies-ficha.css), [js/modules/especies-ficha.js](../../js/modules/especies-ficha.js), [js/modules/cabecalho-card.js](../../js/modules/cabecalho-card.js), [js/modules/magias.js](../../js/modules/magias.js), [tests/especies-ficha-integracao.test.cjs](../../tests/especies-ficha-integracao.test.cjs).
+
+Validações: `node --check` nos dois módulos e no teste; `node --test tests/especies-catalogo-2024.test.cjs tests/especies-ficha-integracao.test.cjs` passou 4/4; `git diff --check` passou. A execução conjunta com `tests/importacao-preparacao.test.cjs` registrou 61 aprovados e 14 falhas históricas no fluxo de rollback/importação, sem alteração em `importacao.js`; o teste dedicado de integração passou 2/2. O servidor local respondeu HTTP 200 para a ficha e o catálogo, mas a abertura pela ferramenta de navegador integrada expirou; inspeção visual interativa permanece pendente. Nenhum JSON original de personagem, munição, poção ou lógica de expiração foi alterado. Próxima etapa: testar no navegador local e, depois, decidir a implementação dos efeitos mecânicos 2024.
+
+Correção subsequente: o card de espécie do cabeçalho passou a ter listener de clique e teclado (Enter/Espaço), abrindo o mesmo modal do botão de informação. O foco de retorno é o card e o backdrop continua sem fechar o diálogo. `node --check` e os testes específicos continuaram passando 4/4.
+
+Validação visual adicional: na ficha aberta em `file:///C:/Users/thiago/OneDrive%20-%20CASE%20TECNOLOGIA%20LTDA/Documentos/Git/FichaDnD/ficha/FichaDnD_2024.html`, o card `div.cabecalho-detail.cabecalho-especie-interativa` exibiu o ícone `img.cabecalho-detail-info` e abriu o diálogo “Elfo” com descrição, fatos básicos, linhagem Drow e cartões de propriedades. O snapshot de acessibilidade confirmou o card como botão e o modal como diálogo ativo.
+
+Atualização de edição: a aba Geral de Configurações recebeu `D&D 2024 x D&D 2014`, iniciado em 2024. O seletor 2024 agora contém somente Aasimar, Draconato, Anão, Elfo, Gnomo, Golias, Halfling, Humano, Orc e Tiefling, sem sufixo; ao selecionar 2014, o seletor antigo restaura Humano, Elfo, Anão, Halfling, Tiefling, Draconato, Gnomo, Meio-Orc e Meio-Elfo. O recurso foi versionado como `especies-ficha.js?v=2` para evitar cache. Teste automatizado específico passou 5/5. No navegador, a troca 2024→2014→2024 foi conferida e retornou as listas esperadas.
+
+Unidades de deslocamento: a ficha converte a apresentação de distâncias do catálogo de pés para metros, sem alterar o texto-fonte do JSON. A conversão cobre fatos, propriedades, opções, linhagens e detalhes; exemplos conferidos no navegador: `30 pés`→`9 m`, `60 pés`→`18 m`, cone de `15 pés`→`4,5 m` e linha de `30 por 5 pés`→`9 m por 1,5 m`. O script foi versionado como `especies-ficha.js?v=3`; o campo principal da ficha permanece em metros (`9m`). Testes específicos continuaram 5/5.
+
+Estilo unificado de características: a regra visual antes exclusiva de `.antecedente-propriedade-item` foi generalizada para `.talento-lista .talento-item`, cobrindo Classe, Espécie, Antecedente e Talentos: linhas de largura total, altura mínima de 36 px, padding 8×10 px, separadores, hover e foco. O subtítulo da seção foi alterado de `Raça:` para `Espécie:`. Verificação no navegador confirmou o mesmo `display: flex`, `min-height: 36px`, `padding: 8px 10px` e peso tipográfico nos itens da espécie.
+
 ## Revisão do checkpoint antes do commit (2026-12-09)
 
 Pedido: revisar o diff completo, criar um commit e publicar. Na revisão, foram removidas inserções repetidas de `descricao` aninhadas nos catálogos de Clérigo, Feiticeiro e Guerreiro; somente a descrição de cada classe na raiz foi mantida, sem substituir descrições das características. O gerador do Guerreiro passou a emitir essa descrição também nas cópias embutidas. As dez ascendências dracônicas mantêm `tipoDano` para compatibilidade enquanto expõem a propriedade estruturada; teste cobre a equivalência. O editor do cabeçalho passou a oferecer as opções de subclasse da mesma classe sem perder o valor selecionado.
@@ -1655,3 +1808,151 @@ Integração: novos Clérigos e o fluxo de criação usam marcador explícito `c
 Verificações em Windows/Node v24.14.0: `node --test tests/catalogo-clerigo-2024.test.cjs tests/clerigo-edicoes.test.cjs tests/consulta-rapida-clerigo.test.cjs` 22/22; `node --test tests/importacao-rollback.test.cjs tests/importacao-preparacao.test.cjs tests/data-paths.test.cjs` 142/142; `node --check` nos dez arquivos JS novos/alterados passou; `git diff --check` passou. Suíte completa `node --test tests/*.test.cjs`: 469 testes, 464 passaram, cinco falharam em armas/SVG/estilos/combate, fora dos arquivos do Clérigo. Navegador isolado em localhost: Clérigo novo exibiu quatro domínios 2024; cópia de Waldo sem `classeData` e sem marcador importou como 2014, exibiu os sete domínios do backup e permaneceu 2014 após recarga. Servidores locais de teste foram encerrados.
 
 Pendências: os IDs de magias do catálogo de Clérigo ainda não são resolvidos automaticamente, pois o catálogo geral de magias não possui campo `id` padronizado; não houve concessão automática. `holy-symbol` é referência genérica já usada no catálogo de antecedentes, mas não corresponde a uma entrada única do catálogo de itens. As cinco opções de domínios de suplementos que constavam no seletor não integram nem o PHB 2014 nem o PHB 2024; valores existentes são preservados, mas sem regras no backup de sete. Nenhum gate do plano foi alterado; sem commit, push ou deploy.
+
+#### Compactação das listas de características — 2026-12-10
+
+As listas de características de Classe, Espécie, Antecedente e demais origens passaram a usar espaçamento vertical de 2px. A partir do quinto `.talento-item`, cada lista limita sua altura a 206px e usa rolagem vertical interna com `scrollbar-gutter: stable`, evitando que a ficha cresça conforme novas características são adicionadas. A regra usa `:has(> .talento-item:nth-child(5))` e cobre também listas renderizadas posteriormente. Verificação no navegador com seis características de Espécie: `clientHeight` 204px, `scrollHeight` 262px, `overflow-y: auto`, `gap` 2px e `max-height` 206px. Sem commit, push ou deploy.
+
+#### Títulos interativos e característica personalizada — 2026-12-10
+
+Os títulos das seções de Classe, Subclasse, Espécie, Antecedente e Talentos em `FichaDnD_2024.html` agora têm semântica de botão, suporte a Enter/Espaço e indicador visual `+` no hover/foco. Classe/Subclasse acionam a consulta de classe existente; Espécie e Antecedente acionam os respectivos modais; Talentos abre o editor de novo talento. Os botões antigos de criação foram ocultados para evitar duplicação. Os modais de Classe, Espécie e Antecedente receberam ao final a ação “Adicionar característica personalizada”, que reutiliza o editor de características/talentos existente. Validação no navegador confirmou abertura dos três modais e transição para o editor personalizado; `node --check` nos módulos alterados e `git diff --check` passaram. Sem commit, push ou deploy.
+
+## Automação de proficiências em perícias do antecedente (2026-12-10)
+
+A apresentação das características `skill-proficiencies` e `tool-proficiency` quebra a linha após o texto introdutório, com pequeno espaçamento visual; os nomes permanecem na mesma linha, em negrito e separados por `·`. O nome `forgery-kit` é exibido como “Kit de Falsificação”. No layout amplo, todas as características, exceto o aumento de atributo, usam duas colunas: descrição à esquerda e botão compacto à direita; em telas estreitas, as colunas são empilhadas. A aplicação resolve perícias pelo ID original do catálogo e pelo nome localizado da ficha, incluindo os aliases explícitos `animal-handling` → “Lidar com Animais”, `performance` → “Atuação” e `sleight-of-hand` → “Prestidigitação”. Perícias e ferramentas são importadas sem duplicação, preservando valores existentes; os estados anteriores são gravados em `periciasAntes`/`ferramentasAntes` junto de `periciaIds`/`ferramentaIds`. A exclusão restaura esses estados e remove somente o registro do antecedente.
+
+Equipamento do antecedente: o cartão exibe `Pacote Inicial:` e `Alternativa: 50 PO` em linhas organizadas e oferece abaixo um select `opcaoEquipamento` com `pacote` (padrão) ou `ouro`, estilizado de forma consistente com o modal. O pacote usa `equipamento.itensCatalogo` e grava cada item no inventário `outros` com `outro_catalogo_tipo`/`outro_catalogo_id`, quantidade e origem `origemAntecedenteId`/`origemCaracteristicaId`; a alternativa adiciona as 50 PO e registra `ouroAntes`. A exclusão remove apenas os cards de inventário criados por aquela característica ou restaura o ouro anterior. Itens manuais ou de outra origem permanecem. O tipo `starting-equipment` foi incluído no fluxo de exclusão. O fluxo não altera munições nem poções.
+
+Talento de Origem: a descrição renderiza “Você adquire o talento: **[nome]**” e a orientação em itálico na linha seguinte. O nome exibido vem do catálogo de talentos 2024, portanto `skilled` aparece como “Habilidoso” sem alterar o ID persistido.
+
+O modal de características recebeu refinamento visual sem alteração de fluxo: corpo com fonte de sistema mais legível, hierarquia de títulos ajustada, espaçamento maior entre cartões, linha de leitura ampliada, ações padronizadas e select de equipamento com tipografia/contraste consistentes.
+
+A descrição do aumento de atributo deixou de repetir “Atributos disponíveis”; a escolha continua representada pelos controles individuais de cada atributo.
+
+O detalhe de `starting-equipment` agora mostra somente a opção efetivamente importada: o pacote escolhido ou a alternativa em ouro, sem repetir as duas opções.
+
+Artista / `musical-instrument-proficiency`: o catálogo `instrumentos-musicais.json` recebeu o ID `other-musical-instrument` (“Outros”) com descrição genérica. O modal lista os instrumentos por ID, revela um campo de nome ao escolher “Outros” e registra a proficiência com o ID e `ferramentaNome`; esse fluxo não cria card no inventário, pois proficiência não concede item físico. O catálogo passa a disponibilizar “Outros” nos demais seletores de instrumentos.
+
+O modal geral de proficiências com ferramentas agora carrega também `instrumentos-musicais.json` e oferece filtro entre “Todas as categorias”, “Ferramentas e kits” e “Instrumentos musicais”. A busca continua funcionando sobre nome localizado, nome original, ID e grupo, sem alterar os IDs persistidos.
+
+Arquivos alterados: `ficha/FichaDnD_2024.html`, `js/modules/antecedentes-ficha.js`, `js/modules/antecedente-identidade.js`, `tests/antecedentes-atributos.test.cjs` e este registro. Validações: `node --check` nos dois módulos e no teste; `node --test tests/antecedentes-atributos.test.cjs` — **3/3 aprovados**; `git diff --check` nos arquivos da entrega — sem erros, apenas avisos de normalização LF/CRLF. Não foram alterados JSONs de personagens, munições, poções ou lógica de expiração. A validação visual interativa não foi declarada como aprovada nesta rodada; G3 permanece pendente de avaliação humana, sem avanço de gate.
+# Correção do aumento de atributo de antecedente na ficha (2026-12-10)
+
+O fluxo de `ability-score-increase` estava escrevendo nos campos de visualização somente leitura (`for`, `des`, `con`, `int`, `sab`, `car`) em vez dos campos-fonte editáveis (`atrib_for`, `atrib_des`, `atrib_con`, `atrib_int`, `atrib_sab`, `atrib_car`). Como os listeners de atributos recalculam a visualização a partir dos campos-fonte, o bônus desaparecia e não chegava à ficha. `js/modules/antecedentes-ficha.js` agora centraliza a resolução em `campoAtributo(id)` e usa os campos `atrib_*` tanto para aplicar como para capturar/restaurar `atributosAntes` na reversão. O registro persistível em `propriedadesAntecedente` e o limite 20 foram preservados.
+
+Foi criado `tests/antecedentes-atributos.test.cjs`, cobrindo o contrato dos campos-fonte e os 16 antecedentes 2024 com três atributos elegíveis distintos. Validações: `node --check tests/antecedentes-atributos.test.cjs`; `node --test tests/antecedentes-atributos.test.cjs` — **2/2 aprovados**; `git diff --check` — sem erros, apenas avisos de normalização LF/CRLF em arquivos locais preexistentes. A inspeção funcional no navegador integrado foi tentada, mas não concluída por falha/timeout do harness ao carregar a ficha local; não foi declarada como teste aprovado. Nenhum JSON de personagem, munição, poção ou lógica de expiração foi alterado. G3 permanece pendente de avaliação humana; esta correção não avança gate.
+
+# Escolhas de Símbolo Sagrado, Jogos e ferramentas de artesão (2026-12-10)
+
+As escolhas de proficiência em ferramenta agora são resolvidas pelos IDs dos catálogos. O modal apresenta seletores para ferramentas de artesão e jogos, além dos instrumentos musicais já existentes; a proficiência grava o ID de proficiência e não cria item físico no inventário. O equipamento inicial passou a tratar, pelo mesmo contrato, as escolhas de Símbolo Sagrado, Jogos, ferramentas de artesão e instrumento musical: o pacote exibe o seletor correspondente, a alternativa de 50 PO oculta os seletores e a importação cria o item catalogado com origem ligada à característica. A exclusão remove apenas os cards dessa origem. As escolhas selecionadas são persistidas em `equipamentoEscolhaId`/`equipamentoEscolhaNome`, preservando nomes localizados apenas para exibição do detalhe.
+
+Validações em Windows/Node v24.14.0: `node --check js/modules/antecedentes-ficha.js`; `node --check js/modules/antecedente-identidade.js`; `node --test tests/outros-catalogo.test.cjs tests/antecedentes-atributos.test.cjs` — **13/13 aprovados**; auditoria dos IDs de todas as opções de `proficienciasFerramentas` e `equipamento.escolhasCatalogo` — **0 inválidos**; `git diff --check` — sem erros, apenas avisos de normalização LF/CRLF. Não foram alterados JSONs de personagens, munições, poções ou lógica de expiração. A validação visual no navegador não foi declarada como aprovada nesta rodada; G3 permanece pendente de avaliação humana.
+
+## Bloqueio dos seletores após importação (2026-12-11)
+
+Após a importação, os selects e campos de escolha das características de ferramenta e equipamento permanecem com a opção registrada, mas ficam desabilitados junto ao botão “Importado”, evitando alteração visual de uma concessão já aplicada. Cache do módulo atualizado para `antecedentes-ficha-35`. `node --check`, suíte direcionada com **13/13 aprovados** e `git diff --check` executados sem erros; sem validação visual declarada nesta rodada.
+
+## Reset mantém edição 2024 (2026-12-11)
+
+`limparFichaAtual()` agora prepara a ficha vazia com `classeRegrasEdicao: "2024"` e sincroniza o seletor `edicaoRegras` após a aplicação transacional. Assim, limpar uma ficha que estava em 2014 retorna ao padrão 2024, incluindo a projeção de espécies. `node --check js/core/storage.js` e `js/modules/importacao.js` passaram; `git diff --check` passou. A suíte de importação apresentou falhas de harness já existentes (`window.dispatchEvent` indisponível e sentinelas assíncronas não confirmadas), sem erro de sintaxe relacionado a esta alteração.
+
+## Criação de personagem alinhada à edição 2024 (2026-12-11)
+
+O formulário `criar-personagem.html` agora exibe uma chave de edição no topo e inicia em D&D 2024. A edição 2024 oferece as dez espécies do catálogo com IDs originais em inglês e linhagens; a edição 2014 preserva as nove raças legadas e sub-raças. A escolha é enviada para a ficha por `classeRegrasEdicao` quando aplicável e por `especieId`/`especieLinhagemId` na edição 2024, sem substituir IDs persistidos traduzidos. A validação de entrada aceita os dois contratos e suas listas de subclasses.
+
+Validações: `node --check` nos três módulos alterados; `node --test tests/especies-ficha-integracao.test.cjs tests/antecedentes-atributos.test.cjs` — **6/6 aprovados**; `git diff --check` sem erros, apenas avisos de normalização LF/CRLF. No navegador, 2024→Elfo→Drow→Clérigo carregou na ficha como “Clérigo”, “Elfo” e “Linhagem · Drow”; 2014 restaurou as nove raças legadas. Nenhum JSON original de personagem, munição, poção ou lógica de expiração foi alterado.
+
+## Alinhamento visual da criação (2026-12-11)
+
+O layout da criação foi reorganizado para impedir que o campo de edição deslocasse os demais campos: ele ocupa a largura inteira, os campos de identidade ficam em duas colunas regulares, a chave de edições usa cartões de altura uniforme e o bloco de atributos e as ações recebem espaçamento consistente. Em viewport móvel, os cartões e campos passam para uma coluna sem overflow horizontal.
+
+Validações: `node --check js/modules/criar-personagem.js`; `git diff --check`; inspeção no navegador em desktop e viewport de 390px confirmou alinhamento das colunas e `scrollWidth` igual à largura útil da página.
+
+## Catálogos de classe 2024 e armazenamento compacto na ficha principal — 2026-12-11
+
+A migração feita no worktree foi integrada à cópia principal preservando as alterações paralelas existentes. Os 12 catálogos ativos foram sincronizados como PHB 2024; foram acrescentados backups 2014 para nove classes, preservando os backups mais recentes de Clérigo, Feiticeiro e Guerreiro já existentes na principal. Os mapas embutidos foram regenerados a partir dos JSONs ativos e dos backups legados. A criação e a validação de entrada agora aceitam 2024 para todas as classes e mantêm o seletor/compatibilidade 2014 existente na principal.
+
+A persistência de classe passou a usar `propriedadesClasse` com IDs, escolhas e personalizações. Os dados e textos do catálogo são resolvidos localmente; o snapshot remove cópias auxiliares. O seletor/importador manual de arquivo de classe foi removido. O card mantém também o fluxo recente de característica personalizada da principal e adiciona Importar/Importado por característica, registrando somente os IDs importados; efeitos mecânicos ainda não são aplicados automaticamente.
+
+A validação final passou: `node --test tests/classes-importacao.test.cjs tests/json-migracoes.test.cjs tests/catalogo-clerigo-2024.test.cjs tests/clerigo-edicoes.test.cjs tests/feiticeiro-edicoes.test.cjs tests/guerreiro-edicoes.test.cjs` — **54/54 aprovados**; `node --test tests/importacao-rollback.test.cjs tests/importacao-preparacao.test.cjs tests/importacao-f1-f2.test.cjs` — **172/172 aprovados**. `node --check` passou nos módulos e testes alterados; auditoria JSON confirmou 12 catálogos 2024 com IDs únicos e 12 backups 2014 válidos; `git diff --check` sem erros (apenas avisos de normalização LF/CRLF). A ficha principal foi aberta no navegador e o modal do Clérigo exibiu Importar por característica. Nenhuma alteração em munições, poções, JSONs de personagens, lógica de expiração ou publicação foi feita nesta integração.
+
+## Modal de consulta de características de classe no padrão Antecedente (2026-12-11)
+
+O modal de preview/consulta de Classe na ficha principal foi alinhado ao padrão visual do Antecedente: dialog nativo, cabeçalho com título contextual e fechar acessível, corpo rolável e rodapé fixo com ação de característica personalizada. Foram mantidas a navegação pelos 20 níveis, a progressão e as ações Importar por característica. O modal não fecha ao clicar no backdrop; Esc e o botão Fechar encerram e restauram o foco. O CSS tem regra de largura responsiva própria para acomodar a progressão sem alterar o padrão do modal de Antecedente.
+
+Validações: `node --check js/modules/card-classe.js`; `node --test tests/classes-importacao.test.cjs` — **6/6 aprovados**; `git diff --check` sem erros. Verificação no navegador da ficha principal confirmou dialog aberto com 980×676 px, raio de 16 px, cabeçalho/rodapé presentes e as duas características de Clérigo nível 1. Não houve alteração em dados persistidos ou catálogos.
+
+## Parágrafos no detalhe de características de Classe (2026-12-11)
+
+Somente os modais de detalhe de Classe foram alterados. Descrições longas agora são exibidas em blocos de até duas frases por parágrafo; separações explícitas já presentes no texto são preservadas. O mesmo formatador atende o detalhe da característica aberto pela lista/progressão e o detalhe da característica importada no card. O modal da espécie foi mantido sem alterações.
+
+Validações: `node --check js/modules/card-classe.js`; `node --test tests/classes-importacao.test.cjs` — **6/6 aprovados**; `git diff --check` sem erros. No navegador, Conjuração do Clérigo foi exibida em três parágrafos, preservando o texto e a ação de fechar.
+
+## Escolha de Ordem Divina no preview de Classe (2026-12-11)
+
+A característica Ordem Divina do Clérigo foi estruturada no catálogo: texto introdutório, descrição própria para Protetor e Taumaturgo e IDs de escolha em inglês (`protector`, `thaumaturge`). O preview exibe os benefícios como lista com os nomes em negrito e um seletor. A opção escolhida fica compactada em `propriedadesClasse.escolhas` como referência de ID; trocar/remover a escolha atualiza o registro. Não apliquei efeitos mecânicos automaticamente nesta mudança.
+
+Validações estáticas: `node --check` para `card-classe.js` e `classe-identidade.js`; parse do JSON de Clérigo e execução do mapa embutido confirmaram duas opções descritivas; `git diff --check` sem erros. Inspeção visual do preview na ficha principal confirmou instrução, lista em negrito e seletor com ambas as opções. Nenhum teste automatizado foi adicionado ou executado nesta etapa.
+
+## Ajuste tipográfico das opções de Ordem Divina (2026-12-11)
+
+Após feedback visual, o texto da lista e o seletor de Ordem Divina foram alinhados à tipografia da descrição de Conjuração: mesma família herdada (Georgia) e 12px, sem mudar conteúdo ou comportamento. CSS atualizado e cache versionado. Inspeção no navegador confirmou 12px/17.4px para descrição e lista, com a mesma família tipográfica. Nenhum teste automatizado executado nesta correção visual.
+
+## Seletor de Ordem Divina compacto e bloqueado ao importar (2026-12-11)
+
+O seletor da Ordem Divina agora ocupa uma faixa flexível junto ao botão Importar/Importado, com largura padrão reduzida para 160 px (130 px em telas estreitas). Ao registrar `divine-order` como importada, os seletores sincronizados entre o card da ficha e o preview são desabilitados sem perder a escolha; remover a importação os reabilita. Cache do JS/CSS versionado.
+
+Validações: `node --check js/modules/card-classe.js`; `git diff --check`; inspeção no preview confirmou seletor de 160 px e seletor/botão irmãos na mesma faixa flexível. Não executei testes automatizados nesta rodada.
+
+## Exibição da escolha selecionada de Classe na ficha (2026-12-11)
+
+Ao reidratar uma característica de classe importada que tenha escolha registrada, o rótulo passa a combinar característica e opção (ex.: `Ordem Divina: Protetor`), mantendo a origem da classe no subtítulo. O detalhe mostra somente o benefício da opção selecionada como item de lista com o nome em negrito. A escolha permanece referenciada por ID em `propriedadesClasse.escolhas`; a compactação não grava os textos derivados como personalizações. A renderização especial é restrita a itens com metadado de escolha de classe.
+
+Validações: `node --check` para `classe-identidade.js` e `magias.js`; `git diff --check` sem erros. Não executei testes automatizados nesta alteração.
+
+## Alinhamento do botão de importação em cards sem escolha (2026-12-11)
+
+`space-between` agora é aplicado apenas à faixa que contém seletor de escolha. Características sem seletor mantêm o botão Importar/Importado alinhado à direita, como Conjuração. Inspeção no preview confirmou `flex-end` para Conjuração e `space-between` para Ordem Divina; `git diff --check` sem erros.
+
+## Espaçamento de Conjuração do Clérigo (2026-12-11)
+
+A descrição de Conjuração agora tem três parágrafos e usa destaque seguro para Sabedoria, no preview do nível e no modal de detalhe. A fonte continua vindo do JSON e do mapa embutido sincronizado. Validações estáticas: `node --check js/modules/card-classe.js`, inspeção do JSON e catálogo embutido, e `git diff --check`. Inspeção no browser confirmou três parágrafos e `<strong>Sabedoria</strong>`. Nenhum teste automatizado executado.
+
+## X padrão da ficha nos previews de espécie (2026-12-11)
+
+Os botões de fechar do preview de propriedades e do detalhe de propriedade da espécie agora usam `modal-close-base modal-fechar-xp`, sem glifo textual duplicado, adotando o X compacto vermelho padrão da ficha. Removidos estilos circulares próprios e a sobrescrita do tema para esse botão; URLs de CSS/JS versionadas. `node --check js/modules/especies-ficha.js` e `git diff --check` passaram. Inspeção no browser confirmou 26×22 px, raio 4 px e o X da regra padrão.
+
+## Ajuste visual do modal de característica de Classe na ficha principal — 2026-12-11
+
+A imagem enviada correspondia ao modal da categoria Características da Classe, aberto pela lista da ficha (módulo de talentos), e não apenas ao modal da janela de progressão. No checkout principal, esse modal agora segue o padrão do detalhe de espécie: categoria no cabeçalho, título serifado, origem com classe e nível, X padrão, descrição sem cartão interno, ações transferidas ao rodapé, parágrafos separados e suporte seguro a `**negrito**`. O fluxo e os controles de edição/exclusão foram preservados. A importação temporária usada para verificar o modal no worktree foi desfeita após a conferência.
+
+Arquivos: `js/modules/magias.js`, `css/base.css`, `ficha/FichaDnD_2024.html` e este estado. `node --check` e `git diff --check` executados; sem testes automatizados.
+# Automação de Classe — Ordem Divina do Clérigo (2026-12-11)
+
+Pedido: iniciar as automações de classe pelo Clérigo, começando por Ordem Divina.
+O catálogo 2024 já continha as duas escolhas e seus IDs de proficiência; a
+implementação passou a projetar a escolha selecionada para a ficha sem substituir
+proficiências manuais. `Protetor` aplica armas marciais e armaduras pesadas.
+`Taumaturgo` aplica proficiência em Arcanismo e Religião, registra o modificador de
+Sabedoria com mínimo +1 para esses testes e acrescenta um truque à progressão
+exibida. A origem é rastreada em `propriedadesClasse.efeitosAutomaticos.divine-order`;
+ao trocar a escolha, somente os efeitos marcados por essa origem são removidos.
+
+Arquivos alterados nesta entrega: [js/modules/classe-identidade.js](../../js/modules/classe-identidade.js),
+[js/modules/classe.js](../../js/modules/classe.js), [js/modules/magias.js](../../js/modules/magias.js),
+[js/modules/card-classe.js](../../js/modules/card-classe.js) e
+[tests/clerigo-ordem-divina-automacao.test.cjs](../../tests/clerigo-ordem-divina-automacao.test.cjs).
+O arquivo de identidade da classe já era uma alteração não rastreada da sessão e
+foi preservado nesse mesmo escopo.
+
+Validações: `node --check` nos módulos alterados passou; `node --test tests/clerigo-ordem-divina-automacao.test.cjs` passou 4/4. A execução conjunta anterior com `tests/clerigo-edicoes.test.cjs` registrou uma falha histórica no versionamento de `criar-personagem.js`; a falha temporária de comparação entre contextos foi corrigida no teste novo. No navegador local, a troca Protetor→Taumaturgo foi conferida após recarga: proficiências foram aplicadas/removidas, Arcanismo e Religião exibiram +3 com INT/SAB 10, e a progressão exibiu quatro truques. Esta correção também garante que remover Ordem Divina desfaça proficiências automáticas e atualiza as tags de armas marciais. Próxima etapa: aguardar aprovação antes de automatizar outra classe.
+
+## Proveniência dos itens iniciais de Classe e Antecedente — 2026-12-14
+
+Cada item concedido por Equipamento Inicial da Classe ou do Antecedente agora recebe o metadado interno `itemInicialOrigem` com tipo, ID da entidade e ID da característica. A exclusão remove apenas instâncias com correspondência exata, percorrendo armas, armaduras, escudos, vestimentas, outros e munições; itens preexistentes iguais ou vinculados a outra origem permanecem. Tags legadas de antecedentes (`origemAntecedenteId` + `origemCaracteristicaId`) continuam reconhecidas. Munições preservam a tag na coleta/exportação e ao reconstruir os cards.
+
+Na Classe, excluir o equipamento limpa o marcador de concessão para reimportar e reverte o ouro concedido pela própria opção, sem subtrair moedas preexistentes; o valor concedido é guardado como número compacto em `propriedadesClasse`. A rotina de reversão de ouro em Antecedentes foi mantida conforme o comportamento já existente. Nenhum catálogo de munições ou regra de quantidade foi alterado.
+
+Arquivos desta entrega: `js/modules/inventario-origem.js` (novo), `js/modules/classe-identidade.js`, `js/modules/antecedentes-ficha.js`, `js/modules/municoes-catalogo.js`, `ficha/FichaDnD_2024.html`, `tests/inventario-origem.test.cjs` (novo), `tests/classes-importacao.test.cjs` e este estado.
+
+Validação em Node v24.14.0: `node --check` nos quatro módulos passou; a rodada ampliada `node --test tests/inventario-origem.test.cjs tests/classes-importacao.test.cjs tests/json-migracoes.test.cjs tests/antecedentes-atributos.test.cjs tests/importacao-rollback.test.cjs tests/importacao-preparacao.test.cjs` passou 185/185; `git diff --check` passou, com avisos de normalização LF/CRLF em arquivos já modificados no checkout. Os testes cobrem remoção exata em todos os compartimentos, preservação de itens sem tag/outra origem, munição em round-trip, reimportação da Classe e reversão de opção de dinheiro. Após recarregar a ficha principal vazia, o navegador confirmou as APIs de origem, Classe e Antecedente carregadas, sem `propriedadesClasse` nem alteração de personagem; o fluxo completo de importação/exclusão foi exercitado pelos testes automatizados. Sem alteração de JSON de personagem, commit ou push.

@@ -832,7 +832,9 @@ function adicionarAliasesLegacyAoSave(dados) {
   if (!dados || typeof dados !== "object") return dados;
 
   dados.nomePlayer = dados.jogador ?? "";
-  dados.classeNome = dados.classeNomeID ?? "";
+  // A classe agora tem identidade própria em propriedadesClasse; não gerar
+  // o alias textual de compatibilidade no JSON novo.
+  delete dados.classeNome;
   dados.classeNivel = dados.classeNivelID ?? "";
   dados.raca = dados.racaID ?? "";
   dados.antecedente = dados.antecedenteID ?? "";
@@ -1190,18 +1192,46 @@ window.__limparStatusExportacaoAposImportacaoValida =
   limparStatusExportacaoAposImportacaoValida;
 
 function coletarSnapshotPersistenteFicha() {
-  const classeData = document.getElementById("classeData").value;
-  const subData = document.getElementById("subclasseData").value;
   const dados = coletarDadosFicha();
-  dados.classeData = classeData;
-  dados.subclasseData = subData;
-  dados.caracteristicaClasseArquivo =
-    document.getElementById("caracteristicaClasseArquivo")?.value || "";
-  dados.caracteristicaClasseSubclasse =
-    document.getElementById("caracteristicaClasseSubclasse")?.value ||
-    document.getElementById("selectSubclasse")?.value ||
-    "";
-  dados.caracteristicaClasseSubdominio = dados.caracteristicaClasseSubclasse;
+  const identidadeClasse = window.FichaDnDClasseIdentidade;
+  const slugClasse = document.getElementById("classeNomeID")?.value || "";
+  const catalogoClasse = identidadeClasse?.porSlug(slugClasse);
+  if (catalogoClasse) {
+    const subclasseValor =
+      document.getElementById("caracteristicaClasseSubclasse")?.value ||
+      document.getElementById("selectSubclasse")?.value ||
+      document.getElementById("subclasse")?.value ||
+      "";
+    const subclasseId = identidadeClasse.idDaSubclasse(catalogoClasse, subclasseValor);
+    const anterior = window.personagem?.propriedadesClasse || dados.propriedadesClasse || {};
+    dados.propriedadesClasse = identidadeClasse.construir(
+      catalogoClasse,
+      document.getElementById("classeNivelID")?.value,
+      subclasseId,
+      anterior,
+    );
+    if (typeof talentosEstruturados === "object" && talentosEstruturados) {
+      dados.propriedadesClasse = identidadeClasse.compactarTalentosClasse(
+        talentosEstruturados.classe || [],
+        dados.propriedadesClasse,
+      );
+    }
+    if (dados.talentosEstruturados && typeof dados.talentosEstruturados === "object") {
+      delete dados.talentosEstruturados.classe;
+    }
+    delete dados.talentoClasse;
+    if (window.personagem && typeof window.personagem === "object") {
+      window.personagem.propriedadesClasse = dados.propriedadesClasse;
+    }
+  }
+  // Estes campos auxiliares carregavam cópias/localizações do catálogo. O
+  // personagem exportado fica com referências e deltas pessoais apenas.
+  [
+    "classeData", "subclasseData", "classeNomeID", "classeRegrasEdicao",
+    "caracteristicaClasseArquivo", "caracteristicaClasseSubclasse",
+    "caracteristicaClasseSubdominio", "selectSubclasse", "subclasse",
+    "talentoClasse",
+  ].forEach((chave) => delete dados[chave]);
   dados.armas = coletarArmas();
   dados.armaduras = coletarArmaduras();
   dados.escudos = coletarEscudos();
@@ -1289,12 +1319,18 @@ async function limparFichaAtual() {
     return false;
   }
   try {
-    const fichaVazia = prepararImportacaoFicha({});
+    // Fichas novas usam D&D 2024 como padrão, inclusive após um reset.
+    const fichaVazia = prepararImportacaoFicha({ classeRegrasEdicao: "2024" });
     const sucesso = await aplicarDadosFicha(fichaVazia, {
       preparado: true,
       transacional: true,
     });
     if (sucesso !== true) throw new Error("A ficha não foi limpa.");
+    const seletorEdicao = document.getElementById("edicaoRegras");
+    if (seletorEdicao) {
+      seletorEdicao.value = "2024";
+      seletorEdicao.dispatchEvent(new Event("change", { bubbles: true }));
+    }
     notificarFichaFlutuante("Ficha limpa. Os backups continuam disponíveis.", "info", "ficha");
     return true;
   } catch (erro) {

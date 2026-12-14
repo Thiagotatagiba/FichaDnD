@@ -1,46 +1,924 @@
 {
+  "id": "warlock",
+  "nomeOriginal": "Warlock",
   "nome": "Bruxo",
-  "descricao": "Conjurador que obtém poderes mágicos por meio de um pacto com uma entidade sobrenatural e os amplia com dons e invocações.",
+  "descricao": "Conjurador que recebe poderes de um pacto sobrenatural e molda essa dádiva por meio de invocações.",
+  "sistema": "dnd5e-2024",
+  "edicao": 2024,
+  "fonte": {
+    "livro": "Player's Handbook (2024)",
+    "arquivo": "docs/PlayersHandbook2024.pdf",
+    "paginasPdf": [
+      152,
+      162
+    ],
+    "referenciaOficial": "https://www.dndbeyond.com/sources/dnd/br-2024/character-classes",
+    "tratamento": "Resumo/paráfrase em português; nomes originais e IDs preservados em inglês."
+  },
+  "referencias": {
+    "atributosPrincipaisIds": [
+      "charisma"
+    ],
+    "dadoVida": "d8",
+    "salvaguardasIds": [
+      "wisdom",
+      "charisma"
+    ],
+    "periciasEscolha": 2,
+    "periciasIds": [
+      "arcana",
+      "deception",
+      "history",
+      "intimidation",
+      "investigation",
+      "nature",
+      "religion"
+    ],
+    "proficienciaArmasIds": [
+      "simple-weapons"
+    ],
+    "treinamentoArmaduraIds": [
+      "light-armor"
+    ],
+    "proficienciaFerramentasIds": []
+  },
+  "multiclasse": {
+    "dadoVida": "d8",
+    "treinamentoArmaduraIds": [
+      "light-armor"
+    ]
+  },
+  "listaMagiasIds": {
+    "0": [
+      "blade-ward",
+      "chill-touch",
+      "eldritch-blast",
+      "friends",
+      "mage-hand",
+      "mind-sliver",
+      "minor-illusion",
+      "poison-spray",
+      "prestidigitation",
+      "thunderclap",
+      "toll-the-dead",
+      "true-strike"
+    ],
+    "1": [
+      "armor-of-agathys",
+      "arms-of-hadar",
+      "bane",
+      "charm-person",
+      "comprehend-languages",
+      "detect-magic",
+      "expeditious-retreat",
+      "hellish-rebuke",
+      "hex",
+      "illusory-script",
+      "protection-from-evil-and-good",
+      "speak-with-animals",
+      "tashas-hideous-laughter",
+      "unseen-servant",
+      "witch-bolt"
+    ],
+    "2": [
+      "cloud-of-daggers",
+      "crown-of-madness",
+      "darkness",
+      "enthrall",
+      "hold-person",
+      "invisibility",
+      "mind-spike",
+      "mirror-image",
+      "misty-step",
+      "ray-of-enfeeblement",
+      "spider-climb",
+      "suggestion"
+    ],
+    "3": [
+      "counterspell",
+      "dispel-magic",
+      "fear",
+      "fly",
+      "gaseous-form",
+      "hunger-of-hadar",
+      "hypnotic-pattern",
+      "magic-circle",
+      "major-image",
+      "remove-curse",
+      "summon-fey",
+      "summon-undead",
+      "tongues",
+      "vampiric-touch"
+    ],
+    "4": [
+      "banishment",
+      "blight",
+      "charm-monster",
+      "dimension-door",
+      "hallucinatory-terrain",
+      "summon-aberration"
+    ],
+    "5": [
+      "contact-other-plane",
+      "dream",
+      "hold-monster",
+      "jallarzis-storm-of-radiance",
+      "mislead",
+      "planar-binding",
+      "scrying",
+      "synaptic-static",
+      "teleportation-circle"
+    ],
+    "6": [
+      "arcane-gate",
+      "circle-of-death",
+      "create-undead",
+      "eyebite",
+      "summon-fiend",
+      "tashas-bubbling-cauldron",
+      "true-seeing"
+    ],
+    "7": [
+      "etherealness",
+      "finger-of-death",
+      "forcecage",
+      "plane-shift"
+    ],
+    "8": [
+      "befuddlement",
+      "demiplane",
+      "dominate-monster",
+      "glibness",
+      "power-word-stun"
+    ],
+    "9": [
+      "astral-projection",
+      "foresight",
+      "gate",
+      "imprisonment",
+      "power-word-kill",
+      "true-polymorph",
+      "weird"
+    ]
+  },
   "TP_Subclasse": "{Subclasse}",
+  "Car_Subclasse": "Subclasse de Bruxo",
   "niveis": [
-    {"nivel":1, "proficiencia":"+2", "caracteristicas":"Patrono (Fiend/Celestial/Great Old One), Pacto Mágico, 1º pacto; Sabedoria saves, Carisma saves", "truques":"2", "magias":["1","–","–","–","–","–","–","–","–"]},
-    {"nivel":2, "proficiencia":"+2", "caracteristicas":"Invocações Eldritch (2), Pacto Mágico 2º", "truques":"2", "magias":["2","–","–","–","–","–","–","–","–"]},
-    {"nivel":3, "proficiencia":"+2", "caracteristicas":"Pacto 3º, {Subclasse}", "truques":"2", "magias":["3","–","–","–","–","–","–","–","–"]},
-    {"nivel":4, "proficiencia":"+2", "caracteristicas":"Melhoria de Atributo, Pacto Mágico 4º, Invocações (3)", "truques":"2", "magias":["4","–","–","–","–","–","–","–","–"]},
-    {"nivel":5, "proficiencia":"+3", "caracteristicas":"Pacto 5º, Invocações (4)", "truques":"2", "magias":["4","2","–","–","–","–","–","–","–"]},
-    {"nivel":6, "proficiencia":"+3", "caracteristicas":"Subclasse 6", "truques":"2", "magias":["4","2","–","–","–","–","–","–","–"]},
-    {"nivel":7, "proficiencia":"+3", "caracteristicas":"Pacto 6º, Invocações (5)", "truques":"2", "magias":["4","3","–","–","–","–","–","–","–"]},
-    {"nivel":8, "proficiencia":"+3", "caracteristicas":"Melhoria de Atributo, Pacto 7º", "truques":"2", "magias":["4","3","2","–","–","–","–","–","–"]},
-    {"nivel":9, "proficiencia":"+4", "caracteristicas":"Pacto 8º", "truques":"2", "magias":["5","3","2","–","–","–","–","–","–"]},
-    {"nivel":10, "proficiencia":"+4", "caracteristicas":"Subclasse 10, Invocações (6)", "truques":"3", "magias":["5","3","2","–","–","–","–","–","–"]},
-    {"nivel":11, "proficiencia":"+4", "caracteristicas":"Pacto 9º (Mystic Arcanum)", "truques":"3", "magias":["5","3","3","1","–","–","–","–","–"]},
-    {"nivel":12, "proficiencia":"+4", "caracteristicas":"Melhoria de Atributo, Invocações (7)", "truques":"3", "magias":["5","3","3","1","–","–","–","–","–"]},
-    {"nivel":13, "proficiencia":"+5", "caracteristicas":"Pacto 9º Mystic Arcanum", "truques":"3", "magias":["5","3","3","2","–","–","–","–","–"]},
-    {"nivel":14, "proficiencia":"+5", "caracteristicas":"Subclasse 14, Invocações (8)", "truques":"3", "magias":["5","3","3","2","–","–","–","–","–"]},
-    {"nivel":15, "proficiencia":"+5", "caracteristicas":"Pacto 9º Mystic Arcanum", "truques":"3", "magias":["5","3","3","2","1","–","–","–","–"]},
-    {"nivel":16, "proficiencia":"+5", "caracteristicas":"Melhoria de Atributo, Invocações (9)", "truques":"3", "magias":["5","3","3","2","1","–","–","–","–"]},
-    {"nivel":17, "proficiencia":"+6", "caracteristicas":"Subclasse 17, Pacto 9º Mystic Arcanum", "truques":"4", "magias":["5","3","3","2","2","–","–","–","–"]},
-    {"nivel":18, "proficiencia":"+6", "caracteristicas":"Invocações (10)", "truques":"4", "magias":["5","3","3","2","2","1","–","–","–"]},
-    {"nivel":19, "proficiencia":"+6", "caracteristicas":"Melhoria de Atributo", "truques":"4", "magias":["5","3","3","2","2","1","–","–","–"]},
-    {"nivel":20, "proficiencia":"+6", "caracteristicas":"Pacto Eldritch Mestre, Pacto 9º Mystic Arcanum", "truques":"4", "magias":["5","3","3","2","2","1","1","–","–"]}
+    {
+      "nivel": "1°",
+      "proficiencia": "+2",
+      "caracteristicas": "—",
+      "truques": "2",
+      "magias": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "caracteristicasIds": [],
+      "invocacoes": 1,
+      "magiasPreparadas": 2,
+      "espacosMagia": 1,
+      "nivelEspacoMagia": 1
+    },
+    {
+      "nivel": "2°",
+      "proficiencia": "+2",
+      "caracteristicas": "—",
+      "truques": "2",
+      "magias": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "caracteristicasIds": [],
+      "invocacoes": 3,
+      "magiasPreparadas": 3,
+      "espacosMagia": 2,
+      "nivelEspacoMagia": 1
+    },
+    {
+      "nivel": "3°",
+      "proficiencia": "+2",
+      "caracteristicas": "—",
+      "truques": "2",
+      "magias": [
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "caracteristicasIds": [],
+      "invocacoes": 3,
+      "magiasPreparadas": 4,
+      "espacosMagia": 2,
+      "nivelEspacoMagia": 2
+    },
+    {
+      "nivel": "4°",
+      "proficiencia": "+2",
+      "caracteristicas": "—",
+      "truques": "3",
+      "magias": [
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "caracteristicasIds": [],
+      "invocacoes": 3,
+      "magiasPreparadas": 5,
+      "espacosMagia": 2,
+      "nivelEspacoMagia": 2
+    },
+    {
+      "nivel": "5°",
+      "proficiencia": "+3",
+      "caracteristicas": "—",
+      "truques": "3",
+      "magias": [
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "caracteristicasIds": [],
+      "invocacoes": 5,
+      "magiasPreparadas": 6,
+      "espacosMagia": 2,
+      "nivelEspacoMagia": 3
+    },
+    {
+      "nivel": "6°",
+      "proficiencia": "+3",
+      "caracteristicas": "—",
+      "truques": "3",
+      "magias": [
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "caracteristicasIds": [],
+      "invocacoes": 5,
+      "magiasPreparadas": 7,
+      "espacosMagia": 2,
+      "nivelEspacoMagia": 3
+    },
+    {
+      "nivel": "7°",
+      "proficiencia": "+3",
+      "caracteristicas": "—",
+      "truques": "3",
+      "magias": [
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "caracteristicasIds": [],
+      "invocacoes": 6,
+      "magiasPreparadas": 8,
+      "espacosMagia": 2,
+      "nivelEspacoMagia": 4
+    },
+    {
+      "nivel": "8°",
+      "proficiencia": "+3",
+      "caracteristicas": "—",
+      "truques": "3",
+      "magias": [
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "caracteristicasIds": [
+        "ability-score-improvement"
+      ],
+      "invocacoes": 6,
+      "magiasPreparadas": 9,
+      "espacosMagia": 2,
+      "nivelEspacoMagia": 4
+    },
+    {
+      "nivel": "9°",
+      "proficiencia": "+4",
+      "caracteristicas": "—",
+      "truques": "3",
+      "magias": [
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0
+      ],
+      "caracteristicasIds": [],
+      "invocacoes": 7,
+      "magiasPreparadas": 10,
+      "espacosMagia": 2,
+      "nivelEspacoMagia": 5
+    },
+    {
+      "nivel": "10°",
+      "proficiencia": "+4",
+      "caracteristicas": "—",
+      "truques": "4",
+      "magias": [
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0
+      ],
+      "caracteristicasIds": [],
+      "invocacoes": 7,
+      "magiasPreparadas": 10,
+      "espacosMagia": 2,
+      "nivelEspacoMagia": 5
+    },
+    {
+      "nivel": "11°",
+      "proficiencia": "+4",
+      "caracteristicas": "—, Arcanum Místico (6°)",
+      "truques": "4",
+      "magias": [
+        0,
+        0,
+        0,
+        0,
+        3,
+        0,
+        0,
+        0,
+        0
+      ],
+      "caracteristicasIds": [
+        "mystic-arcanum"
+      ],
+      "invocacoes": 7,
+      "magiasPreparadas": 11,
+      "espacosMagia": 3,
+      "nivelEspacoMagia": 5
+    },
+    {
+      "nivel": "12°",
+      "proficiencia": "+4",
+      "caracteristicas": "—",
+      "truques": "4",
+      "magias": [
+        0,
+        0,
+        0,
+        0,
+        3,
+        0,
+        0,
+        0,
+        0
+      ],
+      "caracteristicasIds": [
+        "ability-score-improvement"
+      ],
+      "invocacoes": 8,
+      "magiasPreparadas": 11,
+      "espacosMagia": 3,
+      "nivelEspacoMagia": 5
+    },
+    {
+      "nivel": "13°",
+      "proficiencia": "+5",
+      "caracteristicas": "—, Arcanum Místico (7°)",
+      "truques": "4",
+      "magias": [
+        0,
+        0,
+        0,
+        0,
+        3,
+        0,
+        0,
+        0,
+        0
+      ],
+      "caracteristicasIds": [
+        "mystic-arcanum"
+      ],
+      "invocacoes": 8,
+      "magiasPreparadas": 12,
+      "espacosMagia": 3,
+      "nivelEspacoMagia": 5
+    },
+    {
+      "nivel": "14°",
+      "proficiencia": "+5",
+      "caracteristicas": "—",
+      "truques": "4",
+      "magias": [
+        0,
+        0,
+        0,
+        0,
+        3,
+        0,
+        0,
+        0,
+        0
+      ],
+      "caracteristicasIds": [],
+      "invocacoes": 8,
+      "magiasPreparadas": 12,
+      "espacosMagia": 3,
+      "nivelEspacoMagia": 5
+    },
+    {
+      "nivel": "15°",
+      "proficiencia": "+5",
+      "caracteristicas": "—, Arcanum Místico (8°)",
+      "truques": "4",
+      "magias": [
+        0,
+        0,
+        0,
+        0,
+        3,
+        0,
+        0,
+        0,
+        0
+      ],
+      "caracteristicasIds": [
+        "mystic-arcanum"
+      ],
+      "invocacoes": 9,
+      "magiasPreparadas": 13,
+      "espacosMagia": 3,
+      "nivelEspacoMagia": 5
+    },
+    {
+      "nivel": "16°",
+      "proficiencia": "+5",
+      "caracteristicas": "—",
+      "truques": "4",
+      "magias": [
+        0,
+        0,
+        0,
+        0,
+        3,
+        0,
+        0,
+        0,
+        0
+      ],
+      "caracteristicasIds": [
+        "ability-score-improvement"
+      ],
+      "invocacoes": 9,
+      "magiasPreparadas": 13,
+      "espacosMagia": 3,
+      "nivelEspacoMagia": 5
+    },
+    {
+      "nivel": "17°",
+      "proficiencia": "+6",
+      "caracteristicas": "—, Arcanum Místico (9°)",
+      "truques": "4",
+      "magias": [
+        0,
+        0,
+        0,
+        0,
+        4,
+        0,
+        0,
+        0,
+        0
+      ],
+      "caracteristicasIds": [
+        "mystic-arcanum"
+      ],
+      "invocacoes": 10,
+      "magiasPreparadas": 14,
+      "espacosMagia": 4,
+      "nivelEspacoMagia": 5
+    },
+    {
+      "nivel": "18°",
+      "proficiencia": "+6",
+      "caracteristicas": "—",
+      "truques": "4",
+      "magias": [
+        0,
+        0,
+        0,
+        0,
+        4,
+        0,
+        0,
+        0,
+        0
+      ],
+      "caracteristicasIds": [],
+      "invocacoes": 10,
+      "magiasPreparadas": 14,
+      "espacosMagia": 4,
+      "nivelEspacoMagia": 5
+    },
+    {
+      "nivel": "19°",
+      "proficiencia": "+6",
+      "caracteristicas": "—",
+      "truques": "4",
+      "magias": [
+        0,
+        0,
+        0,
+        0,
+        4,
+        0,
+        0,
+        0,
+        0
+      ],
+      "caracteristicasIds": [],
+      "invocacoes": 10,
+      "magiasPreparadas": 15,
+      "espacosMagia": 4,
+      "nivelEspacoMagia": 5
+    },
+    {
+      "nivel": "20°",
+      "proficiencia": "+6",
+      "caracteristicas": "—",
+      "truques": "4",
+      "magias": [
+        0,
+        0,
+        0,
+        0,
+        4,
+        0,
+        0,
+        0,
+        0
+      ],
+      "caracteristicasIds": [
+        "eldritch-master"
+      ],
+      "invocacoes": 12,
+      "magiasPreparadas": 15,
+      "espacosMagia": 4,
+      "nivelEspacoMagia": 5
+    }
+  ],
+  "caracteristicasClasse": [
+    {
+      "id": "eldritch-invocations",
+      "nomeOriginal": "Eldritch Invocations",
+      "nome": "Invocações Místicas",
+      "nivel": "1",
+      "descricao": "Aprende invocações que concedem capacidades sobrenaturais. A quantidade aumenta conforme a tabela da classe."
+    },
+    {
+      "id": "pact-magic",
+      "nomeOriginal": "Pact Magic",
+      "nome": "Magia de Pacto",
+      "nivel": "1",
+      "descricao": "Conjura magias usando Carisma e espaços de Pacto recuperados em Descanso Curto ou Longo.",
+      "atributoId": "charisma",
+      "recuperaEm": [
+        "short-rest",
+        "long-rest"
+      ]
+    },
+    {
+      "id": "magical-cunning",
+      "nomeOriginal": "Magical Cunning",
+      "nome": "Astúcia Mágica",
+      "nivel": "2",
+      "descricao": "Realiza um ritual de 1 minuto para recuperar parte dos espaços de Magia de Pacto; recupera após Descanso Longo."
+    },
+    {
+      "id": "warlock-subclass",
+      "nomeOriginal": "Warlock Subclass",
+      "nome": "Subclasse de Bruxo",
+      "nivel": "3",
+      "descricao": "Escolha um patrono; recebe características nos níveis 3, 6, 10 e 14."
+    },
+    {
+      "id": "ability-score-improvement",
+      "nomeOriginal": "Ability Score Improvement",
+      "nome": "Aumento no Valor de Atributo",
+      "nivel": "4",
+      "descricao": "Recebe o talento Aumento no Valor de Atributo ou outro talento elegível. Repete nos níveis 8, 12 e 16.",
+      "talentoId": "ability-score-improvement"
+    },
+    {
+      "id": "contact-patron",
+      "nomeOriginal": "Contact Patron",
+      "nome": "Contatar Patrono",
+      "nivel": "9",
+      "descricao": "Conjura Contato Extraplanar sem espaço de magia para contatar seu patrono; recupera o uso após Descanso Longo."
+    },
+    {
+      "id": "mystic-arcanum",
+      "nomeOriginal": "Mystic Arcanum",
+      "nome": "Arcanum Místico",
+      "nivel": "11",
+      "descricao": "Escolhe uma magia de cada círculo 6, 7, 8 e 9 nos níveis 11, 13, 15 e 17; cada uma pode ser conjurada uma vez sem espaço e recupera após Descanso Longo."
+    },
+    {
+      "id": "epic-boon",
+      "nomeOriginal": "Epic Boon",
+      "nome": "Dádiva Épica",
+      "nivel": "19",
+      "descricao": "Recebe um talento de Dádiva Épica ou outro talento elegível.",
+      "talentoId": "epic-boon"
+    },
+    {
+      "id": "eldritch-master",
+      "nomeOriginal": "Eldritch Master",
+      "nome": "Mestre Místico",
+      "nivel": "20",
+      "descricao": "Ao concluir um ritual de 1 minuto, recupera todos os espaços de Magia de Pacto; recupera após Descanso Longo."
+    }
   ],
   "subclasses": {
-    "Fiend": {
-      "1": {"add": ["Expansão Sombria", "Fiend 1"]},
-      "6": {"add": ["Matança Sombria"]},
-      "10": {"add": ["Poder Infernal"]},
-      "14": {"add": ["Morada Infernal"]}
+    "Patrono Arquifada": {
+      "id": "archfey-patron",
+      "nomeOriginal": "Archfey Patron",
+      "aliasesLegados": [
+        "O Arquifada"
+      ],
+      "caracteristicas": [
+        {
+          "id": "archfey-spells",
+          "nomeOriginal": "Archfey Spells",
+          "nome": "Magias da Arquifada",
+          "nivel": "3",
+          "descricao": "Tem sempre preparadas magias adicionais do Patrono Arquifada."
+        },
+        {
+          "id": "steps-of-the-fey",
+          "nomeOriginal": "Steps of the Fey",
+          "nome": "Passos Feéricos",
+          "nivel": "3",
+          "descricao": "Conjura Passo Nebuloso sem espaço de magia um número limitado de vezes e pode obter efeitos adicionais."
+        },
+        {
+          "id": "misty-escape",
+          "nomeOriginal": "Misty Escape",
+          "nome": "Fuga Nebulosa",
+          "nivel": "6",
+          "descricao": "Quando sofre dano, pode usar Reação para conjurar Passo Nebuloso e reduzir o dano."
+        },
+        {
+          "id": "beguiling-defenses",
+          "nomeOriginal": "Beguiling Defenses",
+          "nome": "Defesas Sedutoras",
+          "nivel": "10",
+          "descricao": "É imune à condição Enfeitiçado; pode redirecionar um efeito de Enfeitiçar que falhe contra si."
+        },
+        {
+          "id": "bewitching-magic",
+          "nomeOriginal": "Bewitching Magic",
+          "nome": "Magia Encantadora",
+          "nivel": "14",
+          "descricao": "Após conjurar magia de Encantamento ou Ilusão, pode conjurar Passo Nebuloso como Ação Bônus."
+        }
+      ]
     },
-    "Celestial": {
-      "1": {"add": ["Radiância Restauradora"]},
-      "6": {"add": ["Cura Radiantes"]},
-      "10": {"add": ["Luz do Sol"]},
-      "14": {"add": ["Asas Radiantes"]}
+    "Patrono Celestial": {
+      "id": "celestial-patron",
+      "nomeOriginal": "Celestial Patron",
+      "aliasesLegados": [
+        "O Celestial"
+      ],
+      "caracteristicas": [
+        {
+          "id": "celestial-spells",
+          "nomeOriginal": "Celestial Spells",
+          "nome": "Magias Celestiais",
+          "nivel": "3",
+          "descricao": "Tem sempre preparadas magias adicionais do Patrono Celestial."
+        },
+        {
+          "id": "healing-light",
+          "nomeOriginal": "Healing Light",
+          "nome": "Luz Curativa",
+          "nivel": "3",
+          "descricao": "Usa dados de luz curativa para restaurar pontos de vida de criaturas visíveis à distância."
+        },
+        {
+          "id": "radiant-soul",
+          "nomeOriginal": "Radiant Soul",
+          "nome": "Alma Radiante",
+          "nivel": "6",
+          "descricao": "Recebe resistência a dano Radiante e adiciona Carisma a uma rolagem de dano de magia de Fogo ou Radiante."
+        },
+        {
+          "id": "celestial-resilience",
+          "nomeOriginal": "Celestial Resilience",
+          "nome": "Resiliência Celestial",
+          "nivel": "10",
+          "descricao": "Recebe pontos de vida temporários após Descanso Curto ou Longo; aliados também podem recebê-los."
+        },
+        {
+          "id": "searing-vengeance",
+          "nomeOriginal": "Searing Vengeance",
+          "nome": "Vingança Abrasadora",
+          "nivel": "14",
+          "descricao": "Ao cair a 0 PV, pode recuperar PV e irradiar energia que cega e causa dano a inimigos próximos."
+        }
+      ]
+    },
+    "Patrono Infernal": {
+      "id": "fiend-patron",
+      "nomeOriginal": "Fiend Patron",
+      "aliasesLegados": [
+        "O Demônio"
+      ],
+      "caracteristicas": [
+        {
+          "id": "dark-ones-blessing",
+          "nomeOriginal": "Dark One’s Blessing",
+          "nome": "Bênção do Sombrio",
+          "nivel": "3",
+          "descricao": "Ao reduzir inimigo a 0 PV, recebe pontos de vida temporários."
+        },
+        {
+          "id": "fiend-spells",
+          "nomeOriginal": "Fiend Spells",
+          "nome": "Magias Infernais",
+          "nivel": "3",
+          "descricao": "Tem sempre preparadas magias adicionais do Patrono Infernal."
+        },
+        {
+          "id": "dark-ones-own-luck",
+          "nomeOriginal": "Dark One’s Own Luck",
+          "nome": "Sorte do Sombrio",
+          "nivel": "6",
+          "descricao": "Ao fazer teste de atributo ou salvaguarda, pode adicionar 1d10 ao resultado; recupera após Descanso Curto ou Longo."
+        },
+        {
+          "id": "fiendish-resilience",
+          "nomeOriginal": "Fiendish Resilience",
+          "nome": "Resiliência Infernal",
+          "nivel": "10",
+          "descricao": "Escolhe um tipo de dano para receber resistência, alterável após Descanso Curto ou Longo."
+        },
+        {
+          "id": "hurl-through-hell",
+          "nomeOriginal": "Hurl Through Hell",
+          "nome": "Arremessar pelo Inferno",
+          "nivel": "14",
+          "descricao": "Ao acertar criatura com ataque, pode bani-la temporariamente por planos infernais e causar dano psíquico ao retornar."
+        }
+      ]
+    },
+    "Patrono Grande Antigo": {
+      "id": "great-old-one-patron",
+      "nomeOriginal": "Great Old One Patron",
+      "aliasesLegados": [
+        "O Grande Antigo"
+      ],
+      "caracteristicas": [
+        {
+          "id": "awakened-mind",
+          "nomeOriginal": "Awakened Mind",
+          "nome": "Mente Desperta",
+          "nivel": "3",
+          "descricao": "Comunica-se telepaticamente com criaturas próximas e compreende respostas."
+        },
+        {
+          "id": "great-old-one-spells",
+          "nomeOriginal": "Great Old One Spells",
+          "nome": "Magias do Grande Antigo",
+          "nivel": "3",
+          "descricao": "Tem sempre preparadas magias adicionais do Patrono Grande Antigo."
+        },
+        {
+          "id": "psychic-spells",
+          "nomeOriginal": "Psychic Spells",
+          "nome": "Magias Psíquicas",
+          "nivel": "3",
+          "descricao": "Pode substituir tipos de dano de magias por dano Psíquico e conjurar certas magias sem componentes."
+        },
+        {
+          "id": "clairvoyant-combatant",
+          "nomeOriginal": "Clairvoyant Combatant",
+          "nome": "Combatente Clarividente",
+          "nivel": "6",
+          "descricao": "Ao estabelecer elo telepático, pode obter Vantagem em ataques contra a criatura conectada."
+        },
+        {
+          "id": "eldritch-hex",
+          "nomeOriginal": "Eldritch Hex",
+          "nome": "Maldição Sobrenatural",
+          "nivel": "10",
+          "descricao": "Quando amaldiçoa alvo, pode impor Desvantagem em uma salvaguarda ou teste de atributo."
+        },
+        {
+          "id": "thought-shield",
+          "nomeOriginal": "Thought Shield",
+          "nome": "Escudo de Pensamentos",
+          "nivel": "10",
+          "descricao": "Tem resistência a dano Psíquico; quem tentar ler ou causar dano à sua mente pode sofrer repercussão."
+        },
+        {
+          "id": "create-thrall",
+          "nomeOriginal": "Create Thrall",
+          "nome": "Criar Servo",
+          "nivel": "14",
+          "descricao": "Pode transformar criatura incapacitada ou voluntária em servo telepático duradouro."
+        }
+      ]
     }
   },
   "descricoes": {
-    "Pacto Mágico": "Escolha magias. Recupera longo rest. Mystic Arcanum níveis altos não contam slots.",
-    "Invocações Eldritch": "Habilidades especiais sempre ativas.",
-    "Pacto Eldritch Mestre": "Recupera slots pacto após 1min ação (1/dia)."
-  }
+    "Invocações Místicas": "Aprende invocações que concedem capacidades sobrenaturais. A quantidade aumenta conforme a tabela da classe.",
+    "Magia de Pacto": "Conjura magias usando Carisma e espaços de Pacto recuperados em Descanso Curto ou Longo.",
+    "Astúcia Mágica": "Realiza um ritual de 1 minuto para recuperar parte dos espaços de Magia de Pacto; recupera após Descanso Longo.",
+    "Subclasse de Bruxo": "Escolha um patrono; recebe características nos níveis 3, 6, 10 e 14.",
+    "Aumento no Valor de Atributo": "Recebe o talento Aumento no Valor de Atributo ou outro talento elegível. Repete nos níveis 8, 12 e 16.",
+    "Contatar Patrono": "Conjura Contato Extraplanar sem espaço de magia para contatar seu patrono; recupera o uso após Descanso Longo.",
+    "Arcanum Místico": "Escolhe uma magia de cada círculo 6, 7, 8 e 9 nos níveis 11, 13, 15 e 17; cada uma pode ser conjurada uma vez sem espaço e recupera após Descanso Longo.",
+    "Dádiva Épica": "Recebe um talento de Dádiva Épica ou outro talento elegível.",
+    "Mestre Místico": "Ao concluir um ritual de 1 minuto, recupera todos os espaços de Magia de Pacto; recupera após Descanso Longo.",
+    "Magias da Arquifada": "Tem sempre preparadas magias adicionais do Patrono Arquifada.",
+    "Passos Feéricos": "Conjura Passo Nebuloso sem espaço de magia um número limitado de vezes e pode obter efeitos adicionais.",
+    "Fuga Nebulosa": "Quando sofre dano, pode usar Reação para conjurar Passo Nebuloso e reduzir o dano.",
+    "Defesas Sedutoras": "É imune à condição Enfeitiçado; pode redirecionar um efeito de Enfeitiçar que falhe contra si.",
+    "Magia Encantadora": "Após conjurar magia de Encantamento ou Ilusão, pode conjurar Passo Nebuloso como Ação Bônus.",
+    "Magias Celestiais": "Tem sempre preparadas magias adicionais do Patrono Celestial.",
+    "Luz Curativa": "Usa dados de luz curativa para restaurar pontos de vida de criaturas visíveis à distância.",
+    "Alma Radiante": "Recebe resistência a dano Radiante e adiciona Carisma a uma rolagem de dano de magia de Fogo ou Radiante.",
+    "Resiliência Celestial": "Recebe pontos de vida temporários após Descanso Curto ou Longo; aliados também podem recebê-los.",
+    "Vingança Abrasadora": "Ao cair a 0 PV, pode recuperar PV e irradiar energia que cega e causa dano a inimigos próximos.",
+    "Bênção do Sombrio": "Ao reduzir inimigo a 0 PV, recebe pontos de vida temporários.",
+    "Magias Infernais": "Tem sempre preparadas magias adicionais do Patrono Infernal.",
+    "Sorte do Sombrio": "Ao fazer teste de atributo ou salvaguarda, pode adicionar 1d10 ao resultado; recupera após Descanso Curto ou Longo.",
+    "Resiliência Infernal": "Escolhe um tipo de dano para receber resistência, alterável após Descanso Curto ou Longo.",
+    "Arremessar pelo Inferno": "Ao acertar criatura com ataque, pode bani-la temporariamente por planos infernais e causar dano psíquico ao retornar.",
+    "Mente Desperta": "Comunica-se telepaticamente com criaturas próximas e compreende respostas.",
+    "Magias do Grande Antigo": "Tem sempre preparadas magias adicionais do Patrono Grande Antigo.",
+    "Magias Psíquicas": "Pode substituir tipos de dano de magias por dano Psíquico e conjurar certas magias sem componentes.",
+    "Combatente Clarividente": "Ao estabelecer elo telepático, pode obter Vantagem em ataques contra a criatura conectada.",
+    "Maldição Sobrenatural": "Quando amaldiçoa alvo, pode impor Desvantagem em uma salvaguarda ou teste de atributo.",
+    "Escudo de Pensamentos": "Tem resistência a dano Psíquico; quem tentar ler ou causar dano à sua mente pode sofrer repercussão.",
+    "Criar Servo": "Pode transformar criatura incapacitada ou voluntária em servo telepático duradouro."
+  },
+  "observacoes": [
+    "Os espaços de Magia de Pacto são recuperados em Descanso Curto ou Longo; Arcanum Místico usa magias conhecidas independentes desses espaços."
+  ]
 }

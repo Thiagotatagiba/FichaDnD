@@ -429,6 +429,7 @@ function montarModalTalento() {
                 <div class="talento-modal modal-base" role="dialog" aria-modal="true" aria-labelledby="talentoModalTitulo">
                     <div class="talento-modal-header modal-header-base">
                         <div>
+                            <p id="talentoModalEyebrow" class="talento-modal-eyebrow" hidden></p>
                             <div id="talentoModalTitulo" class="talento-modal-titulo">Talento</div>
                             <div id="talentoModalSubtitulo" class="talento-modal-subtitulo"></div>
                         </div>
@@ -440,6 +441,7 @@ function montarModalTalento() {
                         </div>
                     </div>
                     <div id="talentoModalCorpo" class="talento-modal-corpo modal-body-base"></div>
+                    <footer id="talentoModalRodape" class="talento-modal-rodape"></footer>
                 </div>
             `;
 
@@ -482,15 +484,102 @@ function renderTalentos() {
   });
 
   window.FichaDnDAntecedentes?.reconciliarLista?.();
+  window.FichaDnDEspecies?.reconciliarLista?.();
+}
+
+function renderizarTabelaTracosBasicos(talento, conteudo, bloco) {
+  const classeId = window.personagem?.propriedadesClasse?.classeId;
+  const nomeClasse = window.FichaDnDClasseIdentidade?.porId(classeId)?.nome || "Classe";
+  const rotulos = {
+    "Atributo primário": "Atributo Primário",
+    "Dado de Vida": "Dado de Ponto de Vida",
+    Salvaguardas: "Proficiências em Salvaguarda",
+    Perícias: "Proficiências em Perícias",
+    Armas: "Proficiências com Armas",
+    Armaduras: "Treinamento com Armadura",
+  };
+  const titulo = document.createElement("h3");
+  titulo.className = "talento-modal-tracos-titulo-livro";
+  titulo.textContent = `Traços Básicos do ${nomeClasse}`;
+  const tabela = document.createElement("table");
+  tabela.className = "talento-modal-tracos-tabela-livro";
+  const corpoTabela = document.createElement("tbody");
+  String(talento?.descricao || "").split("\n").map((linha) => linha.trim()).filter(Boolean).forEach((linha) => {
+    const separador = linha.indexOf(":");
+    const chave = separador < 0 ? "" : linha.slice(0, separador).trim();
+    const valor = separador < 0 ? linha : linha.slice(separador + 1).trim();
+    const tr = document.createElement("tr");
+    const th = document.createElement("th");
+    th.scope = "row";
+    th.textContent = rotulos[chave] || chave;
+    const td = document.createElement("td");
+    td.textContent = valor;
+    tr.append(th, td);
+    corpoTabela.appendChild(tr);
+  });
+  tabela.appendChild(corpoTabela);
+  conteudo.classList.add("talento-modal-conteudo-tracos-basicos");
+  bloco.classList.add("talento-modal-bloco-tracos-basicos");
+  bloco.append(titulo, tabela);
 }
 
 function renderizarVisualizacaoTalento(talento) {
   const corpo = document.getElementById("talentoModalCorpo");
   if (!corpo) return;
 
+  if (estadoModalTalento.categoria === "classe" && (talento?.descricao || talento?.escolhaClasse?.descricao)) {
+    corpo.replaceChildren();
+    const conteudo = document.createElement("div");
+    conteudo.className = "talento-modal-conteudo talento-modal-conteudo-classe";
+    const bloco = document.createElement("div");
+    bloco.className = "talento-modal-bloco talento-modal-bloco-classe";
+    if (talento?.id === "class-basics") {
+      renderizarTabelaTracosBasicos(talento, conteudo, bloco);
+      conteudo.appendChild(bloco);
+      corpo.appendChild(conteudo);
+      return;
+    }
+    const descricao = document.createElement("div");
+    descricao.className = "talento-modal-descricao-classe";
+    const descricaoClasse = talento?.escolhaClasse?.nome && talento?.escolhaClasse?.descricao
+      ? `**${talento.escolhaClasse.nome}:** ${talento.escolhaClasse.descricao}`
+      : talento.descricao;
+    String(descricaoClasse).split(/\n\s*\n/).map((paragrafo) => paragrafo.trim()).filter(Boolean).forEach((texto) => {
+      const p = document.createElement("p");
+      texto.split(/\*\*([^*]+)\*\*/g).forEach((parte, indice) => {
+        if (!parte) return;
+        if (indice % 2 === 1) {
+          const strong = document.createElement("strong");
+          strong.textContent = parte;
+          p.appendChild(strong);
+        } else {
+          p.appendChild(document.createTextNode(parte));
+        }
+      });
+      descricao.appendChild(p);
+    });
+    bloco.appendChild(descricao);
+    conteudo.appendChild(bloco);
+    corpo.appendChild(conteudo);
+    return;
+  }
+
   const possuiResumo = typeof talento?.resumo === "string" && talento.resumo.trim();
   const beneficios = Array.isArray(talento?.beneficiosResumo) ? talento.beneficiosResumo.filter((item) => typeof item === "string" && item.trim()) : [];
-  if (talento?.origemAntecedente && possuiResumo && beneficios.length) {
+  if (talento?.escolhaClasse?.nome && talento.escolhaClasse?.descricao) {
+    corpo.replaceChildren();
+    const visualizacao = document.createElement("div");
+    visualizacao.className = "talento-modal-conteudo";
+    const lista = document.createElement("ul");
+    lista.className = "talento-modal-classe-escolha";
+    const beneficio = document.createElement("li");
+    const nome = document.createElement("strong");
+    nome.textContent = `${talento.escolhaClasse.nome}:`;
+    beneficio.append(nome, document.createTextNode(` ${talento.escolhaClasse.descricao}`));
+    lista.appendChild(beneficio);
+    visualizacao.appendChild(lista);
+    corpo.appendChild(visualizacao);
+  } else if (talento?.origemAntecedente && possuiResumo && beneficios.length) {
     corpo.replaceChildren();
     const visualizacao = document.createElement("div");
     visualizacao.className = "talento-modal-conteudo talento-modal-origem-conteudo";
@@ -631,11 +720,41 @@ function abrirModalTalento(
   const botaoSalvar = document.getElementById("talentoModalSalvar");
   const botaoEditar = document.getElementById("talentoModalEditar");
   const botaoExcluir = document.getElementById("talentoModalExcluir");
+  const cabecalhoAcoes = overlay.querySelector(".talento-modal-header .talento-modal-acoes");
+  const rodape = document.getElementById("talentoModalRodape");
+  const classe = categoria === "classe";
+  overlay.classList.toggle("talento-modal-classe", classe);
+  const eyebrow = document.getElementById("talentoModalEyebrow");
+  if (eyebrow) {
+    eyebrow.hidden = !classe;
+    eyebrow.textContent = classe ? "Característica de classe" : "";
+  }
+  if (classe && rodape && cabecalhoAcoes) {
+    [botaoEditar, botaoExcluir, botaoSalvar].filter(Boolean).forEach((botao) => {
+      botao.dataset.rotuloPadrao ??= botao.innerHTML;
+      rodape.appendChild(botao);
+    });
+    if (botaoEditar) { botaoEditar.textContent = "Editar"; botaoEditar.classList.add("talento-modal-rodape-editar"); }
+    if (botaoExcluir) { botaoExcluir.textContent = "Excluir da ficha"; botaoExcluir.classList.add("talento-modal-rodape-excluir"); }
+    if (botaoSalvar) { botaoSalvar.textContent = "Salvar"; botaoSalvar.classList.add("talento-modal-rodape-salvar"); }
+  } else if (rodape && cabecalhoAcoes) {
+    [botaoEditar, botaoExcluir, botaoSalvar].filter(Boolean).forEach((botao) => {
+      if (botao.dataset.rotuloPadrao) botao.innerHTML = botao.dataset.rotuloPadrao;
+      botao.classList.remove("talento-modal-rodape-editar", "talento-modal-rodape-excluir", "talento-modal-rodape-salvar");
+      cabecalhoAcoes.insertBefore(botao, document.getElementById("talentoModalFechar"));
+    });
+  }
 
   if (titulo)
     titulo.textContent =
       talento?.nome || (categoria === "outros" ? "Talento" : "Característica");
-  if (subtitulo)
+  if (classe) {
+    const origem = String(talento?.origem || document.getElementById("talentoClasseResumo")?.textContent || "");
+    const nivel = origem.match(/Nv\s*(\d+)/i)?.[1] || document.getElementById("classeNivelID")?.value;
+    const classeId = window.personagem?.propriedadesClasse?.classeId;
+    const nomeClasse = window.FichaDnDClasseIdentidade?.porId(classeId)?.nome || origem.replace(/\s*Nv\s*\d+\s*/i, "").trim() || "Classe";
+    if (subtitulo) subtitulo.textContent = `${nomeClasse}${nivel ? ` · Nível ${nivel}` : ""}`;
+  } else if (subtitulo)
     subtitulo.textContent = talento?.origemAntecedente
       ? `Talento de Origem · ${talento.origemAntecedente}`
       : obterSubtituloTalento(categoria, talento);
@@ -835,6 +954,8 @@ function adicionarNovaCaracteristica(categoria) {
   abrirModalTalento(item, categoria, null, "editar");
 }
 
+window.adicionarNovaCaracteristica = adicionarNovaCaracteristica;
+
 function salvarModalTalento() {
   const categoria = estadoModalTalento.categoria;
   if (!categoria) return;
@@ -899,6 +1020,20 @@ function excluirTalentoAtual() {
   if (!categoria || !Number.isInteger(indice)) return;
   const desejaExcluir = window.confirm("Deseja excluir este item?");
   if (!desejaExcluir) return;
+
+  const item = talentosEstruturados[categoria]?.[indice];
+  const identidadeClasse = window.FichaDnDClasseIdentidade;
+  if (
+    categoria === "classe" &&
+    item?.id &&
+    identidadeClasse?.estaCaracteristicaImportada?.(item.id) &&
+    identidadeClasse.definirCaracteristicaImportada(item.id, false)
+  ) {
+    window.atualizarBotoesImportacaoCaracteristicaClasse?.(item.id);
+    fecharModalTalento();
+    return;
+  }
+
   talentosEstruturados[categoria].splice(indice, 1);
   renderTalentos();
   fecharModalTalento();
@@ -3653,6 +3788,25 @@ function atualizarPericias() {
     const valorBase =
       parseInt(document.getElementById("atrib_" + atributo)?.value) || 0;
     const modificadorBase = Math.floor((valorBase - 10) / 2);
+    const idPericia = campoValor?.id
+      ?.replace(/^pericia/i, "")
+      .replace(/Valor$/, "")
+      .toLowerCase();
+    const idPericiaCatalogo = {
+      arcanismo: "arcana",
+      religiao: "religion",
+    }[idPericia] || idPericia;
+    const modificadorAutomatico = window.personagem?.propriedadesClasse
+      ?.modificadoresPericiasAutomaticos?.[idPericiaCatalogo];
+    const valorAtributoAutomatico = modificadorAutomatico?.atributoId
+      ? parseInt(document.getElementById(`atrib_${modificadorAutomatico.atributoId}`)?.value, 10) || 0
+      : 0;
+    const bonusAtributoAutomatico = modificadorAutomatico
+      ? Math.max(
+        Number(modificadorAutomatico.minimo) || 0,
+        Math.floor((valorAtributoAutomatico - 10) / 2),
+      )
+      : 0;
     const campoEstado = pericia.querySelector(".pericia-estado");
     const estadoSalvo = Number(campoEstado?.value);
     const estadoDOM = Number(pericia.dataset.proficiencia);
@@ -3673,7 +3827,7 @@ function atualizarPericias() {
     sincronizarControlesPericia(pericia, estado);
     atualizarIndicadorEstadoProficiencia(pericia);
     const bonus = calcularBonusPorEstado(bonusProf, estado);
-    const total = modificadorBase + bonus;
+    const total = modificadorBase + bonus + bonusAtributoAutomatico;
 
     if (campoValor) {
       campoValor.value = (total >= 0 ? "+" : "") + total;

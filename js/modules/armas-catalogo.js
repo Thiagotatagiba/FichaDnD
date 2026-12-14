@@ -381,6 +381,17 @@ function adicionarArmaDoCatalogo(item) {
   return card;
 }
 
+window.FichaDnDArmas = Object.freeze({
+  carregar: carregarCatalogoArmas,
+  obterPorId: (itemId) => estadoCatalogoArmas.dados?.itens?.find((item) => item.id === itemId || item.idLegado === itemId) || null,
+  adicionarPorId: async (itemId) => {
+    const catalogo = await carregarCatalogoArmas();
+    const item = catalogo.itens.find((registro) => registro.id === itemId || registro.idLegado === itemId);
+    if (!item) throw new Error(`Arma não encontrada no catálogo: ${itemId}`);
+    return adicionarArmaDoCatalogo(item);
+  },
+});
+
 function montarModalSelecaoArma() {
   if (document.getElementById("armaSelecaoOverlay")) return;
   const overlay = criarElementoArma(

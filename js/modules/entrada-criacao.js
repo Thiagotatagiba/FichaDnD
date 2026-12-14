@@ -29,25 +29,35 @@ function validarPayloadCriacao(personagem) {
   if (!personagem || typeof personagem !== "object" || Array.isArray(personagem)) return "O conteúdo temporário não tem o formato de personagem esperado.";
   const dados = window.DND_PERSONAGEM_OPTIONS;
   const textos = ["nomePersonagem", "jogador", "antecedenteID"];
-  const chaves = [...textos, "racaID", "subraca", "classeNomeID", "classeRegrasEdicao", "subclasse", "alinhamentoID", "for", "des", "con", "int", "sab", "car"];
+  const chaves = [...textos, "racaID", "especieId", "especieRegrasEdicao", "especieLinhagemId", "subraca", "classeNomeID", "classeRegrasEdicao", "subclasse", "alinhamentoID", "for", "des", "con", "int", "sab", "car"];
   if (Object.keys(personagem).some((chave) => !chaves.includes(chave))) return "O conteúdo temporário contém campos não reconhecidos.";
   for (const chave of textos) {
     if (Object.prototype.hasOwnProperty.call(personagem, chave) && (typeof personagem[chave] !== "string" || !personagem[chave].trim())) return "O campo " + chave + " está inválido.";
   }
-  if (Object.prototype.hasOwnProperty.call(personagem, "racaID") && !dados.races.some(([valor]) => valor === personagem.racaID)) return "A raça escolhida não está mais disponível.";
+  const especie2024 = dados.especies2024?.some(([valor]) => valor === personagem.racaID);
+  const racaLegada = dados.races.some(([valor]) => valor === personagem.racaID);
+  if (Object.prototype.hasOwnProperty.call(personagem, "racaID") && !especie2024 && !racaLegada) return "A espécie ou raça escolhida não está mais disponível.";
+  if (personagem.especieId && (!especie2024 || personagem.especieId !== personagem.racaID || personagem.especieRegrasEdicao !== "2024")) return "A identidade da espécie 2024 está inválida.";
   if (Object.prototype.hasOwnProperty.call(personagem, "subraca")) {
-    const raca = dados.races.find(([valor]) => valor === personagem.racaID);
-    if (!raca || !(dados.subracas[raca[2]] || []).includes(personagem.subraca)) return "A sub-raça não corresponde à raça escolhida.";
+    if (especie2024) {
+      if (!(dados.linhagens2024[personagem.racaID] || []).some(([valor]) => valor === personagem.subraca)) return "A linhagem não corresponde à espécie escolhida.";
+    } else {
+      const raca = dados.races.find(([valor]) => valor === personagem.racaID);
+      if (!raca || !(dados.subracas[raca[2]] || []).includes(personagem.subraca)) return "A sub-raça não corresponde à raça escolhida.";
+    }
   }
   if (Object.prototype.hasOwnProperty.call(personagem, "classeNomeID") && !dados.classes.some(([valor]) => valor === personagem.classeNomeID)) return "A classe escolhida não está mais disponível.";
   if (Object.prototype.hasOwnProperty.call(personagem, "classeRegrasEdicao") &&
-      (!["clerigo", "feiticeiro", "guerreiro"].includes(personagem.classeNomeID) || personagem.classeRegrasEdicao !== "2024")) {
+      ((personagem.classeRegrasEdicao === "2024" && !dados.classes.some(([slug]) => slug === personagem.classeNomeID)) || !["2014", "2024"].includes(personagem.classeRegrasEdicao))) {
     return "A edição de regras da classe está inválida.";
   }
   if (Object.prototype.hasOwnProperty.call(personagem, "subclasse")) {
     const classe = personagem.classeNomeID;
     const regra = dados.regrasSubclasse[classe];
-    if (!classe || !regra || regra.nivel > 1 || !Array.isArray(dados.subclasses[classe]) || !dados.subclasses[classe].includes(personagem.subclasse)) return "A subclasse não está disponível para a classe no nível inicial.";
+    const listaSubclasses = personagem.classeRegrasEdicao === "2014" && dados.subclassesLegado2014[classe]
+      ? dados.subclassesLegado2014[classe]
+      : dados.subclasses[classe];
+    if (!classe || !regra || regra.nivel > 1 || !Array.isArray(listaSubclasses) || !listaSubclasses.includes(personagem.subclasse)) return "A subclasse não está disponível para a classe no nível inicial.";
   }
   if (Object.prototype.hasOwnProperty.call(personagem, "alinhamentoID") && !dados.alignments.includes(personagem.alinhamentoID)) return "O alinhamento escolhido não está disponível.";
   for (const chave of ["for", "des", "con", "int", "sab", "car"]) {

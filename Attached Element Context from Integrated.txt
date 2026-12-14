@@ -1,0 +1,87 @@
+Attached Element Context from Integrated Browser
+
+Element: input#salv_car.salv-valor-input
+
+URL: http://localhost:8000/ficha/Ficha_DnD_-_Tatagiba_1.0.html#status
+
+HTML Path: div.ficha > div.conteudo-abas > div#status.aba.ativa > div.status-primeira-linha > div.coluna-salvaguardas > div.salvaguardas-grid > div.atrib-coluna > div.salv-linha > input#salv_car.salv-valor-input
+
+Outer HTML:
+```html
+<input id="salv_car" class="salv-valor-input" value="+0" readonly="" aria-label="Salvaguarda de Carisma">
+```
+
+Dimensions:
+- top: 575px
+- left: 1364px
+- width: 52px
+- height: 31px
+
+CSS:
+```css
+* { box-sizing: border-box; }
+.salv-valor-input { width: 52px;
+  text-align: center;
+  border: none;
+  border-bottom: 2px solid #8b4513;
+  border-radius: 0;
+  background: transparent;
+  font-family: "MedievalSharp";
+  font-size: 16px;
+  font-weight: bold;
+  color: #5a3a1a;
+  padding: 0 2px 3px;
+  margin-top: 8px;
+  box-shadow: none; }
+
+/* Inherited */
+body { font-family: "MedievalSharp" }
+
+/* Resolved values */
+margin: 8px 0px /*UA*/ 0px /*UA*/;
+padding: 0px 2px 3px;
+border-radius: 0px;
+border-width: 0px 0px 2px;
+border-style: none none solid;
+border-color: rgb(90, 58, 26) rgb(90, 58, 26) rgb(139, 69, 19);
+-webkit-rtl-ordering: logical /*UA*/;
+appearance: auto /*UA*/;
+background-attachment: scroll;
+background-clip: border-box;
+background-color: rgba(0, 0, 0, 0);
+background-image: none;
+background-origin: padding-box;
+background-position-x: 0%;
+background-position-y: 0%;
+background-repeat: repeat;
+background-size: auto;
+box-shadow: none;
+box-sizing: border-box;
+color: rgb(90, 58, 26);
+cursor: text /*UA*/;
+display: inline-block;
+font-family: MedievalSharp;
+font-size: 16px;
+font-weight: 700;
+height: 23px;
+letter-spacing: normal /*UA*/;
+line-height: normal /*UA*/;
+outline-color: rgb(229, 151, 0) /*UA*/;
+outline-offset: 0px /*UA*/;
+outline-style: auto /*UA*/;
+outline-width: 1px /*UA*/;
+overflow-clip-margin: 0px /*UA*/;
+overflow-x: clip /*UA*/;
+overflow-y: clip /*UA*/;
+padding-block-end: 3px /*UA*/;
+padding-block-start: 0px /*UA*/;
+padding-inline-end: 2px /*UA*/;
+padding-inline-start: 2px /*UA*/;
+text-align: center;
+text-indent: 0px /*UA*/;
+text-rendering: auto /*UA*/;
+text-shadow: none /*UA*/;
+text-transform: none /*UA*/;
+width: 52px;
+word-spacing: 0px /*UA*/;
+```

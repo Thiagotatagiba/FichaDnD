@@ -236,7 +236,11 @@ Ao fim do combate, você pode gastar 1 minuto procurando no campo de batalha par
 
 ##### Etapa futura — Outros catálogos
 
-- [ ] Avaliar classes, subclasses, raças, antecedentes, talentos e características para identificar quais dados de catálogo podem ser referenciados por ID e quais escolhas precisam permanecer na ficha. Planejar a adoção por categoria.
+- [x] Avaliar classes e subclasses (PHB 2024): usar `propriedadesClasse` para referências, escolhas e personalizações, resolvendo regras pelo catálogo local. Decisão do responsável: as fichas atuais ainda são de teste e não exigem compatibilidade com o formato anterior.
+- [x] Adicionar ação **Importar/Importado** por característica de classe/subclasse. Registrar somente IDs e escolhas em `propriedadesClasse`; aplicar os efeitos mecânicos já conectados, sem copiar descrições do catálogo para a ficha.
+- [x] Exibir no nível 1 os cards de **Traços Básicos** e **Equipamento Inicial da Classe**, com seleções de perícias distintas e opções de equipamento por ID; importar proficiências/escolhas e conceder itens/moedas pelo catálogo, incluindo munição em lote (ex.: 20 flechas como Aljava de Flechas). Desbloquear a ação ao excluir a característica e impedir concessão duplicada ao reimportar.
+- [x] Concluir e validar a persistência compacta de classe/subclasse e escolhas por ID, mantendo na ficha somente textos personalizados. Raças, talentos e demais catálogos continuam pendentes de avaliação própria.
+- [ ] Avaliar raças, antecedentes, talentos e demais características para identificar quais dados de catálogo podem ser referenciados por ID e quais escolhas precisam permanecer na ficha. Planejar a adoção por categoria.
 
 #### 9. Magias — Revisar a exibição de dados importados
 

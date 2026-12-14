@@ -309,6 +309,9 @@ function iniciarSeletorProficienciasArmas() {
   botaoCancelar.addEventListener("click", fecharModal);
   botaoFechar.addEventListener("click", fecharModal);
   busca.addEventListener("input", renderizarOpcoes);
+  ARMAS_CATEGORIAS_PROFICIENCIA.forEach(({ id }) => {
+    document.getElementById(id)?.addEventListener("change", renderizarTags);
+  });
   campo.addEventListener("input", renderizarTags);
   campo.addEventListener("change", renderizarTags);
   modal.addEventListener("keydown", (evento) => {

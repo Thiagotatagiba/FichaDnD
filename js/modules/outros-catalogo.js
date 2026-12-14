@@ -1,6 +1,7 @@
 // Catálogos por família para a seção única "Outros". Instâncias continuam salvas em outros[].
 const estadoCatalogoOutros = {
   registro: null,
+  itensBase: [],
   itens: [],
   selecionado: null,
   card: null,
@@ -9,6 +10,116 @@ const estadoCatalogoOutros = {
   nova: false,
 };
 const MOEDAS_OUTROS = { pc: "PC", pp: "PP", pe: "PE", po: "PO", pl: "PL" };
+
+function personagemCatalogoOutros() {
+  if (typeof personagem === "object" && personagem && !Array.isArray(personagem)) return personagem;
+  return window.personagem && typeof window.personagem === "object" ? window.personagem : null;
+}
+
+function itensPersonalizadosDaFicha() {
+  const pessoa = personagemCatalogoOutros();
+  return Array.isArray(pessoa?.itensPersonalizados) ? pessoa.itensPersonalizados : [];
+}
+
+function chavePersonalizadaOutro(valor) {
+  return String(valor || "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim();
+}
+
+function idPersonalizadoOutro(baseId) {
+  const sufixo = typeof crypto !== "undefined" && typeof crypto.randomUUID === "function"
+    ? crypto.randomUUID().replace(/-/g, "").slice(0, 12)
+    : `${Date.now()}${Math.random().toString(36).slice(2, 8)}`;
+  return `custom-${baseId}-${sufixo}`;
+}
+
+function sincronizarItensPersonalizadosOutros() {
+  if (!estadoCatalogoOutros.registro) return;
+  estadoCatalogoOutros.itens = [
+    ...estadoCatalogoOutros.itensBase,
+    ...itensPersonalizadosDaFicha(),
+  ];
+}
+
+async function registrarItemPersonalizadoOutro({ baseId, nome }) {
+  const nomeLimpo = String(nome || "").trim();
+  if (!nomeLimpo) throw new Error("Informe o nome do item personalizado.");
+  await carregarCatalogoOutros();
+  const base = estadoCatalogoOutros.itensBase.find((item) => item.id === baseId);
+  if (!base) throw new Error("O item-base do catálogo não está disponível.");
+  const pessoa = personagemCatalogoOutros();
+  if (!pessoa) throw new Error("Não foi possível localizar a ficha atual.");
+  const itens = Array.isArray(pessoa.itensPersonalizados) ? pessoa.itensPersonalizados : [];
+  const chaveNome = chavePersonalizadaOutro(nomeLimpo);
+  const existente = itens.find((item) =>
+    item?.baseCatalogoId === baseId && chavePersonalizadaOutro(item.nome) === chaveNome,
+  );
+  if (existente) return existente;
+  const personalizado = {
+    ...base,
+    id: idPersonalizadoOutro(baseId),
+    nome: nomeLimpo,
+    nomeOriginal: base.nomeOriginal,
+    personalizado: true,
+    baseCatalogoId: base.id,
+  };
+  pessoa.itensPersonalizados = [...itens, personalizado];
+  sincronizarItensPersonalizadosOutros();
+  window.__salvarRascunhoAtivoFichaAgora?.();
+  window.dispatchEvent(new CustomEvent("ficha:catalogo-personalizado-atualizado", { detail: personalizado }));
+  return personalizado;
+}
+
+async function obterItemCatalogoOutro(catalogoId, itemId) {
+  await carregarCatalogoOutros();
+  return obterItemCatalogoOutroSincrono(catalogoId, itemId);
+}
+
+function obterItemCatalogoOutroSincrono(catalogoId, itemId) {
+  return estadoCatalogoOutros.itens.find((item) =>
+    item.tipo === catalogoId && (item.id === itemId || item.idLegado === itemId),
+  ) || null;
+}
+
+function renderizarItensPersonalizadosConfig() {
+  const lista = document.getElementById("itensPersonalizadosLista");
+  if (!lista) return;
+  const itens = itensPersonalizadosDaFicha();
+  lista.replaceChildren();
+  if (!itens.length) {
+    lista.append(elOutro("div", "Nenhum item personalizado criado nesta ficha.", "itens-personalizados-vazio"));
+    return;
+  }
+  itens.forEach((item) => {
+    const linha = elOutro("div", undefined, "item-personalizado-linha");
+    const info = elOutro("div", undefined, "item-personalizado-info");
+    info.append(
+      elOutro("strong", item.nome || "Item sem nome"),
+      elOutro("small", `${catalogoOutroNome(item.tipo)} · baseado em ${item.baseCatalogoId || "catálogo"}`),
+    );
+    const remover = elOutro("button", "🗑️", "item-personalizado-remover");
+    remover.type = "button";
+    remover.title = `Excluir ${item.nome || "item personalizado"}`;
+    remover.setAttribute("aria-label", `Excluir ${item.nome || "item personalizado"}`);
+    remover.addEventListener("click", () => {
+      const pessoa = personagemCatalogoOutros();
+      if (!pessoa || !Array.isArray(pessoa.itensPersonalizados)) return;
+      if (!window.confirm(`Excluir o item personalizado “${item.nome || "sem nome"}” desta ficha?`)) return;
+      pessoa.itensPersonalizados = pessoa.itensPersonalizados.filter((atual) => atual?.id !== item.id);
+      if (!pessoa.itensPersonalizados.length) delete pessoa.itensPersonalizados;
+      sincronizarItensPersonalizadosOutros();
+      window.__salvarRascunhoAtivoFichaAgora?.();
+      window.dispatchEvent(new CustomEvent("ficha:catalogo-personalizado-atualizado", { detail: { ...item, removido: true } }));
+      renderizarItensPersonalizadosConfig();
+    });
+    linha.append(info, remover);
+    lista.append(linha);
+  });
+}
 
 function elOutro(tag, texto, classe) {
   const node = document.createElement(tag);
@@ -204,7 +315,9 @@ async function carregarCatalogoOutros() {
     }),
   );
   estadoCatalogoOutros.registro = registro;
-  estadoCatalogoOutros.itens = colecoes.flat();
+  estadoCatalogoOutros.itensBase = colecoes.flat();
+  if (typeof sincronizarItensPersonalizadosOutros === "function") sincronizarItensPersonalizadosOutros();
+  else estadoCatalogoOutros.itens = estadoCatalogoOutros.itensBase;
 }
 
 function atualizarResumosOutros() {
@@ -952,6 +1065,7 @@ function abrirNovoOutroManual(tipo = "outros") {
 
 document.addEventListener("DOMContentLoaded", () => {
   montarModalOutros();
+  renderizarItensPersonalizadosConfig();
   document.addEventListener("input", (event) => {
     if (event.target.closest('#listaOutros .item-card[data-tipo="outro"]'))
       atualizarResumosOutros();
@@ -972,3 +1086,24 @@ document.addEventListener("DOMContentLoaded", () => {
   );
   atualizarResumosOutros();
 });
+
+window.FichaDnDItensPersonalizados = Object.freeze({
+  registrarOutro: registrarItemPersonalizadoOutro,
+  listar: itensPersonalizadosDaFicha,
+});
+window.FichaDnDItensCatalogo = Object.freeze({
+  carregar: carregarCatalogoOutros,
+  obterOutro: obterItemCatalogoOutro,
+  obterOutroSincrono: obterItemCatalogoOutroSincrono,
+});
+
+if (typeof window.addEventListener === "function") {
+  window.addEventListener("ficha:dados-aplicados", () => {
+    sincronizarItensPersonalizadosOutros();
+    renderizarItensPersonalizadosConfig();
+  });
+  window.addEventListener("ficha:catalogo-personalizado-atualizado", () => {
+    sincronizarItensPersonalizadosOutros();
+    renderizarItensPersonalizadosConfig();
+  });
+}

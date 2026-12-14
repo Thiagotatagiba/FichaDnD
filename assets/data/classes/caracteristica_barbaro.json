@@ -1,56 +1,752 @@
 {
+  "id": "barbarian",
+  "nomeOriginal": "Barbarian",
   "nome": "Bárbaro",
-  "descricao": "Combatente que transforma fúria primordial em força, resistência e ferocidade para proteger aliados e superar perigos.",
+  "descricao": "Guerreiro feroz cuja Fúria primal alimenta força, resistência e instintos de sobrevivência.",
+  "sistema": "dnd5e-2024",
+  "edicao": 2024,
+  "fonte": {
+    "livro": "Player's Handbook (2024)",
+    "arquivo": "docs/PlayersHandbook2024.pdf",
+    "paginasPdf": [
+      50,
+      56
+    ],
+    "referenciaOficial": "https://www.dndbeyond.com/classes/2190874-barbarian",
+    "listaMagiasOficial": "https://www.dndbeyond.com/sources/dnd/br-2024/character-classes",
+    "tratamento": "Resumos em português; IDs derivados de nomes originais ingleses."
+  },
+  "referencias": {
+    "atributosPrincipaisIds": [
+      "strength"
+    ],
+    "dadoVida": "d12",
+    "salvaguardasIds": [
+      "strength",
+      "constitution"
+    ],
+    "periciasEscolha": 2,
+    "periciasIds": [
+      "animal-handling",
+      "athletics",
+      "intimidation",
+      "nature",
+      "perception",
+      "survival"
+    ],
+    "proficienciaArmasIds": [
+      "simple-weapons",
+      "martial-weapons"
+    ],
+    "treinamentoArmaduraIds": [
+      "light-armor",
+      "medium-armor",
+      "shield"
+    ]
+  },
+  "multiclasse": {
+    "dadoVida": "d12",
+    "proficienciaArmasIds": [
+      "martial-weapons"
+    ],
+    "treinamentoArmaduraIds": [
+      "shield"
+    ]
+  },
   "TP_Subclasse": "{Subclasse}",
+  "Car_Subclasse": "Caminho Primal",
   "niveis": [
-    {"nivel":1, "proficiencia":"+2", "caracteristicas":"Proficiência com armadura leve, média, escudos; Armas simples, marciais; Força salvamentos, Constituição salvamentos; fúria, cansaço; Caminho da Totem/Berserker/etc", "truques":"–", "magias":["–","–","–","–","–","–","–","–","–"]},
-    {"nivel":2, "proficiencia":"+2", "caracteristicas":"Sentido de perigo", "truques":"–", "magias":["–","–","–","–","–","–","–","–","–"]},
-    {"nivel":3, "proficiencia":"+2", "caracteristicas":"{Subclasse}", "truques":"–", "magias":["–","–","–","–","–","–","–","–","–"]},
-    {"nivel":4, "proficiencia":"+2", "caracteristicas":"Melhoria de atributo", "truques":"–", "magias":["–","–","–","–","–","–","–","–","–"]},
-    {"nivel":5, "proficiencia":"+3", "caracteristicas":"Ataque extra, Fúria aprimorada", "truques":"–", "magias":["–","–","–","–","–","–","–","–","–"]},
-    {"nivel":6, "proficiencia":"+3", "caracteristicas":"Melhoria de atributo de subclasse", "truques":"–", "magias":["–","–","–","–","–","–","–","–","–"]},
-    {"nivel":7, "proficiencia":"+3", "caracteristicas":"Fúria instintiva", "truques":"–", "magias":["–","–","–","–","–","–","–","–","–"]},
-    {"nivel":8, "proficiencia":"+3", "caracteristicas":"Melhoria de atributo", "truques":"–", "magias":["–","–","–","–","–","–","–","–","–"]},
-    {"nivel":9, "proficiencia":"+4", "caracteristicas":"Brutal crítico (1dado)", "truques":"–", "magias":["–","–","–","–","–","–","–","–","–"]},
-    {"nivel":10, "proficiencia":"+4", "caracteristicas":"Luta implacável", "truques":"–", "magias":["–","–","–","–","–","–","–","–","–"]},
-    {"nivel":11, "proficiencia":"+4", "caracteristicas":"Fúria implacável", "truques":"–", "magias":["–","–","–","–","–","–","–","–","–"]},
-    {"nivel":12, "proficiencia":"+4", "caracteristicas":"Melhoria de atributo", "truques":"–", "magias":["–","–","–","–","–","–","–","–","–"]},
-    {"nivel":13, "proficiencia":"+5", "caracteristicas":"Brutal crítico (2dad)", "truques":"–", "magias":["–","–","–","–","–","–","–","–","–"]},
-    {"nivel":14, "proficiencia":"+5", "caracteristicas":"Fúria implacável (ininterrupta)", "truques":"–", "magias":["–","–","–","–","–","–","–","–","–"]},
-    {"nivel":15, "proficiencia":"+5", "caracteristicas":"Fúria persistente", "truques":"–", "magias":["–","–","–","–","–","–","–","–","–"]},
-    {"nivel":16, "proficiencia":"+5", "caracteristicas":"Melhoria de atributo", "truques":"–", "magias":["–","–","–","–","–","–","–","–","–"]},
-    {"nivel":17, "proficiencia":"+6", "caracteristicas":"Brutal crítico (3dad)", "truques":"–", "magias":["–","–","–","–","–","–","–","–","–"]},
-    {"nivel":18, "proficiencia":"+6", "caracteristicas":"Indomável", "truques":"–", "magias":["–","–","–","–","–","–","–","–","–"]},
-    {"nivel":19, "proficiencia":"+6", "caracteristicas":"Melhoria de atributo", "truques":"–", "magias":["–","–","–","–","–","–","–","–","–"]},
-    {"nivel":20, "proficiencia":"+6", "caracteristicas":"Fúria primal", "truques":"–", "magias":["–","–","–","–","–","–","–","–","–"]}
+    {
+      "nivel": "1°",
+      "proficiencia": "+2",
+      "caracteristicas": "Fúria, Defesa sem Armadura, Maestria em Armas",
+      "truques": "—",
+      "magias": [],
+      "caracteristicasIds": [
+        "rage",
+        "unarmored-defense",
+        "weapon-mastery"
+      ],
+      "rages": 2,
+      "rageDamage": "+2",
+      "weaponMastery": 2
+    },
+    {
+      "nivel": "2°",
+      "proficiencia": "+2",
+      "caracteristicas": "Sentido de Perigo, Ataque Imprudente",
+      "truques": "—",
+      "magias": [],
+      "caracteristicasIds": [
+        "danger-sense",
+        "reckless-attack"
+      ],
+      "rages": 2,
+      "rageDamage": "+2",
+      "weaponMastery": 2
+    },
+    {
+      "nivel": "3°",
+      "proficiencia": "+2",
+      "caracteristicas": "Conhecimento Primal",
+      "truques": "—",
+      "magias": [],
+      "caracteristicasIds": [
+        "primal-knowledge"
+      ],
+      "rages": 3,
+      "rageDamage": "+2",
+      "weaponMastery": 2
+    },
+    {
+      "nivel": "4°",
+      "proficiencia": "+2",
+      "caracteristicas": "Aumento no Valor de Atributo",
+      "truques": "—",
+      "magias": [],
+      "caracteristicasIds": [
+        "ability-score-improvement"
+      ],
+      "rages": 3,
+      "rageDamage": "+2",
+      "weaponMastery": 3
+    },
+    {
+      "nivel": "5°",
+      "proficiencia": "+3",
+      "caracteristicas": "Ataque Extra, Movimento Rápido",
+      "truques": "—",
+      "magias": [],
+      "caracteristicasIds": [
+        "extra-attack",
+        "fast-movement"
+      ],
+      "rages": 3,
+      "rageDamage": "+2",
+      "weaponMastery": 3
+    },
+    {
+      "nivel": "6°",
+      "proficiencia": "+3",
+      "caracteristicas": "—",
+      "truques": "—",
+      "magias": [],
+      "caracteristicasIds": [],
+      "rages": 4,
+      "rageDamage": "+2",
+      "weaponMastery": 3
+    },
+    {
+      "nivel": "7°",
+      "proficiencia": "+3",
+      "caracteristicas": "Instinto Feral, Salto Instintivo",
+      "truques": "—",
+      "magias": [],
+      "caracteristicasIds": [
+        "feral-instinct",
+        "instinctive-pounce"
+      ],
+      "rages": 4,
+      "rageDamage": "+2",
+      "weaponMastery": 3
+    },
+    {
+      "nivel": "8°",
+      "proficiencia": "+3",
+      "caracteristicas": "—",
+      "truques": "—",
+      "magias": [],
+      "caracteristicasIds": [],
+      "rages": 4,
+      "rageDamage": "+2",
+      "weaponMastery": 3
+    },
+    {
+      "nivel": "9°",
+      "proficiencia": "+4",
+      "caracteristicas": "Golpe Brutal",
+      "truques": "—",
+      "magias": [],
+      "caracteristicasIds": [
+        "brutal-strike"
+      ],
+      "rages": 4,
+      "rageDamage": "+3",
+      "weaponMastery": 3
+    },
+    {
+      "nivel": "10°",
+      "proficiencia": "+4",
+      "caracteristicas": "—",
+      "truques": "—",
+      "magias": [],
+      "caracteristicasIds": [],
+      "rages": 4,
+      "rageDamage": "+3",
+      "weaponMastery": 4
+    },
+    {
+      "nivel": "11°",
+      "proficiencia": "+4",
+      "caracteristicas": "Fúria Implacável",
+      "truques": "—",
+      "magias": [],
+      "caracteristicasIds": [
+        "relentless-rage"
+      ],
+      "rages": 4,
+      "rageDamage": "+3",
+      "weaponMastery": 4
+    },
+    {
+      "nivel": "12°",
+      "proficiencia": "+4",
+      "caracteristicas": "—",
+      "truques": "—",
+      "magias": [],
+      "caracteristicasIds": [],
+      "rages": 5,
+      "rageDamage": "+3",
+      "weaponMastery": 4
+    },
+    {
+      "nivel": "13°",
+      "proficiencia": "+5",
+      "caracteristicas": "Golpe Brutal Aprimorado",
+      "truques": "—",
+      "magias": [],
+      "caracteristicasIds": [
+        "improved-brutal-strike"
+      ],
+      "rages": 5,
+      "rageDamage": "+3",
+      "weaponMastery": 4
+    },
+    {
+      "nivel": "14°",
+      "proficiencia": "+5",
+      "caracteristicas": "—",
+      "truques": "—",
+      "magias": [],
+      "caracteristicasIds": [],
+      "rages": 5,
+      "rageDamage": "+3",
+      "weaponMastery": 4
+    },
+    {
+      "nivel": "15°",
+      "proficiencia": "+5",
+      "caracteristicas": "Fúria Persistente",
+      "truques": "—",
+      "magias": [],
+      "caracteristicasIds": [
+        "persistent-rage"
+      ],
+      "rages": 5,
+      "rageDamage": "+3",
+      "weaponMastery": 4
+    },
+    {
+      "nivel": "16°",
+      "proficiencia": "+5",
+      "caracteristicas": "—",
+      "truques": "—",
+      "magias": [],
+      "caracteristicasIds": [],
+      "rages": 5,
+      "rageDamage": "+4",
+      "weaponMastery": 4
+    },
+    {
+      "nivel": "17°",
+      "proficiencia": "+6",
+      "caracteristicas": "—",
+      "truques": "—",
+      "magias": [],
+      "caracteristicasIds": [],
+      "rages": 6,
+      "rageDamage": "+4",
+      "weaponMastery": 4
+    },
+    {
+      "nivel": "18°",
+      "proficiencia": "+6",
+      "caracteristicas": "Poder Indomável",
+      "truques": "—",
+      "magias": [],
+      "caracteristicasIds": [
+        "indomitable-might"
+      ],
+      "rages": 6,
+      "rageDamage": "+4",
+      "weaponMastery": 4
+    },
+    {
+      "nivel": "19°",
+      "proficiencia": "+6",
+      "caracteristicas": "Dádiva Épica",
+      "truques": "—",
+      "magias": [],
+      "caracteristicasIds": [
+        "epic-boon"
+      ],
+      "rages": 6,
+      "rageDamage": "+4",
+      "weaponMastery": 4
+    },
+    {
+      "nivel": "20°",
+      "proficiencia": "+6",
+      "caracteristicas": "Campeão Primal",
+      "truques": "—",
+      "magias": [],
+      "caracteristicasIds": [
+        "primal-champion"
+      ],
+      "rages": 6,
+      "rageDamage": "+4",
+      "weaponMastery": 4
+    }
+  ],
+  "caracteristicasClasse": [
+    {
+      "id": "rage",
+      "nomeOriginal": "Rage",
+      "nome": "Fúria",
+      "nivel": 1,
+      "descricao": "Com Ação Bônus, entra em Fúria, ganhando resistência a dano contundente, perfurante e cortante, vantagem em testes e salvaguardas de Força e bônus de dano em ataques usando Força.",
+      "usosPorNivel": {
+        "1": 2,
+        "3": 3,
+        "6": 4,
+        "12": 5,
+        "17": 6
+      },
+      "danoPorNivel": {
+        "1": 2,
+        "9": 3,
+        "16": 4
+      }
+    },
+    {
+      "id": "unarmored-defense",
+      "nomeOriginal": "Unarmored Defense",
+      "nome": "Defesa sem Armadura",
+      "nivel": 1,
+      "descricao": "Sem armadura, CA é 10 + modificadores de Destreza e Constituição; pode usar escudo."
+    },
+    {
+      "id": "weapon-mastery",
+      "nomeOriginal": "Weapon Mastery",
+      "nome": "Maestria em Armas",
+      "nivel": 1,
+      "descricao": "Escolhe armas simples ou marciais cujas propriedades de Maestria pode usar.",
+      "quantidadePorNivel": {
+        "1": 2,
+        "4": 3,
+        "10": 4
+      }
+    },
+    {
+      "id": "danger-sense",
+      "nomeOriginal": "Danger Sense",
+      "nome": "Sentido de Perigo",
+      "nivel": 2,
+      "descricao": "Vantagem em salvaguardas de Destreza, salvo se estiver Incapacitado."
+    },
+    {
+      "id": "reckless-attack",
+      "nomeOriginal": "Reckless Attack",
+      "nome": "Ataque Imprudente",
+      "nivel": 2,
+      "descricao": "Pode obter Vantagem em ataques usando Força durante o turno; ataques contra você também têm Vantagem até seu próximo turno."
+    },
+    {
+      "id": "primal-knowledge",
+      "nomeOriginal": "Primal Knowledge",
+      "nome": "Conhecimento Primal",
+      "nivel": 3,
+      "descricao": "Ganha proficiência em perícia adicional; durante Fúria, pode usar Força em certas perícias."
+    },
+    {
+      "id": "ability-score-improvement",
+      "nomeOriginal": "Ability Score Improvement",
+      "nome": "Aumento no Valor de Atributo",
+      "nivel": 4,
+      "descricao": "Recebe o talento Aumento no Valor de Atributo ou outro talento elegível; também nos níveis 8, 12 e 16.",
+      "talentoId": "ability-score-improvement"
+    },
+    {
+      "id": "extra-attack",
+      "nomeOriginal": "Extra Attack",
+      "nome": "Ataque Extra",
+      "nivel": 5,
+      "descricao": "Ataca duas vezes ao realizar a ação Atacar."
+    },
+    {
+      "id": "fast-movement",
+      "nomeOriginal": "Fast Movement",
+      "nome": "Movimento Rápido",
+      "nivel": 5,
+      "descricao": "Deslocamento aumenta em 3 m enquanto não usar armadura pesada."
+    },
+    {
+      "id": "feral-instinct",
+      "nomeOriginal": "Feral Instinct",
+      "nome": "Instinto Feral",
+      "nivel": 7,
+      "descricao": "Vantagem nas jogadas de Iniciativa."
+    },
+    {
+      "id": "instinctive-pounce",
+      "nomeOriginal": "Instinctive Pounce",
+      "nome": "Salto Instintivo",
+      "nivel": 7,
+      "descricao": "Ao entrar em Fúria, move-se até metade do deslocamento."
+    },
+    {
+      "id": "brutal-strike",
+      "nomeOriginal": "Brutal Strike",
+      "nome": "Golpe Brutal",
+      "nivel": 9,
+      "descricao": "Abre mão da Vantagem do Ataque Imprudente para causar dano adicional e aplicar efeito de Golpe Brutal."
+    },
+    {
+      "id": "relentless-rage",
+      "nomeOriginal": "Relentless Rage",
+      "nome": "Fúria Implacável",
+      "nivel": 11,
+      "descricao": "Pode evitar cair a 0 PV durante a Fúria com uma salvaguarda de Constituição."
+    },
+    {
+      "id": "improved-brutal-strike",
+      "nomeOriginal": "Improved Brutal Strike",
+      "nome": "Golpe Brutal Aprimorado",
+      "nivel": 13,
+      "descricao": "Ganha novos efeitos de Golpe Brutal; no nível 17 aumenta o dano e combina dois efeitos."
+    },
+    {
+      "id": "persistent-rage",
+      "nomeOriginal": "Persistent Rage",
+      "nome": "Fúria Persistente",
+      "nivel": 15,
+      "descricao": "Recupera todos os usos de Fúria ao rolar Iniciativa uma vez por Descanso Longo; Fúria pode durar 10 minutos."
+    },
+    {
+      "id": "indomitable-might",
+      "nomeOriginal": "Indomitable Might",
+      "nome": "Poder Indomável",
+      "nivel": 18,
+      "descricao": "Em teste ou salvaguarda de Força, pode usar o valor de Força se o total for menor."
+    },
+    {
+      "id": "epic-boon",
+      "nomeOriginal": "Epic Boon",
+      "nome": "Dádiva Épica",
+      "nivel": 19,
+      "descricao": "Recebe uma Dádiva Épica ou outro talento elegível.",
+      "talentoId": "epic-boon"
+    },
+    {
+      "id": "primal-champion",
+      "nomeOriginal": "Primal Champion",
+      "nome": "Campeão Primal",
+      "nivel": 20,
+      "descricao": "Força e Constituição aumentam em 4, até o máximo de 25."
+    },
+    {
+      "id": "barbarian-subclass",
+      "nomeOriginal": "Barbarian Subclass",
+      "nome": "Subclasse de Bárbaro",
+      "nivel": 3,
+      "descricao": "Escolhe uma das quatro subclasses do Player’s Handbook 2024; recebe suas características nos níveis indicados na tabela."
+    }
   ],
   "subclasses": {
-    "Guerreiro Totem": {
-      "3": {"add": ["Totem Espírito"]},
-      "6": {"add": ["Aspecto do Totem"]},
-      "10": {"add": ["Totem Espírito (2°)"]},
-      "14": {"add": ["Aspecto do Totem (2°)"]}
+    "Caminho do Berserker": {
+      "3": {
+        "add": [
+          "Frenesi"
+        ]
+      },
+      "6": {
+        "add": [
+          "Fúria Irracional"
+        ]
+      },
+      "10": {
+        "add": [
+          "Retaliação"
+        ]
+      },
+      "14": {
+        "add": [
+          "Presença Intimidante"
+        ]
+      },
+      "id": "path-of-the-berserker",
+      "nomeOriginal": "Path of the Berserker",
+      "aliasesLegados": [
+        "Berserker"
+      ],
+      "caracteristicas": [
+        {
+          "id": "frenzy",
+          "nomeOriginal": "Frenzy",
+          "nome": "Frenesi",
+          "nivel": 3,
+          "descricao": "Durante Fúria, Ataque Imprudente causa dano adicional ao primeiro alvo atingido com ataque de Força."
+        },
+        {
+          "id": "mindless-rage",
+          "nomeOriginal": "Mindless Rage",
+          "nome": "Fúria Irracional",
+          "nivel": 6,
+          "descricao": "Durante Fúria, fica imune a Enfeitiçado e Amedrontado e pode encerrar essas condições ao entrar em Fúria."
+        },
+        {
+          "id": "retaliation",
+          "nomeOriginal": "Retaliation",
+          "nome": "Retaliação",
+          "nivel": 10,
+          "descricao": "Quando sofre dano de criatura próxima, pode usar Reação para atacá-la."
+        },
+        {
+          "id": "intimidating-presence",
+          "nomeOriginal": "Intimidating Presence",
+          "nome": "Presença Intimidante",
+          "nivel": 14,
+          "descricao": "Aterroriza criaturas próximas, que fazem salvaguarda de Sabedoria para evitar Amedrontado."
+        }
+      ]
     },
-    "Berserker": {
-      "3": {"add": ["Frenesi"]},
-      "10": {"add": ["Intimidação Intimidadora"]}
+    "Caminho do Coração Selvagem": {
+      "3": {
+        "add": [
+          "Falar com Animais",
+          "Fúria das Terras Selvagens"
+        ]
+      },
+      "6": {
+        "add": [
+          "Aspecto das Terras Selvagens"
+        ]
+      },
+      "10": {
+        "add": [
+          "Voz da Natureza"
+        ]
+      },
+      "14": {
+        "add": [
+          "Poder das Terras Selvagens"
+        ]
+      },
+      "id": "path-of-the-wild-heart",
+      "nomeOriginal": "Path of the Wild Heart",
+      "aliasesLegados": [
+        "Caminho do Totem Guerreiro"
+      ],
+      "caracteristicas": [
+        {
+          "id": "animal-speaker",
+          "nomeOriginal": "Animal Speaker",
+          "nome": "Falar com Animais",
+          "nivel": 3,
+          "descricao": "Pode conjurar Falar com Animais e escolher benefício animal ao entrar em Fúria.",
+          "magiaId": "speak-with-animals"
+        },
+        {
+          "id": "rage-of-the-wilds",
+          "nomeOriginal": "Rage of the Wilds",
+          "nome": "Fúria das Terras Selvagens",
+          "nivel": 3,
+          "descricao": "Escolhe um benefício de Fúria associado a um animal."
+        },
+        {
+          "id": "aspect-of-the-wilds",
+          "nomeOriginal": "Aspect of the Wilds",
+          "nome": "Aspecto das Terras Selvagens",
+          "nivel": 6,
+          "descricao": "Escolhe uma adaptação animal de exploração ou percepção."
+        },
+        {
+          "id": "nature-speaker",
+          "nomeOriginal": "Nature Speaker",
+          "nome": "Voz da Natureza",
+          "nivel": 10,
+          "descricao": "Pode conjurar Comunhão com a Natureza como ritual.",
+          "magiaId": "commune-with-nature"
+        },
+        {
+          "id": "power-of-the-wilds",
+          "nomeOriginal": "Power of the Wilds",
+          "nome": "Poder das Terras Selvagens",
+          "nivel": 14,
+          "descricao": "Aprimora o benefício animal escolhido para sua Fúria."
+        }
+      ]
+    },
+    "Caminho da Árvore do Mundo": {
+      "3": {
+        "add": [
+          "Vitalidade da Árvore"
+        ]
+      },
+      "6": {
+        "add": [
+          "Galhos da Árvore"
+        ]
+      },
+      "10": {
+        "add": [
+          "Raízes Esmagadoras"
+        ]
+      },
+      "14": {
+        "add": [
+          "Viajar pela Árvore"
+        ]
+      },
+      "id": "path-of-the-world-tree",
+      "nomeOriginal": "Path of the World Tree",
+      "aliasesLegados": [],
+      "caracteristicas": [
+        {
+          "id": "vitality-of-the-tree",
+          "nomeOriginal": "Vitality of the Tree",
+          "nome": "Vitalidade da Árvore",
+          "nivel": 3,
+          "descricao": "Fúria concede vigor e pode proteger aliados com pontos de vida temporários."
+        },
+        {
+          "id": "branches-of-the-tree",
+          "nomeOriginal": "Branches of the Tree",
+          "nome": "Galhos da Árvore",
+          "nivel": 6,
+          "descricao": "Raízes espectrais reposicionam criaturas ao seu alcance."
+        },
+        {
+          "id": "battering-roots",
+          "nomeOriginal": "Battering Roots",
+          "nome": "Raízes Esmagadoras",
+          "nivel": 10,
+          "descricao": "Amplia alcance de armas e permite mover criaturas atingidas."
+        },
+        {
+          "id": "travel-along-the-tree",
+          "nomeOriginal": "Travel Along the Tree",
+          "nome": "Viajar pela Árvore",
+          "nivel": 14,
+          "descricao": "Teleporta-se e pode transportar aliados ao entrar em Fúria."
+        }
+      ]
+    },
+    "Caminho do Zelote": {
+      "3": {
+        "add": [
+          "Fúria Divina",
+          "Guerreiro dos Deuses"
+        ]
+      },
+      "6": {
+        "add": [
+          "Foco Fanático"
+        ]
+      },
+      "10": {
+        "add": [
+          "Presença Zelosa"
+        ]
+      },
+      "14": {
+        "add": [
+          "Fúria dos Deuses"
+        ]
+      },
+      "id": "path-of-the-zealot",
+      "nomeOriginal": "Path of the Zealot",
+      "aliasesLegados": [],
+      "caracteristicas": [
+        {
+          "id": "divine-fury",
+          "nomeOriginal": "Divine Fury",
+          "nome": "Fúria Divina",
+          "nivel": 3,
+          "descricao": "Uma vez por turno durante Fúria, causa dano radiante ou necrótico adicional."
+        },
+        {
+          "id": "warrior-of-the-gods",
+          "nomeOriginal": "Warrior of the Gods",
+          "nome": "Guerreiro dos Deuses",
+          "nivel": 3,
+          "descricao": "Recebe cura adicional quando efeitos mágicos restauram seus PV."
+        },
+        {
+          "id": "fanatical-focus",
+          "nomeOriginal": "Fanatical Focus",
+          "nome": "Foco Fanático",
+          "nivel": 6,
+          "descricao": "Uma vez por Fúria, pode rerrolar salvaguarda falha."
+        },
+        {
+          "id": "zealous-presence",
+          "nomeOriginal": "Zealous Presence",
+          "nome": "Presença Zelosa",
+          "nivel": 10,
+          "descricao": "Inspira aliados próximos, concedendo Vantagem em ataques e salvaguardas."
+        },
+        {
+          "id": "rage-of-the-gods",
+          "nomeOriginal": "Rage of the Gods",
+          "nome": "Fúria dos Deuses",
+          "nivel": 14,
+          "descricao": "Durante Fúria, recebe resistência a dano e pode regressar ao combate ao cair a 0 PV."
+        }
+      ]
     }
   },
   "descricoes": {
-    "Proficiência com armadura leve, média, escudos": "Você tem proficiência com armaduras leves, médias e escudos.",
-    "Armas simples, marciais": "Você tem proficiência com armas simples e marciais.",
-    "Força salvamentos, Constituição salvamentos": "Você tem proficiência nos testes de salvaguarda de Força e Constituição.",
-    "fúria, cansaço": "Em combate, você pode entrar em fúria bônus. +2 dano, vantagem em testes Força, resistências. 1/long rest. Após 3º nível, mais usos.",
-    "Sentido de perigo": "Reação para vantagem em DEX saves ou ataques. Inútil se cego/surdo.",
-    "Melhoria de atributo": "Aumente um ou dois atributos em +2/+1 ou +1/+1.",
-    "Ataque extra": "Ao atacar com ação, ataque extra.",
-    "Fúria aprimorada": "Sem limite de ataques corpo a corpo em fúria.",
-    "Fúria instintiva": "Em fúria, vantagem ou usar atributo proficiente em testes Força/DEX.",
-    "Brutal crítico": "Adicione 1 dado de arma em crítico.",
-    "Luta implacável": "Regenere PV se 1+ PV.",
-    "Fúria implacável": "Fúria só acaba se quiser ou incosciente.",
-    "Fúria persistente": "Fúria após descanso curto.",
-    "Indomável": "Re-rolar save falho 1/long rest.",
-    "Fúria primal": "Fúria ilimitada."
-  }
+    "Fúria": "Com Ação Bônus, entra em Fúria, ganhando resistência a dano contundente, perfurante e cortante, vantagem em testes e salvaguardas de Força e bônus de dano em ataques usando Força.",
+    "Defesa sem Armadura": "Sem armadura, CA é 10 + modificadores de Destreza e Constituição; pode usar escudo.",
+    "Maestria em Armas": "Escolhe armas simples ou marciais cujas propriedades de Maestria pode usar.",
+    "Sentido de Perigo": "Vantagem em salvaguardas de Destreza, salvo se estiver Incapacitado.",
+    "Ataque Imprudente": "Pode obter Vantagem em ataques usando Força durante o turno; ataques contra você também têm Vantagem até seu próximo turno.",
+    "Conhecimento Primal": "Ganha proficiência em perícia adicional; durante Fúria, pode usar Força em certas perícias.",
+    "Aumento no Valor de Atributo": "Recebe o talento Aumento no Valor de Atributo ou outro talento elegível; também nos níveis 8, 12 e 16.",
+    "Ataque Extra": "Ataca duas vezes ao realizar a ação Atacar.",
+    "Movimento Rápido": "Deslocamento aumenta em 3 m enquanto não usar armadura pesada.",
+    "Instinto Feral": "Vantagem nas jogadas de Iniciativa.",
+    "Salto Instintivo": "Ao entrar em Fúria, move-se até metade do deslocamento.",
+    "Golpe Brutal": "Abre mão da Vantagem do Ataque Imprudente para causar dano adicional e aplicar efeito de Golpe Brutal.",
+    "Fúria Implacável": "Pode evitar cair a 0 PV durante a Fúria com uma salvaguarda de Constituição.",
+    "Golpe Brutal Aprimorado": "Ganha novos efeitos de Golpe Brutal; no nível 17 aumenta o dano e combina dois efeitos.",
+    "Fúria Persistente": "Recupera todos os usos de Fúria ao rolar Iniciativa uma vez por Descanso Longo; Fúria pode durar 10 minutos.",
+    "Poder Indomável": "Em teste ou salvaguarda de Força, pode usar o valor de Força se o total for menor.",
+    "Dádiva Épica": "Recebe uma Dádiva Épica ou outro talento elegível.",
+    "Campeão Primal": "Força e Constituição aumentam em 4, até o máximo de 25.",
+    "Subclasse de Bárbaro": "Escolhe uma das quatro subclasses do Player’s Handbook 2024; recebe suas características nos níveis indicados na tabela.",
+    "Frenesi": "Durante Fúria, Ataque Imprudente causa dano adicional ao primeiro alvo atingido com ataque de Força.",
+    "Fúria Irracional": "Durante Fúria, fica imune a Enfeitiçado e Amedrontado e pode encerrar essas condições ao entrar em Fúria.",
+    "Retaliação": "Quando sofre dano de criatura próxima, pode usar Reação para atacá-la.",
+    "Presença Intimidante": "Aterroriza criaturas próximas, que fazem salvaguarda de Sabedoria para evitar Amedrontado.",
+    "Falar com Animais": "Pode conjurar Falar com Animais e escolher benefício animal ao entrar em Fúria.",
+    "Fúria das Terras Selvagens": "Escolhe um benefício de Fúria associado a um animal.",
+    "Aspecto das Terras Selvagens": "Escolhe uma adaptação animal de exploração ou percepção.",
+    "Voz da Natureza": "Pode conjurar Comunhão com a Natureza como ritual.",
+    "Poder das Terras Selvagens": "Aprimora o benefício animal escolhido para sua Fúria.",
+    "Vitalidade da Árvore": "Fúria concede vigor e pode proteger aliados com pontos de vida temporários.",
+    "Galhos da Árvore": "Raízes espectrais reposicionam criaturas ao seu alcance.",
+    "Raízes Esmagadoras": "Amplia alcance de armas e permite mover criaturas atingidas.",
+    "Viajar pela Árvore": "Teleporta-se e pode transportar aliados ao entrar em Fúria.",
+    "Fúria Divina": "Uma vez por turno durante Fúria, causa dano radiante ou necrótico adicional.",
+    "Guerreiro dos Deuses": "Recebe cura adicional quando efeitos mágicos restauram seus PV.",
+    "Foco Fanático": "Uma vez por Fúria, pode rerrolar salvaguarda falha.",
+    "Presença Zelosa": "Inspira aliados próximos, concedendo Vantagem em ataques e salvaguardas.",
+    "Fúria dos Deuses": "Durante Fúria, recebe resistência a dano e pode regressar ao combate ao cair a 0 PV."
+  },
+  "observacoes": [
+    "Dados resumidos em português com base no Player’s Handbook 2024; consulte a fonte para o texto integral.",
+    "As magias são referenciadas por IDs ingleses, inclusive quando ainda não constam do catálogo geral."
+  ]
 }

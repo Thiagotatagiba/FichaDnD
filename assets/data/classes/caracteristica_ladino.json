@@ -1,51 +1,635 @@
 {
+  "id": "rogue",
+  "nomeOriginal": "Rogue",
   "nome": "Ladino",
-  "descricao": "Especialista ágil e engenhoso que usa furtividade, precisão e oportunidade para superar obstáculos e atingir pontos vulneráveis.",
+  "descricao": "Especialista ágil que combina precisão, furtividade e astúcia para superar obstáculos e atacar vulnerabilidades.",
+  "sistema": "dnd5e-2024",
+  "edicao": 2024,
+  "fonte": {
+    "livro": "Player's Handbook (2024)",
+    "arquivo": "docs/PlayersHandbook2024.pdf",
+    "paginasPdf": [
+      126,
+      137
+    ],
+    "referenciaOficial": "https://www.dndbeyond.com/sources/dnd/br-2024/character-classes",
+    "tratamento": "Resumo/paráfrase em português; nomes originais e IDs preservados em inglês."
+  },
+  "referencias": {
+    "atributosPrincipaisIds": [
+      "dexterity"
+    ],
+    "dadoVida": "d8",
+    "salvaguardasIds": [
+      "dexterity",
+      "intelligence"
+    ],
+    "periciasEscolha": 4,
+    "periciasIds": [
+      "acrobatics",
+      "athletics",
+      "deception",
+      "insight",
+      "intimidation",
+      "investigation",
+      "perception",
+      "persuasion",
+      "sleight-of-hand",
+      "stealth"
+    ],
+    "proficienciaArmasIds": [
+      "simple-weapons",
+      "martial-weapons-finesse-light"
+    ],
+    "treinamentoArmaduraIds": [
+      "light-armor"
+    ],
+    "proficienciaFerramentasIds": [
+      "thieves-tools"
+    ]
+  },
+  "multiclasse": {
+    "dadoVida": "d8",
+    "periciaEscolha": 1,
+    "proficienciaFerramentasIds": [
+      "thieves-tools"
+    ],
+    "treinamentoArmaduraIds": [
+      "light-armor"
+    ]
+  },
+  "listaMagiasIds": {},
   "TP_Subclasse": "{Subclasse}",
+  "Car_Subclasse": "Subclasse de Ladino",
   "niveis": [
-    {"nivel":1, "proficiencia":"+2", "caracteristicas":"Perícias (4), Especialização Ladina, Ataque Furtivo, Furto com Finesse", "truques":"–", "magias":["–","–","–","–","–","–","–","–","–"]},
-    {"nivel":2, "proficiencia":"+2", "caracteristicas":"Trapaça Astuta", "truques":"–", "magias":["–","–","–","–","–","–","–","–","–"]},
-    {"nivel":3, "proficiencia":"+2", "caracteristicas":"{Subclasse}", "truques":"–", "magias":["–","–","–","–","–","–","–","–","–"]},
-    {"nivel":4, "proficiencia":"+2", "caracteristicas":"Melhoria de Atributo, Proficiência Expertise (2)", "truques":"–", "magias":["–","–","–","–","–","–","–","–","–"]},
-    {"nivel":5, "proficiencia":"+3", "caracteristicas":"Ataque Furtivo 3d6, Trapaça Astuta (2)", "truques":"–", "magias":["–","–","–","–","–","–","–","–","–"]},
-    {"nivel":6, "proficiencia":"+3", "caracteristicas":"Proficiência Expertise (2)", "truques":"–", "magias":["–","–","–","–","–","–","–","–","–"]},
-    {"nivel":7, "proficiencia":"+3", "caracteristicas":"Ataque Furtivo 4d6, Evasão", "truques":"–", "magias":["–","–","–","–","–","–","–","–","–"]},
-    {"nivel":8, "proficiencia":"+3", "caracteristicas":"Melhoria de Atributo", "truques":"–", "magias":["–","–","–","–","–","–","–","–","–"]},
-    {"nivel":9, "proficiencia":"+4", "caracteristicas":"Ataque Furtivo 5d6, Inabalável", "truques":"–", "magias":["–","–","–","–","–","–","–","–","–"]},
-    {"nivel":10, "proficiencia":"+4", "caracteristicas":"Proficiência Expertise (2)", "truques":"–", "magias":["–","–","–","–","–","–","–","–","–"]},
-    {"nivel":11, "proficiencia":"+4", "caracteristicas":"Ataque Furtivo 6d6, Confiável", "truques":"–", "magias":["–","–","–","–","–","–","–","–","–"]},
-    {"nivel":12, "proficiencia":"+4", "caracteristicas":"Melhoria de Atributo", "truques":"–", "magias":["–","–","–","–","–","–","–","–","–"]},
-    {"nivel":13, "proficiencia":"+5", "caracteristicas":"Ataque Furtivo 7d6, Subclasse 13", "truques":"–", "magias":["–","–","–","–","–","–","–","–","–"]},
-    {"nivel":14, "proficiencia":"+5", "caracteristicas":"Inabalável Melhorado", "truques":"–", "magias":["–","–","–","–","–","–","–","–","–"]},
-    {"nivel":15, "proficiencia":"+5", "caracteristicas":"Ataque Furtivo 8d6", "truques":"–", "magias":["–","–","–","–","–","–","–","–","–"]},
-    {"nivel":16, "proficiencia":"+5", "caracteristicas":"Melhoria de Atributo, Proficiência Expertise (2)", "truques":"–", "magias":["–","–","–","–","–","–","–","–","–"]},
-    {"nivel":17, "proficiencia":"+6", "caracteristicas":"Ataque Furtivo 9d6, Subclasse 17", "truques":"–", "magias":["–","–","–","–","–","–","–","–","–"]},
-    {"nivel":18, "proficiencia":"+6", "caracteristicas":"Elusive", "truques":"–", "magias":["–","–","–","–","–","–","–","–","–"]},
-    {"nivel":19, "proficiencia":"+6", "caracteristicas":"Melhoria de Atributo", "truques":"–", "magias":["–","–","–","–","–","–","–","–","–"]},
-    {"nivel":20, "proficiencia":"+6", "caracteristicas":"Ataque Furtivo 10d6, Subclasse 20", "truques":"–", "magias":["–","–","–","–","–","–","–","–","–"]}
+    {
+      "nivel": "1°",
+      "proficiencia": "+2",
+      "caracteristicas": "—",
+      "truques": "—",
+      "magias": [],
+      "caracteristicasIds": [],
+      "sneakAttack": "0d6",
+      "ataqueFurtivo": "1d6"
+    },
+    {
+      "nivel": "2°",
+      "proficiencia": "+2",
+      "caracteristicas": "—",
+      "truques": "—",
+      "magias": [],
+      "caracteristicasIds": [],
+      "sneakAttack": "0d6",
+      "ataqueFurtivo": "1d6"
+    },
+    {
+      "nivel": "3°",
+      "proficiencia": "+2",
+      "caracteristicas": "—",
+      "truques": "—",
+      "magias": [],
+      "caracteristicasIds": [],
+      "sneakAttack": "1d6",
+      "ataqueFurtivo": "2d6"
+    },
+    {
+      "nivel": "4°",
+      "proficiencia": "+2",
+      "caracteristicas": "—",
+      "truques": "—",
+      "magias": [],
+      "caracteristicasIds": [],
+      "sneakAttack": "1d6",
+      "ataqueFurtivo": "2d6"
+    },
+    {
+      "nivel": "5°",
+      "proficiencia": "+3",
+      "caracteristicas": "—",
+      "truques": "—",
+      "magias": [],
+      "caracteristicasIds": [],
+      "sneakAttack": "2d6",
+      "ataqueFurtivo": "3d6"
+    },
+    {
+      "nivel": "6°",
+      "proficiencia": "+3",
+      "caracteristicas": "—",
+      "truques": "—",
+      "magias": [],
+      "caracteristicasIds": [
+        "expertise"
+      ],
+      "sneakAttack": "2d6",
+      "ataqueFurtivo": "3d6"
+    },
+    {
+      "nivel": "7°",
+      "proficiencia": "+3",
+      "caracteristicas": "—",
+      "truques": "—",
+      "magias": [],
+      "caracteristicasIds": [],
+      "sneakAttack": "3d6",
+      "ataqueFurtivo": "4d6"
+    },
+    {
+      "nivel": "8°",
+      "proficiencia": "+3",
+      "caracteristicas": "—",
+      "truques": "—",
+      "magias": [],
+      "caracteristicasIds": [
+        "ability-score-improvement"
+      ],
+      "sneakAttack": "3d6",
+      "ataqueFurtivo": "4d6"
+    },
+    {
+      "nivel": "9°",
+      "proficiencia": "+4",
+      "caracteristicas": "—",
+      "truques": "—",
+      "magias": [],
+      "caracteristicasIds": [],
+      "sneakAttack": "4d6",
+      "ataqueFurtivo": "5d6"
+    },
+    {
+      "nivel": "10°",
+      "proficiencia": "+4",
+      "caracteristicas": "—",
+      "truques": "—",
+      "magias": [],
+      "caracteristicasIds": [
+        "ability-score-improvement"
+      ],
+      "sneakAttack": "4d6",
+      "ataqueFurtivo": "5d6"
+    },
+    {
+      "nivel": "11°",
+      "proficiencia": "+4",
+      "caracteristicas": "—",
+      "truques": "—",
+      "magias": [],
+      "caracteristicasIds": [],
+      "sneakAttack": "5d6",
+      "ataqueFurtivo": "6d6"
+    },
+    {
+      "nivel": "12°",
+      "proficiencia": "+4",
+      "caracteristicas": "—",
+      "truques": "—",
+      "magias": [],
+      "caracteristicasIds": [
+        "ability-score-improvement"
+      ],
+      "sneakAttack": "5d6",
+      "ataqueFurtivo": "6d6"
+    },
+    {
+      "nivel": "13°",
+      "proficiencia": "+5",
+      "caracteristicas": "—",
+      "truques": "—",
+      "magias": [],
+      "caracteristicasIds": [],
+      "sneakAttack": "6d6",
+      "ataqueFurtivo": "7d6"
+    },
+    {
+      "nivel": "14°",
+      "proficiencia": "+5",
+      "caracteristicas": "—",
+      "truques": "—",
+      "magias": [],
+      "caracteristicasIds": [],
+      "sneakAttack": "6d6",
+      "ataqueFurtivo": "7d6"
+    },
+    {
+      "nivel": "15°",
+      "proficiencia": "+5",
+      "caracteristicas": "—",
+      "truques": "—",
+      "magias": [],
+      "caracteristicasIds": [],
+      "sneakAttack": "7d6",
+      "ataqueFurtivo": "8d6"
+    },
+    {
+      "nivel": "16°",
+      "proficiencia": "+5",
+      "caracteristicas": "—",
+      "truques": "—",
+      "magias": [],
+      "caracteristicasIds": [
+        "ability-score-improvement"
+      ],
+      "sneakAttack": "7d6",
+      "ataqueFurtivo": "8d6"
+    },
+    {
+      "nivel": "17°",
+      "proficiencia": "+6",
+      "caracteristicas": "—",
+      "truques": "—",
+      "magias": [],
+      "caracteristicasIds": [],
+      "sneakAttack": "8d6",
+      "ataqueFurtivo": "9d6"
+    },
+    {
+      "nivel": "18°",
+      "proficiencia": "+6",
+      "caracteristicas": "—",
+      "truques": "—",
+      "magias": [],
+      "caracteristicasIds": [],
+      "sneakAttack": "8d6",
+      "ataqueFurtivo": "9d6"
+    },
+    {
+      "nivel": "19°",
+      "proficiencia": "+6",
+      "caracteristicas": "—",
+      "truques": "—",
+      "magias": [],
+      "caracteristicasIds": [],
+      "sneakAttack": "9d6",
+      "ataqueFurtivo": "10d6"
+    },
+    {
+      "nivel": "20°",
+      "proficiencia": "+6",
+      "caracteristicas": "—",
+      "truques": "—",
+      "magias": [],
+      "caracteristicasIds": [],
+      "sneakAttack": "9d6",
+      "ataqueFurtivo": "10d6"
+    }
+  ],
+  "caracteristicasClasse": [
+    {
+      "id": "expertise",
+      "nomeOriginal": "Expertise",
+      "nome": "Especialização",
+      "nivel": "1",
+      "descricao": "Escolha duas perícias proficientes para receber Especialização; escolha outras duas no nível 6."
+    },
+    {
+      "id": "sneak-attack",
+      "nomeOriginal": "Sneak Attack",
+      "nome": "Ataque Furtivo",
+      "nivel": "1",
+      "descricao": "Uma vez por turno, cause dano extra ao acertar com arma de Acuidade ou à Distância quando tiver Vantagem ou um aliado adjacente ao alvo."
+    },
+    {
+      "id": "thieves-cant",
+      "nomeOriginal": "Thieves’ Cant",
+      "nome": "Gíria de Ladrão",
+      "nivel": "1",
+      "descricao": "Conhece a Gíria de Ladrão e mais um idioma à sua escolha."
+    },
+    {
+      "id": "weapon-mastery",
+      "nomeOriginal": "Weapon Mastery",
+      "nome": "Maestria em Armas",
+      "nivel": "1",
+      "descricao": "Escolha dois tipos de armas proficientes para usar suas propriedades de Maestria; pode trocar após Descanso Longo."
+    },
+    {
+      "id": "cunning-action",
+      "nomeOriginal": "Cunning Action",
+      "nome": "Ação Ardilosa",
+      "nivel": "2",
+      "descricao": "Pode usar Disparada, Desengajar ou Esconder-se como Ação Bônus."
+    },
+    {
+      "id": "rogue-subclass",
+      "nomeOriginal": "Rogue Subclass",
+      "nome": "Subclasse de Ladino",
+      "nivel": "3",
+      "descricao": "Escolha uma subclasse; recebe suas características nos níveis 3, 9, 13 e 17."
+    },
+    {
+      "id": "steady-aim",
+      "nomeOriginal": "Steady Aim",
+      "nome": "Mira Firme",
+      "nivel": "3",
+      "descricao": "Como Ação Bônus, recebe Vantagem no próximo ataque neste turno se não tiver se movido; seu deslocamento torna-se 0 até o fim do turno."
+    },
+    {
+      "id": "ability-score-improvement",
+      "nomeOriginal": "Ability Score Improvement",
+      "nome": "Aumento no Valor de Atributo",
+      "nivel": "4",
+      "descricao": "Recebe o talento Aumento no Valor de Atributo ou outro talento elegível. Repete nos níveis 8, 10, 12 e 16.",
+      "talentoId": "ability-score-improvement"
+    },
+    {
+      "id": "cunning-strike",
+      "nomeOriginal": "Cunning Strike",
+      "nome": "Golpe Ardiloso",
+      "nivel": "5",
+      "descricao": "Ao causar Ataque Furtivo, pode sacrificar dados de dano para aplicar efeitos adicionais, como Envenenar, Derrubar ou Retirar-se."
+    },
+    {
+      "id": "uncanny-dodge",
+      "nomeOriginal": "Uncanny Dodge",
+      "nome": "Esquiva Sobrenatural",
+      "nivel": "5",
+      "descricao": "Com Reação ao ser atingido por ataque que possa ver, reduz à metade o dano desse ataque."
+    },
+    {
+      "id": "evasion",
+      "nomeOriginal": "Evasion",
+      "nome": "Evasão",
+      "nivel": "7",
+      "descricao": "Em efeitos que permitem salvaguarda de Destreza para reduzir dano à metade, não sofre dano em sucesso e metade em falha."
+    },
+    {
+      "id": "reliable-talent",
+      "nomeOriginal": "Reliable Talent",
+      "nome": "Talento Confiável",
+      "nivel": "7",
+      "descricao": "Em testes de atributo que usem proficiência em perícia ou ferramenta, trate resultados 9 ou menores no d20 como 10."
+    },
+    {
+      "id": "improved-cunning-strike",
+      "nomeOriginal": "Improved Cunning Strike",
+      "nome": "Golpe Ardiloso Aprimorado",
+      "nivel": "11",
+      "descricao": "Pode aplicar até dois efeitos de Golpe Ardiloso no mesmo Ataque Furtivo, pagando seus custos."
+    },
+    {
+      "id": "devious-strikes",
+      "nomeOriginal": "Devious Strikes",
+      "nome": "Golpes Pérfidos",
+      "nivel": "14",
+      "descricao": "Aprende opções adicionais de Golpe Ardiloso: Atordoar, Nocautear e Obscurecer."
+    },
+    {
+      "id": "slippery-mind",
+      "nomeOriginal": "Slippery Mind",
+      "nome": "Mente Escorregadia",
+      "nivel": "15",
+      "descricao": "Recebe proficiência em salvaguardas de Sabedoria e Carisma.",
+      "salvaguardasIds": [
+        "wisdom",
+        "charisma"
+      ]
+    },
+    {
+      "id": "elusive",
+      "nomeOriginal": "Elusive",
+      "nome": "Esquivo",
+      "nivel": "18",
+      "descricao": "Ataques contra você não podem ter Vantagem, exceto se estiver Incapacitado."
+    },
+    {
+      "id": "epic-boon",
+      "nomeOriginal": "Epic Boon",
+      "nome": "Dádiva Épica",
+      "nivel": "19",
+      "descricao": "Recebe um talento de Dádiva Épica ou outro talento elegível.",
+      "talentoId": "epic-boon"
+    },
+    {
+      "id": "stroke-of-luck",
+      "nomeOriginal": "Stroke of Luck",
+      "nome": "Golpe de Sorte",
+      "nivel": "20",
+      "descricao": "Quando falha em um Teste de d20, pode transformar o resultado em 20; recupera o uso após Descanso Curto ou Longo."
+    }
   ],
   "subclasses": {
+    "Trapaceiro Arcano": {
+      "id": "arcane-trickster",
+      "nomeOriginal": "Arcane Trickster",
+      "aliasesLegados": [
+        "Trapaceiro Arcano"
+      ],
+      "caracteristicas": [
+        {
+          "id": "spellcasting",
+          "nomeOriginal": "Spellcasting",
+          "nome": "Conjuração",
+          "nivel": "3",
+          "descricao": "Aprende e conjura magias da lista de Mago usando Inteligência.",
+          "atributoId": "intelligence",
+          "listaMagiasId": "wizard"
+        },
+        {
+          "id": "mage-hand-legerdemain",
+          "nomeOriginal": "Mage Hand Legerdemain",
+          "nome": "Mão Mágica Prestidigitadora",
+          "nivel": "3",
+          "descricao": "Conjura Mão Mágica e pode usá-la para tarefas de ladinagem à distância."
+        },
+        {
+          "id": "magical-ambush",
+          "nomeOriginal": "Magical Ambush",
+          "nome": "Emboscada Mágica",
+          "nivel": "9",
+          "descricao": "Criaturas contra as quais esteja escondido têm Desvantagem nas salvaguardas contra suas magias."
+        },
+        {
+          "id": "versatile-trickster",
+          "nomeOriginal": "Versatile Trickster",
+          "nome": "Trapaceiro Versátil",
+          "nivel": "13",
+          "descricao": "Distrai uma criatura com Mão Mágica para obter Vantagem em ataques contra ela."
+        },
+        {
+          "id": "spell-thief",
+          "nomeOriginal": "Spell Thief",
+          "nome": "Ladrão de Magias",
+          "nivel": "17",
+          "descricao": "Pode roubar uma magia que o atinja e conjurá-la; uso limitado por descanso."
+        }
+      ]
+    },
     "Assassino": {
-      "3": {"add": ["Assassinar", "Infiltração Especialista"]},
-      "9": {"add": ["Impersonador"]},
-      "13": {"add": ["Golpe Mortal"]},
-      "17": {"add": ["Golpe Inevitável"]}
+      "id": "assassin",
+      "nomeOriginal": "Assassin",
+      "aliasesLegados": [
+        "Assassino"
+      ],
+      "caracteristicas": [
+        {
+          "id": "assassinate",
+          "nomeOriginal": "Assassinate",
+          "nome": "Assassinar",
+          "nivel": "3",
+          "descricao": "Aprimora seus ataques contra criaturas no início do combate e contra alvos Surpreendidos."
+        },
+        {
+          "id": "assassins-tools",
+          "nomeOriginal": "Assassin’s Tools",
+          "nome": "Ferramentas de Assassino",
+          "nivel": "3",
+          "descricao": "Recebe proficiência com Kit de Disfarce e Kit de Veneno; pode criar veneno após Descanso Longo.",
+          "ferramentasIds": [
+            "disguise-kit",
+            "poisoners-kit"
+          ]
+        },
+        {
+          "id": "infiltration-expertise",
+          "nomeOriginal": "Infiltration Expertise",
+          "nome": "Especialização em Infiltração",
+          "nivel": "9",
+          "descricao": "Com estudo, cria identidades falsas e imita fala e escrita de outras pessoas."
+        },
+        {
+          "id": "envenom-weapons",
+          "nomeOriginal": "Envenom Weapons",
+          "nome": "Envenenar Armas",
+          "nivel": "13",
+          "descricao": "Ao aplicar Ataque Furtivo, pode causar dano de Veneno adicional e envenenar o alvo."
+        },
+        {
+          "id": "death-strike",
+          "nomeOriginal": "Death Strike",
+          "nome": "Golpe Mortal",
+          "nivel": "17",
+          "descricao": "Ataque contra criatura Surpreendida pode causar dano adicional devastador."
+        }
+      ]
+    },
+    "Lâmina Psiônica": {
+      "id": "soulknife",
+      "nomeOriginal": "Soulknife",
+      "aliasesLegados": [
+        "Soulknife"
+      ],
+      "caracteristicas": [
+        {
+          "id": "psionic-power",
+          "nomeOriginal": "Psionic Power",
+          "nome": "Poder Psiônico",
+          "nivel": "3",
+          "descricao": "Recebe Dados de Energia Psiônica para capacidades; recupera um dado após Descanso Curto e todos após Descanso Longo."
+        },
+        {
+          "id": "psychic-blades",
+          "nomeOriginal": "Psychic Blades",
+          "nome": "Lâminas Psíquicas",
+          "nivel": "3",
+          "descricao": "Manifesta lâminas de energia psíquica para realizar ataques corpo a corpo ou à distância."
+        },
+        {
+          "id": "soul-blades",
+          "nomeOriginal": "Soul Blades",
+          "nome": "Lâminas da Alma",
+          "nivel": "9",
+          "descricao": "Pode aprimorar testes falhos de atributo ou ataques com Dados de Energia Psiônica."
+        },
+        {
+          "id": "psychic-veil",
+          "nomeOriginal": "Psychic Veil",
+          "nome": "Véu Psíquico",
+          "nivel": "13",
+          "descricao": "Torna-se invisível por um período; recupera o uso após Descanso Longo ou gastando dado psiônico."
+        },
+        {
+          "id": "rend-mind",
+          "nomeOriginal": "Rend Mind",
+          "nome": "Rasgar a Mente",
+          "nivel": "17",
+          "descricao": "Após ataque com Lâmina Psíquica, pode atordoar o alvo com dano psíquico adicional."
+        }
+      ]
     },
     "Ladrão": {
-      "3": {"add": ["Mão Rápida", "Supremacia de Ladrão"]},
-      "9": {"add": ["Ferramentas de Ladrão"]},
-      "13": {"add": ["Useiro e Vejeiro"]},
-      "17": {"add": ["Golpe de Ladrão"]}
+      "id": "thief",
+      "nomeOriginal": "Thief",
+      "aliasesLegados": [
+        "Ladrão"
+      ],
+      "caracteristicas": [
+        {
+          "id": "fast-hands",
+          "nomeOriginal": "Fast Hands",
+          "nome": "Mãos Rápidas",
+          "nivel": "3",
+          "descricao": "Usa Ação Ardilosa para Prestidigitação, usar ferramentas para abrir fechaduras/desarmar armadilhas ou a ação Utilizar."
+        },
+        {
+          "id": "second-story-work",
+          "nomeOriginal": "Second-Story Work",
+          "nome": "Trabalho em Segundo Andar",
+          "nivel": "3",
+          "descricao": "Escala sem custo adicional de movimento e pode saltar usando Destreza."
+        },
+        {
+          "id": "supreme-sneak",
+          "nomeOriginal": "Supreme Sneak",
+          "nome": "Furtividade Suprema",
+          "nivel": "9",
+          "descricao": "Ao mover-se até metade do deslocamento em seu turno, recebe Vantagem em Furtividade."
+        },
+        {
+          "id": "use-magic-device",
+          "nomeOriginal": "Use Magic Device",
+          "nome": "Usar Item Mágico",
+          "nivel": "13",
+          "descricao": "Ignora requisitos de classe, espécie e nível para itens mágicos; usa mais cargas e sintoniza mais itens."
+        },
+        {
+          "id": "thiefs-reflexes",
+          "nomeOriginal": "Thief’s Reflexes",
+          "nome": "Reflexos de Ladrão",
+          "nivel": "17",
+          "descricao": "Age duas vezes durante a primeira rodada de cada combate."
+        }
+      ]
     }
   },
   "descricoes": {
-    "Especialização Ladina": "Escolha Assassino, Ladrão, Trapaceiro Arcano.",
-    "Ataque Furtivo": "Dano extra se vantagem ou aliado adjacente. Aumenta níveis.",
-    "Furto com Finesse": "Usar DES para ataques finesse.",
-    "Trapaça Astuta": "Bônus ação Desengajar/Esconder. Mais níveis.",
-    "Evasão": "Metade dano DEX save sucesso, zero falha.",
-    "Inabalável": "Vantagem saves charmed.",
-    "Confiável": "Furtivo 1/turno mesmo sem vantagem.",
-    "Elusive": "Nenhuma vantagem contra você."
-  }
+    "Especialização": "Escolha duas perícias proficientes para receber Especialização; escolha outras duas no nível 6.",
+    "Ataque Furtivo": "Uma vez por turno, cause dano extra ao acertar com arma de Acuidade ou à Distância quando tiver Vantagem ou um aliado adjacente ao alvo.",
+    "Gíria de Ladrão": "Conhece a Gíria de Ladrão e mais um idioma à sua escolha.",
+    "Maestria em Armas": "Escolha dois tipos de armas proficientes para usar suas propriedades de Maestria; pode trocar após Descanso Longo.",
+    "Ação Ardilosa": "Pode usar Disparada, Desengajar ou Esconder-se como Ação Bônus.",
+    "Subclasse de Ladino": "Escolha uma subclasse; recebe suas características nos níveis 3, 9, 13 e 17.",
+    "Mira Firme": "Como Ação Bônus, recebe Vantagem no próximo ataque neste turno se não tiver se movido; seu deslocamento torna-se 0 até o fim do turno.",
+    "Aumento no Valor de Atributo": "Recebe o talento Aumento no Valor de Atributo ou outro talento elegível. Repete nos níveis 8, 10, 12 e 16.",
+    "Golpe Ardiloso": "Ao causar Ataque Furtivo, pode sacrificar dados de dano para aplicar efeitos adicionais, como Envenenar, Derrubar ou Retirar-se.",
+    "Esquiva Sobrenatural": "Com Reação ao ser atingido por ataque que possa ver, reduz à metade o dano desse ataque.",
+    "Evasão": "Em efeitos que permitem salvaguarda de Destreza para reduzir dano à metade, não sofre dano em sucesso e metade em falha.",
+    "Talento Confiável": "Em testes de atributo que usem proficiência em perícia ou ferramenta, trate resultados 9 ou menores no d20 como 10.",
+    "Golpe Ardiloso Aprimorado": "Pode aplicar até dois efeitos de Golpe Ardiloso no mesmo Ataque Furtivo, pagando seus custos.",
+    "Golpes Pérfidos": "Aprende opções adicionais de Golpe Ardiloso: Atordoar, Nocautear e Obscurecer.",
+    "Mente Escorregadia": "Recebe proficiência em salvaguardas de Sabedoria e Carisma.",
+    "Esquivo": "Ataques contra você não podem ter Vantagem, exceto se estiver Incapacitado.",
+    "Dádiva Épica": "Recebe um talento de Dádiva Épica ou outro talento elegível.",
+    "Golpe de Sorte": "Quando falha em um Teste de d20, pode transformar o resultado em 20; recupera o uso após Descanso Curto ou Longo.",
+    "Conjuração": "Aprende e conjura magias da lista de Mago usando Inteligência.",
+    "Mão Mágica Prestidigitadora": "Conjura Mão Mágica e pode usá-la para tarefas de ladinagem à distância.",
+    "Emboscada Mágica": "Criaturas contra as quais esteja escondido têm Desvantagem nas salvaguardas contra suas magias.",
+    "Trapaceiro Versátil": "Distrai uma criatura com Mão Mágica para obter Vantagem em ataques contra ela.",
+    "Ladrão de Magias": "Pode roubar uma magia que o atinja e conjurá-la; uso limitado por descanso.",
+    "Assassinar": "Aprimora seus ataques contra criaturas no início do combate e contra alvos Surpreendidos.",
+    "Ferramentas de Assassino": "Recebe proficiência com Kit de Disfarce e Kit de Veneno; pode criar veneno após Descanso Longo.",
+    "Especialização em Infiltração": "Com estudo, cria identidades falsas e imita fala e escrita de outras pessoas.",
+    "Envenenar Armas": "Ao aplicar Ataque Furtivo, pode causar dano de Veneno adicional e envenenar o alvo.",
+    "Golpe Mortal": "Ataque contra criatura Surpreendida pode causar dano adicional devastador.",
+    "Poder Psiônico": "Recebe Dados de Energia Psiônica para capacidades; recupera um dado após Descanso Curto e todos após Descanso Longo.",
+    "Lâminas Psíquicas": "Manifesta lâminas de energia psíquica para realizar ataques corpo a corpo ou à distância.",
+    "Lâminas da Alma": "Pode aprimorar testes falhos de atributo ou ataques com Dados de Energia Psiônica.",
+    "Véu Psíquico": "Torna-se invisível por um período; recupera o uso após Descanso Longo ou gastando dado psiônico.",
+    "Rasgar a Mente": "Após ataque com Lâmina Psíquica, pode atordoar o alvo com dano psíquico adicional.",
+    "Mãos Rápidas": "Usa Ação Ardilosa para Prestidigitação, usar ferramentas para abrir fechaduras/desarmar armadilhas ou a ação Utilizar.",
+    "Trabalho em Segundo Andar": "Escala sem custo adicional de movimento e pode saltar usando Destreza.",
+    "Furtividade Suprema": "Ao mover-se até metade do deslocamento em seu turno, recebe Vantagem em Furtividade.",
+    "Usar Item Mágico": "Ignora requisitos de classe, espécie e nível para itens mágicos; usa mais cargas e sintoniza mais itens.",
+    "Reflexos de Ladrão": "Age duas vezes durante a primeira rodada de cada combate."
+  },
+  "observacoes": []
 }

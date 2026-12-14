@@ -1,50 +1,887 @@
 {
+  "id": "paladin",
+  "nomeOriginal": "Paladin",
   "nome": "Paladino",
-  "descricao": "Campeão juramentado que combina treinamento marcial e poder sagrado para defender ideais e combater forças ameaçadoras.",
+  "descricao": "Guerreiro juramentado que une disciplina marcial a poderes sagrados.",
+  "sistema": "dnd5e-2024",
+  "edicao": 2024,
+  "fonte": {
+    "livro": "Player's Handbook (2024)",
+    "arquivo": "docs/PlayersHandbook2024.pdf",
+    "paginasPdf": [
+      108,
+      109,
+      110,
+      111,
+      112,
+      113,
+      114,
+      115,
+      116
+    ],
+    "referenciaOficial": "https://www.dndbeyond.com/sources/dnd/br-2024/character-classes",
+    "tratamento": "Resumo e paráfrase em português; IDs estáveis derivados dos nomes originais em inglês."
+  },
+  "referencias": {
+    "atributosPrincipaisIds": [
+      "strength",
+      "charisma"
+    ],
+    "dadoVida": "d10",
+    "salvaguardasIds": [
+      "wisdom",
+      "charisma"
+    ],
+    "periciasEscolha": 2,
+    "periciasIds": [
+      "athletics",
+      "insight",
+      "intimidation",
+      "medicine",
+      "persuasion",
+      "religion"
+    ],
+    "proficienciaArmasIds": [
+      "simple-weapons",
+      "martial-weapons"
+    ],
+    "treinamentoArmaduraIds": [
+      "light-armor",
+      "medium-armor",
+      "heavy-armor",
+      "shield"
+    ],
+    "equipamentoInicial": {
+      "opcaoA": [
+        {
+          "id": "chain-mail",
+          "quantidade": 1
+        },
+        {
+          "id": "shield",
+          "quantidade": 1
+        },
+        {
+          "id": "longsword",
+          "quantidade": 1
+        },
+        {
+          "id": "javelin",
+          "quantidade": 6
+        },
+        {
+          "id": "holy-symbol",
+          "quantidade": 1
+        },
+        {
+          "id": "priests-pack",
+          "quantidade": 1
+        },
+        {
+          "id": "gp",
+          "quantidade": 9
+        }
+      ],
+      "opcaoB": [
+        {
+          "id": "gp",
+          "quantidade": 150
+        }
+      ]
+    }
+  },
+  "multiclasse": {
+    "dadoVida": "d10",
+    "proficienciaArmasIds": [
+      "martial-weapons"
+    ],
+    "treinamentoArmaduraIds": [
+      "light-armor",
+      "medium-armor",
+      "shield"
+    ]
+  },
   "TP_Subclasse": "{Subclasse}",
+  "Car_Subclasse": "Juramento Sagrado",
   "niveis": [
-    {"nivel":1, "proficiencia":"+2", "caracteristicas":"Proficiência com armadura leve, média, pesada, escudos; Armas simples, marciais; Sabedoria salvamentos, Carisma salvamentos; Detectar bem/mal (ação), Impor mãos, Juramento (Devoto/Vingança/Antigo)", "truques":"–", "magias":["1","–","–","–","–","–","–","–","–"]},
-    {"nivel":2, "proficiencia":"+2", "caracteristicas":"Magia de Paladino, Estilo de Luta, Impor Mãos (cura)", "truques":"–", "magias":["2","–","–","–","–","–","–","–","–"]},
-    {"nivel":3, "proficiencia":"+2", "caracteristicas":"{Subclasse}, Canalizar Divindade", "truques":"–", "magias":["3","–","–","–","–","–","–","–","–"]},
-    {"nivel":4, "proficiencia":"+2", "caracteristicas":"Melhoria de Atributo, Canalizar Divindade (2 usos)", "truques":"–", "magias":["3","–","–","–","–","–","–","–","–"]},
-    {"nivel":5, "proficiencia":"+3", "caracteristicas":"Ataque Extra", "truques":"–", "magias":["4","2","–","–","–","–","–","–","–"]},
-    {"nivel":6, "proficiencia":"+3", "caracteristicas":"Aura de Proteção", "truques":"–", "magias":["4","2","–","–","–","–","–","–","–"]},
-    {"nivel":7, "proficiencia":"+3", "caracteristicas":"Subclasse 7", "truques":"–", "magias":["4","3","–","–","–","–","–","–","–"]},
-    {"nivel":8, "proficiencia":"+3", "caracteristicas":"Melhoria de Atributo, Aura de Conquista (10m)", "truques":"–", "magias":["4","3","2","–","–","–","–","–","–"]},
-    {"nivel":9, "proficiencia":"+4", "caracteristicas":"–", "truques":"–", "magias":["5","3","2","–","–","–","–","–","–"]},
-    {"nivel":10, "proficiencia":"+4", "caracteristicas":"Aura Divina", "truques":"–", "magias":["5","3","2","–","–","–","–","–","–"]},
-    {"nivel":11, "proficiencia":"+4", "caracteristicas":"Magia Melhorada", "truques":"–", "magias":["5","3","3","1","–","–","–","–","–"]},
-    {"nivel":12, "proficiencia":"+4", "caracteristicas":"Melhoria de Atributo", "truques":"–", "magias":["5","3","3","1","–","–","–","–","–"]},
-    {"nivel":13, "proficiencia":"+5", "caracteristicas":"Subclasse 13", "truques":"–", "magias":["5","3","3","2","–","–","–","–","–"]},
-    {"nivel":14, "proficiencia":"+5", "caracteristicas":"Limpeza", "truques":"–", "magias":["5","3","3","2","–","–","–","–","–"]},
-    {"nivel":15, "proficiencia":"+5", "caracteristicas":"Aura Melhorada (9m)", "truques":"–", "magias":["5","3","3","2","1","–","–","–","–"]},
-    {"nivel":16, "proficiencia":"+5", "caracteristicas":"Melhoria de Atributo", "truques":"–", "magias":["5","3","3","2","1","–","–","–","–"]},
-    {"nivel":17, "proficiencia":"+6", "caracteristicas":"Subclasse 17", "truques":"–", "magias":["5","3","3","2","2","–","–","–","–"]},
-    {"nivel":18, "proficiencia":"+6", "caracteristicas":"Aura Melhorada (9m)", "truques":"–", "magias":["5","3","3","2","2","1","–","–","–"]},
-    {"nivel":19, "proficiencia":"+6", "caracteristicas":"Melhoria de Atributo", "truques":"–", "magias":["5","3","3","2","2","1","–","–","–"]},
-    {"nivel":20, "proficiencia":"+6", "caracteristicas":"Santo Guerreiro", "truques":"–", "magias":["5","3","3","2","2","1","1","–","–"]}
-  ],
-  "subclasses": {
-    "Juramento Devoto": {
-      "3": {"add": ["Santuário Sagrado, Embaraço"]},
-      "7": {"add": ["Aura Sagrada"]},
-      "15": {"add": ["Círculo Sagrado"]},
-      "20": {"add": ["Emanação Sagrada"]}
+    {
+      "nivel": "1°",
+      "proficiencia": "+2",
+      "caracteristicas": "Impor as Mãos, Conjuração, Maestria em Armas",
+      "canalizarDivindade": 0,
+      "magiasPreparadas": 2,
+      "magias": [
+        2
+      ],
+      "truques": "—",
+      "caracteristicasIds": [
+        "lay-on-hands",
+        "spellcasting",
+        "weapon-mastery"
+      ]
     },
-    "Juramento de Vingança": {
-      "3": {"add": ["Juramento de Ódio", "Aceleramento Abençoado"]},
-      "7": {"add": ["Voto de Inimigo"]},
-      "15": {"add": ["Fúria Relentless"]}
+    {
+      "nivel": "2°",
+      "proficiencia": "+2",
+      "caracteristicas": "Estilo de Luta, Golpe do Paladino",
+      "canalizarDivindade": 0,
+      "magiasPreparadas": 3,
+      "magias": [
+        2
+      ],
+      "truques": "—",
+      "caracteristicasIds": [
+        "fighting-style",
+        "paladins-smite"
+      ]
+    },
+    {
+      "nivel": "3°",
+      "proficiencia": "+2",
+      "caracteristicas": "Canalizar Divindade, Subclasse de Paladino, Característica de Subclasse",
+      "canalizarDivindade": 2,
+      "magiasPreparadas": 4,
+      "magias": [
+        3
+      ],
+      "truques": "—",
+      "caracteristicasIds": [
+        "channel-divinity",
+        "paladin-subclass"
+      ]
+    },
+    {
+      "nivel": "4°",
+      "proficiencia": "+2",
+      "caracteristicas": "Aumento no Valor de Atributo",
+      "canalizarDivindade": 2,
+      "magiasPreparadas": 5,
+      "magias": [
+        3
+      ],
+      "truques": "—",
+      "caracteristicasIds": [
+        "ability-score-improvement"
+      ]
+    },
+    {
+      "nivel": "5°",
+      "proficiencia": "+3",
+      "caracteristicas": "Ataque Extra, Montaria Fiel",
+      "canalizarDivindade": 2,
+      "magiasPreparadas": 6,
+      "magias": [
+        4,
+        2
+      ],
+      "truques": "—",
+      "caracteristicasIds": [
+        "extra-attack",
+        "faithful-steed"
+      ]
+    },
+    {
+      "nivel": "6°",
+      "proficiencia": "+3",
+      "caracteristicas": "Aura de Proteção",
+      "canalizarDivindade": 2,
+      "magiasPreparadas": 6,
+      "magias": [
+        4,
+        2
+      ],
+      "truques": "—",
+      "caracteristicasIds": [
+        "aura-of-protection"
+      ]
+    },
+    {
+      "nivel": "7°",
+      "proficiencia": "+3",
+      "caracteristicas": "Característica de Subclasse",
+      "canalizarDivindade": 2,
+      "magiasPreparadas": 7,
+      "magias": [
+        4,
+        3
+      ],
+      "truques": "—",
+      "caracteristicasIds": []
+    },
+    {
+      "nivel": "8°",
+      "proficiencia": "+3",
+      "caracteristicas": "Aumento no Valor de Atributo",
+      "canalizarDivindade": 2,
+      "magiasPreparadas": 7,
+      "magias": [
+        4,
+        3
+      ],
+      "truques": "—",
+      "caracteristicasIds": [
+        "ability-score-improvement"
+      ]
+    },
+    {
+      "nivel": "9°",
+      "proficiencia": "+4",
+      "caracteristicas": "Repelir Inimigos",
+      "canalizarDivindade": 2,
+      "magiasPreparadas": 9,
+      "magias": [
+        4,
+        3,
+        2
+      ],
+      "truques": "—",
+      "caracteristicasIds": [
+        "abjure-foes"
+      ]
+    },
+    {
+      "nivel": "10°",
+      "proficiencia": "+4",
+      "caracteristicas": "Aura de Coragem",
+      "canalizarDivindade": 2,
+      "magiasPreparadas": 9,
+      "magias": [
+        4,
+        3,
+        2
+      ],
+      "truques": "—",
+      "caracteristicasIds": [
+        "aura-of-courage"
+      ]
+    },
+    {
+      "nivel": "11°",
+      "proficiencia": "+4",
+      "caracteristicas": "Golpes Radiantes",
+      "canalizarDivindade": 3,
+      "magiasPreparadas": 10,
+      "magias": [
+        4,
+        3,
+        3
+      ],
+      "truques": "—",
+      "caracteristicasIds": [
+        "radiant-strikes"
+      ]
+    },
+    {
+      "nivel": "12°",
+      "proficiencia": "+4",
+      "caracteristicas": "Aumento no Valor de Atributo",
+      "canalizarDivindade": 3,
+      "magiasPreparadas": 10,
+      "magias": [
+        4,
+        3,
+        3
+      ],
+      "truques": "—",
+      "caracteristicasIds": [
+        "ability-score-improvement"
+      ]
+    },
+    {
+      "nivel": "13°",
+      "proficiencia": "+5",
+      "caracteristicas": "—",
+      "canalizarDivindade": 3,
+      "magiasPreparadas": 11,
+      "magias": [
+        4,
+        3,
+        3,
+        1
+      ],
+      "truques": "—",
+      "caracteristicasIds": []
+    },
+    {
+      "nivel": "14°",
+      "proficiencia": "+5",
+      "caracteristicas": "Toque Restaurador",
+      "canalizarDivindade": 3,
+      "magiasPreparadas": 11,
+      "magias": [
+        4,
+        3,
+        3,
+        1
+      ],
+      "truques": "—",
+      "caracteristicasIds": [
+        "restoring-touch"
+      ]
+    },
+    {
+      "nivel": "15°",
+      "proficiencia": "+5",
+      "caracteristicas": "Característica de Subclasse",
+      "canalizarDivindade": 3,
+      "magiasPreparadas": 12,
+      "magias": [
+        4,
+        3,
+        3,
+        2,
+        1
+      ],
+      "truques": "—",
+      "caracteristicasIds": []
+    },
+    {
+      "nivel": "16°",
+      "proficiencia": "+5",
+      "caracteristicas": "Aumento no Valor de Atributo",
+      "canalizarDivindade": 3,
+      "magiasPreparadas": 12,
+      "magias": [
+        4,
+        3,
+        3,
+        2,
+        1
+      ],
+      "truques": "—",
+      "caracteristicasIds": [
+        "ability-score-improvement"
+      ]
+    },
+    {
+      "nivel": "17°",
+      "proficiencia": "+6",
+      "caracteristicas": "—",
+      "canalizarDivindade": 3,
+      "magiasPreparadas": 14,
+      "magias": [
+        4,
+        3,
+        3,
+        3,
+        1
+      ],
+      "truques": "—",
+      "caracteristicasIds": []
+    },
+    {
+      "nivel": "18°",
+      "proficiencia": "+6",
+      "caracteristicas": "Expansão da Aura",
+      "canalizarDivindade": 3,
+      "magiasPreparadas": 14,
+      "magias": [
+        4,
+        3,
+        3,
+        3,
+        1
+      ],
+      "truques": "—",
+      "caracteristicasIds": [
+        "aura-expansion"
+      ]
+    },
+    {
+      "nivel": "19°",
+      "proficiencia": "+6",
+      "caracteristicas": "Dádiva Épica",
+      "canalizarDivindade": 3,
+      "magiasPreparadas": 15,
+      "magias": [
+        4,
+        3,
+        3,
+        3,
+        2
+      ],
+      "truques": "—",
+      "caracteristicasIds": [
+        "epic-boon"
+      ]
+    },
+    {
+      "nivel": "20°",
+      "proficiencia": "+6",
+      "caracteristicas": "Característica de Subclasse",
+      "canalizarDivindade": 3,
+      "magiasPreparadas": 15,
+      "magias": [
+        4,
+        3,
+        3,
+        3,
+        2
+      ],
+      "truques": "—",
+      "caracteristicasIds": []
+    }
+  ],
+  "caracteristicasClasse": [
+    {
+      "id": "lay-on-hands",
+      "nomeOriginal": "Lay On Hands",
+      "nome": "Impor as Mãos",
+      "nivel": 1,
+      "descricao": "Reserva de cura igual a cinco vezes seu nível. Com Ação Bônus, toque criatura e gaste pontos para restaurar PV; 5 pontos removem Envenenado. A reserva retorna após Descanso Longo."
+    },
+    {
+      "id": "spellcasting",
+      "nomeOriginal": "Spellcasting",
+      "nome": "Conjuração",
+      "nivel": 1,
+      "descricao": "Prepare magias da lista de Paladino após Descanso Longo; Carisma é o atributo de conjuração. Pode trocar uma magia preparada após cada descanso."
+    },
+    {
+      "id": "weapon-mastery",
+      "nomeOriginal": "Weapon Mastery",
+      "nome": "Maestria em Armas",
+      "nivel": 1,
+      "descricao": "Use as propriedades de Maestria de duas armas com que tenha proficiência; troca as escolhas após Descanso Longo."
+    },
+    {
+      "id": "fighting-style",
+      "nomeOriginal": "Fighting Style",
+      "nome": "Estilo de Luta",
+      "nivel": 2,
+      "descricao": "Recebe um talento Estilo de Luta elegível ou Blessed Warrior, que concede dois truques da lista de Clérigo."
+    },
+    {
+      "id": "paladins-smite",
+      "nomeOriginal": "Paladin’s Smite",
+      "nome": "Golpe do Paladino",
+      "nivel": 2,
+      "descricao": "Sempre tem Divine Smite preparada; pode conjurá-la uma vez sem gastar espaço por Descanso Longo."
+    },
+    {
+      "id": "channel-divinity",
+      "nomeOriginal": "Channel Divinity",
+      "nome": "Canalizar Divindade",
+      "nivel": 3,
+      "descricao": "Começa com Sentido Divino. Dois usos; recupera um em Descanso Curto e todos em Descanso Longo; recebe um uso adicional no nível 11."
+    },
+    {
+      "id": "paladin-subclass",
+      "nomeOriginal": "Paladin Subclass",
+      "nome": "Subclasse de Paladino",
+      "nivel": 3,
+      "descricao": "Escolha um Juramento Sagrado. Recebe características nos níveis 3, 7, 15 e 20."
+    },
+    {
+      "id": "ability-score-improvement",
+      "nomeOriginal": "Ability Score Improvement",
+      "nome": "Aumento no Valor de Atributo",
+      "nivel": 4,
+      "descricao": "Recebe o talento Aumento no Valor de Atributo ou outro talento elegível. Repete nos níveis 8, 12 e 16."
+    },
+    {
+      "id": "extra-attack",
+      "nomeOriginal": "Extra Attack",
+      "nome": "Ataque Extra",
+      "nivel": 5,
+      "descricao": "Pode atacar duas vezes em vez de uma ao realizar a ação Atacar."
+    },
+    {
+      "id": "faithful-steed",
+      "nomeOriginal": "Faithful Steed",
+      "nome": "Montaria Fiel",
+      "nivel": 5,
+      "descricao": "Sempre tem Find Steed preparada e pode conjurá-la uma vez sem gastar espaço por Descanso Longo."
+    },
+    {
+      "id": "aura-of-protection",
+      "nomeOriginal": "Aura of Protection",
+      "nome": "Aura de Proteção",
+      "nivel": 6,
+      "descricao": "Você e aliados numa Emanação de 3 m recebem bônus em salvaguardas igual ao modificador de Carisma (mínimo +1)."
+    },
+    {
+      "id": "abjure-foes",
+      "nomeOriginal": "Abjure Foes",
+      "nome": "Repelir Inimigos",
+      "nivel": 9,
+      "descricao": "Gaste Canalizar Divindade para amedrontar criaturas escolhidas visíveis a 18 m que falhem salvaguarda de Sabedoria."
+    },
+    {
+      "id": "aura-of-courage",
+      "nomeOriginal": "Aura of Courage",
+      "nome": "Aura de Coragem",
+      "nivel": 10,
+      "descricao": "Você e aliados na Aura de Proteção ficam imunes à condição Amedrontado."
+    },
+    {
+      "id": "radiant-strikes",
+      "nomeOriginal": "Radiant Strikes",
+      "nome": "Golpes Radiantes",
+      "nivel": 11,
+      "descricao": "Ataques com arma corpo a corpo ou Golpes Desarmados causam 1d8 de dano Radiante adicional."
+    },
+    {
+      "id": "restoring-touch",
+      "nomeOriginal": "Restoring Touch",
+      "nome": "Toque Restaurador",
+      "nivel": 14,
+      "descricao": "Ao usar Impor as Mãos, pode remover Cego, Enfeitiçado, Surdo, Amedrontado, Paralisado ou Atordoado, gastando 5 PV da reserva por condição."
+    },
+    {
+      "id": "aura-expansion",
+      "nomeOriginal": "Aura Expansion",
+      "nome": "Expansão da Aura",
+      "nivel": 18,
+      "descricao": "A Aura de Proteção passa a ter alcance de 9 m."
+    },
+    {
+      "id": "epic-boon",
+      "nomeOriginal": "Epic Boon",
+      "nome": "Dádiva Épica",
+      "nivel": 19,
+      "descricao": "Recebe um talento Dádiva Épica ou outro talento elegível."
+    }
+  ],
+  "listaMagiasIds": {
+    "1": [
+      "bless",
+      "command",
+      "compelled-duel",
+      "cure-wounds",
+      "detect-evil-and-good",
+      "detect-magic",
+      "detect-poison-and-disease",
+      "divine-favor",
+      "divine-smite",
+      "heroism",
+      "protection-from-evil-and-good",
+      "purify-food-and-drink",
+      "searing-smite",
+      "shield-of-faith",
+      "thunderous-smite",
+      "wrathful-smite"
+    ],
+    "2": [
+      "aid",
+      "find-steed",
+      "gentle-repose",
+      "lesser-restoration",
+      "locate-object",
+      "magic-weapon",
+      "prayer-of-healing",
+      "protection-from-poison",
+      "shining-smite",
+      "warding-bond",
+      "zone-of-truth"
+    ],
+    "3": [
+      "aura-of-vitality",
+      "blinding-smite",
+      "create-food-and-water",
+      "crusaders-mantle",
+      "daylight",
+      "dispel-magic",
+      "elemental-weapon",
+      "magic-circle",
+      "remove-curse",
+      "revivify"
+    ],
+    "4": [
+      "aura-of-life",
+      "aura-of-purity",
+      "banishment",
+      "death-ward",
+      "locate-creature",
+      "staggering-smite"
+    ],
+    "5": [
+      "banishing-smite",
+      "circle-of-power",
+      "destructive-wave",
+      "dispel-evil-and-good",
+      "geas",
+      "greater-restoration",
+      "raise-dead",
+      "summon-celestial"
+    ]
+  },
+  "subclasses": {
+    "Juramento da Devoção": {
+      "3": {
+        "add": [
+          "Arma Sagrada"
+        ]
+      },
+      "7": {
+        "add": [
+          "Aura de Devoção"
+        ]
+      },
+      "15": {
+        "add": [
+          "Golpe Protetor"
+        ]
+      },
+      "20": {
+        "add": [
+          "Nimbo Sagrado"
+        ]
+      },
+      "id": "oath-of-devotion",
+      "nomeOriginal": "Oath of Devotion",
+      "aliasesLegados": [
+        "Juramento Devoto",
+        "Juramento da Devoção"
+      ],
+      "caracteristicas": [
+        {
+          "id": "sacred-weapon",
+          "nomeOriginal": "Sacred Weapon",
+          "nome": "Arma Sagrada",
+          "nivel": 3,
+          "descricao": "Canalize poder divino para imbuir uma arma, somar Carisma aos ataques e causar dano Radiante."
+        },
+        {
+          "id": "aura-of-devotion",
+          "nomeOriginal": "Aura of Devotion",
+          "nome": "Aura de Devoção",
+          "nivel": 7,
+          "descricao": "Você e aliados na aura ficam imunes a Enfeitiçado."
+        },
+        {
+          "id": "smite-of-protection",
+          "nomeOriginal": "Smite of Protection",
+          "nome": "Golpe Protetor",
+          "nivel": 15,
+          "descricao": "Ao conjurar Divine Smite, concede Meia Cobertura a você e aliados na aura até seu próximo turno."
+        },
+        {
+          "id": "holy-nimbus",
+          "nomeOriginal": "Holy Nimbus",
+          "nome": "Nimbo Sagrado",
+          "nivel": 20,
+          "descricao": "Por 10 minutos, sua aura emite luz solar, protege contra criaturas Fiend e causa dano Radiante a inimigos."
+        }
+      ]
+    },
+    "Juramento da Glória": {
+      "3": {
+        "add": [
+          "Atleta Inigualável",
+          "Golpe Inspirador"
+        ]
+      },
+      "7": {
+        "add": [
+          "Aura de Alacridade"
+        ]
+      },
+      "15": {
+        "add": [
+          "Defesa Gloriosa"
+        ]
+      },
+      "20": {
+        "add": [
+          "Lenda Viva"
+        ]
+      },
+      "id": "oath-of-glory",
+      "nomeOriginal": "Oath of Glory",
+      "aliasesLegados": [
+        "Juramento da Glória"
+      ],
+      "caracteristicas": [
+        {
+          "id": "peerless-athlete",
+          "nomeOriginal": "Peerless Athlete",
+          "nome": "Atleta Inigualável",
+          "nivel": 3,
+          "descricao": "Canalize Divindade para obter vantagem em Atletismo e Acrobacia e ampliar saltos por 1 hora."
+        },
+        {
+          "id": "inspiring-smite",
+          "nomeOriginal": "Inspiring Smite",
+          "nome": "Golpe Inspirador",
+          "nivel": 3,
+          "descricao": "Após Divine Smite, distribua PV temporários entre criaturas próximas."
+        },
+        {
+          "id": "aura-of-alacrity",
+          "nomeOriginal": "Aura of Alacrity",
+          "nome": "Aura de Alacridade",
+          "nivel": 7,
+          "descricao": "Sua velocidade aumenta; aliados que entram ou começam o turno na aura também ganham velocidade."
+        },
+        {
+          "id": "glorious-defense",
+          "nomeOriginal": "Glorious Defense",
+          "nome": "Defesa Gloriosa",
+          "nivel": 15,
+          "descricao": "Use reação para aumentar CA sua ou de aliado; se o ataque errar, pode contra-atacar."
+        },
+        {
+          "id": "living-legend",
+          "nomeOriginal": "Living Legend",
+          "nome": "Lenda Viva",
+          "nivel": 20,
+          "descricao": "Por 10 minutos, recebe benefícios para ataques, salvaguardas e uso de Canalizar Divindade."
+        }
+      ]
+    },
+    "Juramento dos Antigos": {
+      "3": {
+        "add": [
+          "Fúria da Natureza"
+        ]
+      },
+      "7": {
+        "add": [
+          "Aura de Proteção"
+        ]
+      },
+      "15": {
+        "add": [
+          "Sentinela Imortal"
+        ]
+      },
+      "20": {
+        "add": [
+          "Campeão Ancião"
+        ]
+      },
+      "id": "oath-of-the-ancients",
+      "nomeOriginal": "Oath of the Ancients",
+      "aliasesLegados": [
+        "Juramento dos Antigos"
+      ],
+      "caracteristicas": [
+        {
+          "id": "natures-wrath",
+          "nomeOriginal": "Nature’s Wrath",
+          "nome": "Fúria da Natureza",
+          "nivel": 3,
+          "descricao": "Canalize Divindade para enredar criaturas próximas com vinhas espectrais."
+        },
+        {
+          "id": "aura-of-warding",
+          "nomeOriginal": "Aura of Warding",
+          "nome": "Aura de Proteção",
+          "nivel": 7,
+          "descricao": "Você e aliados na aura têm resistência a dano Necrótico, Psíquico e Radiante."
+        },
+        {
+          "id": "undying-sentinel",
+          "nomeOriginal": "Undying Sentinel",
+          "nome": "Sentinela Imortal",
+          "nivel": 15,
+          "descricao": "Ao cair a 0 PV, pode ficar com 1 PV; envelhece mais lentamente."
+        },
+        {
+          "id": "elder-champion",
+          "nomeOriginal": "Elder Champion",
+          "nome": "Campeão Ancião",
+          "nivel": 20,
+          "descricao": "Transforma-se por 1 minuto, recupera pontos de vida e fortalece conjuração e aura."
+        }
+      ]
+    },
+    "Juramento da Vingança": {
+      "3": {
+        "add": [
+          "Voto de Inimizade"
+        ]
+      },
+      "7": {
+        "add": [
+          "Vingador Implacável"
+        ]
+      },
+      "15": {
+        "add": [
+          "Alma da Vingança"
+        ]
+      },
+      "20": {
+        "add": [
+          "Anjo Vingador"
+        ]
+      },
+      "id": "oath-of-vengeance",
+      "nomeOriginal": "Oath of Vengeance",
+      "aliasesLegados": [
+        "Juramento da Vingança"
+      ],
+      "caracteristicas": [
+        {
+          "id": "vow-of-enmity",
+          "nomeOriginal": "Vow of Enmity",
+          "nome": "Voto de Inimizade",
+          "nivel": 3,
+          "descricao": "Canalize Divindade para obter vantagem nos ataques contra inimigo designado."
+        },
+        {
+          "id": "relentless-avenger",
+          "nomeOriginal": "Relentless Avenger",
+          "nome": "Vingador Implacável",
+          "nivel": 7,
+          "descricao": "Ao acertar com Ataque de Oportunidade, pode mover-se sem provocar ataques de oportunidade."
+        },
+        {
+          "id": "soul-of-vengeance",
+          "nomeOriginal": "Soul of Vengeance",
+          "nome": "Alma da Vingança",
+          "nivel": 15,
+          "descricao": "Quando alvo do Voto de Inimizade ataca, pode responder com reação."
+        },
+        {
+          "id": "avenging-angel",
+          "nomeOriginal": "Avenging Angel",
+          "nome": "Anjo Vingador",
+          "nivel": 20,
+          "descricao": "Por 10 minutos, ganha voo e pode amedrontar inimigos ao ativar a forma."
+        }
+      ]
     }
   },
   "descricoes": {
-    "Detectar bem/mal": "Como ação, sinta criaturas celestiais, diabos, elementais, fadas dentro 18m (sem bloqueios). Não precisa concentração após 5º nível.",
-    "Impor mãos": "Toque aliado, cura PV = pool (metade nível). Gastar pool ou doença. Pool = 5x nível.",
-    "Magia de Paladino": "Prepare após descanso longo = Carisma mod + metade nível. Foco sagrado.",
-    "Estilo de Luta": "Escolha: Defesa (+1 CA), Destreza (+2 ataques des), Duelling (+2 dano 1 arma), Grande Arma (re-rolar 1-2), Proteção (reação +prof DES save aliado), Ataque Duas Armas (dano STR/DEX).",
-    "Canalizar Divindade": "1/resto curto (2 em 4º). Subclasse define efeitos.",
-    "Aura de Proteção": "Aliados 3m +prof saves. Conhecimento Charisma 10m.",
-    "Limpeza": "Toque acaba doença/maldição (CON save nível).",
-    "Santo Guerreiro": "Impor Mãos cura doença/veneno; destruir morto-vivo CR<seu nível/2>."
-  }
+    "Impor as Mãos": "Reserva de cura igual a cinco vezes seu nível. Com Ação Bônus, toque criatura e gaste pontos para restaurar PV; 5 pontos removem Envenenado. A reserva retorna após Descanso Longo.",
+    "Conjuração": "Prepare magias da lista de Paladino após Descanso Longo; Carisma é o atributo de conjuração. Pode trocar uma magia preparada após cada descanso.",
+    "Maestria em Armas": "Use as propriedades de Maestria de duas armas com que tenha proficiência; troca as escolhas após Descanso Longo.",
+    "Estilo de Luta": "Recebe um talento Estilo de Luta elegível ou Blessed Warrior, que concede dois truques da lista de Clérigo.",
+    "Golpe do Paladino": "Sempre tem Divine Smite preparada; pode conjurá-la uma vez sem gastar espaço por Descanso Longo.",
+    "Canalizar Divindade": "Começa com Sentido Divino. Dois usos; recupera um em Descanso Curto e todos em Descanso Longo; recebe um uso adicional no nível 11.",
+    "Subclasse de Paladino": "Escolha um Juramento Sagrado. Recebe características nos níveis 3, 7, 15 e 20.",
+    "Aumento no Valor de Atributo": "Recebe o talento Aumento no Valor de Atributo ou outro talento elegível. Repete nos níveis 8, 12 e 16.",
+    "Ataque Extra": "Pode atacar duas vezes em vez de uma ao realizar a ação Atacar.",
+    "Montaria Fiel": "Sempre tem Find Steed preparada e pode conjurá-la uma vez sem gastar espaço por Descanso Longo.",
+    "Aura de Proteção": "Você e aliados na aura têm resistência a dano Necrótico, Psíquico e Radiante.",
+    "Repelir Inimigos": "Gaste Canalizar Divindade para amedrontar criaturas escolhidas visíveis a 18 m que falhem salvaguarda de Sabedoria.",
+    "Aura de Coragem": "Você e aliados na Aura de Proteção ficam imunes à condição Amedrontado.",
+    "Golpes Radiantes": "Ataques com arma corpo a corpo ou Golpes Desarmados causam 1d8 de dano Radiante adicional.",
+    "Toque Restaurador": "Ao usar Impor as Mãos, pode remover Cego, Enfeitiçado, Surdo, Amedrontado, Paralisado ou Atordoado, gastando 5 PV da reserva por condição.",
+    "Expansão da Aura": "A Aura de Proteção passa a ter alcance de 9 m.",
+    "Dádiva Épica": "Recebe um talento Dádiva Épica ou outro talento elegível.",
+    "Arma Sagrada": "Canalize poder divino para imbuir uma arma, somar Carisma aos ataques e causar dano Radiante.",
+    "Aura de Devoção": "Você e aliados na aura ficam imunes a Enfeitiçado.",
+    "Golpe Protetor": "Ao conjurar Divine Smite, concede Meia Cobertura a você e aliados na aura até seu próximo turno.",
+    "Nimbo Sagrado": "Por 10 minutos, sua aura emite luz solar, protege contra criaturas Fiend e causa dano Radiante a inimigos.",
+    "Atleta Inigualável": "Canalize Divindade para obter vantagem em Atletismo e Acrobacia e ampliar saltos por 1 hora.",
+    "Golpe Inspirador": "Após Divine Smite, distribua PV temporários entre criaturas próximas.",
+    "Aura de Alacridade": "Sua velocidade aumenta; aliados que entram ou começam o turno na aura também ganham velocidade.",
+    "Defesa Gloriosa": "Use reação para aumentar CA sua ou de aliado; se o ataque errar, pode contra-atacar.",
+    "Lenda Viva": "Por 10 minutos, recebe benefícios para ataques, salvaguardas e uso de Canalizar Divindade.",
+    "Fúria da Natureza": "Canalize Divindade para enredar criaturas próximas com vinhas espectrais.",
+    "Sentinela Imortal": "Ao cair a 0 PV, pode ficar com 1 PV; envelhece mais lentamente.",
+    "Campeão Ancião": "Transforma-se por 1 minuto, recupera pontos de vida e fortalece conjuração e aura.",
+    "Voto de Inimizade": "Canalize Divindade para obter vantagem nos ataques contra inimigo designado.",
+    "Vingador Implacável": "Ao acertar com Ataque de Oportunidade, pode mover-se sem provocar ataques de oportunidade.",
+    "Alma da Vingança": "Quando alvo do Voto de Inimizade ataca, pode responder com reação.",
+    "Anjo Vingador": "Por 10 minutos, ganha voo e pode amedrontar inimigos ao ativar a forma."
+  },
+  "observacoes": [
+    "Magias identificadas por IDs ingleses, inclusive quando ainda não constarem no catálogo global.",
+    "Descrições são paráfrases resumidas do PHB 2024."
+  ]
 }

@@ -19,6 +19,19 @@
       className: get("classeNomeID"), subclass: get("subclasse"), species: get("racaID"),
       lineage: get("subraca"), background: get("antecedenteID"), alignment: get("alinhamentoID"),
     };
+    const especieCard = get("cabecalhoEspecie")?.closest(".cabecalho-detail");
+    if (especieCard) {
+      especieCard.classList.add("cabecalho-especie-interativa");
+      especieCard.setAttribute("role", "button");
+      especieCard.setAttribute("tabindex", "0");
+      const abrirEspecie = () => window.FichaDnDEspecies?.abrirModal?.(especieCard);
+      especieCard.addEventListener("click", abrirEspecie);
+      especieCard.addEventListener("keydown", (event) => {
+        if (event.key !== "Enter" && event.key !== " ") return;
+        event.preventDefault();
+        abrirEspecie();
+      });
+    }
     Object.defineProperty(source, "subclass", { get: () => get("subclasse"), enumerable: true });
     const draft = {
       name: get("cabecalhoEditNome"), player: get("cabecalhoEditJogador"), photo: get("cabecalhoEditFoto"),
@@ -43,6 +56,13 @@
       const catalog = window.DND_PERSONAGEM_OPTIONS || {};
       const key = normalized(chosenBase.value);
       const legacy = kind === "subclass" && get("classeRegrasEdicao")?.value === "2014";
+      const species2024 = kind === "lineage" ? window.FichaDnDEspecies?.obter(chosenBase.value) : null;
+      if (species2024) {
+        target.replaceChildren(new Option("Selecione a linhagem", ""));
+        for (const item of species2024.linhagens || []) target.add(new Option(item.nome, item.id));
+        target.value = selected || "";
+        return;
+      }
       const list = kind === "subclass"
         ? (legacy ? catalog.subclassesLegado2014?.[key] : catalog.subclasses?.[key])
         : catalog.subracas?.[key];
@@ -107,8 +127,35 @@
       fillDraft();
       if (typeof window.fecharConfigModal === "function") window.fecharConfigModal();
     });
-    get("cabecalhoClasseCard").addEventListener("click", () => get("abrirConsultaCaracteristicaClasse")?.click());
+    get("cabecalhoClasseCard").addEventListener("click", () => {
+      const personalizada = get("adicionarCaracteristicaPersonalizadaClasse");
+      if (personalizada) personalizada.dataset.categoria = "classe";
+      get("abrirConsultaCaracteristicaClasse")?.click();
+    });
     get("cabecalhoAntecedenteCard").addEventListener("click", () => get("btnInfoAntecedente")?.click());
+    const abrirSecaoCaracteristicas = (secao) => {
+      const categoria = secao.dataset.talentoCategoria;
+      if (categoria === "classe" || categoria === "arquetipo") {
+        const personalizada = get("adicionarCaracteristicaPersonalizadaClasse");
+        if (personalizada) personalizada.dataset.categoria = categoria;
+        if (categoria === "classe") get("cabecalhoClasseCard")?.click();
+        else get("abrirConsultaCaracteristicaClasse")?.click();
+      } else if (categoria === "raca") {
+        window.FichaDnDEspecies?.abrirModal?.(secao);
+      } else if (categoria === "antecedente") {
+        get("cabecalhoAntecedenteCard")?.click();
+      } else if (categoria === "outros") {
+        window.adicionarNovaCaracteristica?.("outros");
+      }
+    };
+    document.querySelectorAll(".talento-subtitulo-interativo").forEach((secao) => {
+      secao.addEventListener("click", () => abrirSecaoCaracteristicas(secao));
+      secao.addEventListener("keydown", (event) => {
+        if (event.key !== "Enter" && event.key !== " ") return;
+        event.preventDefault();
+        abrirSecaoCaracteristicas(secao);
+      });
+    });
     const alignmentDescriptions = {
       "LB": "Busca fazer o bem respeitando deveres e expectativas da comunidade. Costuma enfrentar injustiças e proteger quem precisa.",
       "NB": "Procura ajudar os outros e aliviar o sofrimento sem se prender rigidamente a regras ou tradições.",
@@ -146,6 +193,18 @@
     get("cabecalhoEditSalvar").addEventListener("click", async () => {
       const values = Object.fromEntries(Object.entries(draft).map(([key, field]) => [key, field.value.trim()]));
       const error = get("cabecalhoEditErro");
+      if (values.species !== source.species.value && Array.isArray(personagem?.propriedadesEspecie) && personagem.propriedadesEspecie.length) {
+        error.textContent = "Remova as propriedades importadas da espécie antes de trocá-la.";
+        error.hidden = false;
+        draft.species.focus();
+        return;
+      }
+      if (values.lineage !== source.lineage.value && personagem?.propriedadesEspecie?.some((item) => item.linhagemId)) {
+        error.textContent = "Remova as propriedades importadas da linhagem antes de trocá-la.";
+        error.hidden = false;
+        draft.lineage.focus();
+        return;
+      }
       if (values.photo) {
         let url;
         try { url = new URL(values.photo); } catch { url = null; }

@@ -73,7 +73,22 @@
       const valores = ids(escolhas[chave]);
       if (valores.length) limpas[chave] = valores;
     }
+    if (typeof escolhas.ferramentaNome === "string" && escolhas.ferramentaNome.trim()) limpas.ferramentaNome = escolhas.ferramentaNome.trim();
+    if (escolhas.periciasAntes && typeof escolhas.periciasAntes === "object") {
+      const anteriores = {};
+      for (const [id, valor] of Object.entries(escolhas.periciasAntes)) {
+        if (typeof id === "string" && /^[0-3]$/.test(String(valor))) anteriores[id] = Number(valor);
+      }
+      if (Object.keys(anteriores).length) limpas.periciasAntes = anteriores;
+    }
+    if (typeof escolhas.ferramentasAntes === "string") limpas.ferramentasAntes = escolhas.ferramentasAntes;
     if (["pacote", "ouro"].includes(escolhas.opcaoEquipamento)) limpas.opcaoEquipamento = escolhas.opcaoEquipamento;
+    if (typeof escolhas.equipamentoInstrumentoId === "string" && escolhas.equipamentoInstrumentoId.trim()) limpas.equipamentoInstrumentoId = escolhas.equipamentoInstrumentoId.trim();
+    if (typeof escolhas.equipamentoInstrumentoNome === "string" && escolhas.equipamentoInstrumentoNome.trim()) limpas.equipamentoInstrumentoNome = escolhas.equipamentoInstrumentoNome.trim();
+    if (typeof escolhas.equipamentoEscolhaId === "string" && escolhas.equipamentoEscolhaId.trim()) limpas.equipamentoEscolhaId = escolhas.equipamentoEscolhaId.trim();
+    if (typeof escolhas.equipamentoEscolhaNome === "string" && escolhas.equipamentoEscolhaNome.trim()) limpas.equipamentoEscolhaNome = escolhas.equipamentoEscolhaNome.trim();
+    const ouroAntes = numero(escolhas.ouroAntes);
+    if (ouroAntes !== null && ouroAntes >= 0) limpas.ouroAntes = ouroAntes;
     if (Array.isArray(escolhas.itens)) {
       const itens = escolhas.itens.filter((item) => item && typeof item.catalogoId === "string" && typeof item.itemId === "string")
         .map((item) => ({ catalogoId: item.catalogoId, itemId: item.itemId, quantidade: Math.max(1, Math.trunc(numero(item.quantidade) || 1)) }));

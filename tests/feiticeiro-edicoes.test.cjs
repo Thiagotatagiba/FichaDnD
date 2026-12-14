@@ -32,7 +32,7 @@ test('Feiticeiro novo usa 2024; ficha importada sem marcador permanece em 2014',
   assert.equal(determinar('feiticeiro', { dadosImportados: { classeData: JSON.stringify({ nome: 'Feiticeiro' }) } }), '2014');
   assert.equal(determinar('feiticeiro', { dadosImportados: { classeData: '' }, edicaoSalva: '2024' }), '2024');
   assert.equal(determinar('feiticeiro', { dadosImportados: { classeData: JSON.stringify({ sistema: 'dnd5e-2024' }) } }), '2024');
-  assert.equal(determinar('mago'), '');
+  assert.equal(determinar('mago'), '2024');
 });
 
 test('opções 2024 de Feiticeiro são quatro no nível 3, com opções PHB 2014 isoladas', () => {
@@ -67,7 +67,7 @@ test('carregador separa backup 2014 do catálogo embutido 2024', async () => {
 test('payload de criação marca Feiticeiro 2024 e não injeta símbolo sagrado', () => {
   const criador = fs.readFileSync(path.join(raiz, 'js/modules/criar-personagem.js'), 'utf8');
   const entrada = fs.readFileSync(path.join(raiz, 'js/modules/entrada-criacao.js'), 'utf8');
-  assert.match(criador, /classe\.value === "feiticeiro"[\s\S]*?personagem\.classeRegrasEdicao = "2024"/);
+  assert.match(criador, /else if \(classeValida\) \{\s*personagem\.classeRegrasEdicao = "2024"/);
   const opcoesContexto = { window: {}, document: { addEventListener() {} } };
   vm.runInNewContext(fs.readFileSync(path.join(raiz, 'js/data/personagem-opcoes.js'), 'utf8'), opcoesContexto);
   const inicio = entrada.indexOf('function validarPayloadCriacao(');
@@ -79,6 +79,6 @@ test('payload de criação marca Feiticeiro 2024 e não injeta símbolo sagrado'
   const ficha = { classeNomeID: 'feiticeiro', classeRegrasEdicao: '2024',
     for: 10, des: 10, con: 10, int: 10, sab: 10, car: 10 };
   assert.equal(contexto.validarPayloadCriacao(ficha), '');
-  assert.match(contexto.validarPayloadCriacao({ ...ficha, classeRegrasEdicao: '2014' }), /edição/);
+  assert.equal(contexto.validarPayloadCriacao({ ...ficha, classeRegrasEdicao: '2014' }), '');
   assert.equal(contexto.prepararPayloadCriacaoComEquipamento(ficha), ficha);
 });

@@ -1,47 +1,961 @@
 {
+  "id": "druid",
+  "nomeOriginal": "Druid",
   "nome": "Druida",
-  "descricao": "Guardião da natureza que conjura forças primordiais, transforma-se em formas naturais e mantém o equilíbrio do mundo vivo.",
+  "descricao": "Guardião da natureza que conjura magia primordial e assume formas do mundo natural.",
+  "sistema": "dnd5e-2024",
+  "edicao": 2024,
+  "fonte": {
+    "livro": "Player's Handbook (2024)",
+    "arquivo": "docs/PlayersHandbook2024.pdf",
+    "paginasPdf": [
+      78,
+      87
+    ],
+    "referenciaOficial": "https://www.dndbeyond.com/classes/2190878-druid",
+    "listaMagiasOficial": "https://www.dndbeyond.com/sources/dnd/br-2024/character-classes",
+    "tratamento": "Resumos em português; IDs derivados dos nomes originais ingleses."
+  },
+  "referencias": {
+    "atributosPrincipaisIds": [
+      "wisdom"
+    ],
+    "dadoVida": "d8",
+    "salvaguardasIds": [
+      "intelligence",
+      "wisdom"
+    ],
+    "periciasEscolha": 2,
+    "periciasIds": [
+      "arcana",
+      "animal-handling",
+      "insight",
+      "medicine",
+      "nature",
+      "perception",
+      "religion",
+      "survival"
+    ],
+    "proficienciaArmasIds": [
+      "club",
+      "dagger",
+      "dart",
+      "javelin",
+      "mace",
+      "quarterstaff",
+      "scimitar",
+      "sickle",
+      "sling",
+      "spear"
+    ],
+    "treinamentoArmaduraIds": [
+      "light-armor",
+      "medium-armor",
+      "shield"
+    ],
+    "focoItemId": "druidic-focus"
+  },
+  "multiclasse": {
+    "dadoVida": "d8",
+    "treinamentoArmaduraIds": [
+      "light-armor",
+      "shield"
+    ]
+  },
+  "listaMagiasIds": {
+    "0": [
+      "druidcraft",
+      "elementalism",
+      "guidance",
+      "mending",
+      "message",
+      "poison-spray",
+      "produce-flame",
+      "resistance",
+      "shillelagh",
+      "spare-the-dying",
+      "starry-wisp",
+      "thorn-whip",
+      "thunderclap"
+    ],
+    "1": [
+      "animal-friendship",
+      "charm-person",
+      "create-or-destroy-water",
+      "cure-wounds",
+      "detect-magic",
+      "detect-poison-and-disease",
+      "entangle",
+      "faerie-fire",
+      "fog-cloud",
+      "goodberry",
+      "healing-word",
+      "ice-knife",
+      "jump",
+      "longstrider",
+      "protection-from-evil-and-good",
+      "purify-food-and-drink",
+      "speak-with-animals",
+      "thunderwave"
+    ],
+    "2": [
+      "aid",
+      "animal-messenger",
+      "augury",
+      "barkskin",
+      "beast-sense",
+      "continual-flame",
+      "darkvision",
+      "enhance-ability",
+      "enlarge-reduce",
+      "find-traps",
+      "flame-blade",
+      "flaming-sphere",
+      "gust-of-wind",
+      "heat-metal",
+      "hold-person",
+      "lesser-restoration",
+      "locate-animals-or-plants",
+      "locate-object",
+      "moonbeam",
+      "pass-without-trace",
+      "protection-from-poison",
+      "spike-growth",
+      "summon-beast"
+    ],
+    "3": [
+      "aura-of-vitality",
+      "call-lightning",
+      "conjure-animals",
+      "daylight",
+      "dispel-magic",
+      "elemental-weapon",
+      "feign-death",
+      "meld-into-stone",
+      "plant-growth",
+      "protection-from-energy",
+      "revivify",
+      "sleet-storm",
+      "speak-with-plants",
+      "summon-fey",
+      "water-breathing",
+      "water-walk",
+      "wind-wall"
+    ],
+    "4": [
+      "blight",
+      "charm-monster",
+      "confusion",
+      "conjure-minor-elementals",
+      "conjure-woodland-beings",
+      "control-water",
+      "divination",
+      "dominate-beast",
+      "fire-shield",
+      "fount-of-moonlight",
+      "freedom-of-movement",
+      "giant-insect",
+      "grasping-vine",
+      "hallucinatory-terrain",
+      "ice-storm",
+      "locate-creature",
+      "polymorph",
+      "stone-shape",
+      "stoneskin",
+      "summon-elemental",
+      "wall-of-fire"
+    ],
+    "5": [
+      "antilife-shell",
+      "awaken",
+      "commune-with-nature",
+      "cone-of-cold",
+      "conjure-elemental",
+      "contagion",
+      "geas",
+      "greater-restoration",
+      "insect-plague",
+      "mass-cure-wounds",
+      "planar-binding",
+      "reincarnate",
+      "scrying",
+      "tree-stride",
+      "wall-of-stone"
+    ],
+    "6": [
+      "conjure-fey",
+      "find-the-path",
+      "flesh-to-stone",
+      "heal",
+      "heroes-feast",
+      "move-earth",
+      "sunbeam",
+      "transport-via-plants",
+      "wall-of-thorns",
+      "wind-walk"
+    ],
+    "7": [
+      "fire-storm",
+      "mirage-arcane",
+      "plane-shift",
+      "regenerate",
+      "reverse-gravity",
+      "symbol"
+    ],
+    "8": [
+      "animal-shapes",
+      "antipathy-sympathy",
+      "befuddlement",
+      "control-weather",
+      "earthquake",
+      "incendiary-cloud",
+      "sunburst",
+      "tsunami"
+    ],
+    "9": [
+      "foresight",
+      "shapechange",
+      "storm-of-vengeance",
+      "true-resurrection"
+    ]
+  },
   "TP_Subclasse": "{Subclasse}",
+  "Car_Subclasse": "Círculo Druídico",
   "niveis": [
-    {"nivel":1, "proficiencia":"+2", "caracteristicas":"Proficiência armadura leve, média, escudos(não metal); armas de druida, mace, scimitar; Inteligência saves, Sabedoria saves; Forma Selvagem, Magia Druídica, Círculo da Terra/Lua", "truques":"2", "magias":["2","–","–","–","–","–","–","–","–"]},
-    {"nivel":2, "proficiencia":"+2", "caracteristicas":"Círculo da Terra/Lua, Forma Selvagem Melhorada", "truques":"2", "magias":["3","–","–","–","–","–","–","–","–"]},
-    {"nivel":3, "proficiencia":"+2", "caracteristicas":"Subclasse Círculo", "truques":"2", "magias":["4","2","–","–","–","–","–","–","–"]},
-    {"nivel":4, "proficiencia":"+2", "caracteristicas":"Melhoria de Atributo, Forma Selvagem (dano)", "truques":"2", "magias":["4","2","–","–","–","–","–","–","–"]},
-    {"nivel":5, "proficiencia":"+3", "caracteristicas":"Subclasse 5", "truques":"2", "magias":["4","2","–","–","–","–","–","–","–"]},
-    {"nivel":6, "proficiencia":"+3", "caracteristicas":"Melhoria de Atributo de Círculo", "truques":"2", "magias":["4","3","2","–","–","–","–","–","–"]},
-    {"nivel":7, "proficiencia":"+3", "caracteristicas":"–", "truques":"2", "magias":["4","3","2","–","–","–","–","–","–"]},
-    {"nivel":8, "proficiencia":"+3", "caracteristicas":"Melhoria de Atributo, Forma Selvagem Elemental", "truques":"2", "magias":["4","3","2","1","–","–","–","–","–"]},
-    {"nivel":9, "proficiencia":"+4", "caracteristicas":"Subclasse 9", "truques":"2", "magias":["5","3","2","1","–","–","–","–","–"]},
-    {"nivel":10, "proficiencia":"+4", "caracteristicas":"Forma Selvagem Melhorada (CR2)", "truques":"2", "magias":["5","3","2","1","–","–","–","–","–"]},
-    {"nivel":11, "proficiencia":"+4", "caracteristicas":"–", "truques":"3", "magias":["5","3","2","2","–","–","–","–","–"]},
-    {"nivel":12, "proficiencia":"+4", "caracteristicas":"Melhoria de Atributo", "truques":"3", "magias":["5","3","2","2","1","–","–","–","–"]},
-    {"nivel":13, "proficiencia":"+5", "caracteristicas":"Subclasse 13", "truques":"3", "magias":["5","3","2","2","1","–","–","–","–"]},
-    {"nivel":14, "proficiencia":"+5", "caracteristicas":"Forma Selvagem Ilimitada", "truques":"3", "magias":["5","3","2","2","1","1","–","–","–"]},
-    {"nivel":15, "proficiencia":"+5", "caracteristicas":"Subclasse 15", "truques":"3", "magias":["5","3","2","2","1","1","–","–","–"]},
-    {"nivel":16, "proficiencia":"+5", "caracteristicas":"Melhoria de Atributo", "truques":"3", "magias":["5","3","2","2","1","1","1","–","–"]},
-    {"nivel":17, "proficiencia":"+6", "caracteristicas":"–", "truques":"3", "magias":["5","3","2","2","1","1","1","–","–"]},
-    {"nivel":18, "proficiencia":"+6", "caracteristicas":"Forma Selvagem Bestial (CR4)", "truques":"3", "magias":["5","3","2","2","1","1","1","1","–"]},
-    {"nivel":19, "proficiencia":"+6", "caracteristicas":"Melhoria de Atributo", "truques":"3", "magias":["5","3","2","2","1","1","1","1","1"]},
-    {"nivel":20, "proficiencia":"+6", "caracteristicas":"Archdruid", "truques":"4", "magias":["5","3","2","2","1","1","1","1","1"]}
+    {
+      "nivel": "1°",
+      "proficiencia": "+2",
+      "caracteristicas": "Conjuração, Druídico, Ordem Primal",
+      "truques": 2,
+      "magiasPreparadas": 4,
+      "magias": [
+        2
+      ],
+      "caracteristicasIds": [
+        "spellcasting",
+        "druidic",
+        "primal-order"
+      ],
+      "formaSelvagemUsos": 0
+    },
+    {
+      "nivel": "2°",
+      "proficiencia": "+2",
+      "caracteristicas": "Forma Selvagem, Companheiro Selvagem",
+      "truques": 2,
+      "magiasPreparadas": 5,
+      "magias": [
+        3
+      ],
+      "caracteristicasIds": [
+        "wild-shape",
+        "wild-companion"
+      ],
+      "formaSelvagemUsos": 2
+    },
+    {
+      "nivel": "3°",
+      "proficiencia": "+2",
+      "caracteristicas": "Característica de Subclasse",
+      "truques": 2,
+      "magiasPreparadas": 6,
+      "magias": [
+        4,
+        2
+      ],
+      "caracteristicasIds": [
+        "druid-subclass"
+      ],
+      "formaSelvagemUsos": 2
+    },
+    {
+      "nivel": "4°",
+      "proficiencia": "+2",
+      "caracteristicas": "Aumento no Valor de Atributo",
+      "truques": 3,
+      "magiasPreparadas": 7,
+      "magias": [
+        4,
+        3
+      ],
+      "caracteristicasIds": [
+        "ability-score-improvement"
+      ],
+      "formaSelvagemUsos": 2
+    },
+    {
+      "nivel": "5°",
+      "proficiencia": "+3",
+      "caracteristicas": "Ressurgência Selvagem",
+      "truques": 3,
+      "magiasPreparadas": 9,
+      "magias": [
+        4,
+        3,
+        2
+      ],
+      "caracteristicasIds": [
+        "wild-resurgence"
+      ],
+      "formaSelvagemUsos": 2
+    },
+    {
+      "nivel": "6°",
+      "proficiencia": "+3",
+      "caracteristicas": "Característica de Subclasse",
+      "truques": 3,
+      "magiasPreparadas": 10,
+      "magias": [
+        4,
+        3,
+        3
+      ],
+      "caracteristicasIds": [
+        "druid-subclass"
+      ],
+      "formaSelvagemUsos": 3
+    },
+    {
+      "nivel": "7°",
+      "proficiencia": "+3",
+      "caracteristicas": "Fúria Elemental",
+      "truques": 3,
+      "magiasPreparadas": 11,
+      "magias": [
+        4,
+        3,
+        3,
+        1
+      ],
+      "caracteristicasIds": [
+        "elemental-fury"
+      ],
+      "formaSelvagemUsos": 3
+    },
+    {
+      "nivel": "8°",
+      "proficiencia": "+3",
+      "caracteristicas": "—",
+      "truques": 3,
+      "magiasPreparadas": 12,
+      "magias": [
+        4,
+        3,
+        3,
+        2
+      ],
+      "caracteristicasIds": [],
+      "formaSelvagemUsos": 3
+    },
+    {
+      "nivel": "9°",
+      "proficiencia": "+4",
+      "caracteristicas": "—",
+      "truques": 3,
+      "magiasPreparadas": 14,
+      "magias": [
+        4,
+        3,
+        3,
+        3,
+        1
+      ],
+      "caracteristicasIds": [],
+      "formaSelvagemUsos": 3
+    },
+    {
+      "nivel": "10°",
+      "proficiencia": "+4",
+      "caracteristicas": "Característica de Subclasse",
+      "truques": 4,
+      "magiasPreparadas": 15,
+      "magias": [
+        4,
+        3,
+        3,
+        3,
+        2
+      ],
+      "caracteristicasIds": [
+        "druid-subclass"
+      ],
+      "formaSelvagemUsos": 3
+    },
+    {
+      "nivel": "11°",
+      "proficiencia": "+4",
+      "caracteristicas": "—",
+      "truques": 4,
+      "magiasPreparadas": 16,
+      "magias": [
+        4,
+        3,
+        3,
+        3,
+        2,
+        1
+      ],
+      "caracteristicasIds": [],
+      "formaSelvagemUsos": 3
+    },
+    {
+      "nivel": "12°",
+      "proficiencia": "+4",
+      "caracteristicas": "—",
+      "truques": 4,
+      "magiasPreparadas": 16,
+      "magias": [
+        4,
+        3,
+        3,
+        3,
+        2,
+        1
+      ],
+      "caracteristicasIds": [],
+      "formaSelvagemUsos": 3
+    },
+    {
+      "nivel": "13°",
+      "proficiencia": "+5",
+      "caracteristicas": "—",
+      "truques": 4,
+      "magiasPreparadas": 17,
+      "magias": [
+        4,
+        3,
+        3,
+        3,
+        2,
+        1,
+        1
+      ],
+      "caracteristicasIds": [],
+      "formaSelvagemUsos": 3
+    },
+    {
+      "nivel": "14°",
+      "proficiencia": "+5",
+      "caracteristicas": "Característica de Subclasse",
+      "truques": 4,
+      "magiasPreparadas": 17,
+      "magias": [
+        4,
+        3,
+        3,
+        3,
+        2,
+        1,
+        1
+      ],
+      "caracteristicasIds": [
+        "druid-subclass"
+      ],
+      "formaSelvagemUsos": 3
+    },
+    {
+      "nivel": "15°",
+      "proficiencia": "+5",
+      "caracteristicas": "Fúria Elemental Aprimorada",
+      "truques": 4,
+      "magiasPreparadas": 18,
+      "magias": [
+        4,
+        3,
+        3,
+        3,
+        2,
+        1,
+        1,
+        1
+      ],
+      "caracteristicasIds": [
+        "improved-elemental-fury"
+      ],
+      "formaSelvagemUsos": 3
+    },
+    {
+      "nivel": "16°",
+      "proficiencia": "+5",
+      "caracteristicas": "—",
+      "truques": 4,
+      "magiasPreparadas": 18,
+      "magias": [
+        4,
+        3,
+        3,
+        3,
+        2,
+        1,
+        1,
+        1
+      ],
+      "caracteristicasIds": [],
+      "formaSelvagemUsos": 3
+    },
+    {
+      "nivel": "17°",
+      "proficiencia": "+6",
+      "caracteristicas": "—",
+      "truques": 4,
+      "magiasPreparadas": 19,
+      "magias": [
+        4,
+        3,
+        3,
+        3,
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "caracteristicasIds": [],
+      "formaSelvagemUsos": 3
+    },
+    {
+      "nivel": "18°",
+      "proficiencia": "+6",
+      "caracteristicas": "Magias da Fera",
+      "truques": 4,
+      "magiasPreparadas": 20,
+      "magias": [
+        4,
+        3,
+        3,
+        3,
+        3,
+        1,
+        1,
+        1,
+        1
+      ],
+      "caracteristicasIds": [
+        "beast-spells"
+      ],
+      "formaSelvagemUsos": 3
+    },
+    {
+      "nivel": "19°",
+      "proficiencia": "+6",
+      "caracteristicas": "Dádiva Épica",
+      "truques": 4,
+      "magiasPreparadas": 21,
+      "magias": [
+        4,
+        3,
+        3,
+        3,
+        3,
+        2,
+        1,
+        1,
+        1
+      ],
+      "caracteristicasIds": [
+        "epic-boon"
+      ],
+      "formaSelvagemUsos": 3
+    },
+    {
+      "nivel": "20°",
+      "proficiencia": "+6",
+      "caracteristicas": "Arquidruida",
+      "truques": 4,
+      "magiasPreparadas": 22,
+      "magias": [
+        4,
+        3,
+        3,
+        3,
+        3,
+        2,
+        2,
+        1,
+        1
+      ],
+      "caracteristicasIds": [
+        "archdruid"
+      ],
+      "formaSelvagemUsos": 3
+    }
+  ],
+  "caracteristicasClasse": [
+    {
+      "id": "spellcasting",
+      "nomeOriginal": "Spellcasting",
+      "nome": "Conjuração",
+      "nivel": 1,
+      "descricao": "Sabedoria é o atributo de conjuração; prepara magias da lista de Druida após Descanso Longo.",
+      "atributoId": "wisdom",
+      "focoItemId": "druidic-focus"
+    },
+    {
+      "id": "druidic",
+      "nomeOriginal": "Druidic",
+      "nome": "Druídico",
+      "nivel": 1,
+      "descricao": "Conhece Druídico e pode deixar mensagens secretas nele."
+    },
+    {
+      "id": "primal-order",
+      "nomeOriginal": "Primal Order",
+      "nome": "Ordem Primal",
+      "nivel": 1,
+      "descricao": "Escolhe Guardião, que concede treinamento marcial e de armadura, ou Mago, que concede truque e perícia arcana."
+    },
+    {
+      "id": "wild-shape",
+      "nomeOriginal": "Wild Shape",
+      "nome": "Forma Selvagem",
+      "nivel": 2,
+      "descricao": "Transforma-se em Fera conhecida; usos e formas melhoram com o nível.",
+      "usosPorNivel": {
+        "2": 2,
+        "6": 3
+      }
+    },
+    {
+      "id": "wild-companion",
+      "nomeOriginal": "Wild Companion",
+      "nome": "Companheiro Selvagem",
+      "nivel": 2,
+      "descricao": "Gasta uso de Forma Selvagem para conjurar Encontrar Familiar sem componentes materiais.",
+      "magiaId": "find-familiar"
+    },
+    {
+      "id": "ability-score-improvement",
+      "nomeOriginal": "Ability Score Improvement",
+      "nome": "Aumento no Valor de Atributo",
+      "nivel": 4,
+      "descricao": "Recebe talento de Aumento no Valor de Atributo ou outro elegível; repete nos níveis 8, 12 e 16.",
+      "talentoId": "ability-score-improvement"
+    },
+    {
+      "id": "wild-resurgence",
+      "nomeOriginal": "Wild Resurgence",
+      "nome": "Ressurgência Selvagem",
+      "nivel": 5,
+      "descricao": "Pode converter usos entre Forma Selvagem e espaços de magia após Descanso Longo."
+    },
+    {
+      "id": "elemental-fury",
+      "nomeOriginal": "Elemental Fury",
+      "nome": "Fúria Elemental",
+      "nivel": 7,
+      "descricao": "Escolhe Potência Primal para aprimorar truques ou Ataque Primal para aprimorar ataques em Forma Selvagem."
+    },
+    {
+      "id": "improved-elemental-fury",
+      "nomeOriginal": "Improved Elemental Fury",
+      "nome": "Fúria Elemental Aprimorada",
+      "nivel": 15,
+      "descricao": "Melhora o benefício de Potência Primal ou Ataque Primal."
+    },
+    {
+      "id": "beast-spells",
+      "nomeOriginal": "Beast Spells",
+      "nome": "Magias da Fera",
+      "nivel": 18,
+      "descricao": "Pode conjurar muitas magias de Druida enquanto está em Forma Selvagem."
+    },
+    {
+      "id": "epic-boon",
+      "nomeOriginal": "Epic Boon",
+      "nome": "Dádiva Épica",
+      "nivel": 19,
+      "descricao": "Recebe uma Dádiva Épica ou outro talento elegível.",
+      "talentoId": "epic-boon"
+    },
+    {
+      "id": "archdruid",
+      "nomeOriginal": "Archdruid",
+      "nome": "Arquidruida",
+      "nivel": 20,
+      "descricao": "Recupera uso de Forma Selvagem ao rolar Iniciativa e pode usar Forma Selvagem sem limite, com duração reduzida."
+    },
+    {
+      "id": "druid-subclass",
+      "nomeOriginal": "Druid Subclass",
+      "nome": "Subclasse de Druida",
+      "nivel": 3,
+      "descricao": "Escolhe uma das quatro subclasses do Player’s Handbook 2024; recebe suas características nos níveis indicados na tabela."
+    }
   ],
   "subclasses": {
     "Círculo da Terra": {
-      "2": {"add": ["Magia Natural", "Círculo Spells"]},
-      "6": {"add": ["Resistência Natural"]},
-      "10": {"add": ["Restauro Natural"]},
-      "14": {"add": ["Nexus Místico"]}
+      "3": {
+        "add": [
+          "Auxílio da Terra"
+        ]
+      },
+      "6": {
+        "add": [
+          "Recuperação Natural"
+        ]
+      },
+      "10": {
+        "add": [
+          "Proteção da Natureza"
+        ]
+      },
+      "14": {
+        "add": [
+          "Santuário da Natureza"
+        ]
+      },
+      "id": "circle-of-the-land",
+      "nomeOriginal": "Circle of the Land",
+      "aliasesLegados": [
+        "Círculo da Terra"
+      ],
+      "caracteristicas": [
+        {
+          "id": "lands-aid",
+          "nomeOriginal": "Land’s Aid",
+          "nome": "Auxílio da Terra",
+          "nivel": 3,
+          "descricao": "Canaliza energia natural para causar dano e curar aliados próximos."
+        },
+        {
+          "id": "natural-recovery",
+          "nomeOriginal": "Natural Recovery",
+          "nome": "Recuperação Natural",
+          "nivel": 6,
+          "descricao": "Recupera espaços após descanso e conjura magia de baixo círculo sem espaço uma vez por descanso."
+        },
+        {
+          "id": "natures-ward",
+          "nomeOriginal": "Nature’s Ward",
+          "nome": "Proteção da Natureza",
+          "nivel": 10,
+          "descricao": "Resiste a tipos de dano e não pode ser Envenenado."
+        },
+        {
+          "id": "natures-sanctuary",
+          "nomeOriginal": "Nature’s Sanctuary",
+          "nome": "Santuário da Natureza",
+          "nivel": 14,
+          "descricao": "Criaturas naturais têm dificuldade para atacá-lo; pode proteger aliados."
+        }
+      ]
     },
     "Círculo da Lua": {
-      "2": {"add": ["Magia Combativa"]},
-      "6": {"add": ["Transformação Aprimorada"]},
-      "10": {"add": ["Formas de Combate"]},
-      "14": {"add": ["Metamorfose Elemental"]}
+      "3": {
+        "add": [
+          "Formas do Círculo"
+        ]
+      },
+      "6": {
+        "add": [
+          "Formas Aprimoradas"
+        ]
+      },
+      "10": {
+        "add": [
+          "Passo ao Luar"
+        ]
+      },
+      "14": {
+        "add": [
+          "Forma Lunar"
+        ]
+      },
+      "id": "circle-of-the-moon",
+      "nomeOriginal": "Circle of the Moon",
+      "aliasesLegados": [
+        "Círculo da Lua"
+      ],
+      "caracteristicas": [
+        {
+          "id": "circle-forms",
+          "nomeOriginal": "Circle Forms",
+          "nome": "Formas do Círculo",
+          "nivel": 3,
+          "descricao": "Aprimora Forma Selvagem, concede PV temporários e ataques mágicos."
+        },
+        {
+          "id": "improved-circle-forms",
+          "nomeOriginal": "Improved Circle Forms",
+          "nome": "Formas Aprimoradas",
+          "nivel": 6,
+          "descricao": "Eleva limite de desafio e melhora ataques das formas."
+        },
+        {
+          "id": "moonlight-step",
+          "nomeOriginal": "Moonlight Step",
+          "nome": "Passo ao Luar",
+          "nivel": 10,
+          "descricao": "Teleporta-se entre áreas de luz fraca ou escuridão."
+        },
+        {
+          "id": "lunar-form",
+          "nomeOriginal": "Lunar Form",
+          "nome": "Forma Lunar",
+          "nivel": 14,
+          "descricao": "Aprimora forma lunar e conjuração enquanto transformado."
+        }
+      ]
+    },
+    "Círculo do Mar": {
+      "3": {
+        "add": [
+          "Fúria do Mar"
+        ]
+      },
+      "6": {
+        "add": [
+          "Afinidade Aquática"
+        ]
+      },
+      "10": {
+        "add": [
+          "Nascido da Tempestade"
+        ]
+      },
+      "14": {
+        "add": [
+          "Dádiva Oceânica"
+        ]
+      },
+      "id": "circle-of-the-sea",
+      "nomeOriginal": "Circle of the Sea",
+      "aliasesLegados": [],
+      "caracteristicas": [
+        {
+          "id": "wrath-of-the-sea",
+          "nomeOriginal": "Wrath of the Sea",
+          "nome": "Fúria do Mar",
+          "nivel": 3,
+          "descricao": "Cria emanação que causa dano e empurra criaturas."
+        },
+        {
+          "id": "aquatic-affinity",
+          "nomeOriginal": "Aquatic Affinity",
+          "nome": "Afinidade Aquática",
+          "nivel": 6,
+          "descricao": "Ganha natação e respiração aquática e melhora a emanação."
+        },
+        {
+          "id": "stormborn",
+          "nomeOriginal": "Stormborn",
+          "nome": "Nascido da Tempestade",
+          "nivel": 10,
+          "descricao": "Ganha voo e resistência a dano elétrico e trovejante."
+        },
+        {
+          "id": "oceanic-gift",
+          "nomeOriginal": "Oceanic Gift",
+          "nome": "Dádiva Oceânica",
+          "nivel": 14,
+          "descricao": "Protege aliados na emanação e reduz dano recebido."
+        }
+      ]
+    },
+    "Círculo das Estrelas": {
+      "3": {
+        "add": [
+          "Mapa Estelar",
+          "Forma Estrelada"
+        ]
+      },
+      "6": {
+        "add": [
+          "Presságio Cósmico"
+        ]
+      },
+      "10": {
+        "add": [
+          "Constelações Cintilantes"
+        ]
+      },
+      "14": {
+        "add": [
+          "Repleto de Estrelas"
+        ]
+      },
+      "id": "circle-of-the-stars",
+      "nomeOriginal": "Circle of the Stars",
+      "aliasesLegados": [
+        "Círculo das Estrelas"
+      ],
+      "caracteristicas": [
+        {
+          "id": "star-map",
+          "nomeOriginal": "Star Map",
+          "nome": "Mapa Estelar",
+          "nivel": 3,
+          "descricao": "Mapa é foco e permite conjurar Orientação e Raio Guiador.",
+          "magiasIds": [
+            "guidance",
+            "guiding-bolt"
+          ]
+        },
+        {
+          "id": "starry-form",
+          "nomeOriginal": "Starry Form",
+          "nome": "Forma Estrelada",
+          "nivel": 3,
+          "descricao": "Gasta Forma Selvagem para assumir constelação de Arqueiro, Cálice ou Dragão."
+        },
+        {
+          "id": "cosmic-omen",
+          "nomeOriginal": "Cosmic Omen",
+          "nome": "Presságio Cósmico",
+          "nivel": 6,
+          "descricao": "Recebe presságio favorável ou desfavorável para modificar rolagens."
+        },
+        {
+          "id": "twinkling-constellations",
+          "nomeOriginal": "Twinkling Constellations",
+          "nome": "Constelações Cintilantes",
+          "nivel": 10,
+          "descricao": "Aprimora constelações e permite alternar entre elas."
+        },
+        {
+          "id": "full-of-stars",
+          "nomeOriginal": "Full of Stars",
+          "nome": "Repleto de Estrelas",
+          "nivel": 14,
+          "descricao": "Recebe resistência a dano contundente, perfurante e cortante em Forma Estrelada."
+        }
+      ]
     }
   },
   "descricoes": {
-    "Forma Selvagem": "Ação transformação besta CR1 (Wild Shape). Não magias. 2/curto rest.",
-    "Magia Druídica": "Prepare Sabedoria + nível. Foco druida (sprig, totem madeira). Não metal/armadura metal.",
-    "Armas de druida": "Maça, porrete, lança, javelin, cajado, dardo, funda, scimitar, blowgun, yklwa.",
-    "Archdruid": "Forma Selvagem ilimitada, não concentração em transformação."
-  }
+    "Conjuração": "Sabedoria é o atributo de conjuração; prepara magias da lista de Druida após Descanso Longo.",
+    "Druídico": "Conhece Druídico e pode deixar mensagens secretas nele.",
+    "Ordem Primal": "Escolhe Guardião, que concede treinamento marcial e de armadura, ou Mago, que concede truque e perícia arcana.",
+    "Forma Selvagem": "Transforma-se em Fera conhecida; usos e formas melhoram com o nível.",
+    "Companheiro Selvagem": "Gasta uso de Forma Selvagem para conjurar Encontrar Familiar sem componentes materiais.",
+    "Aumento no Valor de Atributo": "Recebe talento de Aumento no Valor de Atributo ou outro elegível; repete nos níveis 8, 12 e 16.",
+    "Ressurgência Selvagem": "Pode converter usos entre Forma Selvagem e espaços de magia após Descanso Longo.",
+    "Fúria Elemental": "Escolhe Potência Primal para aprimorar truques ou Ataque Primal para aprimorar ataques em Forma Selvagem.",
+    "Fúria Elemental Aprimorada": "Melhora o benefício de Potência Primal ou Ataque Primal.",
+    "Magias da Fera": "Pode conjurar muitas magias de Druida enquanto está em Forma Selvagem.",
+    "Dádiva Épica": "Recebe uma Dádiva Épica ou outro talento elegível.",
+    "Arquidruida": "Recupera uso de Forma Selvagem ao rolar Iniciativa e pode usar Forma Selvagem sem limite, com duração reduzida.",
+    "Subclasse de Druida": "Escolhe uma das quatro subclasses do Player’s Handbook 2024; recebe suas características nos níveis indicados na tabela.",
+    "Auxílio da Terra": "Canaliza energia natural para causar dano e curar aliados próximos.",
+    "Recuperação Natural": "Recupera espaços após descanso e conjura magia de baixo círculo sem espaço uma vez por descanso.",
+    "Proteção da Natureza": "Resiste a tipos de dano e não pode ser Envenenado.",
+    "Santuário da Natureza": "Criaturas naturais têm dificuldade para atacá-lo; pode proteger aliados.",
+    "Formas do Círculo": "Aprimora Forma Selvagem, concede PV temporários e ataques mágicos.",
+    "Formas Aprimoradas": "Eleva limite de desafio e melhora ataques das formas.",
+    "Passo ao Luar": "Teleporta-se entre áreas de luz fraca ou escuridão.",
+    "Forma Lunar": "Aprimora forma lunar e conjuração enquanto transformado.",
+    "Fúria do Mar": "Cria emanação que causa dano e empurra criaturas.",
+    "Afinidade Aquática": "Ganha natação e respiração aquática e melhora a emanação.",
+    "Nascido da Tempestade": "Ganha voo e resistência a dano elétrico e trovejante.",
+    "Dádiva Oceânica": "Protege aliados na emanação e reduz dano recebido.",
+    "Mapa Estelar": "Mapa é foco e permite conjurar Orientação e Raio Guiador.",
+    "Forma Estrelada": "Gasta Forma Selvagem para assumir constelação de Arqueiro, Cálice ou Dragão.",
+    "Presságio Cósmico": "Recebe presságio favorável ou desfavorável para modificar rolagens.",
+    "Constelações Cintilantes": "Aprimora constelações e permite alternar entre elas.",
+    "Repleto de Estrelas": "Recebe resistência a dano contundente, perfurante e cortante em Forma Estrelada."
+  },
+  "observacoes": [
+    "Resumo em português do Player’s Handbook 2024; consultar livro para o texto integral.",
+    "IDs de magia são slugs em inglês da lista oficial 2024."
+  ]
 }

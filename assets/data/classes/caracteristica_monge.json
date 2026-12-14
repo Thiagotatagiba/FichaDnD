@@ -1,56 +1,801 @@
 {
+  "id": "monk",
+  "nomeOriginal": "Monk",
   "nome": "Monge",
-  "descricao": "Combatente disciplinado que aprimora corpo e mente, convertendo treinamento e energia interior em mobilidade e técnicas marciais.",
+  "descricao": "Combatente disciplinado que canaliza energia interior em movimento e golpes precisos.",
+  "sistema": "dnd5e-2024",
+  "edicao": 2024,
+  "fonte": {
+    "livro": "Player's Handbook (2024)",
+    "arquivo": "docs/PlayersHandbook2024.pdf",
+    "paginasPdf": [
+      100,
+      101,
+      102,
+      103,
+      104,
+      105,
+      106
+    ],
+    "referenciaOficial": "https://www.dndbeyond.com/sources/dnd/br-2024/character-classes",
+    "tratamento": "Resumo e paráfrase em português; IDs estáveis derivados dos nomes originais em inglês."
+  },
+  "referencias": {
+    "atributosPrincipaisIds": [
+      "dexterity",
+      "wisdom"
+    ],
+    "dadoVida": "d8",
+    "salvaguardasIds": [
+      "strength",
+      "dexterity"
+    ],
+    "periciasEscolha": 2,
+    "periciasIds": [
+      "acrobatics",
+      "athletics",
+      "history",
+      "insight",
+      "religion",
+      "stealth"
+    ],
+    "proficienciaArmasIds": [
+      "simple-weapons",
+      "shortsword"
+    ],
+    "treinamentoArmaduraIds": [],
+    "equipamentoInicial": {
+      "opcaoA": [
+        {
+          "id": "spear",
+          "quantidade": 1
+        },
+        {
+          "id": "shortsword",
+          "quantidade": 1
+        },
+        {
+          "id": "dungeoneers-pack",
+          "quantidade": 1
+        },
+        {
+          "id": "gp",
+          "quantidade": 11
+        }
+      ],
+      "opcaoB": [
+        {
+          "id": "gp",
+          "quantidade": 50
+        }
+      ]
+    }
+  },
+  "multiclasse": {
+    "dadoVida": "d8"
+  },
   "TP_Subclasse": "{Subclasse}",
+  "Car_Subclasse": "Subclasse de Monge",
   "niveis": [
-    {"nivel":1, "proficiencia":"+2", "caracteristicas":"Proficiência armas simples, espadas curtas; Destreza saves, Força saves; Artes Marciais, Ki, Ataque Desarmado", "truques":"–", "magias":["–","–","–","–","–","–","–","–","–"]},
-    {"nivel":2, "proficiencia":"+2", "caracteristicas":"Movimento Não Desarmônico, Deflexão de Projétil", "truques":"–", "magias":["–","–","–","–","–","–","–","–","–"]},
-    {"nivel":3, "proficiencia":"+2", "caracteristicas":"{Subclasse}, Deflexão de Projétil Melhorada", "truques":"–", "magias":["–","–","–","–","–","–","–","–","–"]},
-    {"nivel":4, "proficiencia":"+2", "caracteristicas":"Melhoria de Atributo, Lentidão do Ki, Acrobático", "truques":"–", "magias":["–","–","–","–","–","–","–","–","–"]},
-    {"nivel":5, "proficiencia":"+3", "caracteristicas":"Ataque Extra, Golpe de Stun do Ki", "truques":"–", "magias":["–","–","–","–","–","–","–","–","–"]},
-    {"nivel":6, "proficiencia":"+3", "caracteristicas":"Ki-Encarnação Melhorada", "truques":"–", "magias":["–","–","–","–","–","–","–","–","–"]},
-    {"nivel":7, "proficiencia":"+3", "caracteristicas":"Evasão, Ainda Mais Acrobático", "truques":"–", "magias":["–","–","–","–","–","–","–","–","–"]},
-    {"nivel":8, "proficiencia":"+3", "caracteristicas":"Melhoria de Atributo", "truques":"–", "magias":["–","–","–","–","–","–","–","–","–"]},
-    {"nivel":9, "proficiencia":"+4", "caracteristicas":"Movimento Não Desarmônico Melhorado", "truques":"–", "magias":["–","–","–","–","–","–","–","–","–"]},
-    {"nivel":10, "proficiencia":"+4", "caracteristicas":"Pureza do Corpo", "truques":"–", "magias":["–","–","–","–","–","–","–","–","–"]},
-    {"nivel":11, "proficiencia":"+4", "caracteristicas":"Golpe de Stun Melhorado", "truques":"–", "magias":["–","–","–","–","–","–","–","–","–"]},
-    {"nivel":12, "proficiencia":"+4", "caracteristicas":"Melhoria de Atributo", "truques":"–", "magias":["–","–","–","–","–","–","–","–","–"]},
-    {"nivel":13, "proficiencia":"+5", "caracteristicas":"Subclasse 13", "truques":"–", "magias":["–","–","–","–","–","–","–","–","–"]},
-    {"nivel":14, "proficiencia":"+5", "caracteristicas":"Diamante da Alma", "truques":"–", "magias":["–","–","–","–","–","–","–","–","–"]},
-    {"nivel":15, "proficiencia":"+5", "caracteristicas":"Movimento Perfeito", "truques":"–", "magias":["–","–","–","–","–","–","–","–","–"]},
-    {"nivel":16, "proficiencia":"+5", "caracteristicas":"Melhoria de Atributo", "truques":"–", "magias":["–","–","–","–","–","–","–","–","–"]},
-    {"nivel":17, "proficiencia":"+6", "caracteristicas":"Ataque de Golpe de Stun", "truques":"–", "magias":["–","–","–","–","–","–","–","–","–"]},
-    {"nivel":18, "proficiencia":"+6", "caracteristicas":"Vazio", "truques":"–", "magias":["–","–","–","–","–","–","–","–","–"]},
-    {"nivel":19, "proficiencia":"+6", "caracteristicas":"Melhoria de Atributo", "truques":"–", "magias":["–","–","–","–","–","–","–","–","–"]},
-    {"nivel":20, "proficiencia":"+6", "caracteristicas":"Perfeição do Ki", "truques":"–", "magias":["–","–","–","–","–","–","–","–","–"]}
+    {
+      "nivel": "1°",
+      "proficiencia": "+2",
+      "caracteristicas": "Artes Marciais, Defesa sem Armadura",
+      "artesMarciaisDado": "d6",
+      "pontosFoco": 0,
+      "movimentoSemArmadura": 0,
+      "truques": "—",
+      "magias": [],
+      "caracteristicasIds": [
+        "martial-arts",
+        "unarmored-defense"
+      ]
+    },
+    {
+      "nivel": "2°",
+      "proficiencia": "+2",
+      "caracteristicas": "Foco do Monge, Movimento sem Armadura, Metabolismo Incomum",
+      "artesMarciaisDado": "d6",
+      "pontosFoco": 2,
+      "movimentoSemArmadura": 3,
+      "truques": "—",
+      "magias": [],
+      "caracteristicasIds": [
+        "monks-focus",
+        "unarmored-movement",
+        "uncanny-metabolism"
+      ]
+    },
+    {
+      "nivel": "3°",
+      "proficiencia": "+2",
+      "caracteristicas": "Desviar Ataques, Subclasse de Monge, Característica de Subclasse",
+      "artesMarciaisDado": "d6",
+      "pontosFoco": 3,
+      "movimentoSemArmadura": 3,
+      "truques": "—",
+      "magias": [],
+      "caracteristicasIds": [
+        "deflect-attacks",
+        "monk-subclass"
+      ]
+    },
+    {
+      "nivel": "4°",
+      "proficiencia": "+2",
+      "caracteristicas": "Aumento no Valor de Atributo, Queda Lenta",
+      "artesMarciaisDado": "d6",
+      "pontosFoco": 4,
+      "movimentoSemArmadura": 3,
+      "truques": "—",
+      "magias": [],
+      "caracteristicasIds": [
+        "ability-score-improvement",
+        "slow-fall"
+      ]
+    },
+    {
+      "nivel": "5°",
+      "proficiencia": "+3",
+      "caracteristicas": "Ataque Extra, Golpe Atordoante",
+      "artesMarciaisDado": "d8",
+      "pontosFoco": 5,
+      "movimentoSemArmadura": 3,
+      "truques": "—",
+      "magias": [],
+      "caracteristicasIds": [
+        "extra-attack",
+        "stunning-strike"
+      ]
+    },
+    {
+      "nivel": "6°",
+      "proficiencia": "+3",
+      "caracteristicas": "Golpes Potencializados, Característica de Subclasse",
+      "artesMarciaisDado": "d8",
+      "pontosFoco": 6,
+      "movimentoSemArmadura": 4,
+      "truques": "—",
+      "magias": [],
+      "caracteristicasIds": [
+        "empowered-strikes"
+      ]
+    },
+    {
+      "nivel": "7°",
+      "proficiencia": "+3",
+      "caracteristicas": "Evasão",
+      "artesMarciaisDado": "d8",
+      "pontosFoco": 7,
+      "movimentoSemArmadura": 4,
+      "truques": "—",
+      "magias": [],
+      "caracteristicasIds": [
+        "evasion"
+      ]
+    },
+    {
+      "nivel": "8°",
+      "proficiencia": "+3",
+      "caracteristicas": "Aumento no Valor de Atributo",
+      "artesMarciaisDado": "d8",
+      "pontosFoco": 8,
+      "movimentoSemArmadura": 4,
+      "truques": "—",
+      "magias": [],
+      "caracteristicasIds": [
+        "ability-score-improvement"
+      ]
+    },
+    {
+      "nivel": "9°",
+      "proficiencia": "+4",
+      "caracteristicas": "Movimento Acrobático",
+      "artesMarciaisDado": "d8",
+      "pontosFoco": 9,
+      "movimentoSemArmadura": 4,
+      "truques": "—",
+      "magias": [],
+      "caracteristicasIds": [
+        "acrobatic-movement"
+      ]
+    },
+    {
+      "nivel": "10°",
+      "proficiencia": "+4",
+      "caracteristicas": "Foco Elevado, Autorrestituição",
+      "artesMarciaisDado": "d8",
+      "pontosFoco": 10,
+      "movimentoSemArmadura": 6,
+      "truques": "—",
+      "magias": [],
+      "caracteristicasIds": [
+        "heightened-focus",
+        "self-restoration"
+      ]
+    },
+    {
+      "nivel": "11°",
+      "proficiencia": "+4",
+      "caracteristicas": "Característica de Subclasse",
+      "artesMarciaisDado": "d10",
+      "pontosFoco": 11,
+      "movimentoSemArmadura": 6,
+      "truques": "—",
+      "magias": [],
+      "caracteristicasIds": []
+    },
+    {
+      "nivel": "12°",
+      "proficiencia": "+4",
+      "caracteristicas": "Aumento no Valor de Atributo",
+      "artesMarciaisDado": "d10",
+      "pontosFoco": 12,
+      "movimentoSemArmadura": 6,
+      "truques": "—",
+      "magias": [],
+      "caracteristicasIds": [
+        "ability-score-improvement"
+      ]
+    },
+    {
+      "nivel": "13°",
+      "proficiencia": "+5",
+      "caracteristicas": "Desviar Energia",
+      "artesMarciaisDado": "d10",
+      "pontosFoco": 13,
+      "movimentoSemArmadura": 6,
+      "truques": "—",
+      "magias": [],
+      "caracteristicasIds": [
+        "deflect-energy"
+      ]
+    },
+    {
+      "nivel": "14°",
+      "proficiencia": "+5",
+      "caracteristicas": "Sobrevivente Disciplinado",
+      "artesMarciaisDado": "d10",
+      "pontosFoco": 14,
+      "movimentoSemArmadura": 9,
+      "truques": "—",
+      "magias": [],
+      "caracteristicasIds": [
+        "disciplined-survivor"
+      ]
+    },
+    {
+      "nivel": "15°",
+      "proficiencia": "+5",
+      "caracteristicas": "Foco Perfeito",
+      "artesMarciaisDado": "d10",
+      "pontosFoco": 15,
+      "movimentoSemArmadura": 9,
+      "truques": "—",
+      "magias": [],
+      "caracteristicasIds": [
+        "perfect-focus"
+      ]
+    },
+    {
+      "nivel": "16°",
+      "proficiencia": "+5",
+      "caracteristicas": "Aumento no Valor de Atributo",
+      "artesMarciaisDado": "d10",
+      "pontosFoco": 16,
+      "movimentoSemArmadura": 9,
+      "truques": "—",
+      "magias": [],
+      "caracteristicasIds": [
+        "ability-score-improvement"
+      ]
+    },
+    {
+      "nivel": "17°",
+      "proficiencia": "+6",
+      "caracteristicas": "Característica de Subclasse",
+      "artesMarciaisDado": "d12",
+      "pontosFoco": 17,
+      "movimentoSemArmadura": 9,
+      "truques": "—",
+      "magias": [],
+      "caracteristicasIds": []
+    },
+    {
+      "nivel": "18°",
+      "proficiencia": "+6",
+      "caracteristicas": "Defesa Superior",
+      "artesMarciaisDado": "d12",
+      "pontosFoco": 18,
+      "movimentoSemArmadura": 12,
+      "truques": "—",
+      "magias": [],
+      "caracteristicasIds": [
+        "superior-defense"
+      ]
+    },
+    {
+      "nivel": "19°",
+      "proficiencia": "+6",
+      "caracteristicas": "Dádiva Épica",
+      "artesMarciaisDado": "d12",
+      "pontosFoco": 19,
+      "movimentoSemArmadura": 12,
+      "truques": "—",
+      "magias": [],
+      "caracteristicasIds": [
+        "epic-boon"
+      ]
+    },
+    {
+      "nivel": "20°",
+      "proficiencia": "+6",
+      "caracteristicas": "Corpo e Mente",
+      "artesMarciaisDado": "d12",
+      "pontosFoco": 20,
+      "movimentoSemArmadura": 12,
+      "truques": "—",
+      "magias": [],
+      "caracteristicasIds": [
+        "body-and-mind"
+      ]
+    }
+  ],
+  "caracteristicasClasse": [
+    {
+      "id": "martial-arts",
+      "nomeOriginal": "Martial Arts",
+      "nome": "Artes Marciais",
+      "nivel": 1,
+      "descricao": "Se estiver desarmado ou usar arma de Monge, pode usar Destreza em ataques e dano; golpe desarmado causa dado de Artes Marciais."
+    },
+    {
+      "id": "unarmored-defense",
+      "nomeOriginal": "Unarmored Defense",
+      "nome": "Defesa sem Armadura",
+      "nivel": 1,
+      "descricao": "Sem armadura ou escudo, CA = 10 + modificadores de Destreza e Sabedoria."
+    },
+    {
+      "id": "monks-focus",
+      "nomeOriginal": "Monk’s Focus",
+      "nome": "Foco do Monge",
+      "nivel": 2,
+      "descricao": "Gasta Pontos de Foco para Rajada de Golpes, Defesa Paciente ou Passo do Vento; recupera pontos em Descanso Curto ou Longo."
+    },
+    {
+      "id": "unarmored-movement",
+      "nomeOriginal": "Unarmored Movement",
+      "nome": "Movimento sem Armadura",
+      "nivel": 2,
+      "descricao": "Deslocamento aumenta conforme tabela enquanto não usa armadura nem escudo."
+    },
+    {
+      "id": "uncanny-metabolism",
+      "nomeOriginal": "Uncanny Metabolism",
+      "nome": "Metabolismo Incomum",
+      "nivel": 2,
+      "descricao": "Ao rolar iniciativa, recupera todos os Pontos de Foco gastos e recebe PV; uma vez por Descanso Longo."
+    },
+    {
+      "id": "deflect-attacks",
+      "nomeOriginal": "Deflect Attacks",
+      "nome": "Desviar Ataques",
+      "nivel": 3,
+      "descricao": "Reação para reduzir dano de ataque; se reduzir a zero, pode redirecionar o ataque."
+    },
+    {
+      "id": "monk-subclass",
+      "nomeOriginal": "Monk Subclass",
+      "nome": "Subclasse de Monge",
+      "nivel": 3,
+      "descricao": "Escolha uma tradição. Recebe características nos níveis 3, 6, 11 e 17."
+    },
+    {
+      "id": "ability-score-improvement",
+      "nomeOriginal": "Ability Score Improvement",
+      "nome": "Aumento no Valor de Atributo",
+      "nivel": 4,
+      "descricao": "Recebe talento Aumento no Valor de Atributo ou outro elegível; repete nos níveis 8, 12 e 16."
+    },
+    {
+      "id": "slow-fall",
+      "nomeOriginal": "Slow Fall",
+      "nome": "Queda Lenta",
+      "nivel": 4,
+      "descricao": "Reação para reduzir dano de queda."
+    },
+    {
+      "id": "extra-attack",
+      "nomeOriginal": "Extra Attack",
+      "nome": "Ataque Extra",
+      "nivel": 5,
+      "descricao": "Pode atacar duas vezes ao realizar ação Atacar."
+    },
+    {
+      "id": "stunning-strike",
+      "nomeOriginal": "Stunning Strike",
+      "nome": "Golpe Atordoante",
+      "nivel": 5,
+      "descricao": "Gaste Ponto de Foco ao acertar ataque corpo a corpo; alvo pode ficar Atordoado ou sofrer dano adicional."
+    },
+    {
+      "id": "empowered-strikes",
+      "nomeOriginal": "Empowered Strikes",
+      "nome": "Golpes Potencializados",
+      "nivel": 6,
+      "descricao": "Golpes desarmados podem causar dano de Energia em vez do tipo normal."
+    },
+    {
+      "id": "evasion",
+      "nomeOriginal": "Evasion",
+      "nome": "Evasão",
+      "nivel": 7,
+      "descricao": "Em salvaguarda de Destreza para metade do dano, não sofre dano em sucesso e metade em falha."
+    },
+    {
+      "id": "acrobatic-movement",
+      "nomeOriginal": "Acrobatic Movement",
+      "nome": "Movimento Acrobático",
+      "nivel": 9,
+      "descricao": "Move-se por superfícies verticais e líquidos durante seu turno sem cair."
+    },
+    {
+      "id": "heightened-focus",
+      "nomeOriginal": "Heightened Focus",
+      "nome": "Foco Elevado",
+      "nivel": 10,
+      "descricao": "Rajada de Golpes, Defesa Paciente e Passo do Vento recebem benefícios adicionais."
+    },
+    {
+      "id": "self-restoration",
+      "nomeOriginal": "Self-Restoration",
+      "nome": "Autorrestituição",
+      "nivel": 10,
+      "descricao": "Ao iniciar turno, pode encerrar Envenenado ou Amedrontado; não sofre Exaustão por falta de comida/água."
+    },
+    {
+      "id": "deflect-energy",
+      "nomeOriginal": "Deflect Energy",
+      "nome": "Desviar Energia",
+      "nivel": 13,
+      "descricao": "Desviar Ataques também funciona contra ataques que causam dano de qualquer tipo."
+    },
+    {
+      "id": "disciplined-survivor",
+      "nomeOriginal": "Disciplined Survivor",
+      "nome": "Sobrevivente Disciplinado",
+      "nivel": 14,
+      "descricao": "Recebe proficiência em todas as salvaguardas; pode gastar Foco para repetir salvaguarda falha."
+    },
+    {
+      "id": "perfect-focus",
+      "nomeOriginal": "Perfect Focus",
+      "nome": "Foco Perfeito",
+      "nivel": 15,
+      "descricao": "Quando rola iniciativa com menos de 4 Pontos de Foco, recupera até 4."
+    },
+    {
+      "id": "superior-defense",
+      "nomeOriginal": "Superior Defense",
+      "nome": "Defesa Superior",
+      "nivel": 18,
+      "descricao": "Com ação, gaste 3 Foco para resistência a todo dano exceto Energia por 1 minuto."
+    },
+    {
+      "id": "epic-boon",
+      "nomeOriginal": "Epic Boon",
+      "nome": "Dádiva Épica",
+      "nivel": 19,
+      "descricao": "Recebe talento Dádiva Épica ou outro talento elegível."
+    },
+    {
+      "id": "body-and-mind",
+      "nomeOriginal": "Body and Mind",
+      "nome": "Corpo e Mente",
+      "nivel": 20,
+      "descricao": "Destreza e Sabedoria aumentam em 4, máximo 25."
+    }
   ],
   "subclasses": {
-    "Caminho da Mão Aberta": {
-      "3": {"add": ["Mão Desarmada Melhorada", "Dojo"]},
-      "6": {"add": ["Defesa de Retribuição"]},
-      "11": {"add": ["Técnica Diversificadora"]},
-      "17": {"add": ["Punho Descuidado"]}
+    "Guerreiro da Misericórdia": {
+      "3": {
+        "add": [
+          "Implementos da Misericórdia",
+          "Mão da Cura",
+          "Mão do Dano"
+        ]
+      },
+      "6": {
+        "add": [
+          "Toque do Curandeiro"
+        ]
+      },
+      "11": {
+        "add": [
+          "Rajada de Cura e Dano"
+        ]
+      },
+      "17": {
+        "add": [
+          "Mão da Misericórdia Suprema"
+        ]
+      },
+      "id": "warrior-of-mercy",
+      "nomeOriginal": "Warrior of Mercy",
+      "aliasesLegados": [
+        "Caminho da Misericórdia"
+      ],
+      "caracteristicas": [
+        {
+          "id": "implements-of-mercy",
+          "nomeOriginal": "Implements of Mercy",
+          "nome": "Implementos da Misericórdia",
+          "nivel": 3,
+          "descricao": "Recebe proficiência em Medicina e ferramentas de Herbalismo; pode mascarar aparência e examinar energia vital."
+        },
+        {
+          "id": "hand-of-healing",
+          "nomeOriginal": "Hand of Healing",
+          "nome": "Mão da Cura",
+          "nivel": 3,
+          "descricao": "Gaste Foco para restaurar PV por toque; pode substituir um ataque de Rajada de Golpes."
+        },
+        {
+          "id": "hand-of-harm",
+          "nomeOriginal": "Hand of Harm",
+          "nome": "Mão do Dano",
+          "nivel": 3,
+          "descricao": "Uma vez por turno, gaste Foco ao acertar golpe desarmado para causar dano Necrótico adicional."
+        },
+        {
+          "id": "physicians-touch",
+          "nomeOriginal": "Physician’s Touch",
+          "nome": "Toque do Curandeiro",
+          "nivel": 6,
+          "descricao": "Mão da Cura remove doença/condição; Mão do Dano pode Envenenar o alvo."
+        },
+        {
+          "id": "flurry-of-healing-and-harm",
+          "nomeOriginal": "Flurry of Healing and Harm",
+          "nome": "Rajada de Cura e Dano",
+          "nivel": 11,
+          "descricao": "Rajada de Golpes permite usar Mão da Cura e Mão do Dano sem custo adicional de Foco."
+        },
+        {
+          "id": "hand-of-ultimate-mercy",
+          "nomeOriginal": "Hand of Ultimate Mercy",
+          "nome": "Mão da Misericórdia Suprema",
+          "nivel": 17,
+          "descricao": "Gaste Foco para restaurar vida a criatura morta recentemente, com limitações de tempo e uso."
+        }
+      ]
     },
-    "Caminho da Sombra": {
-      "3": {"add": ["Artes das Sombras", "Óleo das Sombras"]},
-      "6": {"add": ["Passo das Sombras"]},
-      "11": {"add": ["Cloak in Darkness"]},
-      "17": {"add": ["Cloak of Shadows"]}
+    "Guerreiro das Sombras": {
+      "3": {
+        "add": [
+          "Artes das Sombras"
+        ]
+      },
+      "6": {
+        "add": [
+          "Passo das Sombras"
+        ]
+      },
+      "11": {
+        "add": [
+          "Passo das Sombras Aprimorado"
+        ]
+      },
+      "17": {
+        "add": [
+          "Manto das Sombras"
+        ]
+      },
+      "id": "warrior-of-shadow",
+      "nomeOriginal": "Warrior of Shadow",
+      "aliasesLegados": [
+        "Caminho das Sombras"
+      ],
+      "caracteristicas": [
+        {
+          "id": "shadow-arts",
+          "nomeOriginal": "Shadow Arts",
+          "nome": "Artes das Sombras",
+          "nivel": 3,
+          "descricao": "Recebe truques Minor Illusion e pode gastar Foco para conjurar Darkness, Darkvision, Pass without Trace ou Silence."
+        },
+        {
+          "id": "shadow-step",
+          "nomeOriginal": "Shadow Step",
+          "nome": "Passo das Sombras",
+          "nivel": 6,
+          "descricao": "Em penumbra ou escuridão, teleporta-se como Ação Bônus e recebe vantagem no próximo ataque corpo a corpo."
+        },
+        {
+          "id": "improved-shadow-step",
+          "nomeOriginal": "Improved Shadow Step",
+          "nome": "Passo das Sombras Aprimorado",
+          "nivel": 11,
+          "descricao": "Pode usar Passo das Sombras mesmo em luz fraca e levar criatura voluntária adjacente."
+        },
+        {
+          "id": "cloak-of-shadows",
+          "nomeOriginal": "Cloak of Shadows",
+          "nome": "Manto das Sombras",
+          "nivel": 17,
+          "descricao": "Como ação, torna-se Invisível em luz fraca/escuridão até atacar, conjurar magia ou entrar em luz plena."
+        }
+      ]
+    },
+    "Guerreiro dos Elementos": {
+      "3": {
+        "add": [
+          "Sintonia Elemental",
+          "Manipular Elementos"
+        ]
+      },
+      "6": {
+        "add": [
+          "Explosão Elemental"
+        ]
+      },
+      "11": {
+        "add": [
+          "Passo dos Elementos"
+        ]
+      },
+      "17": {
+        "add": [
+          "Epítome Elemental"
+        ]
+      },
+      "id": "warrior-of-the-elements",
+      "nomeOriginal": "Warrior of the Elements",
+      "aliasesLegados": [
+        "Caminho dos Quatro Elementos"
+      ],
+      "caracteristicas": [
+        {
+          "id": "elemental-attunement",
+          "nomeOriginal": "Elemental Attunement",
+          "nome": "Sintonia Elemental",
+          "nivel": 3,
+          "descricao": "Gaste Foco para ampliar alcance e dano dos golpes desarmados e escolher dano Ácido, Frio, Fogo, Elétrico ou Trovejante."
+        },
+        {
+          "id": "manipulate-elements",
+          "nomeOriginal": "Manipulate Elements",
+          "nome": "Manipular Elementos",
+          "nivel": 3,
+          "descricao": "Pode criar efeitos menores de ar, terra, fogo ou água."
+        },
+        {
+          "id": "elemental-burst",
+          "nomeOriginal": "Elemental Burst",
+          "nome": "Explosão Elemental",
+          "nivel": 6,
+          "descricao": "Gaste Foco para projetar energia elemental em área e causar dano do tipo escolhido."
+        },
+        {
+          "id": "stride-of-the-elements",
+          "nomeOriginal": "Stride of the Elements",
+          "nome": "Passo dos Elementos",
+          "nivel": 11,
+          "descricao": "Enquanto sua Sintonia Elemental estiver ativa, ganha deslocamento de voo e escavação."
+        },
+        {
+          "id": "elemental-epitome",
+          "nomeOriginal": "Elemental Epitome",
+          "nome": "Epítome Elemental",
+          "nivel": 17,
+          "descricao": "Sintonia concede resistências elementais e melhorias aos golpes e deslocamentos."
+        }
+      ]
+    },
+    "Guerreiro da Mão Aberta": {
+      "3": {
+        "add": [
+          "Técnica da Mão Aberta"
+        ]
+      },
+      "6": {
+        "add": [
+          "Integridade Corporal"
+        ]
+      },
+      "11": {
+        "add": [
+          "Passo Veloz"
+        ]
+      },
+      "17": {
+        "add": [
+          "Palma Vibratória"
+        ]
+      },
+      "id": "warrior-of-the-open-hand",
+      "nomeOriginal": "Warrior of the Open Hand",
+      "aliasesLegados": [
+        "Caminho da Mão Aberta"
+      ],
+      "caracteristicas": [
+        {
+          "id": "open-hand-technique",
+          "nomeOriginal": "Open Hand Technique",
+          "nome": "Técnica da Mão Aberta",
+          "nivel": 3,
+          "descricao": "Rajada de Golpes pode derrubar, empurrar ou impedir Reações do alvo."
+        },
+        {
+          "id": "wholeness-of-body",
+          "nomeOriginal": "Wholeness of Body",
+          "nome": "Integridade Corporal",
+          "nivel": 6,
+          "descricao": "Ação Bônus para recuperar PV; usos iguais ao modificador de Sabedoria, recuperados em Descanso Longo."
+        },
+        {
+          "id": "fleet-step",
+          "nomeOriginal": "Fleet Step",
+          "nome": "Passo Veloz",
+          "nivel": 11,
+          "descricao": "Ao usar Ação Bônus concedida por Foco, pode também se deslocar sem provocar Ataques de Oportunidade."
+        },
+        {
+          "id": "quivering-palm",
+          "nomeOriginal": "Quivering Palm",
+          "nome": "Palma Vibratória",
+          "nivel": 17,
+          "descricao": "Gaste Foco para criar vibrações letais no alvo; pode encerrar o efeito para causar dano massivo."
+        }
+      ]
     }
   },
   "descricoes": {
-    "Artes Marciais": "Ataque desarmado/quarterstaff/monk weapon = 1d4. DES/WIS para ataques.",
-    "Ki": "Gaste pontos ki para efeitos. Recupera curto/longo.",
-    "Movimento Não Desarmônico": "+10ft velocidade.",
-    "Deflexão de Projétil": "Reação reduzir ranged dano pela metade.",
-    "Lentidão do Ki": "Ação reduzir velocidade alvo.",
-    "Acrobático": "Pular velocidade inteira sem teste.",
-    "Golpe de Stun do Ki": "Ação 1 ki, alvo CON ou stun 1 rod.",
-    "Evasão": "Metade dano DEX save sucesso, zero falha.",
-    "Pureza do Corpo": "Imune disease/poison.",
-    "Diamante da Alma": "Prof saves magias.",
-    "Movimento Perfeito": "Não deixa trail.",
-    "Vazio": "Imune exhausted.",
-    "Perfeição do Ki": "Ki ilimitada."
-  }
+    "Artes Marciais": "Se estiver desarmado ou usar arma de Monge, pode usar Destreza em ataques e dano; golpe desarmado causa dado de Artes Marciais.",
+    "Defesa sem Armadura": "Sem armadura ou escudo, CA = 10 + modificadores de Destreza e Sabedoria.",
+    "Foco do Monge": "Gasta Pontos de Foco para Rajada de Golpes, Defesa Paciente ou Passo do Vento; recupera pontos em Descanso Curto ou Longo.",
+    "Movimento sem Armadura": "Deslocamento aumenta conforme tabela enquanto não usa armadura nem escudo.",
+    "Metabolismo Incomum": "Ao rolar iniciativa, recupera todos os Pontos de Foco gastos e recebe PV; uma vez por Descanso Longo.",
+    "Desviar Ataques": "Reação para reduzir dano de ataque; se reduzir a zero, pode redirecionar o ataque.",
+    "Subclasse de Monge": "Escolha uma tradição. Recebe características nos níveis 3, 6, 11 e 17.",
+    "Aumento no Valor de Atributo": "Recebe talento Aumento no Valor de Atributo ou outro elegível; repete nos níveis 8, 12 e 16.",
+    "Queda Lenta": "Reação para reduzir dano de queda.",
+    "Ataque Extra": "Pode atacar duas vezes ao realizar ação Atacar.",
+    "Golpe Atordoante": "Gaste Ponto de Foco ao acertar ataque corpo a corpo; alvo pode ficar Atordoado ou sofrer dano adicional.",
+    "Golpes Potencializados": "Golpes desarmados podem causar dano de Energia em vez do tipo normal.",
+    "Evasão": "Em salvaguarda de Destreza para metade do dano, não sofre dano em sucesso e metade em falha.",
+    "Movimento Acrobático": "Move-se por superfícies verticais e líquidos durante seu turno sem cair.",
+    "Foco Elevado": "Rajada de Golpes, Defesa Paciente e Passo do Vento recebem benefícios adicionais.",
+    "Autorrestituição": "Ao iniciar turno, pode encerrar Envenenado ou Amedrontado; não sofre Exaustão por falta de comida/água.",
+    "Desviar Energia": "Desviar Ataques também funciona contra ataques que causam dano de qualquer tipo.",
+    "Sobrevivente Disciplinado": "Recebe proficiência em todas as salvaguardas; pode gastar Foco para repetir salvaguarda falha.",
+    "Foco Perfeito": "Quando rola iniciativa com menos de 4 Pontos de Foco, recupera até 4.",
+    "Defesa Superior": "Com ação, gaste 3 Foco para resistência a todo dano exceto Energia por 1 minuto.",
+    "Dádiva Épica": "Recebe talento Dádiva Épica ou outro talento elegível.",
+    "Corpo e Mente": "Destreza e Sabedoria aumentam em 4, máximo 25.",
+    "Implementos da Misericórdia": "Recebe proficiência em Medicina e ferramentas de Herbalismo; pode mascarar aparência e examinar energia vital.",
+    "Mão da Cura": "Gaste Foco para restaurar PV por toque; pode substituir um ataque de Rajada de Golpes.",
+    "Mão do Dano": "Uma vez por turno, gaste Foco ao acertar golpe desarmado para causar dano Necrótico adicional.",
+    "Toque do Curandeiro": "Mão da Cura remove doença/condição; Mão do Dano pode Envenenar o alvo.",
+    "Rajada de Cura e Dano": "Rajada de Golpes permite usar Mão da Cura e Mão do Dano sem custo adicional de Foco.",
+    "Mão da Misericórdia Suprema": "Gaste Foco para restaurar vida a criatura morta recentemente, com limitações de tempo e uso.",
+    "Artes das Sombras": "Recebe truques Minor Illusion e pode gastar Foco para conjurar Darkness, Darkvision, Pass without Trace ou Silence.",
+    "Passo das Sombras": "Em penumbra ou escuridão, teleporta-se como Ação Bônus e recebe vantagem no próximo ataque corpo a corpo.",
+    "Passo das Sombras Aprimorado": "Pode usar Passo das Sombras mesmo em luz fraca e levar criatura voluntária adjacente.",
+    "Manto das Sombras": "Como ação, torna-se Invisível em luz fraca/escuridão até atacar, conjurar magia ou entrar em luz plena.",
+    "Sintonia Elemental": "Gaste Foco para ampliar alcance e dano dos golpes desarmados e escolher dano Ácido, Frio, Fogo, Elétrico ou Trovejante.",
+    "Manipular Elementos": "Pode criar efeitos menores de ar, terra, fogo ou água.",
+    "Explosão Elemental": "Gaste Foco para projetar energia elemental em área e causar dano do tipo escolhido.",
+    "Passo dos Elementos": "Enquanto sua Sintonia Elemental estiver ativa, ganha deslocamento de voo e escavação.",
+    "Epítome Elemental": "Sintonia concede resistências elementais e melhorias aos golpes e deslocamentos.",
+    "Técnica da Mão Aberta": "Rajada de Golpes pode derrubar, empurrar ou impedir Reações do alvo.",
+    "Integridade Corporal": "Ação Bônus para recuperar PV; usos iguais ao modificador de Sabedoria, recuperados em Descanso Longo.",
+    "Passo Veloz": "Ao usar Ação Bônus concedida por Foco, pode também se deslocar sem provocar Ataques de Oportunidade.",
+    "Palma Vibratória": "Gaste Foco para criar vibrações letais no alvo; pode encerrar o efeito para causar dano massivo."
+  },
+  "observacoes": [
+    "Pontos de Foco substituem o antigo recurso Ki; recupera todos ao terminar Descanso Curto ou Longo.",
+    "Descrições são paráfrases resumidas do PHB 2024."
+  ]
 }

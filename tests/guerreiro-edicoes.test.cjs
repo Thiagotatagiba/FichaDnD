@@ -48,7 +48,7 @@ test('subclasses 2024 são as quatro do PHB; PHB 2014 fica separado no nível 3'
   ]);
   assert.equal(dados.regrasSubclasse.guerreiro.nivel, 3);
   const seletor = ler('js/data/racas-subclasses.js');
-  assert.match(seletor, /classeNormalizada !== "guerreiro"/);
+  assert.match(seletor, /DND_PERSONAGEM_OPTIONS\.classes\.some\(\(\[slug\]\) => slug === classeNormalizada\)/);
 });
 
 test('carregadores não confundem backup 2014 com catálogo 2024', async () => {
@@ -65,13 +65,13 @@ test('carregadores não confundem backup 2014 com catálogo 2024', async () => {
   vm.runInContext(classe.slice(inicio, fim), contexto);
   assert.equal(await contexto.carregarJSONClasse('../assets/data/classes/guerreiro-2014.backup.json', 'guerreiro'), antigo);
   assert.equal(await contexto.carregarJSONClasse('../assets/data/classes/caracteristica_guerreiro.json', 'guerreiro'), novo);
-  assert.match(ler('js/modules/card-classe.js'), /clerigo\|feiticeiro\|guerreiro/);
+  assert.match(ler('js/modules/card-classe.js'), /barbaro\|bardo\|bruxo\|clerigo\|druida\|feiticeiro\|guerreiro\|ladino\|mago\|monge\|paladino\|patrulheiro/);
 });
 
-test('criação admite marcador 2024 só para Guerreiro e não injeta equipamento de Clérigo', () => {
+test('criação admite edição 2024 para qualquer classe e não injeta equipamento de Clérigo', () => {
   const criador = ler('js/modules/criar-personagem.js');
   const entrada = ler('js/modules/entrada-criacao.js');
-  assert.match(criador, /classe\.value === "guerreiro"[\s\S]*?personagem\.classeRegrasEdicao = "2024"/);
+  assert.match(criador, /else if \(classeValida\) \{\s*personagem\.classeRegrasEdicao = "2024"/);
   const opcoes = { window: {}, document: { addEventListener() {} } };
   vm.runInNewContext(ler('js/data/personagem-opcoes.js'), opcoes);
   const inicio = entrada.indexOf('function validarPayloadCriacao(');
@@ -83,6 +83,7 @@ test('criação admite marcador 2024 só para Guerreiro e não injeta equipament
   const ficha = { classeNomeID: 'guerreiro', classeRegrasEdicao: '2024',
     for: 10, des: 10, con: 10, int: 10, sab: 10, car: 10 };
   assert.equal(contexto.validarPayloadCriacao(ficha), '');
-  assert.match(contexto.validarPayloadCriacao({ ...ficha, classeRegrasEdicao: '2014' }), /edição/);
+  assert.equal(contexto.validarPayloadCriacao({ ...ficha, classeRegrasEdicao: '2014' }), '');
+  assert.equal(contexto.validarPayloadCriacao({ ...ficha, classeNomeID: 'mago' }), '');
   assert.equal(contexto.prepararPayloadCriacaoComEquipamento(ficha), ficha);
 });

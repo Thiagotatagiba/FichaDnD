@@ -1,8 +1,8 @@
 {
+  "descricao": "Campeão escolhido por uma divindade, que combina magia divina com devoção e combate.",
   "id": "cleric",
   "nomeOriginal": "Cleric",
   "nome": "Clérigo",
-  "descricao": "Conjurador divino que canaliza o poder de uma divindade ou princípio sagrado para curar, proteger e enfrentar ameaças.",
   "sistema": "dnd5e-2024",
   "edicao": 2024,
   "fonte": {
@@ -594,7 +594,7 @@
       "id": "spellcasting",
       "nome": "Conjuração",
       "nivel": 1,
-      "descricao": "Você conjura magias de Clérigo usando Sabedoria. Conhece três truques no nível 1; aprende mais um nos níveis 4 e 10. Prepara quatro magias de círculo 1 no início e segue a coluna de magias preparadas da progressão. Pode trocar a lista após um Descanso Longo, dentro dos círculos para os quais possui espaços. Recupera espaços em Descanso Longo e pode usar um Símbolo Sagrado como foco.",
+      "descricao": "Você conjura magias de Clérigo usando **Sabedoria**.\n\nConhece três truques no nível 1; aprende mais um nos níveis 4 e 10. Prepara quatro magias de círculo 1 no início e segue a coluna de magias preparadas da progressão.\n\nPode trocar a lista após um Descanso Longo, dentro dos círculos para os quais possui espaços. Recupera espaços em Descanso Longo e pode usar um Símbolo Sagrado como foco.",
       "atributoId": "wisdom",
       "focoId": "holy-symbol"
     },
@@ -602,11 +602,12 @@
       "id": "divine-order",
       "nome": "Ordem Divina",
       "nivel": 1,
-      "descricao": "Escolha Protetor ou Taumaturgo. Protetor concede proficiência com armas marciais e treinamento em armaduras pesadas. Taumaturgo concede um truque adicional de Clérigo e adiciona o modificador de Sabedoria (mínimo +1) a testes de Inteligência de Arcanismo ou Religião.",
+      "descricao": "Escolha Protetor ou Taumaturgo.",
       "escolhas": [
         {
           "id": "protector",
           "nome": "Protetor",
+          "descricao": "Concede proficiência com armas marciais e treinamento em armaduras pesadas.",
           "proficienciaArmasIds": [
             "martial-weapons"
           ],
@@ -617,6 +618,7 @@
         {
           "id": "thaumaturge",
           "nome": "Taumaturgo",
+          "descricao": "Concede um truque adicional de Clérigo e adiciona o modificador de Sabedoria (mínimo +1) a testes de Inteligência de Arcanismo ou Religião.",
           "periciasIds": [
             "arcana",
             "religion"
@@ -1054,7 +1056,7 @@
   },
   "descricoes": {
     "Conjuração": "Você conjura magias de Clérigo usando Sabedoria. Conhece três truques no nível 1; aprende mais um nos níveis 4 e 10. Prepara quatro magias de círculo 1 no início e segue a coluna de magias preparadas da progressão. Pode trocar a lista após um Descanso Longo, dentro dos círculos para os quais possui espaços. Recupera espaços em Descanso Longo e pode usar um Símbolo Sagrado como foco.",
-    "Ordem Divina": "Escolha Protetor ou Taumaturgo. Protetor concede proficiência com armas marciais e treinamento em armaduras pesadas. Taumaturgo concede um truque adicional de Clérigo e adiciona o modificador de Sabedoria (mínimo +1) a testes de Inteligência de Arcanismo ou Religião.",
+    "Ordem Divina": "Escolha Protetor ou Taumaturgo.",
     "Canalizar Divindade": "Você dispõe inicialmente de dois usos. Recupera um uso gasto em Descanso Curto e todos em Descanso Longo; passa a três usos no nível 6 e quatro no nível 18. A CD dos efeitos é a CD das suas magias de Clérigo. Pode escolher Faísca Divina ou Expulsar Mortos-Vivos, além dos efeitos concedidos por domínio.",
     "Faísca Divina": "Com uma ação Mágica e um Símbolo Sagrado, escolha outra criatura visível a até 9 m. Role 1d8 + modificador de Sabedoria: cure esse total ou force uma salvaguarda de Constituição. O dano necrótico ou radiante escolhido é integral na falha e metade no sucesso. Os dados aumentam para 2d8 no nível 7, 3d8 no 13 e 4d8 no 18.",
     "Expulsar Mortos-Vivos": "Com uma ação Mágica e um Símbolo Sagrado, mortos-vivos escolhidos a até 9 m fazem salvaguarda de Sabedoria. Na falha, ficam Amedrontados e Incapacitados por até 1 minuto e tentam se afastar. O efeito termina na criatura se ela sofrer dano, se você ficar Incapacitado ou morrer.",

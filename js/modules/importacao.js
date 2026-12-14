@@ -132,7 +132,7 @@ async function aplicarDadosFicha(dados, opcoes = {}) {
   if (!opcoes.transacional) {
     const aplicado = await aplicarDadosFichaSemTransacao(dados, opcoes);
     if (aplicado === true) {
-      window.dispatchEvent(new Event("ficha:dados-aplicados"));
+      if (typeof window.dispatchEvent === "function") window.dispatchEvent(new Event("ficha:dados-aplicados"));
       window.__salvarRascunhoAtivoFichaAgora?.();
       marcarFichaComoSalva();
     }
@@ -279,7 +279,7 @@ async function aplicarDadosFicha(dados, opcoes = {}) {
         erroBackup,
       );
     }
-    window.dispatchEvent(new Event("ficha:dados-aplicados"));
+    if (typeof window.dispatchEvent === "function") window.dispatchEvent(new Event("ficha:dados-aplicados"));
     window.__salvarRascunhoAtivoFichaAgora?.();
     marcarFichaComoSalva();
     return aplicado;
@@ -1447,6 +1447,29 @@ async function aplicarDadosFichaSemTransacao(dados, opcoes = {}) {
   if (!dados || typeof dados !== "object") return false;
 
   if (!opcoes.preparado) dados = normalizarDadosImportacao(dados);
+  const propriedadesClasse = dados.propriedadesClasse;
+  const identidadeClasse = window.FichaDnDClasseIdentidade;
+  if (identidadeClasse && propriedadesClasse && typeof propriedadesClasse === "object") {
+    const catalogoClasse = identidadeClasse.porId(propriedadesClasse.classeId);
+    const slugClasse = identidadeClasse.slugPorId(propriedadesClasse.classeId);
+    if (!catalogoClasse || !slugClasse || Number(propriedadesClasse.edicao) !== 2024) {
+      const erro = new Error("A referência de classe do personagem não corresponde ao catálogo 2024.");
+      erro.code = "INVALID_CLASS_REFERENCE";
+      throw erro;
+    }
+    dados.classeNomeID = slugClasse;
+    dados.classeRegrasEdicao = "2024";
+    dados.subclasse = identidadeClasse.nomeDaSubclasse(catalogoClasse, propriedadesClasse.subclasseId);
+    dados.caracteristicaClasseSubclasse = dados.subclasse;
+    dados.caracteristicaClasseSubdominio = dados.subclasse;
+    dados.caracteristicaClasseArquivo = `caracteristica_${slugClasse}.json`;
+    const classeTalentos = identidadeClasse.reidratarTalentosClasse(propriedadesClasse);
+    const talentosAnteriores = dados.talentosEstruturados && typeof dados.talentosEstruturados === "object"
+      ? dados.talentosEstruturados
+      : {};
+    dados.talentosEstruturados = { ...talentosAnteriores, classe: classeTalentos };
+    dados.talentoClasse = classeTalentos.map((item) => item.nome).filter(Boolean).join(", ");
+  }
   const bloqueioAnteriorLevelUp = bloqueandoLevelUp;
   bloqueandoLevelUp = true;
   // O wrapper transacional restaura o snapshot se esta aplicação falhar.
@@ -2105,26 +2128,9 @@ async function aplicarDadosFichaSemTransacao(dados, opcoes = {}) {
       // A carga auxilia o painel de características: falhas de rede/JSON são
       // tratadas pela própria função e exibidas ali. Exceções que escapem dela
       // ainda precisam impedir que a importação seja declarada concluída.
-      const arquivoSalvo = document.getElementById(
-        "caracteristicaClasseArquivo",
-      )?.value;
       const subclasseCaracteristicaSalva =
-        dados.caracteristicaClasseSubclasse ||
-        dados.caracteristicaClasseSubdominio ||
-        dados.selectSubclasse ||
-        "";
-      if (!arquivoSalvo) {
-        sincronizarArquivoCaracteristicaComClasse(false);
-        avisarCaracteristicaClasse(
-          "A ficha importada não tinha arquivo de característica salvo. Vou tentar importar pela classe e subclasse da ficha.",
-          "info",
-        );
-      } else {
-        avisarCaracteristicaClasse(
-          `A ficha importada trouxe a característica salva: ${arquivoSalvo}. Vou tentar recarregar esse arquivo.`,
-          "info",
-        );
-      }
+        dados.subclasse || "";
+      sincronizarArquivoCaracteristicaComClasse(false);
       tarefasAssincronasObrigatorias.push(() =>
         aguardarCallbackObrigatorio(() =>
           carregarCaracteristicasClasse(
@@ -2137,15 +2143,9 @@ async function aplicarDadosFichaSemTransacao(dados, opcoes = {}) {
             {
               importacaoFichaToken: opcoes.transacao?.id,
               subclasseCaracteristicaSalva,
-              edicaoSalva: dados.classeRegrasEdicao,
-              dadosImportados: {
-                classeData:
-                  typeof dados.classeData === "string" ? dados.classeData : "",
-                subclasseData:
-                  typeof dados.subclasseData === "string"
-                    ? dados.subclasseData
-                    : "",
-              },
+              propriedadesClasse: dados.propriedadesClasse,
+              edicaoSalva: dados.propriedadesClasse?.edicao || 2024,
+              dadosImportados: { propriedadesClasse: dados.propriedadesClasse },
             },
           ),
         ),
@@ -2211,16 +2211,35 @@ function criarRecursosTurnoImportacao(rodada, dados = {}) {
     ? RegrasCombate.converterDeslocamentoParaPes(String(dados.deslocamento || dados.deslocamentoAtual || "9m")) ?? 30
     : Math.round(Number.parseFloat(String(dados.deslocamento || "9").replace(",", ".")) * 3.280839895) || 30;
   let ataquesAcaoRestantes = 0;
-  try {
-    const classe = typeof dados.classeData === "string" ? JSON.parse(dados.classeData) : dados.classeData;
-    const nivel = Number.parseInt(dados.classeNivelID ?? dados.classeNivel, 10) || 1;
-    const linhas = (classe?.niveis || []).filter((item) => Number.parseInt(item.nivel, 10) <= nivel);
-    const linha = linhas.filter((item) => /Ataque Extra/i.test(String(item.caracteristicas || ""))).at(-1);
-    const extra = String(linha?.caracteristicas || "").match(/Ataque Extra(?:\s*\((\d+)\))?/i);
-    ataquesAcaoRestantes = extra ? Math.max(1, Number.parseInt(extra[1] || "1", 10)) : 0;
-    const classeNormalizada = String(classe?.nome || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
-    if (classeNormalizada === "guerreiro" && nivel >= 20) ataquesAcaoRestantes = 3;
-  } catch {}
+  const propsClasse = dados.propriedadesClasse;
+  const catalogoClasse = window.FichaDnDClasseIdentidade?.porId(propsClasse?.classeId);
+  const nivelClasse = Number.parseInt(dados.classeNivelID ?? dados.classeNivel, 10) || 1;
+  if (catalogoClasse && Number(propsClasse?.edicao) === 2024) {
+    ataquesAcaoRestantes = (catalogoClasse.niveis || []).filter((linha) =>
+      (Number.parseInt(String(linha.nivel).replace(/\D/g, ""), 10) || 1) <= nivelClasse &&
+      Array.isArray(linha.caracteristicasIds) && linha.caracteristicasIds.includes("extra-attack")
+    ).length;
+  } else {
+    // Compatibilidade somente durante a leitura de fichas 2014 antigas. O
+    // snapshot novo não persiste classeData; a versão 2024 acima usa IDs.
+    try {
+      const classeLegada = typeof dados.classeData === "string"
+        ? JSON.parse(dados.classeData)
+        : dados.classeData;
+      const classeEh2024 = Number(dados.classeRegrasEdicao || classeLegada?.edicao) === 2024 ||
+        classeLegada?.sistema === "dnd5e-2024";
+      if (!classeEh2024) {
+        const linhas = (classeLegada?.niveis || []).filter((linha) =>
+          (Number.parseInt(linha.nivel, 10) || 1) <= nivelClasse && /Ataque Extra/i.test(String(linha.caracteristicas || ""))
+        );
+        const extra = String(linhas.at(-1)?.caracteristicas || "").match(/Ataque Extra(?:\s*\((\d+)\))?/i);
+        ataquesAcaoRestantes = extra ? Math.max(1, Number.parseInt(extra[1] || "1", 10)) : 0;
+        const classeNormalizada = String(dados.classeNomeID || dados.classeNome || "")
+          .normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+        if (classeNormalizada === "guerreiro" && nivelClasse >= 20) ataquesAcaoRestantes = 3;
+      }
+    } catch {}
+  }
   const configuracao = estadoRecursosTurnoConfiguracaoValida(dados.estadoCombate?.configuracaoRecursosTurno)
     ? dados.estadoCombate.configuracaoRecursosTurno
     : { acao: 1, acaoBonus: 1, reacao: 1, ataquesPorAcao: 1 };

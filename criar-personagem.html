@@ -11,6 +11,12 @@
 <body>
   <main class="pagina-criacao">
     <header class="cabecalho">
+      <label class="seletor-edicao">Edição
+        <select id="edicaoRegras" aria-label="Edição de regras" title="Edição de regras">
+          <option value="2024">2024</option>
+          <option value="2014">2014</option>
+        </select>
+      </label>
       <div class="brasao" aria-hidden="true">🐉</div>
       <h1>Criar personagem</h1>
       <p>Defina o que já sabe. Você pode completar o restante na ficha.</p>
@@ -26,8 +32,10 @@
       <div class="grade-formulario">
         <label>Nome do personagem<input id="nomePersonagem" type="text" autocomplete="off" /></label>
         <label>Nome do jogador<input id="jogador" type="text" autocomplete="off" /></label>
-        <label>Raça<select id="racaID"><option value="">Selecione uma raça</option></select></label>
-        <label id="grupoSubraca">Sub-raça<select id="subraca" disabled><option value="">Selecione uma sub-raça</option></select></label>
+        <div id="grupoEspecieLinhagem" class="grupo-especie-linhagem">
+          <label><span id="rotuloRaca">Espécie</span><select id="racaID"><option value="">Selecione uma espécie</option></select></label>
+          <label id="grupoSubraca" hidden><span id="rotuloSubraca">Linhagem</span><select id="subraca" disabled><option value="">Selecione uma linhagem</option></select></label>
+        </div>
         <label>Classe<select id="classeNomeID"><option value="">Selecione uma classe</option></select></label>
         <label>Subclasse<select id="subclasse" disabled><option value="">Selecione uma subclasse</option></select></label>
         <label>Antecedente
@@ -70,7 +78,7 @@
       <div class="acoes"><a class="botao botao-secundario" href="index.html">Voltar</a><button class="botao botao-principal" type="submit">Criar personagem</button></div>
     </form>
   </main>
-  <script src="js/data/personagem-opcoes.js?v=guerreiro-2024-1"></script>
-  <script src="js/modules/criar-personagem.js?v=guerreiro-2024-1"></script>
+  <script src="js/data/personagem-opcoes.js?v=classes-phb-2024-1"></script>
+  <script src="js/modules/criar-personagem.js?v=classes-phb-2024-3"></script>
 </body>
 </html>

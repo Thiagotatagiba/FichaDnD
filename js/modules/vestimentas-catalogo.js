@@ -707,6 +707,7 @@ function adicionarVestimentaCatalogo(item) {
   atualizarPesoAtualInventario();
   atualizarListaArmasEquipamento();
   window.FichaDnDFontesVantagemDesvantagem?.sincronizar?.();
+  return card;
 }
 
 function formatarValorVestimenta(valor) {
@@ -939,4 +940,15 @@ document.addEventListener("DOMContentLoaded", () => {
       btn.onclick = abrirModalSelecaoVestimenta;
     });
   atualizarResumosVestimentas();
+});
+
+window.FichaDnDVestimentas = Object.freeze({
+  carregar: carregarCatalogoVestimentas,
+  obterPorId: (itemId) => estadoVestimentas.itens?.find((registro) => registro.id === itemId || registro.idLegado === itemId) || null,
+  adicionarPorId: async (itemId) => {
+    const itens = await carregarCatalogoVestimentas();
+    const item = itens.find((registro) => registro.id === itemId || registro.idLegado === itemId);
+    if (!item) throw new Error(`Vestimenta não encontrada no catálogo: ${itemId}`);
+    return adicionarVestimentaCatalogo(item);
+  },
 });

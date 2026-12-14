@@ -1,50 +1,936 @@
 {
+  "id": "ranger",
+  "nomeOriginal": "Ranger",
   "nome": "Patrulheiro",
-  "descricao": "Explorador e caçador que une perícia marcial, conhecimento do ambiente e magia da natureza para perseguir ameaças.",
+  "descricao": "Explorador marcial que combina perícia de sobrevivência, combate e magia da natureza.",
+  "sistema": "dnd5e-2024",
+  "edicao": 2024,
+  "fonte": {
+    "livro": "Player's Handbook (2024)",
+    "arquivo": "docs/PlayersHandbook2024.pdf",
+    "paginasPdf": [
+      118,
+      119,
+      120,
+      121,
+      122,
+      123,
+      124,
+      125,
+      126
+    ],
+    "referenciaOficial": "https://www.dndbeyond.com/sources/dnd/br-2024/character-classes",
+    "tratamento": "Resumo e paráfrase em português; IDs estáveis derivados de nomes originais em inglês."
+  },
+  "referencias": {
+    "atributosPrincipaisIds": [
+      "dexterity",
+      "wisdom"
+    ],
+    "dadoVida": "d10",
+    "salvaguardasIds": [
+      "strength",
+      "dexterity"
+    ],
+    "periciasEscolha": 3,
+    "periciasIds": [
+      "animal-handling",
+      "athletics",
+      "insight",
+      "investigation",
+      "nature",
+      "perception",
+      "stealth",
+      "survival"
+    ],
+    "proficienciaArmasIds": [
+      "simple-weapons",
+      "martial-weapons"
+    ],
+    "treinamentoArmaduraIds": [
+      "light-armor",
+      "medium-armor",
+      "shield"
+    ],
+    "equipamentoInicial": {
+      "opcaoA": [
+        {
+          "id": "studded-leather",
+          "quantidade": 1
+        },
+        {
+          "id": "scimitar",
+          "quantidade": 1
+        },
+        {
+          "id": "shortsword",
+          "quantidade": 1
+        },
+        {
+          "id": "longbow",
+          "quantidade": 1
+        },
+        {
+          "id": "arrow",
+          "quantidade": 20
+        },
+        {
+          "id": "quiver",
+          "quantidade": 1
+        },
+        {
+          "id": "sprig-of-mistletoe",
+          "quantidade": 1
+        },
+        {
+          "id": "explorers-pack",
+          "quantidade": 1
+        },
+        {
+          "id": "gp",
+          "quantidade": 7
+        }
+      ],
+      "opcaoB": [
+        {
+          "id": "gp",
+          "quantidade": 150
+        }
+      ]
+    }
+  },
+  "multiclasse": {
+    "dadoVida": "d10",
+    "proficienciaArmasIds": [
+      "martial-weapons"
+    ],
+    "periciasEscolha": 1,
+    "periciasIds": [
+      "animal-handling",
+      "athletics",
+      "insight",
+      "investigation",
+      "nature",
+      "perception",
+      "stealth",
+      "survival"
+    ],
+    "treinamentoArmaduraIds": [
+      "light-armor",
+      "medium-armor",
+      "shield"
+    ]
+  },
   "TP_Subclasse": "{Subclasse}",
+  "Car_Subclasse": "Arquétipo de Patrulheiro",
   "niveis": [
-    {"nivel":1, "proficiencia":"+2", "caracteristicas":"Proficiência armadura leve, média, escudos; armas simples, marciais; Destreza saves, Sabedoria saves; Inimigo Favorito, Explorador Natural", "truques":"–", "magias":["–","–","–","–","–","–","–","–","–"]},
-    {"nivel":2, "proficiencia":"+2", "caracteristicas":"Lutador Natural, Estilo de Caçador", "truques":"–", "magias":["–","–","–","–","–","–","–","–","–"]},
-    {"nivel":3, "proficiencia":"+2", "caracteristicas":"{Subclasse}, Land's Stride", "truques":"–", "magias":["–","–","–","–","–","–","–","–","–"]},
-    {"nivel":4, "proficiencia":"+2", "caracteristicas":"Melhoria de Atributo, Caçador de Caçador", "truques":"–", "magias":["–","–","–","–","–","–","–","–","–"]},
-    {"nivel":5, "proficiencia":"+3", "caracteristicas":"Ataque Extra", "truques":"–", "magias":["–","–","–","–","–","–","–","–","–"]},
-    {"nivel":6, "proficiencia":"+3", "caracteristicas":"Explorador Natural Melhorado", "truques":"–", "magias":["–","–","–","–","–","–","–","–","–"]},
-    {"nivel":7, "proficiencia":"+3", "caracteristicas":"Subclasse 7, Land's Stride Melhorado", "truques":"–", "magias":["–","–","–","–","–","–","–","–","–"]},
-    {"nivel":8, "proficiencia":"+3", "caracteristicas":"Melhoria de Atributo", "truques":"–", "magias":["–","–","–","–","–","–","–","–","–"]},
-    {"nivel":9, "proficiencia":"+4", "caracteristicas":"–", "truques":"–", "magias":["–","–","–","–","–","–","–","–","–"]},
-    {"nivel":10, "proficiencia":"+4", "caracteristicas":"Inimigo Favorito (2), Natural Explorer (2)", "truques":"–", "magias":["–","–","–","–","–","–","–","–","–"]},
-    {"nivel":11, "proficiencia":"+4", "caracteristicas":"Volée de Flechas", "truques":"–", "magias":["–","–","–","–","–","–","–","–","–"]},
-    {"nivel":12, "proficiencia":"+4", "caracteristicas":"Melhoria de Atributo", "truques":"–", "magias":["–","–","–","–","–","–","–","–","–"]},
-    {"nivel":13, "proficiencia":"+5", "caracteristicas":"Subclasse 13", "truques":"–", "magias":["–","–","–","–","–","–","–","–","–"]},
-    {"nivel":14, "proficiencia":"+5", "caracteristicas":"Vanishing Strike", "truques":"–", "magias":["–","–","–","–","–","–","–","–","–"]},
-    {"nivel":15, "proficiencia":"+5", "caracteristicas":"Inimigo Favorito (3)", "truques":"–", "magias":["–","–","–","–","–","–","–","–","–"]},
-    {"nivel":16, "proficiencia":"+5", "caracteristicas":"Melhoria de Atributo", "truques":"–", "magias":["–","–","–","–","–","–","–","–","–"]},
-    {"nivel":17, "proficiencia":"+6", "caracteristicas":"Feral Senses", "truques":"–", "magias":["–","–","–","–","–","–","–","–","–"]},
-    {"nivel":18, "proficiencia":"+6", "caracteristicas":"Subclasse 18, Feral Senses Melhorado", "truques":"–", "magias":["–","–","–","–","–","–","–","–","–"]},
-    {"nivel":19, "proficiencia":"+6", "caracteristicas":"Melhoria de Atributo", "truques":"–", "magias":["–","–","–","–","–","–","–","–","–"]},
-    {"nivel":20, "proficiencia":"+6", "caracteristicas":"Mestre da Besta", "truques":"–", "magias":["–","–","–","–","–","–","–","–","–"]}
-  ],
-  "subclasses": {
-    "Caçador": {
-      "3": {"add": ["Colossus Slayer/Horde Breaker/Giant Killer"]},
-      "7": {"add": ["Defensive Tactics"]},
-      "11": {"add": ["Multiattack"]},
-      "15": {"add": ["Superior"]}
+    {
+      "nivel": "1°",
+      "proficiencia": "+2",
+      "caracteristicas": "Conjuração, Inimigo Favorito, Maestria em Armas",
+      "inimigoFavoritoUsos": 2,
+      "magiasPreparadas": 2,
+      "magias": [
+        2
+      ],
+      "truques": "—",
+      "caracteristicasIds": [
+        "spellcasting",
+        "favored-enemy",
+        "weapon-mastery"
+      ]
     },
+    {
+      "nivel": "2°",
+      "proficiencia": "+2",
+      "caracteristicas": "Explorador Hábil, Estilo de Luta",
+      "inimigoFavoritoUsos": 2,
+      "magiasPreparadas": 3,
+      "magias": [
+        2
+      ],
+      "truques": "—",
+      "caracteristicasIds": [
+        "deft-explorer",
+        "fighting-style"
+      ]
+    },
+    {
+      "nivel": "3°",
+      "proficiencia": "+2",
+      "caracteristicas": "Subclasse de Patrulheiro, Característica de Subclasse",
+      "inimigoFavoritoUsos": 2,
+      "magiasPreparadas": 4,
+      "magias": [
+        3
+      ],
+      "truques": "—",
+      "caracteristicasIds": [
+        "ranger-subclass"
+      ]
+    },
+    {
+      "nivel": "4°",
+      "proficiencia": "+2",
+      "caracteristicas": "Aumento no Valor de Atributo",
+      "inimigoFavoritoUsos": 2,
+      "magiasPreparadas": 5,
+      "magias": [
+        3
+      ],
+      "truques": "—",
+      "caracteristicasIds": [
+        "ability-score-improvement"
+      ]
+    },
+    {
+      "nivel": "5°",
+      "proficiencia": "+3",
+      "caracteristicas": "Ataque Extra",
+      "inimigoFavoritoUsos": 3,
+      "magiasPreparadas": 6,
+      "magias": [
+        4,
+        2
+      ],
+      "truques": "—",
+      "caracteristicasIds": [
+        "extra-attack"
+      ]
+    },
+    {
+      "nivel": "6°",
+      "proficiencia": "+3",
+      "caracteristicas": "Errante",
+      "inimigoFavoritoUsos": 3,
+      "magiasPreparadas": 6,
+      "magias": [
+        4,
+        2
+      ],
+      "truques": "—",
+      "caracteristicasIds": [
+        "roving"
+      ]
+    },
+    {
+      "nivel": "7°",
+      "proficiencia": "+3",
+      "caracteristicas": "Característica de Subclasse",
+      "inimigoFavoritoUsos": 3,
+      "magiasPreparadas": 7,
+      "magias": [
+        4,
+        3
+      ],
+      "truques": "—",
+      "caracteristicasIds": []
+    },
+    {
+      "nivel": "8°",
+      "proficiencia": "+3",
+      "caracteristicas": "Aumento no Valor de Atributo",
+      "inimigoFavoritoUsos": 3,
+      "magiasPreparadas": 7,
+      "magias": [
+        4,
+        3
+      ],
+      "truques": "—",
+      "caracteristicasIds": [
+        "ability-score-improvement"
+      ]
+    },
+    {
+      "nivel": "9°",
+      "proficiencia": "+4",
+      "caracteristicas": "Especialização",
+      "inimigoFavoritoUsos": 4,
+      "magiasPreparadas": 9,
+      "magias": [
+        4,
+        3,
+        2
+      ],
+      "truques": "—",
+      "caracteristicasIds": [
+        "expertise"
+      ]
+    },
+    {
+      "nivel": "10°",
+      "proficiencia": "+4",
+      "caracteristicas": "Incansável",
+      "inimigoFavoritoUsos": 4,
+      "magiasPreparadas": 9,
+      "magias": [
+        4,
+        3,
+        2
+      ],
+      "truques": "—",
+      "caracteristicasIds": [
+        "tireless"
+      ]
+    },
+    {
+      "nivel": "11°",
+      "proficiencia": "+4",
+      "caracteristicas": "Característica de Subclasse",
+      "inimigoFavoritoUsos": 4,
+      "magiasPreparadas": 10,
+      "magias": [
+        4,
+        3,
+        3
+      ],
+      "truques": "—",
+      "caracteristicasIds": []
+    },
+    {
+      "nivel": "12°",
+      "proficiencia": "+4",
+      "caracteristicas": "Aumento no Valor de Atributo",
+      "inimigoFavoritoUsos": 4,
+      "magiasPreparadas": 10,
+      "magias": [
+        4,
+        3,
+        3
+      ],
+      "truques": "—",
+      "caracteristicasIds": [
+        "ability-score-improvement"
+      ]
+    },
+    {
+      "nivel": "13°",
+      "proficiencia": "+5",
+      "caracteristicas": "Caçador Implacável",
+      "inimigoFavoritoUsos": 5,
+      "magiasPreparadas": 11,
+      "magias": [
+        4,
+        3,
+        3,
+        1
+      ],
+      "truques": "—",
+      "caracteristicasIds": [
+        "relentless-hunter"
+      ]
+    },
+    {
+      "nivel": "14°",
+      "proficiencia": "+5",
+      "caracteristicas": "Véu da Natureza",
+      "inimigoFavoritoUsos": 5,
+      "magiasPreparadas": 11,
+      "magias": [
+        4,
+        3,
+        3,
+        1
+      ],
+      "truques": "—",
+      "caracteristicasIds": [
+        "natures-veil"
+      ]
+    },
+    {
+      "nivel": "15°",
+      "proficiencia": "+5",
+      "caracteristicas": "Característica de Subclasse",
+      "inimigoFavoritoUsos": 5,
+      "magiasPreparadas": 12,
+      "magias": [
+        4,
+        3,
+        3,
+        2
+      ],
+      "truques": "—",
+      "caracteristicasIds": []
+    },
+    {
+      "nivel": "16°",
+      "proficiencia": "+5",
+      "caracteristicas": "Aumento no Valor de Atributo",
+      "inimigoFavoritoUsos": 5,
+      "magiasPreparadas": 12,
+      "magias": [
+        4,
+        3,
+        3,
+        2
+      ],
+      "truques": "—",
+      "caracteristicasIds": [
+        "ability-score-improvement"
+      ]
+    },
+    {
+      "nivel": "17°",
+      "proficiencia": "+6",
+      "caracteristicas": "Caçador Preciso",
+      "inimigoFavoritoUsos": 6,
+      "magiasPreparadas": 14,
+      "magias": [
+        4,
+        3,
+        3,
+        3,
+        1
+      ],
+      "truques": "—",
+      "caracteristicasIds": [
+        "precise-hunter"
+      ]
+    },
+    {
+      "nivel": "18°",
+      "proficiencia": "+6",
+      "caracteristicas": "Sentidos Ferozes",
+      "inimigoFavoritoUsos": 6,
+      "magiasPreparadas": 14,
+      "magias": [
+        4,
+        3,
+        3,
+        3,
+        1
+      ],
+      "truques": "—",
+      "caracteristicasIds": [
+        "feral-senses"
+      ]
+    },
+    {
+      "nivel": "19°",
+      "proficiencia": "+6",
+      "caracteristicas": "Dádiva Épica",
+      "inimigoFavoritoUsos": 6,
+      "magiasPreparadas": 15,
+      "magias": [
+        4,
+        3,
+        3,
+        3,
+        2
+      ],
+      "truques": "—",
+      "caracteristicasIds": [
+        "epic-boon"
+      ]
+    },
+    {
+      "nivel": "20°",
+      "proficiencia": "+6",
+      "caracteristicas": "Flagelo dos Inimigos",
+      "inimigoFavoritoUsos": 6,
+      "magiasPreparadas": 15,
+      "magias": [
+        4,
+        3,
+        3,
+        3,
+        2
+      ],
+      "truques": "—",
+      "caracteristicasIds": [
+        "foe-slayer"
+      ]
+    }
+  ],
+  "caracteristicasClasse": [
+    {
+      "id": "spellcasting",
+      "nomeOriginal": "Spellcasting",
+      "nome": "Conjuração",
+      "nivel": 1,
+      "descricao": "Prepare magias da lista de Patrulheiro após Descanso Longo. Sabedoria é o atributo de conjuração; pode trocar uma magia preparada após descanso."
+    },
+    {
+      "id": "favored-enemy",
+      "nomeOriginal": "Favored Enemy",
+      "nome": "Inimigo Favorito",
+      "nivel": 1,
+      "descricao": "Sempre tem Hunter’s Mark preparada e pode conjurá-la duas vezes sem gastar espaço; os usos gratuitos aumentam conforme a tabela."
+    },
+    {
+      "id": "weapon-mastery",
+      "nomeOriginal": "Weapon Mastery",
+      "nome": "Maestria em Armas",
+      "nivel": 1,
+      "descricao": "Use propriedades de Maestria de duas armas com que tenha proficiência; troque as escolhas após Descanso Longo."
+    },
+    {
+      "id": "deft-explorer",
+      "nomeOriginal": "Deft Explorer",
+      "nome": "Explorador Hábil",
+      "nivel": 2,
+      "descricao": "Recebe Especialização em uma perícia proficiente e aprende dois idiomas."
+    },
+    {
+      "id": "fighting-style",
+      "nomeOriginal": "Fighting Style",
+      "nome": "Estilo de Luta",
+      "nivel": 2,
+      "descricao": "Recebe um talento Estilo de Luta elegível ou Druidic Warrior, que concede dois truques de Druida."
+    },
+    {
+      "id": "ranger-subclass",
+      "nomeOriginal": "Ranger Subclass",
+      "nome": "Subclasse de Patrulheiro",
+      "nivel": 3,
+      "descricao": "Escolha uma subclasse; recebe características nos níveis 3, 7, 11 e 15."
+    },
+    {
+      "id": "ability-score-improvement",
+      "nomeOriginal": "Ability Score Improvement",
+      "nome": "Aumento no Valor de Atributo",
+      "nivel": 4,
+      "descricao": "Recebe o talento Aumento no Valor de Atributo ou outro talento elegível. Repete nos níveis 8, 12 e 16."
+    },
+    {
+      "id": "extra-attack",
+      "nomeOriginal": "Extra Attack",
+      "nome": "Ataque Extra",
+      "nivel": 5,
+      "descricao": "Pode atacar duas vezes ao realizar a ação Atacar."
+    },
+    {
+      "id": "roving",
+      "nomeOriginal": "Roving",
+      "nome": "Errante",
+      "nivel": 6,
+      "descricao": "Deslocamento aumenta 3 m; ganha deslocamento de escalada e natação igual ao deslocamento."
+    },
+    {
+      "id": "expertise",
+      "nomeOriginal": "Expertise",
+      "nome": "Especialização",
+      "nivel": 9,
+      "descricao": "Recebe Especialização em duas perícias proficientes."
+    },
+    {
+      "id": "tireless",
+      "nomeOriginal": "Tireless",
+      "nome": "Incansável",
+      "nivel": 10,
+      "descricao": "Com ação Mágica, ganha PV temporários; após Descanso Curto, reduz um nível de Exaustão."
+    },
+    {
+      "id": "relentless-hunter",
+      "nomeOriginal": "Relentless Hunter",
+      "nome": "Caçador Implacável",
+      "nivel": 13,
+      "descricao": "Dano não pode quebrar sua Concentração em Hunter’s Mark."
+    },
+    {
+      "id": "natures-veil",
+      "nomeOriginal": "Nature’s Veil",
+      "nome": "Véu da Natureza",
+      "nivel": 14,
+      "descricao": "Com Ação Bônus, fica Invisível até o fim do próximo turno; usos iguais ao modificador de Sabedoria."
+    },
+    {
+      "id": "precise-hunter",
+      "nomeOriginal": "Precise Hunter",
+      "nome": "Caçador Preciso",
+      "nivel": 17,
+      "descricao": "Tem vantagem nas jogadas de ataque contra a criatura marcada por Hunter’s Mark."
+    },
+    {
+      "id": "feral-senses",
+      "nomeOriginal": "Feral Senses",
+      "nome": "Sentidos Ferozes",
+      "nivel": 18,
+      "descricao": "Recebe Percepção às Cegas com alcance de 9 m."
+    },
+    {
+      "id": "epic-boon",
+      "nomeOriginal": "Epic Boon",
+      "nome": "Dádiva Épica",
+      "nivel": 19,
+      "descricao": "Recebe um talento Dádiva Épica ou outro talento elegível."
+    },
+    {
+      "id": "foe-slayer",
+      "nomeOriginal": "Foe Slayer",
+      "nome": "Flagelo dos Inimigos",
+      "nivel": 20,
+      "descricao": "O dado de dano de Hunter’s Mark passa a ser d10."
+    }
+  ],
+  "listaMagiasIds": {
+    "1": [
+      "alarm",
+      "animal-friendship",
+      "cure-wounds",
+      "detect-magic",
+      "detect-poison-and-disease",
+      "ensnaring-strike",
+      "entangle",
+      "fog-cloud",
+      "goodberry",
+      "hail-of-thorns",
+      "hunters-mark",
+      "jump",
+      "longstrider",
+      "speak-with-animals"
+    ],
+    "2": [
+      "aid",
+      "animal-messenger",
+      "barkskin",
+      "beast-sense",
+      "cordon-of-arrows",
+      "darkvision",
+      "enhance-ability",
+      "find-traps",
+      "gust-of-wind",
+      "lesser-restoration",
+      "locate-animals-or-plants",
+      "locate-object",
+      "magic-weapon",
+      "pass-without-trace",
+      "protection-from-poison",
+      "silence",
+      "spike-growth",
+      "summon-beast"
+    ],
+    "3": [
+      "conjure-animals",
+      "conjure-barrage",
+      "daylight",
+      "dispel-magic",
+      "elemental-weapon",
+      "lightning-arrow",
+      "meld-into-stone",
+      "nondetection",
+      "plant-growth",
+      "protection-from-energy",
+      "revivify",
+      "speak-with-plants",
+      "summon-fey",
+      "water-breathing",
+      "water-walk",
+      "wind-wall"
+    ],
+    "4": [
+      "conjure-woodland-beings",
+      "dominate-beast",
+      "freedom-of-movement",
+      "grasping-vine",
+      "locate-creature",
+      "stoneskin",
+      "summon-elemental"
+    ],
+    "5": [
+      "commune-with-nature",
+      "conjure-volley",
+      "greater-restoration",
+      "steel-wind-strike",
+      "swift-quiver",
+      "tree-stride"
+    ]
+  },
+  "subclasses": {
     "Mestre das Feras": {
-      "3": {"add": ["Companion Animal"]},
-      "7": {"add": ["Bestial Fury"]},
-      "11": {"add": ["Share Spells"]},
-      "15": {"add": ["Bestial Might"]}
+      "3": {
+        "add": [
+          "Companheiro Primal"
+        ]
+      },
+      "7": {
+        "add": [
+          "Treinamento Excepcional"
+        ]
+      },
+      "11": {
+        "add": [
+          "Fúria Bestial"
+        ]
+      },
+      "15": {
+        "add": [
+          "Compartilhar Magias"
+        ]
+      },
+      "id": "beast-master",
+      "nomeOriginal": "Beast Master",
+      "aliasesLegados": [
+        "Mestre das Feras"
+      ],
+      "caracteristicas": [
+        {
+          "id": "primal-companion",
+          "nomeOriginal": "Primal Companion",
+          "nome": "Companheiro Primal",
+          "nivel": 3,
+          "descricao": "Invoca um companheiro animal primal e escolhe forma da terra, mar ou céu; ele age no seu turno e obedece seus comandos."
+        },
+        {
+          "id": "exceptional-training",
+          "nomeOriginal": "Exceptional Training",
+          "nome": "Treinamento Excepcional",
+          "nivel": 7,
+          "descricao": "Ao usar Ação Bônus para comandar o companheiro, ele pode Disparar, Desengajar, Esquivar ou Ajudar; ataques dele contam como mágicos."
+        },
+        {
+          "id": "bestial-fury",
+          "nomeOriginal": "Bestial Fury",
+          "nome": "Fúria Bestial",
+          "nivel": 11,
+          "descricao": "Quando comanda o companheiro a atacar, ele realiza dois ataques; seus ataques podem causar dano adicional."
+        },
+        {
+          "id": "share-spells",
+          "nomeOriginal": "Share Spells",
+          "nome": "Compartilhar Magias",
+          "nivel": 15,
+          "descricao": "Ao conjurar magia em si mesmo, pode afetar também o companheiro se estiver próximo."
+        }
+      ]
+    },
+    "Andarilho Feérico": {
+      "3": {
+        "add": [
+          "Golpes Terríveis",
+          "Charme Sobrenatural"
+        ]
+      },
+      "7": {
+        "add": [
+          "Reviravoltas Sedutoras"
+        ]
+      },
+      "11": {
+        "add": [
+          "Reforços Feéricos"
+        ]
+      },
+      "15": {
+        "add": [
+          "Andarilho Nebuloso"
+        ]
+      },
+      "id": "fey-wanderer",
+      "nomeOriginal": "Fey Wanderer",
+      "aliasesLegados": [
+        "Andarilho Feérico"
+      ],
+      "caracteristicas": [
+        {
+          "id": "dreadful-strikes",
+          "nomeOriginal": "Dreadful Strikes",
+          "nome": "Golpes Terríveis",
+          "nivel": 3,
+          "descricao": "Uma vez por turno ao acertar, causa dano Psíquico adicional; pode afetar outro alvo próximo."
+        },
+        {
+          "id": "otherworldly-glamour",
+          "nomeOriginal": "Otherworldly Glamour",
+          "nome": "Charme Sobrenatural",
+          "nivel": 3,
+          "descricao": "Adiciona Sabedoria a testes de Carisma e aprende uma perícia social."
+        },
+        {
+          "id": "beguiling-twists",
+          "nomeOriginal": "Beguiling Twists",
+          "nome": "Reviravoltas Sedutoras",
+          "nivel": 7,
+          "descricao": "Resiste a Enfeitiçado/Amedrontado e pode redirecionar falhas de salvaguarda desses efeitos."
+        },
+        {
+          "id": "fey-reinforcements",
+          "nomeOriginal": "Fey Reinforcements",
+          "nome": "Reforços Feéricos",
+          "nivel": 11,
+          "descricao": "Pode conjurar Summon Fey sem espaço e com benefícios especiais; recupera uso após descanso."
+        },
+        {
+          "id": "misty-wanderer",
+          "nomeOriginal": "Misty Wanderer",
+          "nome": "Andarilho Nebuloso",
+          "nivel": 15,
+          "descricao": "Pode conjurar Misty Step sem espaço e levar uma criatura voluntária adjacente."
+        }
+      ]
+    },
+    "Perseguidor Sombrio": {
+      "3": {
+        "add": [
+          "Emboscador Terrível",
+          "Visão Umbral"
+        ]
+      },
+      "7": {
+        "add": [
+          "Mente de Ferro"
+        ]
+      },
+      "11": {
+        "add": [
+          "Rajada do Perseguidor"
+        ]
+      },
+      "15": {
+        "add": [
+          "Esquiva Sombria"
+        ]
+      },
+      "id": "gloom-stalker",
+      "nomeOriginal": "Gloom Stalker",
+      "aliasesLegados": [
+        "Caçador das Trevas",
+        "Perseguidor Sombrio"
+      ],
+      "caracteristicas": [
+        {
+          "id": "dread-ambusher",
+          "nomeOriginal": "Dread Ambusher",
+          "nome": "Emboscador Terrível",
+          "nivel": 3,
+          "descricao": "Adiciona Sabedoria à iniciativa e aumenta deslocamento no primeiro turno; um acerto nesse turno causa dano adicional."
+        },
+        {
+          "id": "umbral-sight",
+          "nomeOriginal": "Umbral Sight",
+          "nome": "Visão Umbral",
+          "nivel": 3,
+          "descricao": "Ganha Visão no Escuro; fica invisível a criaturas que dependem apenas da visão no escuro para vê-lo na escuridão."
+        },
+        {
+          "id": "iron-mind",
+          "nomeOriginal": "Iron Mind",
+          "nome": "Mente de Ferro",
+          "nivel": 7,
+          "descricao": "Recebe proficiência em salvaguardas de Sabedoria ou Inteligência/Carisma."
+        },
+        {
+          "id": "stalkers-flurry",
+          "nomeOriginal": "Stalker’s Flurry",
+          "nome": "Rajada do Perseguidor",
+          "nivel": 11,
+          "descricao": "Uma vez por turno, quando erra ataque, pode realizar outro ataque como parte da mesma ação."
+        },
+        {
+          "id": "shadowy-dodge",
+          "nomeOriginal": "Shadowy Dodge",
+          "nome": "Esquiva Sombria",
+          "nivel": 15,
+          "descricao": "Quando criatura faz ataque contra você, pode usar reação para impor desvantagem."
+        }
+      ]
+    },
+    "Caçador": {
+      "3": {
+        "add": [
+          "Conhecimento do Caçador",
+          "Presa do Caçador"
+        ]
+      },
+      "7": {
+        "add": [
+          "Táticas Defensivas"
+        ]
+      },
+      "11": {
+        "add": [
+          "Presa Superior do Caçador"
+        ]
+      },
+      "15": {
+        "add": [
+          "Defesa Superior do Caçador"
+        ]
+      },
+      "id": "hunter",
+      "nomeOriginal": "Hunter",
+      "aliasesLegados": [
+        "Caçador"
+      ],
+      "caracteristicas": [
+        {
+          "id": "hunters-lore",
+          "nomeOriginal": "Hunter’s Lore",
+          "nome": "Conhecimento do Caçador",
+          "nivel": 3,
+          "descricao": "Ao marcar criatura, descobre imunidades, resistências e vulnerabilidades dela."
+        },
+        {
+          "id": "hunters-prey",
+          "nomeOriginal": "Hunter’s Prey",
+          "nome": "Presa do Caçador",
+          "nivel": 3,
+          "descricao": "Escolha uma opção de presa: Colossus Slayer, Horde Breaker ou Giant Killer."
+        },
+        {
+          "id": "defensive-tactics",
+          "nomeOriginal": "Defensive Tactics",
+          "nome": "Táticas Defensivas",
+          "nivel": 7,
+          "descricao": "Escolha uma defesa: Escape the Horde, Multiattack Defense ou Steel Will."
+        },
+        {
+          "id": "superior-hunters-prey",
+          "nomeOriginal": "Superior Hunter’s Prey",
+          "nome": "Presa Superior do Caçador",
+          "nivel": 11,
+          "descricao": "Uma vez por turno, causa dano adicional a uma criatura marcada."
+        },
+        {
+          "id": "superior-hunters-defense",
+          "nomeOriginal": "Superior Hunter’s Defense",
+          "nome": "Defesa Superior do Caçador",
+          "nivel": 15,
+          "descricao": "Escolha uma defesa superior: Evasion, Stand Against the Tide ou Uncanny Dodge."
+        }
+      ]
     }
   },
   "descricoes": {
-    "Inimigo Favorito": "Vantagem rastrear/percepção, vantagens dano/save.",
-    "Explorador Natural": "Vantagens sobrevivência/natureza.",
-    "Lutador Natural": "Arqueiro, defesa.",
-    "Land's Stride": "Terreno difícil não reduz velocidade, vantagem saves plantas.",
-    "Caçador de Caçador": "Sem desvantagem ataques escondido.",
-    "Volée de Flechas": "2 bônus ação ataques.",
-    "Vanishing Strike": "Bonus ação esconder/se esconder."
-  }
+    "Conjuração": "Prepare magias da lista de Patrulheiro após Descanso Longo. Sabedoria é o atributo de conjuração; pode trocar uma magia preparada após descanso.",
+    "Inimigo Favorito": "Sempre tem Hunter’s Mark preparada e pode conjurá-la duas vezes sem gastar espaço; os usos gratuitos aumentam conforme a tabela.",
+    "Maestria em Armas": "Use propriedades de Maestria de duas armas com que tenha proficiência; troque as escolhas após Descanso Longo.",
+    "Explorador Hábil": "Recebe Especialização em uma perícia proficiente e aprende dois idiomas.",
+    "Estilo de Luta": "Recebe um talento Estilo de Luta elegível ou Druidic Warrior, que concede dois truques de Druida.",
+    "Subclasse de Patrulheiro": "Escolha uma subclasse; recebe características nos níveis 3, 7, 11 e 15.",
+    "Aumento no Valor de Atributo": "Recebe o talento Aumento no Valor de Atributo ou outro talento elegível. Repete nos níveis 8, 12 e 16.",
+    "Ataque Extra": "Pode atacar duas vezes ao realizar a ação Atacar.",
+    "Errante": "Deslocamento aumenta 3 m; ganha deslocamento de escalada e natação igual ao deslocamento.",
+    "Especialização": "Recebe Especialização em duas perícias proficientes.",
+    "Incansável": "Com ação Mágica, ganha PV temporários; após Descanso Curto, reduz um nível de Exaustão.",
+    "Caçador Implacável": "Dano não pode quebrar sua Concentração em Hunter’s Mark.",
+    "Véu da Natureza": "Com Ação Bônus, fica Invisível até o fim do próximo turno; usos iguais ao modificador de Sabedoria.",
+    "Caçador Preciso": "Tem vantagem nas jogadas de ataque contra a criatura marcada por Hunter’s Mark.",
+    "Sentidos Ferozes": "Recebe Percepção às Cegas com alcance de 9 m.",
+    "Dádiva Épica": "Recebe um talento Dádiva Épica ou outro talento elegível.",
+    "Flagelo dos Inimigos": "O dado de dano de Hunter’s Mark passa a ser d10.",
+    "Companheiro Primal": "Invoca um companheiro animal primal e escolhe forma da terra, mar ou céu; ele age no seu turno e obedece seus comandos.",
+    "Treinamento Excepcional": "Ao usar Ação Bônus para comandar o companheiro, ele pode Disparar, Desengajar, Esquivar ou Ajudar; ataques dele contam como mágicos.",
+    "Fúria Bestial": "Quando comanda o companheiro a atacar, ele realiza dois ataques; seus ataques podem causar dano adicional.",
+    "Compartilhar Magias": "Ao conjurar magia em si mesmo, pode afetar também o companheiro se estiver próximo.",
+    "Golpes Terríveis": "Uma vez por turno ao acertar, causa dano Psíquico adicional; pode afetar outro alvo próximo.",
+    "Charme Sobrenatural": "Adiciona Sabedoria a testes de Carisma e aprende uma perícia social.",
+    "Reviravoltas Sedutoras": "Resiste a Enfeitiçado/Amedrontado e pode redirecionar falhas de salvaguarda desses efeitos.",
+    "Reforços Feéricos": "Pode conjurar Summon Fey sem espaço e com benefícios especiais; recupera uso após descanso.",
+    "Andarilho Nebuloso": "Pode conjurar Misty Step sem espaço e levar uma criatura voluntária adjacente.",
+    "Emboscador Terrível": "Adiciona Sabedoria à iniciativa e aumenta deslocamento no primeiro turno; um acerto nesse turno causa dano adicional.",
+    "Visão Umbral": "Ganha Visão no Escuro; fica invisível a criaturas que dependem apenas da visão no escuro para vê-lo na escuridão.",
+    "Mente de Ferro": "Recebe proficiência em salvaguardas de Sabedoria ou Inteligência/Carisma.",
+    "Rajada do Perseguidor": "Uma vez por turno, quando erra ataque, pode realizar outro ataque como parte da mesma ação.",
+    "Esquiva Sombria": "Quando criatura faz ataque contra você, pode usar reação para impor desvantagem.",
+    "Conhecimento do Caçador": "Ao marcar criatura, descobre imunidades, resistências e vulnerabilidades dela.",
+    "Presa do Caçador": "Escolha uma opção de presa: Colossus Slayer, Horde Breaker ou Giant Killer.",
+    "Táticas Defensivas": "Escolha uma defesa: Escape the Horde, Multiattack Defense ou Steel Will.",
+    "Presa Superior do Caçador": "Uma vez por turno, causa dano adicional a uma criatura marcada.",
+    "Defesa Superior do Caçador": "Escolha uma defesa superior: Evasion, Stand Against the Tide ou Uncanny Dodge."
+  },
+  "observacoes": [
+    "Hunter’s Mark está sempre preparada; a quantidade de conjurações sem espaço acompanha o campo inimigoFavoritoUsos.",
+    "IDs de magias seguem nomes ingleses mesmo quando ainda não constam no catálogo global."
+  ]
 }

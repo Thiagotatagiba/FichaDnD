@@ -353,6 +353,67 @@ test('coleta de exportação repassa metadados raiz opacos sem sobrescrever camp
   assert.equal(collected.customNull, null);
 });
 
+test('snapshot da classe persiste somente IDs e personalizações, sem importar cópia do catálogo', () => {
+  const harness = storageContext();
+  harness.run(`
+    const propsClasse = {
+      classeId: 'fighter', edicao: 2024, subclasseId: 'champion',
+      caracteristicasIds: ['fighting-style', 'extra-attack'],
+      caracteristicasSubclasseIds: ['improved-critical'],
+      caracteristicasImportadasIds: ['extra-attack'],
+      escolhas: { 'fighting-style': ['defense'] },
+      textosPersonalizados: { 'second-wind': { descricao: 'Texto pessoal' } },
+      caracteristicasPersonalizadas: [{ id: 'custom-note', nome: 'Nota', descricao: 'Pessoal' }],
+    };
+    window.FichaDnDClasseIdentidade = {
+      porSlug: () => ({ id: 'fighter' }),
+      idDaSubclasse: () => 'champion',
+      construir: (_catalogo, _nivel, _subclasse, anterior) => anterior,
+      compactarTalentosClasse: (_talentos, propriedades) => propriedades,
+    };
+    window.personagem = { propriedadesClasse: propsClasse };
+    personagem = window.personagem;
+    talentosEstruturados = { classe: [{ id: 'extra-attack', nome: 'Ataque Extra', descricao: 'Texto do catálogo' }], antecedente: [] };
+    document.getElementById('classeNomeID').value = 'guerreiro';
+    document.getElementById('classeNivelID').value = '5';
+    coletarDadosFicha = () => ({
+      classeData: '{ catalogo inteiro }', subclasseData: '[ propriedades inteiras ]',
+      classeNomeID: 'guerreiro', classeRegrasEdicao: '2024',
+      caracteristicaClasseArquivo: 'caracteristica_guerreiro.json',
+      talentoClasse: 'Ataque Extra',
+      talentosEstruturados: { classe: [{ id: 'extra-attack', nome: 'Ataque Extra', descricao: 'Texto do catálogo' }], antecedente: [] },
+      propriedadesClasse: propsClasse,
+    });
+    coletarArmas = coletarArmaduras = coletarEscudos = coletarMunicoes = coletarOutros = () => [];
+  `);
+
+  const snapshot = JSON.parse(harness.run('JSON.stringify(coletarSnapshotPersistenteFicha())'));
+  assert.equal(snapshot.propriedadesClasse.classeId, 'fighter');
+  assert.equal(snapshot.propriedadesClasse.subclasseId, 'champion');
+  assert.deepEqual(snapshot.propriedadesClasse.caracteristicasIds, ['fighting-style', 'extra-attack']);
+  assert.deepEqual(snapshot.propriedadesClasse.caracteristicasImportadasIds, ['extra-attack']);
+  assert.deepEqual(snapshot.propriedadesClasse.escolhas, { 'fighting-style': ['defense'] });
+  assert.deepEqual(snapshot.propriedadesClasse.textosPersonalizados, { 'second-wind': { descricao: 'Texto pessoal' } });
+  assert.equal(Object.hasOwn(snapshot, 'classeData'), false);
+  assert.equal(Object.hasOwn(snapshot, 'subclasseData'), false);
+  assert.equal(Object.hasOwn(snapshot, 'classeNomeID'), false);
+  assert.equal(Object.hasOwn(snapshot, 'talentoClasse'), false);
+  assert.equal(Object.hasOwn(snapshot, 'caracteristicaClasseArquivo'), false);
+  assert.equal(Object.hasOwn(snapshot.talentosEstruturados, 'classe'), false);
+  assert.deepEqual(snapshot.talentosEstruturados.antecedente, []);
+});
+
+test('características de classe são resolvidas automaticamente sem botão ou toast de importação', () => {
+  const html = fs.readFileSync(path.join(root, 'ficha/FichaDnD_2024.html'), 'utf8');
+  const classe = fs.readFileSync(path.join(root, 'js/modules/classe.js'), 'utf8');
+  assert.doesNotMatch(html, /id="caracteristicaClasseImportar"|id="caracteristicaClasseArquivo"/);
+  assert.doesNotMatch(classe, /Característica de classe importada:|Subclasse importada na característica:/);
+  assert.match(classe, /enviarClasseParaCard\(classeReferencia \|\| classe, classeData\)/,
+    'o catálogo continua sendo entregue ao card para leitura e apresentação');
+  assert.match(classe, /window\.FichaDnDClasseIdentidade\.construir\(/,
+    'a personagem recebe o contrato compacto de IDs, não o JSON completo da classe');
+});
+
 test('solicitações repetidas de exportação são separadas e não limpam alterações pendentes', () => {
   const harness = storageContext();
   harness.run(`

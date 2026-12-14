@@ -93,7 +93,7 @@ const CARD_CLASSE_HTML = `
         <div id="modal" class="modal" onclick="fecharModal()">
           <div class="modal-content" onclick="event.stopPropagation()">
             <h3 id="modalTitulo"></h3>
-            <p id="modalTexto"></p>
+            <div id="modalTexto" class="classe-modal-textos"></div>
           </div>
         </div>
       `;
@@ -255,9 +255,33 @@ function abrirConsultaCaracteristicaClasse() {
   botaoConsultaRapidaAnterior = document.activeElement;
   nivelConsultaRapidaClasse = obterNivelAtualClasseCard();
   atualizarConteudoConsultaRapidaClasse();
-  overlay.classList.add("ativo");
-  overlay.setAttribute("aria-hidden", "false");
+  const titulo = document.getElementById("consultaCaracteristicaClasseTitulo");
+  if (titulo) {
+    const subclasse = document.getElementById("nomeSubclasse")?.textContent.trim();
+    titulo.textContent = [dadosClasse.nome || "Classe", subclasse].filter(Boolean).join(" · ");
+  }
+  if (!overlay.open) overlay.showModal();
   document.getElementById("fecharConsultaCaracteristicaClasse")?.focus();
+}
+
+function copiarEstadoControlesCloneClasse(origem, copia) {
+  if (!origem || !copia) return;
+  const controlesOrigem = [...origem.querySelectorAll("input, select, textarea")];
+  const controlesCopia = [...copia.querySelectorAll("input, select, textarea")];
+  controlesOrigem.forEach((controle, indice) => {
+    const controleClonado = controlesCopia[indice];
+    if (!controleClonado || controle.tagName !== controleClonado.tagName) return;
+    if (controle.tagName === "SELECT" && controle.multiple) {
+      [...controleClonado.options].forEach((option, indiceOpcao) => {
+        option.selected = !!controle.options[indiceOpcao]?.selected;
+      });
+    } else if (controle.tagName === "INPUT" && ["checkbox", "radio"].includes(controle.type)) {
+      controleClonado.checked = controle.checked;
+    } else {
+      controleClonado.value = controle.value;
+    }
+    controleClonado.disabled = controle.disabled;
+  });
 }
 
 function atualizarConteudoConsultaRapidaClasse() {
@@ -275,6 +299,10 @@ function atualizarConteudoConsultaRapidaClasse() {
   montarTabela();
   const navegacaoConsulta = navegacao.cloneNode(true);
   const cardConsulta = card.cloneNode(true);
+  // cloneNode copia os atributos iniciais, mas não os valores vivos dos controles.
+  // Repassa as escolhas persistidas para o modal, inclusive selects de perícia.
+  copiarEstadoControlesCloneClasse(navegacao, navegacaoConsulta);
+  copiarEstadoControlesCloneClasse(card, cardConsulta);
   nivelConsultaRapidaClasse = nivelConsultadoClasse;
   nivelConsultadoClasse = nivelFicha;
   montarTabela();
@@ -302,8 +330,7 @@ function fecharConsultaCaracteristicaClasse() {
     "consultaCaracteristicaClasseOverlay",
   );
   if (!overlay) return;
-  overlay.classList.remove("ativo");
-  overlay.setAttribute("aria-hidden", "true");
+  if (overlay.open) overlay.close();
   botaoConsultaRapidaAnterior?.focus?.();
   botaoConsultaRapidaAnterior = null;
 }
@@ -314,7 +341,7 @@ function nomeArquivoAtual() {
 
 async function carregarJSONClasse(caminho, classe = "") {
   const classeLegada = String(caminho || "").match(
-    /(?:^|\/)(clerigo|feiticeiro|guerreiro)-2014\.backup\.json(?:$|[?#])/i,
+    /(?:^|\/)(barbaro|bardo|bruxo|clerigo|druida|feiticeiro|guerreiro|ladino|mago|monge|paladino|patrulheiro)-2014\.backup\.json(?:$|[?#])/i,
   )?.[1]?.toLowerCase();
   if (classeLegada && window.CLASSES_LEGADAS_2014?.[classeLegada]) {
     return window.CLASSES_LEGADAS_2014[classeLegada];
@@ -472,11 +499,21 @@ document.addEventListener("DOMContentLoaded", function () {
     .getElementById("fecharConsultaCaracteristicaClasse")
     ?.addEventListener("click", fecharConsultaCaracteristicaClasse);
   document
+    .getElementById("adicionarCaracteristicaPersonalizadaClasse")
+    ?.addEventListener("click", () => {
+      fecharConsultaCaracteristicaClasse();
+      window.adicionarNovaCaracteristica?.(document.getElementById("adicionarCaracteristicaPersonalizadaClasse")?.dataset.categoria || "classe");
+    });
+  document
+    .getElementById("consultaCaracteristicaClasseOverlay")
+    ?.addEventListener("cancel", (event) => {
+      event.preventDefault();
+      fecharConsultaCaracteristicaClasse();
+    });
+  document
     .getElementById("consultaCaracteristicaClasseOverlay")
     ?.addEventListener("click", (event) => {
-      if (event.target.id === "consultaCaracteristicaClasseOverlay") {
-        fecharConsultaCaracteristicaClasse();
-      }
+      if (event.target.id === "consultaCaracteristicaClasseOverlay") event.stopPropagation();
     });
   document
     .getElementById("consultaCaracteristicaClasseConteudo")
@@ -485,8 +522,17 @@ document.addEventListener("DOMContentLoaded", function () {
       const anterior = event.target.closest(".classe-nivel-anterior");
       const proximo = event.target.closest(".classe-nivel-proximo");
       const caracteristica = event.target.closest(".classe-caracteristica-nome");
+      const botaoImportar = event.target.closest(".classe-caracteristica-importar");
 
-      if (botaoNivel) {
+      if (botaoImportar) {
+        event.preventDefault();
+        event.stopPropagation();
+        if (botaoImportar.classList.contains("classe-tracos-importar")) {
+          void importarTracosCardModalClasse(botaoImportar);
+        } else {
+          alternarImportacaoCaracteristicaClasse(botaoImportar.dataset.caracteristicaId);
+        }
+      } else if (botaoNivel) {
         nivelConsultaRapidaClasse = Number(botaoNivel.dataset.nivel);
         atualizarConteudoConsultaRapidaClasse();
         document.querySelector(
@@ -503,9 +549,44 @@ document.addEventListener("DOMContentLoaded", function () {
           `#consultaCaracteristicaClasseConteudo .classe-nivel-botao[data-nivel="${nivelConsultaRapidaClasse}"]`,
         )?.focus();
       } else if (caracteristica) {
-        abrirModal(caracteristica.textContent.trim());
+        abrirModal(caracteristica.textContent.trim(), caracteristica.dataset.caracteristicaId || "");
       }
     });
+  document.getElementById("consultaCaracteristicaClasseConteudo")?.addEventListener("change", (event) => {
+    const alvo = event.target;
+    if (!alvo.closest?.(".consulta-caracteristica-cards")) return;
+    if (alvo.matches?.(".classe-pericia-escolha")) {
+      atualizarDuplicidadePericiasModalClasse(alvo);
+      return;
+    }
+    if (!alvo.matches?.('.classe-equipamento-inicial input[type="radio"]')) return;
+    const props = pessoaCardClasseAtual()?.propriedadesClasse;
+    const card = alvo.closest(".classe-equipamento-inicial");
+    if (!props || props.classeId !== dadosClasse?.id) return;
+    if (!window.FichaDnDClasseIdentidade?.definirEquipamentoInicial?.(alvo.value)) return;
+    const botao = card?.querySelector(".classe-tracos-importar");
+    if (botao) {
+      botao.textContent = "Importar";
+      botao.disabled = false;
+      botao.setAttribute("aria-pressed", "false");
+      botao.title = "Registrar a opção escolhida pelo ID do catálogo.";
+    }
+    const aviso = card?.querySelector(".classe-tracos-aviso");
+    if (aviso) aviso.textContent = "";
+    window.__salvarRascunhoAtivoFichaAgora?.();
+  });
+  document.addEventListener("change", (event) => {
+    const seletor = event.target.closest?.(".classe-caracteristica-escolha");
+    if (!seletor) return;
+    const identidade = window.FichaDnDClasseIdentidade;
+    if (!identidade?.selecionarEscolha?.(seletor.dataset.caracteristicaId, seletor.value)) {
+      seletor.value = "";
+      return;
+    }
+    document.querySelectorAll(".classe-caracteristica-escolha").forEach((outro) => {
+      if (outro.dataset.caracteristicaId === seletor.dataset.caracteristicaId) outro.value = seletor.value;
+    });
+  });
 });
 
 function obterNivelAtualClasseCard() {
@@ -534,6 +615,11 @@ function classeLinhaNivelCard(nivelLinha, nivelAtual) {
   if (nivel < nivelAtual) return "linha-passada";
   if (nivel === nivelAtual) return "linha-atual";
   return "linha-futura";
+}
+
+function bonusTruquesClasse() {
+  const props = window.personagem?.propriedadesClasse;
+  return Number(props?.efeitosAutomaticos?.["divine-order"]?.truquesAdicionais) || 0;
 }
 
 function montarTabela(
@@ -580,7 +666,7 @@ function montarTabela(
             <td>${n.nivel}</td>
             <td>${n.proficiencia}</td>
             <td>${renderTags(texto)}</td>
-            <td>${n.truques ?? "–"}</td>
+            <td>${Number(n.truques) > 0 ? Number(n.truques) + bonusTruquesClasse() : n.truques ?? "–"}</td>
             ${renderSlots(n.magias)}
           `;
 
@@ -617,7 +703,86 @@ function caracteristicasDoNivelClasse(nivel, subclasse, regrasSubclasse) {
     }
   });
 
-  return itens;
+  const classeId = window.personagem?.propriedadesClasse?.classeId;
+  const dadosCatalogo = window.FichaDnDClasseIdentidade?.porId(classeId) || dadosClasse;
+  const propriedades = window.personagem?.propriedadesClasse;
+  return itens.map((item) => {
+    const base = (dadosCatalogo?.caracteristicasClasse || []).find((feature) => feature.nome === item.nome);
+    const sub = dadosCatalogo?.subclasses?.[subclasse];
+    const featureSub = (sub?.caracteristicas || []).find((feature) => feature.nome === item.nome);
+    const feature = base || featureSub;
+    const id = feature?.id || "";
+    const custom = id ? propriedades?.textosPersonalizados?.[id] : null;
+    const nome = custom?.nome || item.nome;
+    return {
+      ...item,
+      id,
+      nome,
+      descricao: custom?.descricao || feature?.descricao || dadosCatalogo?.descricoes?.[nome] || dadosCatalogo?.descricoes?.[item.nome] || "",
+      escolhas: feature?.escolhas || [],
+    };
+  });
+}
+
+function estadoBotaoImportacaoClasse(botao, id, nome, nivelAlcancado) {
+  const identidade = window.FichaDnDClasseIdentidade;
+  const importada = !!id && !!identidade?.estaCaracteristicaImportada(id);
+  const catalogo = identidade?.porId?.(window.personagem?.propriedadesClasse?.classeId) || dadosClasse;
+  const escolhas = catalogo?.caracteristicasClasse?.find((item) => item.id === id)?.escolhas || [];
+  const escolhaSelecionada = window.personagem?.propriedadesClasse?.escolhas?.[id]?.[0] || "";
+  const escolhaObrigatoriaPendente = escolhas.length > 0 && !escolhas.some((item) => item.id === escolhaSelecionada);
+  botao.textContent = importada ? "Importado" : nivelAlcancado ? "Importar" : "Nível futuro";
+  botao.disabled = !id || !identidade || (!nivelAlcancado && !importada) || (!importada && escolhaObrigatoriaPendente);
+  botao.setAttribute("aria-pressed", String(importada));
+  botao.setAttribute("aria-label", importada ? `Remover ${nome} da ficha` : `Importar ${nome} para a ficha`);
+  botao.title = importada
+    ? `“${nome}” está registrada. Clique para remover da ficha.`
+    : escolhaObrigatoriaPendente
+      ? `Escolha uma opção de “${nome}” antes de importar.`
+    : nivelAlcancado
+      ? `Registrar somente o ID de “${nome}” na ficha.`
+      : "A característica só pode ser importada quando o personagem alcançar este nível.";
+}
+
+function atualizarBotoesImportacaoCaracteristicaClasse(id) {
+  if (!id) return;
+  const importada = !!window.FichaDnDClasseIdentidade?.estaCaracteristicaImportada(id);
+  document.querySelectorAll(".classe-caracteristica-importar").forEach((botao) => {
+    if (botao.dataset.caracteristicaId !== id) return;
+    estadoBotaoImportacaoClasse(botao, id, botao.dataset.caracteristicaNome || id, true);
+  });
+  if (id === "starting-equipment") {
+    const props = pessoaCardClasseAtual()?.propriedadesClasse;
+    const podeEscolher = !!props && props.classeId === dadosClasse?.id && props.equipamentoInicialImportado !== true && !props.equipamentoInicialInventarioOpcaoId;
+    document.querySelectorAll(".classe-equipamento-inicial input[type='radio']").forEach((radio) => {
+      radio.disabled = !podeEscolher;
+    });
+  }
+  if (id === "class-basics") {
+    const props = pessoaCardClasseAtual()?.propriedadesClasse;
+    const podeEscolher = !!props && props.classeId === dadosClasse?.id && props.tracosBasicosImportados !== true;
+    document.querySelectorAll(".classe-tracos-card:not(.classe-equipamento-inicial) .classe-pericia-escolha").forEach((select) => {
+      select.disabled = !podeEscolher;
+    });
+  }
+  document.querySelectorAll(".classe-caracteristica-escolha").forEach((seletor) => {
+    if (seletor.dataset.caracteristicaId === id) seletor.disabled = importada;
+  });
+}
+
+function alternarImportacaoCaracteristicaClasse(id) {
+  const identidade = window.FichaDnDClasseIdentidade;
+  if (!identidade || !id) return false;
+  const proximoEstado = !identidade.estaCaracteristicaImportada(id);
+  if (proximoEstado) {
+    const catalogo = identidade.porId?.(window.personagem?.propriedadesClasse?.classeId) || dadosClasse;
+    const escolhas = catalogo?.caracteristicasClasse?.find((item) => item.id === id)?.escolhas || [];
+    const escolhaSelecionada = window.personagem?.propriedadesClasse?.escolhas?.[id]?.[0] || "";
+    if (escolhas.length > 0 && !escolhas.some((item) => item.id === escolhaSelecionada)) return false;
+  }
+  if (!identidade.definirCaracteristicaImportada(id, proximoEstado)) return false;
+  atualizarBotoesImportacaoCaracteristicaClasse(id);
+  return true;
 }
 
 function adicionarLinhaProgressaoClasse(container, rotulo, valor) {
@@ -644,7 +809,7 @@ function renderizarProgressaoNivelClasse(nivel, container) {
     adicionarLinhaProgressaoClasse(
       container,
       "Truques conhecidos",
-      String(nivel.truques),
+      String(Number(nivel.truques) + bonusTruquesClasse()),
     );
   }
   if (
@@ -666,6 +831,393 @@ function renderizarProgressaoNivelClasse(nivel, container) {
     linha.append(rotulo, espacos);
     container.appendChild(linha);
   }
+}
+
+const ROTULOS_TRACOS_CLASSE = {
+  strength: "Força", dexterity: "Destreza", constitution: "Constituição",
+  intelligence: "Inteligência", wisdom: "Sabedoria", charisma: "Carisma",
+  acrobatics: "Acrobacia", "animal-handling": "Lidar com Animais", arcana: "Arcanismo",
+  athletics: "Atletismo", deception: "Enganação", history: "História", insight: "Intuição",
+  intimidation: "Intimidação", investigation: "Investigação", medicine: "Medicina",
+  nature: "Natureza", perception: "Percepção", performance: "Atuação", persuasion: "Persuasão",
+  religion: "Religião", "sleight-of-hand": "Prestidigitação", stealth: "Furtividade", survival: "Sobrevivência",
+  "simple-weapons": "Armas simples", "martial-weapons": "Armas marciais",
+  "light-armor": "Armaduras leves", "medium-armor": "Armaduras médias",
+  "heavy-armor": "Armaduras pesadas", shield: "Escudos",
+  "chain-shirt": "Cota de malha", "chain-mail": "Cota de talas", "holy-symbol": "Símbolo Sagrado",
+  "priests-pack": "Kit de Sacerdote", "dungeoneers-pack": "Kit de Explorador de Masmorras",
+  "explorers-pack": "Kit de Explorador", "scholars-pack": "Kit de Estudioso",
+  "burglars-pack": "Kit de Assaltante", "entertainers-pack": "Kit de Artista",
+  "diplomats-pack": "Kit de Diplomata", "component-pouch": "Bolsa de Componentes",
+  "arcane-focus": "Foco Arcano", crystal: "Cristal", quarterstaff: "Bordão",
+  greatsword: "Montante", javelin: "Azagaia", dagger: "Adaga", spear: "Lança",
+  mace: "Maça", flail: "Mangual", "leather-armor": "Armadura de couro",
+  "scale-mail": "Cota de escamas", "studded-leather": "Couro batido", longbow: "Arco longo",
+  shortbow: "Arco curto", "two-handed-weapon": "Arma de duas mãos", gp: "PO",
+};
+
+function pessoaCardClasseAtual() {
+  return typeof personagem === "object" && personagem && !Array.isArray(personagem)
+    ? personagem
+    : window.personagem && typeof window.personagem === "object" ? window.personagem : null;
+}
+
+function rotuloReferenciaClasse(id) {
+  return ROTULOS_TRACOS_CLASSE[id] || String(id || "").replace(/-/g, " ");
+}
+
+function periciasEscolhidasSalvasClasse(propriedades = {}) {
+  const idsDiretos = propriedades.periciasEscolhidasIds;
+  if (Array.isArray(idsDiretos) && idsDiretos.length) return idsDiretos;
+  const idsDaCaracteristica = propriedades.escolhas?.["class-basics"];
+  return Array.isArray(idsDaCaracteristica) ? idsDaCaracteristica : [];
+}
+
+function restaurarPericiasEscolhidasClasse(selects, ids) {
+  if (!Array.isArray(selects) || !Array.isArray(ids)) return;
+  selects.forEach((select, indice) => {
+    const id = ids[indice] || "";
+    select.value = [...select.options].some((option) => option.value === id) ? id : "";
+  });
+}
+
+const IDS_CONTROLES_PERICIA_CLASSE = {
+  acrobatics: "periciaAcrobaciaProf", "animal-handling": "periciaLidarAnimaisProf", arcana: "periciaArcanismoProf",
+  athletics: "periciaAtletismoProf", deception: "periciaEnganacaoProf", history: "periciaHistoriaProf",
+  insight: "periciaIntuicaoProf", intimidation: "periciaIntimidacaoProf", investigation: "periciaInvestigacaoProf",
+  medicine: "periciaMedicinaProf", nature: "periciaNaturezaProf", perception: "periciaPercepcaoProf",
+  performance: "periciaAtuacaoProf", persuasion: "periciaPersuasaoProf", religion: "periciaReligiaoProf",
+  "sleight-of-hand": "periciaPrestidigitacaoProf", stealth: "periciaFurtividadeProf", survival: "periciaSobrevivenciaProf",
+};
+const IDS_CONTROLES_SALVAGUARDA_CLASSE = {
+  strength: "prof_salv_for", dexterity: "prof_salv_des", constitution: "prof_salv_con",
+  intelligence: "prof_salv_int", wisdom: "prof_salv_sab", charisma: "prof_salv_car",
+};
+
+function importarPericiasSelecionadasClasse(ids, salvaguardasIds = []) {
+  (ids || []).forEach((id) => {
+    const checkbox = document.getElementById(IDS_CONTROLES_PERICIA_CLASSE[id]);
+    if (!checkbox || checkbox.checked) return;
+    checkbox.checked = true;
+    checkbox.dispatchEvent(new Event("change", { bubbles: true }));
+  });
+  (salvaguardasIds || []).forEach((id) => {
+    const checkbox = document.getElementById(IDS_CONTROLES_SALVAGUARDA_CLASSE[id]);
+    if (!checkbox || checkbox.checked) return;
+    checkbox.checked = true;
+    checkbox.dispatchEvent(new Event("change", { bubbles: true }));
+  });
+  window.atualizarPericias?.();
+  window.atualizarPassivas?.();
+}
+
+function atualizarBotaoImportacaoTracosClasse(botao, selects, classeCompativel, importada) {
+  const quantidade = Number(dadosClasse?.referencias?.periciasEscolha) || 0;
+  const escolhidas = selects.map((select) => select.value).filter(Boolean);
+  const escolhasValidas = escolhidas.length === quantidade && new Set(escolhidas).size === quantidade;
+  botao.textContent = importada ? "Importado" : "Importar";
+  botao.disabled = !classeCompativel || importada || !escolhasValidas;
+  botao.setAttribute("aria-pressed", String(importada));
+  botao.title = importada
+    ? "Traços básicos e perícias escolhidas já foram importados."
+    : !classeCompativel
+      ? "Aplique esta classe na ficha antes de importar os traços."
+      : !escolhasValidas
+        ? `Escolha ${quantidade} perícia(s) diferente(s) antes de importar.`
+        : "Registrar os traços básicos e as perícias escolhidas na ficha.";
+}
+
+function atualizarDuplicidadePericiasModalClasse(select) {
+  const controles = select?.closest(".classe-tracos-pericias-seletores");
+  if (!controles) return;
+  const selects = [...controles.querySelectorAll(".classe-pericia-escolha")];
+  const card = controles.closest(".classe-tracos-card");
+  const aviso = card?.querySelector(".classe-tracos-aviso");
+  if (select.value && selects.some((outro) => outro !== select && outro.value === select.value)) {
+    select.value = "";
+    if (aviso) aviso.textContent = "Escolha perícias diferentes; uma seleção repetida foi limpa.";
+  } else if (aviso) {
+    aviso.textContent = "";
+  }
+  selects.forEach((atual) => {
+    [...atual.options].forEach((option) => {
+      if (option.value) option.disabled = selects.some((outro) => outro !== atual && outro.value === option.value);
+    });
+  });
+  const props = pessoaCardClasseAtual()?.propriedadesClasse;
+  atualizarBotaoImportacaoTracosClasse(card?.querySelector(".classe-tracos-importar"), selects, props?.classeId === dadosClasse?.id, props?.tracosBasicosImportados === true);
+}
+
+async function importarTracosCardModalClasse(botao) {
+  const card = botao?.closest(".classe-tracos-card");
+  const refs = dadosClasse?.referencias;
+  const identidade = window.FichaDnDClasseIdentidade;
+  if (!card || !refs || !identidade) return;
+
+  if (card.classList.contains("classe-equipamento-inicial")) {
+    const aviso = card.querySelector(".classe-tracos-aviso");
+    if (!pessoaCardClasseAtual()?.propriedadesClasse?.equipamentoInicialOpcaoId) {
+      if (aviso) aviso.textContent = "Escolha a Opção A ou B antes de importar.";
+      card.querySelector('input[type="radio"]')?.focus();
+      return;
+    }
+    if (aviso) aviso.textContent = "";
+    botao.disabled = true;
+    botao.textContent = "Importando…";
+    try {
+      if (!await identidade.importarEquipamentoInicial?.()) throw new Error("Não foi possível importar esta opção. Confira a seleção e os catálogos de itens.");
+      botao.textContent = "Importado";
+      botao.setAttribute("aria-pressed", "true");
+      botao.title = "A opção de equipamento inicial já foi importada.";
+      card.querySelectorAll('input[type="radio"]').forEach((radio) => { radio.disabled = true; });
+    } catch (erro) {
+      if (aviso) aviso.textContent = erro?.message || "Falha ao adicionar o equipamento ao inventário.";
+      botao.textContent = "Importar";
+      botao.disabled = false;
+    }
+    return;
+  }
+
+  const selects = [...card.querySelectorAll(".classe-pericia-escolha")];
+  const ids = selects.map((select) => select.value);
+  const quantidade = Number(refs.periciasEscolha) || 0;
+  const aviso = card.querySelector(".classe-tracos-aviso");
+  if (ids.length !== quantidade || ids.some((id) => !id) || new Set(ids).size !== quantidade) {
+    if (aviso) aviso.textContent = `Escolha ${quantidade} perícia(s) diferente(s) para importar os traços básicos.`;
+    selects.find((select) => !select.value)?.focus();
+    return;
+  }
+  if (aviso) aviso.textContent = "";
+  if (!identidade.importarTracosBasicos?.(ids)) return;
+  importarPericiasSelecionadasClasse(ids, refs.salvaguardasIds);
+  selects.forEach((select) => { select.disabled = true; });
+  atualizarBotaoImportacaoTracosClasse(botao, selects, true, true);
+  window.__salvarRascunhoAtivoFichaAgora?.();
+}
+
+function renderizarTracosBasicosClasse(nivelSelecionado, container) {
+  if (!container) return;
+  container.replaceChildren();
+  const refs = dadosClasse?.referencias;
+  container.hidden = nivelSelecionado !== 1 || !refs;
+  if (container.hidden) return;
+
+  const wrapper = document.createElement("div");
+  wrapper.className = "classe-tracos-iniciais";
+  const cardTracos = document.createElement("section");
+  cardTracos.className = "classe-tracos-card";
+  const tituloTracos = document.createElement("h4");
+  tituloTracos.className = "classe-card-secao-titulo";
+  tituloTracos.textContent = "Traços Básicos";
+  cardTracos.appendChild(tituloTracos);
+
+  const atributos = refs.atributosPrincipaisIds || (refs.atributoPrincipalId ? [refs.atributoPrincipalId] : []);
+  const tracos = [
+    ["Atributo primário", atributos.map(rotuloReferenciaClasse).join(" ou ") || "—"],
+    ["Dado de Vida", `${refs.dadoVida || "—"} por nível`],
+    ["Salvaguardas", (refs.salvaguardasIds || []).map(rotuloReferenciaClasse).join(" · ") || "—"],
+  ];
+  const dl = document.createElement("dl");
+  dl.className = "classe-tracos-dados";
+  tracos.forEach(([rotulo, valor]) => {
+    const linha = document.createElement("div");
+    const dt = document.createElement("dt"); dt.textContent = rotulo;
+    const dd = document.createElement("dd"); dd.textContent = valor;
+    linha.append(dt, dd); dl.appendChild(linha);
+  });
+  const tituloProf = document.createElement("h5");
+  tituloProf.textContent = "Proficiências";
+  const listaProfs = document.createElement("dl");
+  listaProfs.className = "classe-tracos-dados classe-tracos-proficiencias";
+  const linhaPericias = document.createElement("div");
+  linhaPericias.className = "classe-tracos-pericias-linha";
+  const dtPericias = document.createElement("dt"); dtPericias.textContent = "Perícias";
+  const ddPericias = document.createElement("dd");
+  const quantidadePericias = Math.max(0, Number(refs.periciasEscolha) || 0);
+  const pessoa = pessoaCardClasseAtual();
+  const propriedadesCandidatas = [pessoa?.propriedadesClasse, window.personagem?.propriedadesClasse]
+    .filter((props) => props?.classeId === dadosClasse.id);
+  const escolhido = propriedadesCandidatas
+    .map(periciasEscolhidasSalvasClasse)
+    .find((ids) => ids.length) || [];
+  const periciasImportadas = propriedadesCandidatas.some((props) => props.tracosBasicosImportados === true);
+  const selectsPericias = [];
+  if (refs.periciasIds?.length && quantidadePericias) {
+    const controles = document.createElement("div"); controles.className = "classe-tracos-pericias-seletores";
+    for (let indice = 0; indice < quantidadePericias; indice += 1) {
+      const select = document.createElement("select");
+      select.className = "classe-pericia-escolha";
+      select.setAttribute("aria-label", `Escolha de perícia ${indice + 1} de ${quantidadePericias}`);
+      const vazio = document.createElement("option"); vazio.value = ""; vazio.textContent = `Escolha ${indice + 1}`; select.appendChild(vazio);
+      (window.FichaDnDClasseIdentidade?.periciasDisponiveis(dadosClasse) || refs.periciasIds || []).forEach((id) => {
+        const option = document.createElement("option"); option.value = id; option.textContent = rotuloReferenciaClasse(id); select.appendChild(option);
+      });
+      select.value = escolhido[indice] || "";
+      select.disabled = periciasImportadas || !pessoa?.propriedadesClasse || pessoa.propriedadesClasse.classeId !== dadosClasse.id;
+      selectsPericias.push(select); controles.appendChild(select);
+    }
+    const atualizarDuplicadas = () => {
+      selectsPericias.forEach((select) => {
+        [...select.options].forEach((option) => {
+          if (!option.value) return;
+          option.disabled = selectsPericias.some((outro) => outro !== select && outro.value === option.value);
+        });
+      });
+    };
+    selectsPericias.forEach((select) => select.addEventListener("change", () => {
+      if (select.value && selectsPericias.some((outro) => outro !== select && outro.value === select.value)) {
+        select.value = "";
+        avisoPericias.textContent = "Escolha perícias diferentes; uma seleção repetida foi limpa.";
+      } else {
+        avisoPericias.textContent = "";
+      }
+      atualizarDuplicadas();
+      atualizarBotaoImportacaoTracosClasse(botaoImportarTracos, selectsPericias, classeCompativel, periciasImportadas);
+    }));
+    atualizarDuplicadas();
+    ddPericias.appendChild(controles);
+  } else {
+    ddPericias.textContent = "—";
+  }
+  linhaPericias.append(dtPericias, ddPericias); listaProfs.appendChild(linhaPericias);
+  const profs = [
+    ["Armas", (refs.proficienciaArmasIds || []).map(rotuloReferenciaClasse).join(", ") || "Nenhuma"],
+    ["Armaduras", (refs.treinamentoArmaduraIds || []).map(rotuloReferenciaClasse).join(", ") || "Nenhuma"],
+  ];
+  profs.forEach(([rotulo, valor]) => {
+    const linha = document.createElement("div");
+    const dt = document.createElement("dt"); dt.textContent = rotulo;
+    const dd = document.createElement("dd"); dd.textContent = valor;
+    linha.append(dt, dd); listaProfs.appendChild(linha);
+  });
+  const acoesTracos = document.createElement("div"); acoesTracos.className = "classe-tracos-acoes";
+  const avisoPericias = document.createElement("p"); avisoPericias.className = "classe-tracos-aviso"; avisoPericias.setAttribute("aria-live", "polite");
+  const botaoImportarTracos = document.createElement("button");
+  botaoImportarTracos.type = "button"; botaoImportarTracos.className = "classe-tracos-importar classe-caracteristica-importar";
+  botaoImportarTracos.dataset.caracteristicaId = "class-basics";
+  botaoImportarTracos.dataset.caracteristicaNome = "Traços Básicos";
+  const classeCompativel = !!pessoa?.propriedadesClasse && pessoa.propriedadesClasse.classeId === dadosClasse.id;
+  atualizarBotaoImportacaoTracosClasse(botaoImportarTracos, selectsPericias, classeCompativel, periciasImportadas);
+  botaoImportarTracos.addEventListener("click", (evento) => {
+    evento.preventDefault();
+    evento.stopPropagation();
+    const ids = selectsPericias.map((select) => select.value);
+    const quantidade = Number(refs.periciasEscolha) || 0;
+    if (ids.length !== quantidade || ids.some((id) => !id) || new Set(ids).size !== quantidade) {
+      avisoPericias.textContent = `Escolha ${quantidade} perícia(s) diferente(s) para importar os traços básicos.`;
+      selectsPericias.find((select) => !select.value)?.focus();
+      return;
+    }
+    avisoPericias.textContent = "";
+    if (!window.FichaDnDClasseIdentidade?.importarTracosBasicos(ids)) return;
+    importarPericiasSelecionadasClasse(ids, refs.salvaguardasIds);
+    selectsPericias.forEach((select) => { select.disabled = true; });
+    atualizarBotaoImportacaoTracosClasse(botaoImportarTracos, selectsPericias, true, true);
+    window.__salvarRascunhoAtivoFichaAgora?.();
+  });
+  acoesTracos.appendChild(botaoImportarTracos);
+  cardTracos.append(dl, tituloProf, listaProfs, avisoPericias, acoesTracos);
+
+  const cardEquip = document.createElement("section");
+  cardEquip.className = "classe-tracos-card classe-equipamento-inicial";
+  const tituloEquip = document.createElement("h4");
+  tituloEquip.className = "classe-card-secao-titulo";
+  tituloEquip.textContent = "Equipamento inicial da Classe";
+  cardEquip.appendChild(tituloEquip);
+  const opcoes = refs.equipamentoInicial;
+  if (opcoes) {
+    cardEquip.setAttribute("role", "group");
+    cardEquip.setAttribute("aria-label", "Escolha do equipamento inicial da classe");
+    const pessoa = pessoaCardClasseAtual();
+    const escolhaSalva = pessoa?.propriedadesClasse?.equipamentoInicialOpcaoId || "";
+    Object.entries(opcoes).forEach(([chave, itens]) => {
+      if (!Array.isArray(itens)) return;
+      const letra = chave.slice(-1).toUpperCase();
+      const id = `option-${letra.toLowerCase()}`;
+      const rotulo = `Opção ${letra}`;
+      const label = document.createElement("label");
+      label.className = "classe-equipamento-opcao";
+      const input = document.createElement("input");
+      input.type = "radio"; input.name = "classe-equipamento-inicial"; input.value = id;
+      input.checked = escolhaSalva === id;
+      input.disabled = !pessoa?.propriedadesClasse || pessoa.propriedadesClasse.classeId !== dadosClasse.id || pessoa.propriedadesClasse.equipamentoInicialImportado === true || !!pessoa.propriedadesClasse.equipamentoInicialInventarioOpcaoId;
+      const conteudo = document.createElement("span");
+      const nomeOpcao = document.createElement("strong"); nomeOpcao.textContent = `${rotulo} — `;
+      const descricao = document.createElement("span");
+      descricao.textContent = itens.map((item) => item.id === "gp"
+        ? `${item.quantidade} PO`
+        : `${item.quantidade > 1 ? `${item.quantidade}× ` : ""}${rotuloReferenciaClasse(item.id)}`).join(", ");
+      conteudo.append(nomeOpcao, descricao); label.append(input, conteudo);
+      input.addEventListener("change", () => {
+        const props = pessoaCardClasseAtual()?.propriedadesClasse;
+        if (!props || props.classeId !== dadosClasse.id) return;
+        window.FichaDnDClasseIdentidade?.definirEquipamentoInicial(id);
+        const botaoImportar = cardEquip.querySelector(".classe-tracos-importar");
+        if (botaoImportar) {
+          botaoImportar.textContent = "Importar";
+          botaoImportar.disabled = false;
+          botaoImportar.setAttribute("aria-pressed", "false");
+        }
+      });
+      cardEquip.appendChild(label);
+    });
+    const acoesEquip = document.createElement("div"); acoesEquip.className = "classe-tracos-acoes";
+    const botaoImportarEquipamento = document.createElement("button");
+    botaoImportarEquipamento.type = "button"; botaoImportarEquipamento.className = "classe-tracos-importar classe-caracteristica-importar";
+    botaoImportarEquipamento.dataset.caracteristicaId = "starting-equipment";
+    botaoImportarEquipamento.dataset.caracteristicaNome = "Equipamento Inicial da Classe";
+    const propsEquip = pessoaCardClasseAtual()?.propriedadesClasse;
+    const importado = propsEquip?.classeId === dadosClasse.id && propsEquip.equipamentoInicialImportado === true;
+    const classeCompativel = propsEquip?.classeId === dadosClasse.id;
+    botaoImportarEquipamento.textContent = importado ? "Importado" : "Importar";
+    botaoImportarEquipamento.disabled = !classeCompativel || importado;
+    botaoImportarEquipamento.setAttribute("aria-pressed", String(importado));
+    botaoImportarEquipamento.title = importado ? "A opção de equipamento inicial já foi importada." : "Registrar a opção escolhida pelo ID do catálogo.";
+    botaoImportarEquipamento.addEventListener("click", async (evento) => {
+      evento.preventDefault();
+      evento.stopPropagation();
+      if (!pessoaCardClasseAtual()?.propriedadesClasse?.equipamentoInicialOpcaoId) {
+        avisoEquipamento.textContent = "Escolha a Opção A ou B antes de importar.";
+        cardEquip.querySelector('input[type="radio"]')?.focus();
+        return;
+      }
+      avisoEquipamento.textContent = "";
+      botaoImportarEquipamento.disabled = true;
+      botaoImportarEquipamento.textContent = "Importando…";
+      try {
+        const importado = await window.FichaDnDClasseIdentidade?.importarEquipamentoInicial();
+        if (!importado) throw new Error("Não foi possível importar esta opção. Confira a seleção e os catálogos de itens.");
+        botaoImportarEquipamento.textContent = "Importado";
+        botaoImportarEquipamento.setAttribute("aria-pressed", "true");
+        cardEquip.querySelectorAll('input[type="radio"]').forEach((radio) => { radio.disabled = true; });
+      } catch (erro) {
+        avisoEquipamento.textContent = erro?.message || "Falha ao adicionar o equipamento ao inventário.";
+        botaoImportarEquipamento.textContent = "Importar";
+        botaoImportarEquipamento.disabled = false;
+      }
+    });
+    const avisoEquipamento = document.createElement("p"); avisoEquipamento.className = "classe-tracos-aviso"; avisoEquipamento.setAttribute("aria-live", "polite");
+    acoesEquip.appendChild(botaoImportarEquipamento); cardEquip.append(avisoEquipamento, acoesEquip);
+  } else {
+    const ausente = document.createElement("p");
+    ausente.textContent = "Opções de equipamento ainda não cadastradas no catálogo desta classe.";
+    cardEquip.appendChild(ausente);
+    const acoesEquip = document.createElement("div"); acoesEquip.className = "classe-tracos-acoes";
+    const botaoIndisponivel = document.createElement("button");
+    botaoIndisponivel.type = "button"; botaoIndisponivel.className = "classe-tracos-importar classe-caracteristica-importar";
+    botaoIndisponivel.textContent = "Importar"; botaoIndisponivel.disabled = true;
+    botaoIndisponivel.title = "Cadastre as opções de equipamento inicial no catálogo desta classe para habilitar a importação.";
+    acoesEquip.appendChild(botaoIndisponivel); cardEquip.appendChild(acoesEquip);
+  }
+  wrapper.append(cardTracos, cardEquip);
+  container.appendChild(wrapper);
+  // Reaplica depois de conectar os controles ao DOM para não deixar o placeholder
+  // visível quando o card for reaberto/reconstruído com a característica importada.
+  restaurarPericiasEscolhidasClasse(selectsPericias, escolhido);
+  selectsPericias.forEach((select) => [...select.options].forEach((option) => {
+    if (option.value) option.disabled = selectsPericias.some((outro) => outro !== select && outro.value === option.value);
+  }));
+  atualizarBotaoImportacaoTracosClasse(botaoImportarTracos, selectsPericias, classeCompativel, periciasImportadas);
 }
 
 function montarCardNivelClasse(nivelAtual, subclasse, regrasSubclasse) {
@@ -723,6 +1275,15 @@ function montarCardNivelClasse(nivelAtual, subclasse, regrasSubclasse) {
 
   const listaCaracteristicas = document.getElementById("listaCaracteristicasNivelClasse");
   const dadosProgressao = document.getElementById("dadosProgressaoNivelClasse");
+  const corpoNivel = document.querySelector("#cardNivelClasse .classe-card-nivel-corpo");
+  let tracosIniciais = document.getElementById("classeTracosIniciaisNivel1");
+  if (!tracosIniciais && corpoNivel) {
+    tracosIniciais = document.createElement("div");
+    tracosIniciais.id = "classeTracosIniciaisNivel1";
+    tracosIniciais.className = "classe-tracos-iniciais-host";
+    corpoNivel.prepend(tracosIniciais);
+  }
+  renderizarTracosBasicosClasse(nivelSelecionado, tracosIniciais);
   if (!registroNivel) {
     listaCaracteristicas?.replaceChildren();
     dadosProgressao?.replaceChildren();
@@ -750,20 +1311,59 @@ function montarCardNivelClasse(nivelAtual, subclasse, regrasSubclasse) {
         const nome = document.createElement("button");
         nome.type = "button";
         nome.className = "classe-caracteristica-nome";
+        nome.dataset.caracteristicaId = item.id || "";
         nome.textContent = item.nome;
-        nome.addEventListener("click", () => abrirModal(item.nome));
+        nome.addEventListener("click", () => abrirModal(item.nome, item.id));
         const origem = document.createElement("span");
         origem.className = "classe-caracteristica-origem";
         origem.textContent = item.origem;
         topo.append(nome, origem);
         bloco.appendChild(topo);
-        const descricao = dadosClasse.descricoes?.[item.nome];
+        const acoes = document.createElement("div");
+        acoes.className = "classe-caracteristica-acoes";
+        const descricao = item.descricao;
         if (descricao) {
-          const texto = document.createElement("p");
+          const texto = document.createElement("div");
           texto.className = "classe-caracteristica-descricao";
-          texto.textContent = descricao;
+          renderizarParagrafosDescricao(texto, descricao);
           bloco.appendChild(texto);
         }
+        if (Array.isArray(item.escolhas) && item.escolhas.length) {
+          const listaEscolhas = document.createElement("ul");
+          listaEscolhas.className = "classe-caracteristica-escolhas";
+          item.escolhas.forEach((escolha) => {
+            const linha = document.createElement("li");
+            const nomeEscolha = document.createElement("strong");
+            nomeEscolha.textContent = `${escolha.nome}:`;
+            linha.append(nomeEscolha, document.createTextNode(` ${escolha.descricao || ""}`));
+            listaEscolhas.appendChild(linha);
+          });
+          bloco.appendChild(listaEscolhas);
+
+          const seletor = document.createElement("select");
+          seletor.className = "classe-caracteristica-escolha";
+          seletor.dataset.caracteristicaId = item.id;
+          seletor.setAttribute("aria-label", `Escolha de ${item.nome}`);
+          seletor.add(new Option("Escolha uma opção", ""));
+          item.escolhas.forEach((escolha) => seletor.add(new Option(escolha.nome, escolha.id)));
+          const escolhasSalvas = window.personagem?.propriedadesClasse?.escolhas?.[item.id];
+          seletor.value = Array.isArray(escolhasSalvas) ? escolhasSalvas[0] || "" : "";
+          seletor.disabled = !!window.FichaDnDClasseIdentidade?.estaCaracteristicaImportada(item.id);
+          acoes.appendChild(seletor);
+        }
+        const importar = document.createElement("button");
+        importar.type = "button";
+        importar.className = "classe-caracteristica-importar";
+        importar.dataset.caracteristicaId = item.id || "";
+        importar.dataset.caracteristicaNome = item.nome;
+        estadoBotaoImportacaoClasse(importar, item.id, item.nome, nivelSelecionado <= nivelAtual);
+        importar.addEventListener("click", (event) => {
+          event.preventDefault();
+          event.stopPropagation();
+          alternarImportacaoCaracteristicaClasse(item.id);
+        });
+        acoes.appendChild(importar);
+        bloco.appendChild(acoes);
         listaCaracteristicas.appendChild(bloco);
       });
     }
@@ -835,29 +1435,71 @@ function aplicarSubclasse() {
   montarTabela(subclasse);
 }
 
-function abrirModal(nome) {
-  const desc = dadosClasse.descricoes?.[nome] || "Sem descrição.";
+function abrirModal(nome, caracteristicaId = "") {
+  const propriedades = window.personagem?.propriedadesClasse;
+  const catalogo = window.FichaDnDClasseIdentidade?.porId(propriedades?.classeId) || dadosClasse;
+  const features = (catalogo?.caracteristicasClasse || []).concat(
+    ...Object.values(catalogo?.subclasses || {}).map((sub) => sub.caracteristicas || []),
+  );
+  const feature = features.find((item) => caracteristicaId ? item.id === caracteristicaId : item.nome === nome);
+  const custom = feature?.id ? propriedades?.textosPersonalizados?.[feature.id] : null;
+  const titulo = custom?.nome || nome;
+  const desc = custom?.descricao || feature?.descricao || catalogo?.descricoes?.[nome] || "Sem descrição.";
   const consulta = document.getElementById("consultaCaracteristicaClasseOverlay");
-  if (consulta?.classList.contains("ativo")) {
+  if (consulta?.open) {
     const dialogo = document.createElement("dialog");
-    dialogo.setAttribute("aria-label", nome);
+    dialogo.setAttribute("aria-label", titulo);
     dialogo.innerHTML = `
       <h3></h3>
-      <p style="white-space: pre-line"></p>
+      <div class="classe-modal-textos"></div>
       <form method="dialog"><button type="submit" autofocus>Fechar</button></form>
     `;
-    dialogo.querySelector("h3").textContent = nome;
-    dialogo.querySelector("p").textContent = desc;
+    dialogo.querySelector("h3").textContent = titulo;
+    renderizarParagrafosDescricao(dialogo.querySelector(".classe-modal-textos"), desc);
     dialogo.addEventListener("close", () => dialogo.remove(), { once: true });
     consulta.appendChild(dialogo);
     dialogo.showModal();
     return;
   }
 
-  document.getElementById("modalTitulo").textContent = nome;
-  document.getElementById("modalTexto").textContent = desc;
+  document.getElementById("modalTitulo").textContent = titulo;
+  renderizarParagrafosDescricao(document.getElementById("modalTexto"), desc);
 
   document.getElementById("modal").style.display = "flex";
+}
+
+function renderizarParagrafosDescricao(destino, descricao) {
+  if (!destino) return;
+  const texto = String(descricao || "Sem descrição.").trim();
+  const blocosExplicitos = texto.split(/\n\s*\n/).map((bloco) => bloco.trim()).filter(Boolean);
+  const paragrafos = blocosExplicitos.flatMap((bloco) => {
+    const frases = bloco.split(/(?<=[.!?])\s+(?=[A-ZÁÉÍÓÚÀÂÊÔÃÕÇ0-9])/u).filter(Boolean);
+    if (frases.length <= 2) return [bloco];
+    const grupos = [];
+    for (let indice = 0; indice < frases.length; indice += 2) {
+      grupos.push(frases.slice(indice, indice + 2).join(" "));
+    }
+    return grupos;
+  });
+  destino.replaceChildren(...paragrafos.map((paragrafo) => {
+    const elemento = document.createElement("p");
+    const trechos = /\*\*(.+?)\*\*/g;
+    let posicao = 0;
+    let destaque;
+    while ((destaque = trechos.exec(paragrafo))) {
+      if (destaque.index > posicao) {
+        elemento.appendChild(document.createTextNode(paragrafo.slice(posicao, destaque.index)));
+      }
+      const forte = document.createElement("strong");
+      forte.textContent = destaque[1];
+      elemento.appendChild(forte);
+      posicao = trechos.lastIndex;
+    }
+    if (posicao < paragrafo.length) {
+      elemento.appendChild(document.createTextNode(paragrafo.slice(posicao)));
+    }
+    return elemento;
+  }));
 }
 
 function fecharModal() {

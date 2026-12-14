@@ -26,27 +26,41 @@
           .replace(/^_+|_+$/g, "");
       }
 
-      // Ausência de edição em uma ficha importada significa regras legadas.
-      // Personagens novos usam 2024; nenhuma conversão é feita implicitamente.
+      function propriedadesClasseAnteriores(pessoa, dadosImportados, classeId) {
+        const atuais = pessoa?.propriedadesClasse;
+        const importadas = dadosImportados?.propriedadesClasse;
+        if (atuais?.classeId === classeId) return atuais;
+        if (importadas?.classeId === classeId) return importadas;
+        return atuais || importadas || {};
+      }
+
+      // Catálogos ativos usam PHB 2024; backups preservam 2014. Importações
+      // antigas sem marcador explícito continuam resolvendo para o backup.
       function determinarEdicaoClerigo(classe, opcoes = {}) {
-        if (!["clerigo", "feiticeiro", "guerreiro"].includes(normalizarTextoClasse(classe))) return "";
-        if (opcoes.dadosImportados) {
-          let dadosSalvos = null;
-          try {
-            dadosSalvos = JSON.parse(opcoes.dadosImportados.classeData || "null");
-          } catch (_) {
-            // A validação separada tratará conteúdo inválido.
+        const slug = normalizarTextoClasse(classe);
+        const classes = typeof window !== "undefined" ? window.DND_PERSONAGEM_OPTIONS?.classes : null;
+        if (Array.isArray(classes) && !classes.some(([id]) => id === slug)) return "";
+
+        const marcadorExplicito = opcoes.propriedadesClasse?.edicao || opcoes.edicaoSalva;
+        const importados = opcoes.dadosImportados;
+        if (importados && typeof importados === "object") {
+          if (Number(opcoes.propriedadesClasse?.edicao) === 2024) return "2024";
+          const classeData = importados.classeData;
+          if (typeof classeData === "string" && classeData.trim()) {
+            try {
+              const dados = JSON.parse(classeData);
+              if (Number(dados.edicao) === 2024 || dados.sistema === "dnd5e-2024") return "2024";
+              if (Number(dados.edicao) === 2014 || dados.sistema === "dnd5e-2014") return "2014";
+            } catch {}
+            return "2014";
           }
-          if (
-            dadosSalvos?.sistema === "dnd5e-2024" ||
-            Number(dadosSalvos?.edicao) === 2024
-          ) return "2024";
-          if (String(opcoes.edicaoSalva || "") === "2024") return "2024";
+          if (String(marcadorExplicito) === "2014" || String(marcadorExplicito) === "2024") return String(marcadorExplicito);
           return "2014";
         }
-        return document.getElementById("classeRegrasEdicao")?.value === "2014"
-          ? "2014"
-          : "2024";
+        const marcador = marcadorExplicito ||
+          (typeof document !== "undefined" ? document.getElementById("classeRegrasEdicao")?.value : "");
+        if (String(marcador) === "2014" || String(marcador) === "2024") return String(marcador);
+        return classes ? (classes.length ? "2024" : "") : (slug ? "2024" : "");
       }
 
       function obterSlugArquivoCaracteristica(arquivo) {
@@ -172,8 +186,8 @@
       window.__invalidarCarregamentosClasseExternos =
         invalidarCarregamentosClasseExternos;
 
-      function mensagemImportacaoManualCaracteristica() {
-        return "Você pode importar manualmente escolhendo um arquivo no select da aba Característica de Classe e clicando em Importar.";
+      function mensagemCatalogoClasseIndisponivel() {
+        return "A classe e suas propriedades foram mantidas por ID; verifique o catálogo embutido desta classe.";
       }
 
       function caminhoArquivoCaracteristica(arquivo) {
@@ -238,6 +252,7 @@
         return (
           obterSubclassesCaracteristica(classeData).find(
             (nome) =>
+              classeData.subclasses[nome]?.id === subclasse ||
               normalizarTextoClasse(nome) === subclasseNormalizada ||
               (classeData.subclasses[nome]?.aliasesLegados || []).some(
                 (alias) => normalizarTextoClasse(alias) === subclasseNormalizada,
@@ -280,80 +295,15 @@
           return null;
         }
 
-        const lerJSON = (valor) => {
-          if (typeof valor !== "string" || !valor.trim()) return null;
-          try {
-            return JSON.parse(valor);
-          } catch (erro) {
-            return null;
-          }
-        };
-
-        const classeOriginal =
-          typeof valoresImportados.classeData === "string"
-            ? valoresImportados.classeData
-            : "";
-        const subclasseOriginal =
-          typeof valoresImportados.subclasseData === "string"
-            ? valoresImportados.subclasseData
-            : "";
-        const classe = lerJSON(classeOriginal);
-        const subclasse = lerJSON(subclasseOriginal);
-        const niveisValidos =
-          Array.isArray(classe?.niveis) &&
-          classe.niveis.length > 0 &&
-          classe.niveis.every(
-            (nivel) =>
-              nivel &&
-              typeof nivel === "object" &&
-              !Array.isArray(nivel) &&
-              (typeof nivel.nivel === "number" ||
-                typeof nivel.nivel === "string") &&
-              typeof nivel.caracteristicas === "string",
-          );
-        const featuresValidas =
-          Array.isArray(classe?.features) &&
-          classe.features.every(
-            (feature) =>
-              feature &&
-              typeof feature === "object" &&
-              !Array.isArray(feature) &&
-              typeof feature.name === "string" &&
-              feature.name.trim(),
-          );
-        const nomeClasseImportada =
-          typeof classe?.nome === "string"
-            ? normalizarTextoClasse(classe.nome)
-            : "";
-        const nomeClasseEsperada =
-          typeof classeEsperada === "string"
-            ? normalizarTextoClasse(classeEsperada)
-            : "";
-        const classeValida =
-          classe &&
-          typeof classe === "object" &&
-          !Array.isArray(classe) &&
-          (niveisValidos || featuresValidas) &&
-          !!nomeClasseImportada &&
-          nomeClasseImportada === nomeClasseEsperada;
-        const subclasseValida =
-          Array.isArray(subclasse) &&
-          subclasse.every(
-            (feature) =>
-              feature &&
-              typeof feature === "object" &&
-              !Array.isArray(feature) &&
-              typeof feature.name === "string" &&
-              feature.name.trim(),
-          );
+        const props = valoresImportados.propriedadesClasse;
+        const classeEsperadaId = window.FichaDnDClasseIdentidade?.porSlug(classeEsperada)?.id;
+        const propriedadesValidas = props && typeof props === "object" &&
+          props.classeId === classeEsperadaId && Number(props.edicao) === 2024;
 
         return {
-          classeData: classeValida ? classeOriginal : "",
-          subclasseData: subclasseValida ? subclasseOriginal : "",
-          temDadosValidos: !!(classeValida || subclasseValida),
-          temValoresImportados: !!(
-            classeOriginal.trim() || subclasseOriginal.trim()
-          ),
+          propriedadesClasse: propriedadesValidas ? props : null,
+          temDadosValidos: !!propriedadesValidas,
+          temValoresImportados: !!props,
         };
       }
 
@@ -423,30 +373,6 @@
 
       document.addEventListener("DOMContentLoaded", function () {
         preencherSelectArquivosCaracteristica();
-        document
-          .getElementById("caracteristicaClasseArquivo")
-          ?.addEventListener("change", function () {
-            const classeNome =
-              document.getElementById("classeNomeID")?.value ||
-              obterSlugArquivoCaracteristica(this.value);
-            const classeNivel =
-              parseInt(document.getElementById("classeNivelID")?.value) || 1;
-            const sub = document.getElementById("subclasse")?.value || "";
-            carregarCaracteristicasClasse(classeNome, classeNivel, sub);
-          });
-        document
-          .getElementById("caracteristicaClasseImportar")
-          ?.addEventListener("click", function () {
-            const classeNome =
-              document.getElementById("classeNomeID")?.value ||
-              obterSlugArquivoCaracteristica(
-                document.getElementById("caracteristicaClasseArquivo")?.value,
-              );
-            const classeNivel =
-              parseInt(document.getElementById("classeNivelID")?.value) || 1;
-            const sub = document.getElementById("subclasse")?.value || "";
-            carregarCaracteristicasClasse(classeNome, classeNivel, sub);
-          });
         const classeSelect = document.getElementById("classeNomeID");
 
         if (classeSelect) {
@@ -577,7 +503,7 @@
 
         // Primeiro: tenta dados embutidos em CLASSES_EMBUTIDAS
         const classeLegada = String(caminho || "").match(
-          /(?:^|\/)(clerigo|feiticeiro|guerreiro)-2014\.backup\.json(?:$|[?#])/i,
+          /(?:^|\/)(barbaro|bardo|bruxo|clerigo|druida|feiticeiro|guerreiro|ladino|mago|monge|paladino|patrulheiro)-2014\.backup\.json(?:$|[?#])/i,
         )?.[1]?.toLowerCase();
         if (classeLegada && window.CLASSES_LEGADAS_2014?.[classeLegada]) {
           return window.CLASSES_LEGADAS_2014[classeLegada];
@@ -709,9 +635,7 @@
 
           let classeData;
           try {
-            classeData = edicaoClasse && dadosImportados?.classeData
-              ? JSON.parse(dadosImportados.classeData)
-              : await carregarJSONClasse(classePath, classeReferencia || classe);
+            classeData = await carregarJSONClasse(classePath, classeReferencia || classe);
             if (!carregamentoAtual()) return;
           } catch (error) {
             if (!carregamentoAtual()) return;
@@ -720,24 +644,18 @@
             }
 
             console.error("[CardError] Erro carregando características:", error);
-            const mensagemPreservacao = dadosImportados
-              ? dadosImportados.temDadosValidos
-                ? " Os dados válidos de características incluídos no JSON foram preservados; valores auxiliares inválidos foram descartados."
-                : dadosImportados.temValoresImportados
-                  ? " Os valores auxiliares inválidos incluídos no JSON foram descartados."
-                  : " Os campos auxiliares vieram vazios no JSON e permaneceram vazios."
-              : "";
+          const mensagemPreservacao = dadosImportados?.temDadosValidos
+            ? " As referências e personalizações da classe foram mantidas."
+            : "";
             avisarCaracteristicaClasse(
-              `Não encontrei característica para "${classe}". ${mensagemImportacaoManualCaracteristica()}${mensagemPreservacao}`,
+              `Não encontrei característica para "${classe}". ${mensagemCatalogoClasseIndisponivel()}${mensagemPreservacao}`,
               "erro",
             );
             if (dadosImportados) {
               const campoClasseData = document.getElementById("classeData");
               const campoSubclasseData = document.getElementById("subclasseData");
-              if (campoClasseData) campoClasseData.value = dadosImportados.classeData;
-              if (campoSubclasseData) {
-                campoSubclasseData.value = dadosImportados.subclasseData;
-              }
+              if (campoClasseData) campoClasseData.value = "";
+              if (campoSubclasseData) campoSubclasseData.value = "";
               if (!dadosImportados.temDadosValidos) {
                 definirSubclasseCaracteristica("");
               }
@@ -769,18 +687,15 @@
 
           definirCampoCaracteristicaAutomatico(
             "classeData",
-            edicaoClasse && dadosImportados?.classeData
-              ? dadosImportados.classeData
-              : JSON.stringify(classeData),
+            "",
           );
           enviarClasseParaCard(classeReferencia || classe, classeData);
 
-          avisarCaracteristicaClasse(
-            `Característica de classe importada: ${arquivoSelecionado || classePath}.`,
-            "sucesso",
-          );
-
           const subclasseSalva =
+            window.FichaDnDClasseIdentidade?.nomeDaSubclasse(
+              classeData,
+              dadosImportados?.propriedadesClasse?.subclasseId,
+            ) ||
             opcoes.subclasseCaracteristicaSalva ||
             document.getElementById("caracteristicaClasseSubclasse")?.value ||
             "";
@@ -790,39 +705,31 @@
           if (subclasseEncontrada) {
             definirSubclasseCaracteristica(subclasseEncontrada);
             if (typeof aplicarSubclasse === "function") aplicarSubclasse();
-            avisarCaracteristicaClasse(
-              `Subclasse importada na característica: ${subclasseEncontrada}.`,
-              "sucesso",
-            );
           } else {
-            if (edicaoClasse === "2014" && (subclasseSalva || subclasse)) {
-              definirSubclasseCaracteristica(subclasseSalva || subclasse);
-              if (typeof aplicarSubclasse === "function") aplicarSubclasse();
-            } else {
-              definirSubclasseCaracteristica("");
-            }
+            definirSubclasseCaracteristica("");
             if (subclasse || subclasseSalva) {
               avisarCaracteristicaClasse(
-                `Não encontrei a subclasse "${subclasse || subclasseSalva}" neste arquivo. ${mensagemImportacaoManualCaracteristica()}`,
+                `Não encontrei a subclasse "${subclasse || subclasseSalva}" neste catálogo. ${mensagemCatalogoClasseIndisponivel()}`,
                 "erro",
               );
             }
           }
 
-          const featuresSub = extrairFeaturesSubclasse(
-            classeData,
-            subclasseEncontrada,
-            nivel,
-          );
-          if (edicaoClasse && dadosImportados?.subclasseData) {
-            definirCampoCaracteristicaAutomatico("subclasseData", dadosImportados.subclasseData);
-          } else if (subclasseEncontrada && featuresSub.length) {
-            definirCampoCaracteristicaAutomatico(
-              "subclasseData",
-              JSON.stringify(featuresSub),
+          definirCampoCaracteristicaAutomatico("subclasseData", "");
+          const pessoa = typeof personagem === "object" && personagem && !Array.isArray(personagem)
+            ? personagem
+            : window.personagem && typeof window.personagem === "object" ? window.personagem : null;
+          if (pessoa && window.FichaDnDClasseIdentidade) {
+            const idSubclasse = window.FichaDnDClasseIdentidade.idDaSubclasse(classeData, subclasseEncontrada);
+            pessoa.propriedadesClasse = window.FichaDnDClasseIdentidade.construir(
+              classeData,
+              nivel,
+              idSubclasse,
+              propriedadesClasseAnteriores(pessoa, dadosImportados, classeData.id),
             );
-          } else {
-            definirCampoCaracteristicaAutomatico("subclasseData", "");
+            window.FichaDnDClasseIdentidade.aplicarEfeitosEscolhasClasse?.(pessoa);
+            delete pessoa.classeData;
+            delete pessoa.subclasseData;
           }
         } finally {
           if (carregamentoAtual()) mostrarCarregando(false);
@@ -855,7 +762,7 @@
         const classeNome = classeNomeInput.value;
         const classeNivel = parseInt(classeNivelInput.value) || 1;
         const sub = subInput?.value || "";
-        if (evento?.isTrusted && evento?.target === classeNomeInput && ["clerigo", "feiticeiro", "guerreiro"].includes(classeNome)) {
+        if (evento?.isTrusted && evento?.target === classeNomeInput && window.DND_PERSONAGEM_OPTIONS?.classes?.some(([slug]) => slug === normalizarTextoClasse(classeNome))) {
           definirCampoCaracteristicaAutomatico("classeRegrasEdicao", "2024");
           if (typeof atualizarSubclasses === "function") atualizarSubclasses(classeNome);
         }

@@ -288,7 +288,10 @@ test("seletor de ferramentas pesquisa o catálogo sem oferecer itens sem profici
   ]);
   assert.match(fonte, /ferramentas-kits\.json/);
   assert.match(html, /id="ferramentasBusca"/);
+  assert.match(html, /id="ferramentasFiltro"/);
   assert.match(html, /id="ferramentasOpcoes"/);
+  assert.match(fonte, /instrumentos-musicais\.json/);
+  assert.match(fonte, /catalogoTipo/);
   assert.match(fonte, /window\.__atualizarTagsFerramentas/);
   const catalogoElegivel = JSON.parse(
     vm.runInContext(

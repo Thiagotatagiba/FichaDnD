@@ -1,5 +1,7 @@
 const FERRAMENTAS_CATALOGO_URL =
   "../assets/data/itens/outros/ferramentas-kits.json?v=ferramentas-proficiencias-1";
+const INSTRUMENTOS_CATALOGO_URL =
+  "../assets/data/itens/outros/instrumentos-musicais.json?v=instrumentos-3";
 
 function filtrarFerramentasComProficiencia(itens) {
   if (!Array.isArray(itens)) return [];
@@ -48,6 +50,7 @@ function iniciarSeletorProficienciasFerramentas() {
   );
   const modal = document.getElementById("ferramentasModal");
   const busca = document.getElementById("ferramentasBusca");
+  const filtro = document.getElementById("ferramentasFiltro");
   const status = document.getElementById("ferramentasStatus");
   const opcoes = document.getElementById("ferramentasOpcoes");
   const outrosCampo = document.getElementById("ferramentasPersonalizadas");
@@ -61,6 +64,7 @@ function iniciarSeletorProficienciasFerramentas() {
     !botaoAbrir ||
     !modal ||
     !busca ||
+    !filtro ||
     !status ||
     !opcoes ||
     !outrosCampo ||
@@ -72,6 +76,7 @@ function iniciarSeletorProficienciasFerramentas() {
   }
 
   let catalogo = [];
+  let catalogoBase = [];
   let carregamentoCatalogo = null;
   let elementoFocoAnterior = null;
   let idsSelecionados = new Set();
@@ -125,21 +130,21 @@ function iniciarSeletorProficienciasFerramentas() {
 
   async function carregarCatalogo() {
     if (!carregamentoCatalogo) {
-      carregamentoCatalogo = fetch(FERRAMENTAS_CATALOGO_URL)
-        .then((resposta) => {
-          if (!resposta.ok)
-            throw new Error("Catálogo de ferramentas indisponível.");
-          return resposta.json();
-        })
-        .then((dados) => {
-          if (
-            dados.versaoSchema !== 1 ||
-            dados.sistema !== "dnd5e-2014" ||
-            !Array.isArray(dados.itens)
-          ) {
-            throw new Error("Catálogo de ferramentas inválido.");
-          }
-          catalogo = filtrarFerramentasComProficiencia(dados.itens);
+      carregamentoCatalogo = Promise.all([fetch(FERRAMENTAS_CATALOGO_URL), fetch(INSTRUMENTOS_CATALOGO_URL)])
+        .then(async ([respostaFerramentas, respostaInstrumentos]) => {
+          if (!respostaFerramentas.ok || !respostaInstrumentos.ok) throw new Error("Catálogo de ferramentas indisponível.");
+          const [dadosFerramentas, dadosInstrumentos] = await Promise.all([respostaFerramentas.json(), respostaInstrumentos.json()]);
+          if (dadosFerramentas.versaoSchema !== 1 || dadosFerramentas.sistema !== "dnd5e-2014" || !Array.isArray(dadosFerramentas.itens) || dadosInstrumentos.versaoSchema !== 1 || dadosInstrumentos.sistema !== "dnd5e-2014" || !Array.isArray(dadosInstrumentos.itens)) throw new Error("Catálogo de ferramentas inválido.");
+          catalogoBase = [
+            ...filtrarFerramentasComProficiencia(dadosFerramentas.itens).map((item) => ({ ...item, catalogoTipo: "ferramentas-kits" })),
+            ...filtrarFerramentasComProficiencia(dadosInstrumentos.itens).map((item) => ({ ...item, catalogoTipo: "instrumentos-musicais" })),
+          ];
+          catalogo = [
+            ...catalogoBase,
+            ...(window.FichaDnDItensPersonalizados?.listar?.() || [])
+              .filter((item) => item?.tipo === "instrumentos-musicais")
+              .map((item) => ({ ...item, catalogoTipo: "instrumentos-musicais" })),
+          ];
           renderizarTags();
           return catalogo;
         })
@@ -153,7 +158,9 @@ function iniciarSeletorProficienciasFerramentas() {
 
   function renderizarOpcoes() {
     const consulta = normalizarChaveFerramenta(busca.value);
+    const categoria = filtro.value;
     const resultados = catalogo.filter((item) =>
+      (categoria === "todos" || item.catalogoTipo === categoria) &&
       normalizarChaveFerramenta(
         [item.nome, item.nomeOriginal, item.proficienciaId, item.grupo].join(
           " ",
@@ -188,7 +195,7 @@ function iniciarSeletorProficienciasFerramentas() {
 
       const nome = document.createElement("span");
       nome.className = "ferramentas-opcao-nome";
-      nome.append(document.createTextNode(item.nome));
+      nome.append(document.createTextNode(item.personalizado ? `Item personalizado: ${item.nome}` : item.nome));
       if (item.nomeOriginal) {
         const original = document.createElement("span");
         original.className = "ferramentas-opcao-original";
@@ -250,8 +257,26 @@ function iniciarSeletorProficienciasFerramentas() {
   botaoCancelar.addEventListener("click", fecharModal);
   botaoFechar.addEventListener("click", fecharModal);
   busca.addEventListener("input", renderizarOpcoes);
+  filtro.addEventListener("change", renderizarOpcoes);
   campo.addEventListener("input", renderizarTags);
   campo.addEventListener("change", renderizarTags);
+  if (typeof window.addEventListener === "function") {
+    const atualizarCatalogoDaFicha = () => {
+      if (!catalogoBase.length) return;
+      catalogo = [
+        ...catalogoBase,
+        ...(window.FichaDnDItensPersonalizados?.listar?.() || [])
+          .filter((item) => item?.tipo === "instrumentos-musicais")
+          .map((item) => ({ ...item, catalogoTipo: "instrumentos-musicais" })),
+      ];
+      renderizarTags();
+      if (modal.getAttribute("aria-hidden") === "false") renderizarOpcoes();
+    };
+    window.addEventListener("ficha:dados-aplicados", atualizarCatalogoDaFicha);
+    window.addEventListener("ficha:catalogo-personalizado-atualizado", (evento) => {
+      if (evento.detail?.tipo === "instrumentos-musicais") atualizarCatalogoDaFicha();
+    });
+  }
   modal.addEventListener("keydown", (evento) => {
     if (evento.key === "Escape") {
       evento.preventDefault();

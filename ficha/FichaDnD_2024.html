@@ -12,8 +12,9 @@
       href="https://fonts.googleapis.com/css2?family=Metamorphous&family=MedievalSharp&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="../css/base.css?v=armas-proficiencias-2&pv-temporarios-visual-1&modal-fechar-1&antecedente-info-2&antecedente-lista-1&atributos-card-5&bonus-grid-3&atributos-editor-2&salvaguarda-prof-4&inventario-gemas-peso-1&talento-origem-modal-1" />
+    <link rel="stylesheet" href="../css/base.css?v=armas-proficiencias-2&pv-temporarios-visual-1&modal-fechar-1&antecedente-info-2&antecedente-lista-1&atributos-card-5&bonus-grid-3&atributos-editor-2&salvaguarda-prof-4&classe-tracos-import-2&inventario-gemas-peso-1&talento-origem-modal-1&classe-preview-modal-1&classe-escolhas-5&talento-classe-escolha-1&classe-modal-1&class-basics-book-1" />
     <link rel="stylesheet" href="../css/cabecalho-card.css?v=1" />
+    <link rel="stylesheet" href="../css/especies-ficha.css?v=2" />
     <link rel="stylesheet" href="../css/layout.css" />
     <link rel="stylesheet" href="../css/componentes.css" />
     <link rel="stylesheet" href="../css/abas.css" />
@@ -22,7 +23,7 @@
     <link rel="stylesheet" href="../css/xp-modal.css" />
     <link rel="stylesheet" href="../css/card-itens.css?v=card-itens-14" />
     <link rel="stylesheet" href="../css/combate-2.0.css?v=combate-v2-40" />
-    <link rel="stylesheet" href="../css/temas-ficha.css?v=1" />
+    <link rel="stylesheet" href="../css/temas-ficha.css?v=2" />
   </head>
 
   <body class="tema-padrao">
@@ -884,6 +885,9 @@
             >
               🧩 Customização
             </button>
+            <button class="config-tab" data-tab="dados" type="button">
+              🗃️ Dados
+            </button>
             <button class="config-tab" data-tab="automacao" type="button">
               ⚙️ Automação
             </button>
@@ -901,6 +905,17 @@
 
           <div class="config-conteudo">
             <div class="config-aba ativa" id="aba-geral">
+              <div class="config-bloco">
+                <h3>Edição de regras</h3>
+                <div class="config-linha">
+                  <label for="edicaoRegras">D&amp;D 2024 x D&amp;D 2014</label>
+                  <select id="edicaoRegras" aria-describedby="edicaoRegrasAjuda">
+                    <option value="2024">D&amp;D 2024</option>
+                    <option value="2014">D&amp;D 2014</option>
+                  </select>
+                </div>
+                <p id="edicaoRegrasAjuda">Em 2024, o seletor mostra as espécies do Player’s Handbook 2024. Em 2014, ele restaura as opções legadas da ficha.</p>
+              </div>
               <section id="cabecalhoEditor" class="config-bloco" aria-labelledby="cabecalhoEditorTitulo">
                 <h3 id="cabecalhoEditorTitulo">Dados do personagem</h3>
                 <p>As alterações no cabeçalho só são aplicadas ao salvar.</p>
@@ -910,7 +925,7 @@
                   <label class="cabecalho-editor-field cabecalho-editor-wide">Link da foto<input id="cabecalhoEditFoto" type="url" maxlength="2048" placeholder="https://exemplo.com/retrato.jpg" /></label>
                   <label class="cabecalho-editor-field">Classe<select id="cabecalhoEditClasse"></select></label>
                   <label class="cabecalho-editor-field">Subclasse<select id="cabecalhoEditSubclasse"></select></label>
-                  <label class="cabecalho-editor-field">Espécie (raça em 2014)<select id="cabecalhoEditEspecie"></select></label>
+                  <label class="cabecalho-editor-field">Espécie / raça<select id="cabecalhoEditEspecie"></select></label>
                   <label class="cabecalho-editor-field">Linhagem<select id="cabecalhoEditLinhagem"></select></label>
                   <label class="cabecalho-editor-field">Antecedente<select id="cabecalhoEditAntecedente"></select></label>
                   <label class="cabecalho-editor-field">Alinhamento<select id="cabecalhoEditAlinhamento"></select></label>
@@ -980,6 +995,14 @@
               </div>
             </div>
 
+            <div class="config-aba" id="aba-dados">
+              <div class="config-bloco">
+                <h3>Itens personalizados</h3>
+                <p class="config-ajuda-dados">Itens criados nesta ficha ficam disponíveis para pesquisa nos catálogos correspondentes.</p>
+                <div id="itensPersonalizadosLista" class="itens-personalizados-lista" aria-live="polite"></div>
+              </div>
+            </div>
+
             <div class="config-aba" id="aba-automacao">
               <div class="config-bloco">
                 <h3>Peso do inventário</h3>
@@ -1001,17 +1024,6 @@
                 <h3 class="card-classe-features-titulo">
                   📜 Características da Classe
                 </h3>
-                <div class="caracteristica-classe-controles">
-                  <label for="caracteristicaClasseArquivo">
-                    Arquivo de características
-                    <select id="caracteristicaClasseArquivo">
-                      <option value="">Selecione um arquivo</option>
-                    </select>
-                  </label>
-                  <button id="caracteristicaClasseImportar" type="button">
-                    Importar
-                  </button>
-                </div>
                 <input id="caracteristicaClasseSubclasse" type="hidden" />
                 <div
                   id="cardClasseContainerFeatures"
@@ -1048,25 +1060,40 @@
       </div>
     </div>
 
-    <div
+    <dialog
       id="consultaCaracteristicaClasseOverlay"
-      class="consulta-caracteristica-overlay"
-      aria-hidden="true"
+      class="antecedente-modal classe-consulta-modal"
+      aria-labelledby="consultaCaracteristicaClasseTitulo"
+      aria-describedby="consultaCaracteristicaClasseDescricao"
     >
-      <div class="consulta-caracteristica-modal" role="dialog" aria-modal="true">
-        <button
-          id="fecharConsultaCaracteristicaClasse"
-          class="consulta-caracteristica-fechar"
-          type="button"
-        >
-          Fechar
-        </button>
+      <section class="antecedente-modal-conteudo">
+        <header class="antecedente-modal-cabecalho">
+          <div>
+            <p>Progressão e características da classe</p>
+            <h2 id="consultaCaracteristicaClasseTitulo">Classe</h2>
+            <span id="consultaCaracteristicaClasseDescricao">Consulte os níveis e importe individualmente as características desejadas.</span>
+          </div>
+          <button
+            id="fecharConsultaCaracteristicaClasse"
+            class="antecedente-modal-fechar modal-close-base modal-fechar-xp"
+            type="button"
+            aria-label="Fechar"
+          ></button>
+        </header>
         <div
           id="consultaCaracteristicaClasseConteudo"
-          class="consulta-caracteristica-conteudo"
+          class="antecedente-modal-lista consulta-caracteristica-conteudo"
         ></div>
-      </div>
-    </div>
+        <footer class="antecedente-modal-rodape">
+          <span>As características são vinculadas por ID; importe apenas o que deseja manter na ficha.</span>
+          <button
+            id="adicionarCaracteristicaPersonalizadaClasse"
+            class="antecedente-personalizada"
+            type="button"
+          >Adicionar característica personalizada</button>
+        </footer>
+      </section>
+    </dialog>
 
     <!-- ========================= -->
     <!-- DICE CORE -->
@@ -1081,7 +1108,7 @@
     <!-- ========================= -->
     <!-- CLASSES / LEVEL UP -->
     <!-- ========================= -->
-    <script src="../js/modules/classe.js?v=guerreiro-2024-1"></script>
+    <script src="../js/modules/classe.js?v=compact-class-json-3&preserve-class-choices-1"></script>
 
     <div class="ficha">
       <!-- BOTÕES -->
@@ -1186,7 +1213,7 @@
         </div><div id="cabecalhoXpHost"></div></div>
         <div class="cabecalho-card-details">
           <button id="cabecalhoClasseCard" class="cabecalho-detail" type="button"><span class="cabecalho-detail-label">Classe e nível <img class="cabecalho-detail-info" src="../assets/icons/interface/info-circle.svg" alt="" aria-hidden="true" /></span><strong id="cabecalhoClasse" class="cabecalho-detail-value">Não definida</strong><small id="cabecalhoSubclasse"></small></button>
-          <div class="cabecalho-detail"><span class="cabecalho-detail-label">Espécie</span><strong id="cabecalhoEspecie" class="cabecalho-detail-value">Não definida</strong><small id="cabecalhoLinhagem"></small></div>
+          <div class="cabecalho-detail"><span class="cabecalho-detail-label">Espécie <img class="cabecalho-detail-info" src="../assets/icons/interface/info-circle.svg" alt="" aria-hidden="true" /></span><strong id="cabecalhoEspecie" class="cabecalho-detail-value">Não definida</strong><small id="cabecalhoLinhagem"></small></div>
           <button id="cabecalhoAntecedenteCard" class="cabecalho-detail" type="button"><span class="cabecalho-detail-label">Antecedente <img class="cabecalho-detail-info" src="../assets/icons/interface/info-circle.svg" alt="" aria-hidden="true" /></span><strong id="cabecalhoAntecedente" class="cabecalho-detail-value">Não definido</strong></button>
           <button id="cabecalhoAlinhamentoCard" class="cabecalho-detail" type="button"><span class="cabecalho-detail-label">Alinhamento <img class="cabecalho-detail-info" src="../assets/icons/interface/info-circle.svg" alt="" aria-hidden="true" /></span><strong id="cabecalhoAlinhamento" class="cabecalho-detail-value">Não definido</strong></button>
         </div>
@@ -1305,7 +1332,9 @@
           </div>
         </div>
         <div class="campo">
-          <div class="campo-titulo">Raça</div>
+          <div class="campo-titulo campo-titulo-caracteristica">Espécie
+            <button type="button" id="btnInfoEspecie" class="antecedente-info-botao" aria-label="Ver propriedades da espécie" title="Ver propriedades da espécie" hidden><img src="../assets/icons/interface/info-circle.svg" alt="" aria-hidden="true" /></button>
+          </div>
           <select id="racaID" aria-label="Raça">
             <option value="">Selecione uma raça</option>
 
@@ -2481,7 +2510,7 @@
 
               <div class="talentos-secoes">
                 <div class="talento-secao" data-talento-categoria="classe">
-                  <div class="talento-subtitulo">
+                  <div class="talento-subtitulo talento-subtitulo-interativo" data-talento-categoria="classe" role="button" tabindex="0" aria-label="Abrir características de classe e adicionar característica">
                     Classe: <span id="talentoClasseResumo"></span>
                   </div>
                   <textarea
@@ -2510,7 +2539,7 @@
                   id="talentoSubclasseSecao"
                   data-talento-categoria="arquetipo"
                 >
-                  <div class="talento-subtitulo">
+                  <div class="talento-subtitulo talento-subtitulo-interativo" data-talento-categoria="arquetipo" role="button" tabindex="0" aria-label="Abrir características de subclasse e adicionar característica">
                     Subclasse: <span id="talentoArquetipoResumo"></span>
                   </div>
                   <textarea
@@ -2535,8 +2564,8 @@
                 </div>
 
                 <div class="talento-secao" data-talento-categoria="raca">
-                  <div class="talento-subtitulo">
-                    Raça: <span id="talentoRacaResumo"></span>
+                  <div class="talento-subtitulo talento-subtitulo-interativo" data-talento-categoria="raca" role="button" tabindex="0" aria-label="Abrir propriedades da espécie e adicionar característica">
+                    Espécie: <span id="talentoRacaResumo"></span>
                   </div>
                   <textarea
                     id="talentoRaca"
@@ -2560,7 +2589,7 @@
                 </div>
 
                 <div class="talento-secao" data-talento-categoria="antecedente">
-                  <div class="talento-subtitulo">
+                  <div class="talento-subtitulo talento-subtitulo-interativo" data-talento-categoria="antecedente" role="button" tabindex="0" aria-label="Abrir características do antecedente e adicionar característica">
                     Antecedente: <span id="talentoAntecedenteResumo"></span>
                   </div>
                   <textarea
@@ -2585,7 +2614,7 @@
                 </div>
 
                 <div class="talento-secao" data-talento-categoria="outros">
-                  <div class="talento-subtitulo">Talentos</div>
+                  <div class="talento-subtitulo talento-subtitulo-interativo" data-talento-categoria="outros" role="button" tabindex="0" aria-label="Adicionar talento personalizado">Talentos</div>
                   <textarea
                     id="talentoOutro"
                     class="talento-texto talento-storage"
@@ -4481,8 +4510,8 @@
     <!-- ========================= -->
     <!-- CLASSES / LEVEL UP -->
     <!-- ========================= -->
-    <script src="../js/data/personagem-opcoes.js?v=guerreiro-2024-1"></script>
-    <script src="../js/data/racas-subclasses.js?v=guerreiro-2024-1"></script>
+    <script src="../js/data/personagem-opcoes.js?v=classes-phb-2024-1"></script>
+    <script src="../js/data/racas-subclasses.js?v=classes-phb-2024-1&guerreiro-2024-1"></script>
 
     <!-- ========================= -->
     <!-- UTILITÁRIOS -->
@@ -4625,6 +4654,12 @@
             placeholder="Nome em português ou inglês"
             autocomplete="off"
           />
+          <label class="ferramentas-busca-rotulo" for="ferramentasFiltro">Filtrar por categoria</label>
+          <select id="ferramentasFiltro" class="ferramentas-filtro" aria-label="Filtrar proficiências por categoria">
+            <option value="todos">Todas as categorias</option>
+            <option value="ferramentas-kits">Ferramentas e kits</option>
+            <option value="instrumentos-musicais">Instrumentos musicais</option>
+          </select>
           <div id="ferramentasStatus" class="ferramentas-status" role="status" aria-live="polite"></div>
           <div
             id="ferramentasOpcoes"
@@ -4733,12 +4768,12 @@
     <!-- INVENTÁRIO / EQUIPAMENTOS -->
     <!-- ========================= -->
     <script src="../js/modules/equipamentos.js?v=outros-catalogo-2&combate-v2-4&seletor-municao=1&escudos=1&armas-arremessadas-itens=1&inventario-modal=1&gemas-peso=1"></script>
-    <script src="../js/modules/municoes-catalogo.js?v=municoes-card-14&inventario-modal=1"></script>
-    <script src="../js/modules/armas-catalogo.js?v=tags-abaixo-cabecalho-1&seletor-municao=1&inventario-modal=1"></script>
+    <script src="../js/modules/municoes-catalogo.js?v=municoes-card-15&antecedentes-id-1&item-inicial-origem-1&inventario-modal=1"></script>
+    <script src="../js/modules/armas-catalogo.js?v=tags-abaixo-cabecalho-2&antecedentes-id-1&seletor-municao=1&inventario-modal=1"></script>
     <script src="../js/modules/armaduras-catalogo.js?v=tags-abaixo-cabecalho-1&inventario-modal=1"></script>
     <script src="../js/modules/escudos-catalogo.js?v=tags-abaixo-cabecalho-1&escudos=1&inventario-modal=1"></script>
-    <script src="../js/modules/vestimentas-catalogo.js?v=vestimentas-review-polish-1&inventario-modal=1"></script>
-    <script src="../js/modules/outros-catalogo.js?v=tags-abaixo-cabecalho-1&inventario-modal=1&gemas-peso=1"></script>
+    <script src="../js/modules/vestimentas-catalogo.js?v=vestimentas-review-polish-4&antecedente-id-1&retorno-card-1&catalogo-nome-1&inventario-modal=1"></script>
+    <script src="../js/modules/outros-catalogo.js?v=custom-instrumentos-4&catalogo-por-id-2&catalogo-nome-1&dados-personalizados-1&tags-abaixo-cabecalho-1&inventario-modal=1&gemas-peso=1"></script>
     <script src="../js/modules/ordenacao-itens.js?v=ordenacao-itens-1"></script>
     <script src="../js/modules/busca-inventario.js?v=1"></script>
     <script src="../js/modules/total-moedas.js?v=1"></script>
@@ -4747,10 +4782,10 @@
     <!-- ========================= -->
     <!-- IMPORTAÇÃO / EXPORTAÇÃO -->
     <!-- ========================= -->
-    <script src="../js/core/storage.js?v=municoes-3&rascunho-1&gemas-peso=1"></script>
+    <script src="../js/core/storage.js?v=municoes-3&rascunho-1&gemas-peso=1&reset-edicao-2024-1&compact-class-json-1"></script>
     <script src="../js/modules/idiomas.js?v=idiomas-modal-3"></script>
     <script src="../js/modules/armaduras-proficiencias.js?v=armaduras-proficiencias-1"></script>
-    <script src="../js/modules/ferramentas-proficiencias.js?v=ferramentas-proficiencias-2"></script>
+    <script src="../js/modules/ferramentas-proficiencias.js?v=ferramentas-proficiencias-5&instrumentos-filtro-1&custom-instrumentos-1&dados-aplicados-1"></script>
     <script src="../js/modules/armas-proficiencias.js?v=armas-proficiencias-2"></script>
 
     <!-- ========================= -->
@@ -4784,7 +4819,7 @@
     <!-- ========================= -->
     <!-- MAGIAS -->
     <!-- ========================= -->
-    <script src="../js/modules/magias.js?v=modal-backdrop-policy-1&antecedente-select-1&antecedente-lista-1&talento-origem-1&talento-modal-info-2"></script>
+    <script src="../js/modules/magias.js?v=modal-backdrop-policy-1&antecedente-select-1&antecedente-lista-1&talento-origem-1&talento-modal-info-2&classe-escolha-1&classe-modal-1&class-basics-book-1&starting-equipment-remove-1"></script>
 
     <!-- ========================= -->
     <!-- COMBATE -->
@@ -4808,10 +4843,12 @@
     <!-- ========================= -->
     <!-- IMPORTAÇÃO / EXPORTAÇÃO -->
     <!-- ========================= -->
-    <script src="../js/modules/importacao.js?v=outros-catalogo-2&escudos=1&rascunho-1&gemas-peso=1"></script>
-    <script src="../js/modules/antecedente-identidade.js?v=antecedente-id-1"></script>
-    <script src="../js/modules/antecedentes-ficha.js?v=antecedentes-ficha-10&talento-origem-2"></script>
-    <script src="../js/modules/entrada-criacao.js?v=guerreiro-2024-1"></script>
+    <script src="../js/modules/importacao.js?v=outros-catalogo-2&escudos=1&rascunho-1&gemas-peso=1&compact-class-json-1"></script>
+    <script src="../js/modules/inventario-origem.js?v=item-inicial-origem-1"></script>
+    <script src="../js/modules/antecedente-identidade.js?v=antecedente-id-2&equipamento-instrumento-1"></script>
+    <script src="../js/modules/antecedentes-ficha.js?v=antecedentes-ficha-35&catalogo-itens-por-id-2&armas-municoes-1&nome-itens-por-id-1&quantidade-vestimenta-1&exclusao-vestimenta-1&talento-origem-2&pericias-layout-4&ferramentas-2&cards-layout-1&equipamento-7&instrumento-condicional-1&instrumento-fallback-1&talento-layout-1&modal-legibilidade-1&atributos-descricao-1&detalhe-escolha-1&instrumento-escolha-1&proficiencia-sem-item-1&custom-instrumento-1&descricao-instrumento-1&escolhas-ferramentas-equipamento-1&seletor-bloqueado-1&item-inicial-origem-1"></script>
+    <script src="../js/modules/especies-ficha.js?v=4"></script>
+    <script src="../js/modules/entrada-criacao.js?v=classes-phb-2024-1"></script>
     <script src="../js/modules/cabecalho-card.js?v=1"></script>
     <script src="../js/core/backup-local.js?v=e1-6-3&retomar-1"></script>
 
@@ -4858,8 +4895,9 @@
     <!-- ========================= -->
     <!-- UI / MODAIS / TABS -->
     <!-- ========================= -->
-    <script src="../js/data/classes.js?v=guerreiro-2024-1"></script>
-    <script src="../js/modules/card-classe.js?v=guerreiro-2024-1"></script>
+    <script src="../js/data/classes.js?v=classes-phb-2024-3&compact-class-json-2&classe-escolhas-1"></script>
+    <script src="../js/modules/classe-identidade.js?v=compact-class-import-3&classe-escolhas-2&classe-escolha-display-1&classe-tracos-import-3&starting-equipment-inventory-2&item-inicial-origem-1"></script>
+    <script src="../js/modules/card-classe.js?v=classe-paragrafos-1&compact-class-import-2&classe-escolhas-3&classe-text-format-1&guerreiro-2024-1&classe-tracos-import-4&starting-equipment-inventory-2&class-basic-remove-2&class-basic-pericia-rehydrate-1&class-basic-select-clone-1&class-basic-traits-valid-1"></script>
 
     <footer class="meu-rodape">
       <div class="footer-content">

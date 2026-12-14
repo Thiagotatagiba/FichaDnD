@@ -1,51 +1,910 @@
 {
+  "id": "bard",
+  "nomeOriginal": "Bard",
   "nome": "Bardo",
-  "descricao": "Artista e conjurador cuja música, eloquência e magia inspiram aliados, confundem adversários e abrem caminhos.",
+  "descricao": "Artista versátil que canaliza magia por meio da música, da palavra e de sua inspiração.",
+  "sistema": "dnd5e-2024",
+  "edicao": 2024,
+  "fonte": {
+    "livro": "Player's Handbook (2024)",
+    "arquivo": "docs/PlayersHandbook2024.pdf",
+    "paginasPdf": [
+      58,
+      66
+    ],
+    "referenciaOficial": "https://www.dndbeyond.com/classes/2190875-bard",
+    "listaMagiasOficial": "https://www.dndbeyond.com/sources/dnd/br-2024/character-classes",
+    "tratamento": "Resumos em português; IDs derivados dos nomes originais ingleses."
+  },
+  "referencias": {
+    "atributosPrincipaisIds": [
+      "charisma"
+    ],
+    "dadoVida": "d8",
+    "salvaguardasIds": [
+      "dexterity",
+      "charisma"
+    ],
+    "periciasEscolha": 3,
+    "periciasIds": [
+      "any"
+    ],
+    "proficienciaArmasIds": [
+      "simple-weapons"
+    ],
+    "ferramentasIds": [
+      "musical-instruments"
+    ],
+    "ferramentasEscolha": 3,
+    "treinamentoArmaduraIds": [
+      "light-armor"
+    ]
+  },
+  "multiclasse": {
+    "dadoVida": "d8",
+    "periciasEscolha": 1,
+    "ferramentasIds": [
+      "musical-instruments"
+    ],
+    "ferramentasEscolha": 1,
+    "treinamentoArmaduraIds": [
+      "light-armor"
+    ]
+  },
+  "listaMagiasIds": {
+    "0": [
+      "blade-ward",
+      "dancing-lights",
+      "friends",
+      "light",
+      "mage-hand",
+      "mending",
+      "message",
+      "minor-illusion",
+      "prestidigitation",
+      "starry-wisp",
+      "thunderclap",
+      "true-strike",
+      "vicious-mockery"
+    ],
+    "1": [
+      "animal-friendship",
+      "bane",
+      "charm-person",
+      "color-spray",
+      "command",
+      "comprehend-languages",
+      "cure-wounds",
+      "detect-magic",
+      "disguise-self",
+      "dissonant-whispers",
+      "faerie-fire",
+      "feather-fall",
+      "healing-word",
+      "heroism",
+      "identify",
+      "illusory-script",
+      "longstrider",
+      "silent-image",
+      "sleep",
+      "speak-with-animals",
+      "tashas-hideous-laughter",
+      "thunderwave",
+      "unseen-servant"
+    ],
+    "2": [
+      "aid",
+      "animal-messenger",
+      "blindness-deafness",
+      "calm-emotions",
+      "cloud-of-daggers",
+      "crown-of-madness",
+      "detect-thoughts",
+      "enhance-ability",
+      "enlarge-reduce",
+      "enthrall",
+      "heat-metal",
+      "hold-person",
+      "invisibility",
+      "knock",
+      "lesser-restoration",
+      "locate-animals-or-plants",
+      "locate-object",
+      "magic-mouth",
+      "mirror-image",
+      "phantasmal-force",
+      "see-invisibility",
+      "shatter",
+      "silence",
+      "suggestion",
+      "zone-of-truth"
+    ],
+    "3": [
+      "bestow-curse",
+      "clairvoyance",
+      "dispel-magic",
+      "fear",
+      "feign-death",
+      "glyph-of-warding",
+      "hypnotic-pattern",
+      "leomunds-tiny-hut",
+      "major-image",
+      "mass-healing-word",
+      "nondetection",
+      "plant-growth",
+      "sending",
+      "slow",
+      "speak-with-dead",
+      "speak-with-plants",
+      "stinking-cloud",
+      "tongues"
+    ],
+    "4": [
+      "charm-monster",
+      "compulsion",
+      "confusion",
+      "dimension-door",
+      "fount-of-moonlight",
+      "freedom-of-movement",
+      "greater-invisibility",
+      "hallucinatory-terrain",
+      "locate-creature",
+      "phantasmal-killer",
+      "polymorph"
+    ],
+    "5": [
+      "animate-objects",
+      "awaken",
+      "dominate-person",
+      "dream",
+      "geas",
+      "greater-restoration",
+      "hold-monster",
+      "legend-lore",
+      "mass-cure-wounds",
+      "mislead",
+      "modify-memory",
+      "planar-binding",
+      "raise-dead",
+      "rarys-telepathic-bond",
+      "scrying",
+      "seeming",
+      "synaptic-static",
+      "teleportation-circle",
+      "yolandes-regal-presence"
+    ],
+    "6": [
+      "eyebite",
+      "find-the-path",
+      "guards-and-wards",
+      "heroes-feast",
+      "mass-suggestion",
+      "ottos-irresistible-dance",
+      "programmed-illusion",
+      "true-seeing"
+    ],
+    "7": [
+      "etherealness",
+      "forcecage",
+      "mirage-arcane",
+      "mordenkainens-magnificent-mansion",
+      "mordenkainens-sword",
+      "power-word-fortify",
+      "prismatic-spray",
+      "project-image",
+      "regenerate",
+      "resurrection",
+      "symbol",
+      "teleport"
+    ],
+    "8": [
+      "antipathy-sympathy",
+      "befuddlement",
+      "dominate-monster",
+      "glibness",
+      "mind-blank",
+      "power-word-stun"
+    ],
+    "9": [
+      "foresight",
+      "power-word-heal",
+      "power-word-kill",
+      "prismatic-wall",
+      "true-polymorph"
+    ]
+  },
   "TP_Subclasse": "{Subclasse}",
+  "Car_Subclasse": "Colégio de Bardo",
   "niveis": [
-    {"nivel":1, "proficiencia":"+2", "caracteristicas":"Proficiência armadura leve; armas simples, besta leve, espada longa, rapieira, armas marciais (subclasse); Destreza saves, Carisma saves; Inspiração Bárdica, Perícias Especializadas (3)", "truques":"2", "magias":["2","–","–","–","–","–","–","–","–"]},
-    {"nivel":2, "proficiencia":"+2", "caracteristicas":"Magia Bárdica, Jack of All Trades, Canção de Repouso", "truques":"2", "magias":["3","–","–","–","–","–","–","–","–"]},
-    {"nivel":3, "proficiencia":"+2", "caracteristicas":"{Subclasse}, Proficiência Expertise (2)", "truques":"2", "magias":["4","2","–","–","–","–","–","–","–"]},
-    {"nivel":4, "proficiencia":"+2", "caracteristicas":"Melhoria de Atributo, Inspiração Musical (d8)", "truques":"3", "magias":["4","3","–","–","–","–","–","–","–"]},
-    {"nivel":5, "proficiencia":"+3", "caracteristicas":"Font of Inspiration, Corte Total", "truques":"3", "magias":["4","3","2","–","–","–","–","–","–"]},
-    {"nivel":6, "proficiencia":"+3", "caracteristicas":"Contramagia, Subclasse 6", "truques":"3", "magias":["4","3","3","–","–","–","–","–","–"]},
-    {"nivel":7, "proficiencia":"+3", "caracteristicas":"Proficiência Expertise (2)", "truques":"3", "magias":["4","3","3","1","–","–","–","–","–"]},
-    {"nivel":8, "proficiencia":"+3", "caracteristicas":"Melhoria de Atributo, Inspiração Musical (d10)", "truques":"3", "magias":["4","3","3","2","–","–","–","–","–"]},
-    {"nivel":9, "proficiencia":"+4", "caracteristicas":"Canção de Repouso Melhorada", "truques":"3", "magias":["5","3","3","2","–","–","–","–","–"]},
-    {"nivel":10, "proficiencia":"+4", "caracteristicas":"Proficiência Magia, Subclasse 10", "truques":"4", "magias":["5","3","3","2","–","–","–","–","–"]},
-    {"nivel":11, "proficiencia":"+4", "caracteristicas":"Font of Inspiration ilimitada", "truques":"4", "magias":["5","3","3","2","1","–","–","–","–"]},
-    {"nivel":12, "proficiencia":"+4", "caracteristicas":"Melhoria de Atributo, Inspiração Musical (d12)", "truques":"4", "magias":["5","3","3","2","1","–","–","–","–"]},
-    {"nivel":13, "proficiencia":"+5", "caracteristicas":"Subclasse 13", "truques":"4", "magias":["5","3","3","2","2","–","–","–","–"]},
-    {"nivel":14, "proficiencia":"+5", "caracteristicas":"Contramagia Melhorada, Proficiência Magia", "truques":"4", "magias":["5","3","3","2","2","1","–","–","–"]},
-    {"nivel":15, "proficiencia":"+5", "caracteristicas":"Proficiência Expertise (2)", "truques":"4", "magias":["5","3","3","2","2","1","–","–","–"]},
-    {"nivel":16, "proficiencia":"+5", "caracteristicas":"Melhoria de Atributo", "truques":"4", "magias":["5","3","3","2","2","1","1","–","–"]},
-    {"nivel":17, "proficiencia":"+6", "caracteristicas":"Subclasse 17", "truques":"5", "magias":["5","3","3","2","2","1","1","–","–"]},
-    {"nivel":18, "proficiencia":"+6", "caracteristicas":"Inspiração Superior", "truques":"5", "magias":["5","3","3","2","2","1","1","1","–"]},
-    {"nivel":19, "proficiencia":"+6", "caracteristicas":"Melhoria de Atributo", "truques":"5", "magias":["5","3","3","2","2","1","1","1","–"]},
-    {"nivel":20, "proficiencia":"+6", "caracteristicas":"Proficiência Superior", "truques":"5", "magias":["5","3","3","3","2","2","2","2","1"]}
+    {
+      "nivel": "1°",
+      "proficiencia": "+2",
+      "caracteristicas": "Inspiração Bárdica, Conjuração",
+      "truques": 2,
+      "magiasPreparadas": 4,
+      "magias": [
+        2
+      ],
+      "caracteristicasIds": [
+        "bardic-inspiration",
+        "spellcasting"
+      ],
+      "dadoInspiracao": "d6"
+    },
+    {
+      "nivel": "2°",
+      "proficiencia": "+2",
+      "caracteristicas": "Especialização, Pau para Toda Obra",
+      "truques": 2,
+      "magiasPreparadas": 5,
+      "magias": [
+        3
+      ],
+      "caracteristicasIds": [
+        "expertise",
+        "jack-of-all-trades"
+      ],
+      "dadoInspiracao": "d6"
+    },
+    {
+      "nivel": "3°",
+      "proficiencia": "+2",
+      "caracteristicas": "Característica de Subclasse",
+      "truques": 2,
+      "magiasPreparadas": 6,
+      "magias": [
+        4,
+        2
+      ],
+      "caracteristicasIds": [
+        "bard-subclass"
+      ],
+      "dadoInspiracao": "d6"
+    },
+    {
+      "nivel": "4°",
+      "proficiencia": "+2",
+      "caracteristicas": "—",
+      "truques": 3,
+      "magiasPreparadas": 7,
+      "magias": [
+        4,
+        3
+      ],
+      "caracteristicasIds": [],
+      "dadoInspiracao": "d6"
+    },
+    {
+      "nivel": "5°",
+      "proficiencia": "+3",
+      "caracteristicas": "Fonte de Inspiração",
+      "truques": 3,
+      "magiasPreparadas": 9,
+      "magias": [
+        4,
+        3,
+        2
+      ],
+      "caracteristicasIds": [
+        "font-of-inspiration"
+      ],
+      "dadoInspiracao": "d8"
+    },
+    {
+      "nivel": "6°",
+      "proficiencia": "+3",
+      "caracteristicas": "Característica de Subclasse",
+      "truques": 3,
+      "magiasPreparadas": 10,
+      "magias": [
+        4,
+        3,
+        3
+      ],
+      "caracteristicasIds": [
+        "bard-subclass"
+      ],
+      "dadoInspiracao": "d8"
+    },
+    {
+      "nivel": "7°",
+      "proficiencia": "+3",
+      "caracteristicas": "Contracanto",
+      "truques": 3,
+      "magiasPreparadas": 11,
+      "magias": [
+        4,
+        3,
+        3,
+        1
+      ],
+      "caracteristicasIds": [
+        "countercharm"
+      ],
+      "dadoInspiracao": "d8"
+    },
+    {
+      "nivel": "8°",
+      "proficiencia": "+3",
+      "caracteristicas": "—",
+      "truques": 3,
+      "magiasPreparadas": 12,
+      "magias": [
+        4,
+        3,
+        3,
+        2
+      ],
+      "caracteristicasIds": [],
+      "dadoInspiracao": "d8"
+    },
+    {
+      "nivel": "9°",
+      "proficiencia": "+4",
+      "caracteristicas": "—",
+      "truques": 3,
+      "magiasPreparadas": 14,
+      "magias": [
+        4,
+        3,
+        3,
+        3,
+        1
+      ],
+      "caracteristicasIds": [],
+      "dadoInspiracao": "d8"
+    },
+    {
+      "nivel": "10°",
+      "proficiencia": "+4",
+      "caracteristicas": "Segredos Mágicos",
+      "truques": 4,
+      "magiasPreparadas": 15,
+      "magias": [
+        4,
+        3,
+        3,
+        3,
+        2
+      ],
+      "caracteristicasIds": [
+        "magical-secrets"
+      ],
+      "dadoInspiracao": "d10"
+    },
+    {
+      "nivel": "11°",
+      "proficiencia": "+4",
+      "caracteristicas": "—",
+      "truques": 4,
+      "magiasPreparadas": 16,
+      "magias": [
+        4,
+        3,
+        3,
+        3,
+        2,
+        1
+      ],
+      "caracteristicasIds": [],
+      "dadoInspiracao": "d10"
+    },
+    {
+      "nivel": "12°",
+      "proficiencia": "+4",
+      "caracteristicas": "—",
+      "truques": 4,
+      "magiasPreparadas": 16,
+      "magias": [
+        4,
+        3,
+        3,
+        3,
+        2,
+        1
+      ],
+      "caracteristicasIds": [],
+      "dadoInspiracao": "d10"
+    },
+    {
+      "nivel": "13°",
+      "proficiencia": "+5",
+      "caracteristicas": "—",
+      "truques": 4,
+      "magiasPreparadas": 17,
+      "magias": [
+        4,
+        3,
+        3,
+        3,
+        2,
+        1,
+        1
+      ],
+      "caracteristicasIds": [],
+      "dadoInspiracao": "d10"
+    },
+    {
+      "nivel": "14°",
+      "proficiencia": "+5",
+      "caracteristicas": "Característica de Subclasse",
+      "truques": 4,
+      "magiasPreparadas": 17,
+      "magias": [
+        4,
+        3,
+        3,
+        3,
+        2,
+        1,
+        1
+      ],
+      "caracteristicasIds": [
+        "bard-subclass"
+      ],
+      "dadoInspiracao": "d10"
+    },
+    {
+      "nivel": "15°",
+      "proficiencia": "+5",
+      "caracteristicas": "—",
+      "truques": 4,
+      "magiasPreparadas": 18,
+      "magias": [
+        4,
+        3,
+        3,
+        3,
+        2,
+        1,
+        1,
+        1
+      ],
+      "caracteristicasIds": [],
+      "dadoInspiracao": "d12"
+    },
+    {
+      "nivel": "16°",
+      "proficiencia": "+5",
+      "caracteristicas": "—",
+      "truques": 4,
+      "magiasPreparadas": 18,
+      "magias": [
+        4,
+        3,
+        3,
+        3,
+        2,
+        1,
+        1,
+        1
+      ],
+      "caracteristicasIds": [],
+      "dadoInspiracao": "d12"
+    },
+    {
+      "nivel": "17°",
+      "proficiencia": "+6",
+      "caracteristicas": "—",
+      "truques": 4,
+      "magiasPreparadas": 19,
+      "magias": [
+        4,
+        3,
+        3,
+        3,
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "caracteristicasIds": [],
+      "dadoInspiracao": "d12"
+    },
+    {
+      "nivel": "18°",
+      "proficiencia": "+6",
+      "caracteristicas": "Inspiração Superior",
+      "truques": 4,
+      "magiasPreparadas": 20,
+      "magias": [
+        4,
+        3,
+        3,
+        3,
+        3,
+        1,
+        1,
+        1,
+        1
+      ],
+      "caracteristicasIds": [
+        "superior-inspiration"
+      ],
+      "dadoInspiracao": "d12"
+    },
+    {
+      "nivel": "19°",
+      "proficiencia": "+6",
+      "caracteristicas": "Dádiva Épica",
+      "truques": 4,
+      "magiasPreparadas": 21,
+      "magias": [
+        4,
+        3,
+        3,
+        3,
+        3,
+        2,
+        1,
+        1,
+        1
+      ],
+      "caracteristicasIds": [
+        "epic-boon"
+      ],
+      "dadoInspiracao": "d12"
+    },
+    {
+      "nivel": "20°",
+      "proficiencia": "+6",
+      "caracteristicas": "Palavras da Criação",
+      "truques": 4,
+      "magiasPreparadas": 22,
+      "magias": [
+        4,
+        3,
+        3,
+        3,
+        3,
+        2,
+        2,
+        1,
+        1
+      ],
+      "caracteristicasIds": [
+        "words-of-creation"
+      ],
+      "dadoInspiracao": "d12"
+    }
+  ],
+  "caracteristicasClasse": [
+    {
+      "id": "bardic-inspiration",
+      "nomeOriginal": "Bardic Inspiration",
+      "nome": "Inspiração Bárdica",
+      "nivel": 1,
+      "descricao": "Com Ação Bônus, concede dado que criatura pode somar a teste D20 falho; o dado cresce com o nível.",
+      "dadoPorNivel": {
+        "1": "d6",
+        "5": "d8",
+        "10": "d10",
+        "15": "d12"
+      }
+    },
+    {
+      "id": "spellcasting",
+      "nomeOriginal": "Spellcasting",
+      "nome": "Conjuração",
+      "nivel": 1,
+      "descricao": "Carisma é o atributo de conjuração. Prepara magias da lista de Bardo e pode usar instrumento musical como foco.",
+      "atributoId": "charisma",
+      "focoItemId": "musical-instrument"
+    },
+    {
+      "id": "expertise",
+      "nomeOriginal": "Expertise",
+      "nome": "Especialização",
+      "nivel": 2,
+      "descricao": "Dobra bônus de proficiência em perícias escolhidas; ganha escolhas adicionais nos níveis 9."
+    },
+    {
+      "id": "jack-of-all-trades",
+      "nomeOriginal": "Jack of All Trades",
+      "nome": "Pau para Toda Obra",
+      "nivel": 2,
+      "descricao": "Soma metade do bônus de proficiência a testes de atributo sem proficiência."
+    },
+    {
+      "id": "font-of-inspiration",
+      "nomeOriginal": "Font of Inspiration",
+      "nome": "Fonte de Inspiração",
+      "nivel": 5,
+      "descricao": "Recupera Inspiração Bárdica em Descanso Curto ou Longo; pode gastar espaço para recuperar uso."
+    },
+    {
+      "id": "countercharm",
+      "nomeOriginal": "Countercharm",
+      "nome": "Contracanto",
+      "nivel": 7,
+      "descricao": "Pode usar Reação para conceder Vantagem contra Enfeitiçado ou Amedrontado."
+    },
+    {
+      "id": "magical-secrets",
+      "nomeOriginal": "Magical Secrets",
+      "nome": "Segredos Mágicos",
+      "nivel": 10,
+      "descricao": "Aprende magias de outras listas de classe e pode alterá-las ao subir de nível."
+    },
+    {
+      "id": "superior-inspiration",
+      "nomeOriginal": "Superior Inspiration",
+      "nome": "Inspiração Superior",
+      "nivel": 18,
+      "descricao": "Ao rolar Iniciativa sem usos de Inspiração, recupera um uso."
+    },
+    {
+      "id": "epic-boon",
+      "nomeOriginal": "Epic Boon",
+      "nome": "Dádiva Épica",
+      "nivel": 19,
+      "descricao": "Recebe uma Dádiva Épica ou outro talento elegível.",
+      "talentoId": "epic-boon"
+    },
+    {
+      "id": "words-of-creation",
+      "nomeOriginal": "Words of Creation",
+      "nome": "Palavras da Criação",
+      "nivel": 20,
+      "descricao": "Aprende Palavra de Poder: Cura e Palavra de Poder: Matar e pode afetar dois alvos com certas magias.",
+      "magiasIds": [
+        "power-word-heal",
+        "power-word-kill"
+      ]
+    },
+    {
+      "id": "bard-subclass",
+      "nomeOriginal": "Bard Subclass",
+      "nome": "Subclasse de Bardo",
+      "nivel": 3,
+      "descricao": "Escolhe uma das quatro subclasses do Player’s Handbook 2024; recebe suas características nos níveis indicados na tabela."
+    }
   ],
   "subclasses": {
-    "Colégio do Conhecimento": {
-      "3": {"add": ["Palavras Cortantes"]},
-      "6": {"add": ["Dano Psíquico Adicional"]},
-      "14": {"add": ["Imunidade Psíquica"]}
+    "Colégio da Dança": {
+      "3": {
+        "add": [
+          "Passos Deslumbrantes"
+        ]
+      },
+      "6": {
+        "add": [
+          "Movimento Inspirador",
+          "Passos em Conjunto"
+        ]
+      },
+      "14": {
+        "add": [
+          "Evasão Condutora"
+        ]
+      },
+      "id": "college-of-dance",
+      "nomeOriginal": "College of Dance",
+      "aliasesLegados": [],
+      "caracteristicas": [
+        {
+          "id": "dazzling-footwork",
+          "nomeOriginal": "Dazzling Footwork",
+          "nome": "Passos Deslumbrantes",
+          "nivel": 3,
+          "descricao": "Dança aprimora seus ataques desarmados, defesa e mobilidade."
+        },
+        {
+          "id": "inspiring-movement",
+          "nomeOriginal": "Inspiring Movement",
+          "nome": "Movimento Inspirador",
+          "nivel": 6,
+          "descricao": "Quando criatura próxima sofre dano, move aliados com Reação sem provocar Ataques de Oportunidade."
+        },
+        {
+          "id": "tandem-footwork",
+          "nomeOriginal": "Tandem Footwork",
+          "nome": "Passos em Conjunto",
+          "nivel": 6,
+          "descricao": "Ao inspirar aliado, melhora o reposicionamento de ambos."
+        },
+        {
+          "id": "leading-evasion",
+          "nomeOriginal": "Leading Evasion",
+          "nome": "Evasão Condutora",
+          "nivel": 14,
+          "descricao": "Usa Evasão e pode estender o benefício a aliado próximo."
+        }
+      ]
     },
-    "Colégio da Valor": {
-      "3": {"add": ["Inspiração de Combate"]},
-      "6": {"add": ["Inspiração Extra"]},
-      "14": {"add": ["Lutador de Batalha"]}
+    "Colégio do Glamour": {
+      "3": {
+        "add": [
+          "Magia Sedutora",
+          "Manto da Inspiração"
+        ]
+      },
+      "6": {
+        "add": [
+          "Manto da Majestade"
+        ]
+      },
+      "14": {
+        "add": [
+          "Majestade Inquebrantável"
+        ]
+      },
+      "id": "college-of-glamour",
+      "nomeOriginal": "College of Glamour",
+      "aliasesLegados": [
+        "Colégio do Glamour"
+      ],
+      "caracteristicas": [
+        {
+          "id": "beguiling-magic",
+          "nomeOriginal": "Beguiling Magic",
+          "nome": "Magia Sedutora",
+          "nivel": 3,
+          "descricao": "Após magia de Encantamento ou Ilusão, pode Enfeitiçar ou Amedrontar criaturas."
+        },
+        {
+          "id": "mantle-of-inspiration",
+          "nomeOriginal": "Mantle of Inspiration",
+          "nome": "Manto da Inspiração",
+          "nivel": 3,
+          "descricao": "Gasta Inspiração para conceder PV temporários e permitir deslocamento a aliados."
+        },
+        {
+          "id": "mantle-of-majesty",
+          "nomeOriginal": "Mantle of Majesty",
+          "nome": "Manto da Majestade",
+          "nivel": 6,
+          "descricao": "Conjura Comando como Ação Bônus por 1 minuto, sem gastar espaço.",
+          "magiaId": "command"
+        },
+        {
+          "id": "unbreakable-majesty",
+          "nomeOriginal": "Unbreakable Majesty",
+          "nome": "Majestade Inquebrantável",
+          "nivel": 14,
+          "descricao": "Presença majestosa dificulta ataques contra você."
+        }
+      ]
+    },
+    "Colégio do Conhecimento": {
+      "3": {
+        "add": [
+          "Proficiências Adicionais",
+          "Palavras Cortantes"
+        ]
+      },
+      "6": {
+        "add": [
+          "Descobertas Mágicas"
+        ]
+      },
+      "14": {
+        "add": [
+          "Perícia Inigualável"
+        ]
+      },
+      "id": "college-of-lore",
+      "nomeOriginal": "College of Lore",
+      "aliasesLegados": [
+        "Colégio do Conhecimento"
+      ],
+      "caracteristicas": [
+        {
+          "id": "bonus-proficiencies",
+          "nomeOriginal": "Bonus Proficiencies",
+          "nome": "Proficiências Adicionais",
+          "nivel": 3,
+          "descricao": "Ganha proficiência em três perícias."
+        },
+        {
+          "id": "cutting-words",
+          "nomeOriginal": "Cutting Words",
+          "nome": "Palavras Cortantes",
+          "nivel": 3,
+          "descricao": "Usa Reação e Inspiração para reduzir ataque, teste ou dano de criatura."
+        },
+        {
+          "id": "magical-discoveries",
+          "nomeOriginal": "Magical Discoveries",
+          "nome": "Descobertas Mágicas",
+          "nivel": 6,
+          "descricao": "Aprende magias de outras listas, que contam como magias de Bardo."
+        },
+        {
+          "id": "peerless-skill",
+          "nomeOriginal": "Peerless Skill",
+          "nome": "Perícia Inigualável",
+          "nivel": 14,
+          "descricao": "Pode usar Inspiração Bárdica em teste de atributo próprio."
+        }
+      ]
+    },
+    "Colégio da Bravura": {
+      "3": {
+        "add": [
+          "Inspiração de Combate",
+          "Treinamento Marcial"
+        ]
+      },
+      "6": {
+        "add": [
+          "Ataque Extra"
+        ]
+      },
+      "14": {
+        "add": [
+          "Magia de Batalha"
+        ]
+      },
+      "id": "college-of-valor",
+      "nomeOriginal": "College of Valor",
+      "aliasesLegados": [
+        "Colégio da Bravura"
+      ],
+      "caracteristicas": [
+        {
+          "id": "combat-inspiration",
+          "nomeOriginal": "Combat Inspiration",
+          "nome": "Inspiração de Combate",
+          "nivel": 3,
+          "descricao": "Aliado usa Inspiração para aumentar dano ou CA."
+        },
+        {
+          "id": "martial-training",
+          "nomeOriginal": "Martial Training",
+          "nome": "Treinamento Marcial",
+          "nivel": 3,
+          "descricao": "Ganha proficiência com armas marciais, escudos e armadura média."
+        },
+        {
+          "id": "extra-attack",
+          "nomeOriginal": "Extra Attack",
+          "nome": "Ataque Extra",
+          "nivel": 6,
+          "descricao": "Ataca duas vezes ao realizar a ação Atacar."
+        },
+        {
+          "id": "battle-magic",
+          "nomeOriginal": "Battle Magic",
+          "nome": "Magia de Batalha",
+          "nivel": 14,
+          "descricao": "Após magia com ação, pode fazer ataque com arma como Ação Bônus."
+        }
+      ]
     }
   },
   "descricoes": {
-    "Inspiração Bárdica": "D6 aliado usa rolagem. Recarga longo rest. Após 5º sempre disponível.",
-    "Jack of All Trades": "+metade prof não-proficientes.",
-    "Canção de Repouso": "Descanso curto recupera dados vida.",
-    "Magia Bárdica": "Prepare Carisma + nível/2. Instrumento musical foco.",
-    "Perícias Especializadas": "Escolha 3 perícias, +d6/d8 (inspir musical nível).",
-    "Font of Inspiration": "Inspiração após curto/longo rest.",
-    "Corte Total": "1/resto longo, 1d6/turno 1min se acertar. Magia nível.",
-    "Contramagia": "Normal.",
-    "Proficiência Magia": "Salve magia = prof.",
-    "Proficiência Superior": "Imune charmed/frightened."
-  }
+    "Inspiração Bárdica": "Com Ação Bônus, concede dado que criatura pode somar a teste D20 falho; o dado cresce com o nível.",
+    "Conjuração": "Carisma é o atributo de conjuração. Prepara magias da lista de Bardo e pode usar instrumento musical como foco.",
+    "Especialização": "Dobra bônus de proficiência em perícias escolhidas; ganha escolhas adicionais nos níveis 9.",
+    "Pau para Toda Obra": "Soma metade do bônus de proficiência a testes de atributo sem proficiência.",
+    "Fonte de Inspiração": "Recupera Inspiração Bárdica em Descanso Curto ou Longo; pode gastar espaço para recuperar uso.",
+    "Contracanto": "Pode usar Reação para conceder Vantagem contra Enfeitiçado ou Amedrontado.",
+    "Segredos Mágicos": "Aprende magias de outras listas de classe e pode alterá-las ao subir de nível.",
+    "Inspiração Superior": "Ao rolar Iniciativa sem usos de Inspiração, recupera um uso.",
+    "Dádiva Épica": "Recebe uma Dádiva Épica ou outro talento elegível.",
+    "Palavras da Criação": "Aprende Palavra de Poder: Cura e Palavra de Poder: Matar e pode afetar dois alvos com certas magias.",
+    "Subclasse de Bardo": "Escolhe uma das quatro subclasses do Player’s Handbook 2024; recebe suas características nos níveis indicados na tabela.",
+    "Passos Deslumbrantes": "Dança aprimora seus ataques desarmados, defesa e mobilidade.",
+    "Movimento Inspirador": "Quando criatura próxima sofre dano, move aliados com Reação sem provocar Ataques de Oportunidade.",
+    "Passos em Conjunto": "Ao inspirar aliado, melhora o reposicionamento de ambos.",
+    "Evasão Condutora": "Usa Evasão e pode estender o benefício a aliado próximo.",
+    "Magia Sedutora": "Após magia de Encantamento ou Ilusão, pode Enfeitiçar ou Amedrontar criaturas.",
+    "Manto da Inspiração": "Gasta Inspiração para conceder PV temporários e permitir deslocamento a aliados.",
+    "Manto da Majestade": "Conjura Comando como Ação Bônus por 1 minuto, sem gastar espaço.",
+    "Majestade Inquebrantável": "Presença majestosa dificulta ataques contra você.",
+    "Proficiências Adicionais": "Ganha proficiência em três perícias.",
+    "Palavras Cortantes": "Usa Reação e Inspiração para reduzir ataque, teste ou dano de criatura.",
+    "Descobertas Mágicas": "Aprende magias de outras listas, que contam como magias de Bardo.",
+    "Perícia Inigualável": "Pode usar Inspiração Bárdica em teste de atributo próprio.",
+    "Inspiração de Combate": "Aliado usa Inspiração para aumentar dano ou CA.",
+    "Treinamento Marcial": "Ganha proficiência com armas marciais, escudos e armadura média.",
+    "Ataque Extra": "Ataca duas vezes ao realizar a ação Atacar.",
+    "Magia de Batalha": "Após magia com ação, pode fazer ataque com arma como Ação Bônus."
+  },
+  "observacoes": [
+    "Resumo em português do Player’s Handbook 2024; consultar livro para o texto integral.",
+    "IDs de magia são slugs em inglês da lista oficial 2024."
+  ]
 }

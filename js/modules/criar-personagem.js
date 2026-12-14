@@ -9,6 +9,12 @@
   const classe = document.getElementById("classeNomeID");
   const subclasse = document.getElementById("subclasse");
   const status = document.getElementById("statusCriacao");
+  const edicao = document.getElementById("edicaoRegras");
+  const rotuloRaca = document.getElementById("rotuloRaca");
+  const rotuloSubraca = document.getElementById("rotuloSubraca");
+  const grupoEspecieLinhagem = document.getElementById("grupoEspecieLinhagem");
+  const grupoSubraca = document.getElementById("grupoSubraca");
+  const grupoSubclasse = subclasse.closest("label");
 
   if (!dados) {
     status.textContent = "Não foi possível carregar as opções de personagem. Recarregue esta página para tentar novamente.";
@@ -30,19 +36,38 @@
   function carregarLista(select, valores, placeholder) {
     select.replaceChildren();
     adicionar(select, "", placeholder);
-    valores.forEach((valor) => adicionar(select, valor, valor));
+    valores.forEach((valor) => Array.isArray(valor)
+      ? adicionar(select, valor[0], valor[1])
+      : adicionar(select, valor, valor));
   }
 
   function atualizarSubracas() {
     const selecionada = dados.races.find(([valor]) => valor === raca.value);
-    const opcoes = selecionada ? (dados.subracas[selecionada[2]] || []) : [];
-    carregarLista(subraca, opcoes, "Selecione uma sub-raça");
+    const opcoes = edicao.value === "2024"
+      ? (dados.linhagens2024[raca.value] || [])
+      : (selecionada ? (dados.subracas[selecionada[2]] || []).map((valor) => [valor, valor]) : []);
+    carregarLista(subraca, opcoes, edicao.value === "2024" ? "Selecione uma linhagem" : "Selecione uma sub-raça");
     subraca.disabled = opcoes.length === 0;
+    if (grupoSubraca) grupoSubraca.hidden = opcoes.length === 0;
+    if (grupoEspecieLinhagem) grupoEspecieLinhagem.classList.toggle("com-linhagem", opcoes.length > 0);
+  }
+
+  function atualizarEdicao() {
+    const is2024 = edicao.value === "2024";
+    carregarLista(raca, is2024 ? dados.especies2024 : dados.races, is2024 ? "Selecione uma espécie" : "Selecione uma raça");
+    rotuloRaca.textContent = is2024 ? "Espécie" : "Raça";
+    rotuloSubraca.textContent = is2024 ? "Linhagem" : "Sub-raça";
+    atualizarSubracas();
+    atualizarSubclasses();
   }
 
   function atualizarSubclasses() {
-    const opcoes = dados.subclasses[classe.value];
-    const regra = dados.regrasSubclasse[classe.value];
+    const opcoes = edicao.value === "2014" && dados.subclassesLegado2014[classe.value]
+      ? dados.subclassesLegado2014[classe.value]
+      : dados.subclasses[classe.value];
+    const regra = edicao.value === "2014" && dados.regrasSubclasseLegado2014?.[classe.value]
+      ? dados.regrasSubclasseLegado2014[classe.value]
+      : dados.regrasSubclasse[classe.value];
     let liberadas = [];
     if (classe.value && !Array.isArray(opcoes)) {
       console.error("Fonte compartilhada sem lista de subclasses para a classe:", classe.value);
@@ -52,10 +77,11 @@
       liberadas = opcoes;
     }
     carregarLista(subclasse, liberadas, "Selecione uma subclasse");
-    subclasse.disabled = liberadas.length === 0;
+    const exibirSubclasse = edicao.value === "2014" && liberadas.length > 0;
+    subclasse.disabled = !exibirSubclasse;
+    if (grupoSubclasse) grupoSubclasse.hidden = !exibirSubclasse;
   }
 
-  dados.races.forEach(([valor, rotulo]) => adicionar(raca, valor, rotulo));
   dados.classes.forEach(([valor, rotulo]) => adicionar(classe, valor, rotulo));
   dados.alignments.forEach((valor) => adicionar(document.getElementById("alinhamentoID"), valor, valor));
   ["for", "des", "con", "int", "sab", "car"].forEach((id) => {
@@ -65,6 +91,8 @@
   });
   raca.addEventListener("change", atualizarSubracas);
   classe.addEventListener("change", atualizarSubclasses);
+  edicao.addEventListener("change", atualizarEdicao);
+  atualizarEdicao();
 
   function restaurarNomeAnterior() {
     if (!window.name.startsWith(prefixoTransporte)) return;
@@ -113,18 +141,22 @@
       const valor = document.getElementById(id).value.trim();
       if (valor) personagem[id] = valor;
     });
-    const racaValida = dados.races.some(([valor]) => valor === raca.value);
+    const listaRacas = edicao.value === "2024" ? dados.especies2024 : dados.races;
+    const racaValida = listaRacas.some(([valor]) => valor === raca.value);
     const classeValida = dados.classes.some(([valor]) => valor === classe.value);
     if (racaValida) personagem.racaID = raca.value;
-    if (racaValida && [...subraca.options].some((option) => option.value && option.value === subraca.value)) personagem.subraca = subraca.value;
+    if (racaValida && edicao.value === "2024") {
+      personagem.especieId = raca.value;
+      personagem.especieRegrasEdicao = "2024";
+    }
+    if (racaValida && [...subraca.options].some((option) => option.value && option.value === subraca.value)) {
+      personagem.subraca = subraca.value;
+      if (edicao.value === "2024") personagem.especieLinhagemId = subraca.value;
+    }
     if (classeValida) personagem.classeNomeID = classe.value;
-    if (classeValida && classe.value === "clerigo") {
-      personagem.classeRegrasEdicao = "2024";
-    }
-    if (classeValida && classe.value === "feiticeiro") {
-      personagem.classeRegrasEdicao = "2024";
-    }
-    if (classeValida && classe.value === "guerreiro") {
+    if (edicao.value === "2014") {
+      personagem.classeRegrasEdicao = "2014";
+    } else if (classeValida) {
       personagem.classeRegrasEdicao = "2024";
     }
     const regraSubclasse = dados.regrasSubclasse[classe.value];

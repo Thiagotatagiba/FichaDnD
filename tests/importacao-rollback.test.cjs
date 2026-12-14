@@ -1150,7 +1150,7 @@ function installClassLoaderFromProduction(
   const helpers = extractFunction(
     classSource,
     "function novaGeracaoAvisoCaracteristicaClasse()",
-    "function mensagemImportacaoManualCaracteristica()",
+    "function caminhoArquivoCaracteristica(",
   );
   const edicaoClerigo = extractFunction(
     classSource,
@@ -1411,14 +1411,7 @@ test("E1.4-L: o caminho direto do carregador continua aplicando o card integrado
     harness.run("document.getElementById('classeCardTitle').textContent"),
     "Mago direto",
   );
-  assert.equal(
-    harness.run("document.getElementById('classeData').value"),
-    JSON.stringify({
-      nome: "Mago direto",
-      niveis: [],
-      subclasses: { abjuracao: {} },
-    }),
-  );
+  assert.equal(harness.run("document.getElementById('classeData').value"), "");
 });
 
 test("seleção e mudanças diretas de classe, nível e subclasse continuam chamando o carregador integrado", () => {
@@ -1603,14 +1596,8 @@ for (const incluirAuxiliares of [true, false]) {
       harness.run(`resultadoClasse${incluirAuxiliares}.tipo`),
       "sucesso",
     );
-    assert.equal(
-      harness.run("document.getElementById('classeData').value"),
-      incluirAuxiliares ? payload.classeData : "",
-    );
-    assert.equal(
-      harness.run("document.getElementById('subclasseData').value"),
-      incluirAuxiliares ? payload.subclasseData : "",
-    );
+    assert.equal(harness.run("document.getElementById('classeData').value"), "");
+    assert.equal(harness.run("document.getElementById('subclasseData').value"), "");
   });
 }
 

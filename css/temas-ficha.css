@@ -39,12 +39,12 @@ body:is(.tema-classico, .tema-escuro) .cabecalho-nome-label #cabecalhoEditarAces
 body:is(.tema-classico, .tema-escuro) .cabecalho-nome-label #cabecalhoEditarAcesso:focus-visible {
   background: var(--cor-hover) !important;
 }
-body:is(.tema-classico, .tema-escuro) .cabecalho-card-main .xp-add-button,
+body:is(.tema-classico, .tema-escuro) #btnAddXP,
 body:is(.tema-classico, .tema-escuro) .anotacoes-diario-botao {
   background: var(--cor-botao) !important;
   color: var(--cor-botao-texto) !important;
 }
-body.tema-classico .cabecalho-card-main .xp-add-button,
+body.tema-classico #btnAddXP,
 body.tema-classico .anotacoes-diario-botao {
   background: #e5e5e5 !important;
 }
@@ -129,4 +129,173 @@ body:is(.tema-classico, .tema-escuro) :is(.talento-modal-origem-resumo, .talento
 }
 body:is(.tema-classico, .tema-escuro) :is(.talento-modal-origem-resumo p, .talento-modal-origem-beneficios ul, .talento-modal-origem-beneficios h3, .config-automacao-opcao small) {
   color: var(--cor-texto);
+}
+
+/* O diálogo de espécie foi adicionado depois dos temas originais. */
+body:is(.tema-classico, .tema-escuro) .especie-modal {
+  background: var(--cor-painel);
+  border-color: var(--cor-borda);
+  color: var(--cor-texto);
+  box-shadow: var(--cor-sombra);
+}
+body:is(.tema-classico, .tema-escuro) .especie-modal-head,
+body:is(.tema-classico, .tema-escuro) .especie-modal-foot {
+  background: var(--cor-campo-secundario);
+  border-color: var(--cor-borda-suave);
+  color: var(--cor-texto-suave);
+}
+body:is(.tema-classico, .tema-escuro) .especie-modal :is(.especie-modal-fact, .especie-modal-card, .especie-modal-options) {
+  background: var(--cor-campo) !important;
+  border-color: var(--cor-borda-suave) !important;
+  color: var(--cor-texto) !important;
+}
+body:is(.tema-classico, .tema-escuro) .especie-modal-lineage {
+  background: var(--cor-campo-secundario);
+  border-color: var(--cor-borda-suave);
+  color: var(--cor-texto);
+}
+body:is(.tema-classico, .tema-escuro) .especie-modal-lineage select {
+  background: var(--cor-campo);
+  border-color: var(--cor-borda-suave);
+  color: var(--cor-texto);
+}
+body:is(.tema-classico, .tema-escuro) .especie-modal :is(.especie-modal-description, .especie-modal-help, .especie-modal-subtitle, .especie-modal-feature-description, .especie-modal-options span, .especie-modal-lineage p, .especie-modal-id) {
+  color: var(--cor-texto-suave);
+}
+body:is(.tema-classico, .tema-escuro) .especie-modal :is(.especie-modal-head .eyebrow, .especie-modal-fact strong, .especie-modal-origin, .especie-modal-custom) {
+  color: var(--cor-titulo);
+}
+body:is(.tema-classico, .tema-escuro) .especie-modal :is(.especie-modal-description, .especie-modal-options div + div) {
+  border-color: var(--cor-borda-suave);
+}
+body:is(.tema-classico, .tema-escuro) .especie-modal-number {
+  background: var(--cor-botao);
+  color: var(--cor-botao-texto);
+}
+body.tema-classico .especie-modal-number {
+  border: 1px solid var(--cor-borda);
+}
+body:is(.tema-classico, .tema-escuro) .especie-modal :is(.especie-modal-import, .especie-modal-remove) {
+  background: var(--cor-botao) !important;
+  border-color: var(--cor-borda) !important;
+  color: var(--cor-botao-texto) !important;
+}
+body.tema-classico .especie-modal :is(.especie-modal-import, .especie-modal-remove) {
+  background: #e5e5e5 !important;
+}
+body:is(.tema-classico, .tema-escuro) .especie-modal :is(.especie-modal-import, .especie-modal-remove):disabled {
+  background: var(--cor-campo-secundario) !important;
+  border-color: var(--cor-borda-suave) !important;
+  color: var(--cor-texto-suave) !important;
+}
+body:is(.tema-classico, .tema-escuro) .especie-modal-custom:hover,
+body:is(.tema-classico, .tema-escuro) .especie-modal-custom:focus-visible {
+  background: var(--cor-hover);
+}
+body.tema-escuro #combate.combate-v2 .pocao-equipada-vazia,
+body.tema-escuro :is(.config-ajuda-dados, .itens-personalizados-vazio) {
+  color: var(--cor-texto-suave);
+}
+body:is(.tema-classico, .tema-escuro) .talento-subtitulo-interativo:hover,
+body:is(.tema-classico, .tema-escuro) .talento-subtitulo-interativo:focus-visible {
+  background: var(--cor-hover);
+  color: var(--cor-titulo);
+}
+body:is(.tema-classico, .tema-escuro) :is(.itens-personalizados-vazio, .item-personalizado-linha) {
+  background: var(--cor-campo);
+  border-color: var(--cor-borda-suave);
+  color: var(--cor-texto);
+}
+body:is(.tema-classico, .tema-escuro) .item-personalizado-info small {
+  color: var(--cor-texto-suave);
+}
+body:is(.tema-classico, .tema-escuro) .item-personalizado-remover {
+  background: var(--cor-botao) !important;
+  border-color: var(--cor-borda) !important;
+  color: var(--cor-botao-texto) !important;
+}
+body.tema-classico .item-personalizado-remover {
+  background: #e5e5e5 !important;
+}
+
+/* Painel de passivas e categorias do inventário mantinham papel claro no Escuro. */
+body.tema-escuro .passivas-painel,
+body.tema-escuro #itens .inventario-categoria-box {
+  background: var(--cor-painel) !important;
+  border-color: var(--cor-borda-suave) !important;
+  color: var(--cor-texto) !important;
+}
+body.tema-escuro #itens .armadura-titulo {
+  background: var(--cor-campo-secundario) !important;
+  border-color: var(--cor-borda) !important;
+  color: var(--cor-titulo) !important;
+}
+body.tema-escuro #itens :is(.armadura-titulo-nome, .armadura-titulo-contagem) {
+  color: var(--cor-titulo) !important;
+}
+body.tema-escuro #itens .inventario-categoria-box :is(.lista-armas, .lista-municoes, .lista-armaduras, .lista-escudos, .lista-vestimentas, .lista-outros) {
+  color: var(--cor-texto-suave);
+}
+body.tema-escuro #combate.combate-v2 .combat-v2-hand-icon .equipados-mao-emoji img[src*="/interface/maos/"] {
+  filter: invert(1);
+}
+body.tema-escuro #combate.combate-v2 .combate-icone-arma[src$=".svg"] {
+  filter: invert(1);
+}
+body.tema-escuro .pericia-prof-indicador img[src$="proficiency-none.svg"] {
+  filter: invert(1);
+}
+body.tema-escuro .pericia-prof-indicador img[src$="proficiency-proficient.svg"] {
+  filter: invert(1);
+}
+body.tema-escuro #itens :is(#listaArmas, #listaMunicoes, #listaArmaduras, #listaEscudosItens):empty::before {
+  border-color: var(--cor-borda-suave);
+  color: var(--cor-texto-suave);
+}
+body.tema-classico #itens .inventario-categoria-box {
+  background: var(--cor-painel);
+  border-color: var(--cor-borda);
+  color: var(--cor-texto);
+}
+body.tema-classico #itens .armadura-titulo {
+  background: var(--cor-campo-secundario) !important;
+  border-color: var(--cor-borda) !important;
+  color: var(--cor-titulo) !important;
+}
+body.tema-classico #itens .armadura-titulo-contagem {
+  background: var(--cor-campo) !important;
+  border-color: var(--cor-borda-suave) !important;
+  color: var(--cor-texto) !important;
+}
+/* Resumos de dinheiro/peso e busca não devem conservar o pergaminho sépia. */
+body.tema-classico #itens :is(.itens-painel, .itens-total-moedas, .itens-total-unidade, .itens-painel .item-campo, .inventario-busca input) {
+  background: var(--cor-campo) !important;
+  border-color: var(--cor-borda-suave) !important;
+  color: var(--cor-texto) !important;
+  box-shadow: none !important;
+}
+body.tema-classico #itens .itens-painel {
+  background: var(--cor-painel) !important;
+}
+body.tema-classico #itens :is(.itens-painel-icone, .inventario-cabecalho) {
+  background: var(--cor-campo-secundario) !important;
+}
+body.tema-classico #itens :is(.itens-painel-cabecalho, .inventario-cabecalho) {
+  border-color: var(--cor-borda-suave) !important;
+}
+body.tema-classico #itens :is(.itens-painel-titulo, .itens-gemas-resumo strong, .inventario-cabecalho .status-titulo, .inventario-busca-icone) {
+  color: var(--cor-titulo) !important;
+}
+body.tema-classico #itens :is(.itens-painel-unidade, .itens-gemas-resumo, .itens-peso-resumo, .itens-total-ajuda, .item-campo label) {
+  color: var(--cor-texto-suave) !important;
+}
+body.tema-classico :is(#radar, #itens .armadura-titulo-imagem, #itens .itens-painel-icone) {
+  filter: grayscale(1);
+}
+body.tema-classico .pv-classico-widget {
+  background: var(--cor-campo-secundario) !important;
+  box-shadow: none !important;
+}
+body.tema-classico #itens .inventario-cabecalho .status-titulo::before {
+  background: var(--cor-borda) !important;
 }

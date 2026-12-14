@@ -282,15 +282,15 @@ function atualizarSubclasses(classeSelecionada) {
     classeSelecionada || document.getElementById("classeNomeID")?.value,
   );
   const classeLegada =
-    ["clerigo", "feiticeiro", "guerreiro"].includes(classeNormalizada) &&
+    window.DND_PERSONAGEM_OPTIONS.classes.some(([slug]) => slug === classeNormalizada) &&
     document.getElementById("classeRegrasEdicao")?.value === "2014";
   const opcoesClasse = classeLegada
     ? window.DND_PERSONAGEM_OPTIONS.subclassesLegado2014?.[classeNormalizada]
     : SUBCLASSES[classeNormalizada];
   const subclasses = Array.isArray(opcoesClasse) ? opcoesClasse : [];
   const regraPadrao = obterRegraSubclasse(classeNormalizada);
-  const regra = classeLegada && classeNormalizada !== "guerreiro" && regraPadrao
-    ? { ...regraPadrao, nivel: 1 }
+  const regra = classeLegada
+    ? window.DND_PERSONAGEM_OPTIONS.regrasSubclasseLegado2014?.[classeNormalizada] || regraPadrao
     : regraPadrao;
   const nivel = parseInt(nivelCampo.value, 10) || 1;
   const possuiValorPendente = Object.prototype.hasOwnProperty.call(

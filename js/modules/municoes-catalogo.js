@@ -23,6 +23,7 @@ function obterCamposMunicao(card) {
   if (!card) return null;
   const obj = { id: card.dataset.id };
   card.querySelectorAll("[data-campo^='municao_']").forEach(c => obj[c.dataset.campo] = c.value);
+  if (card._dadosOriginais?.itemInicialOrigem) obj.itemInicialOrigem = { ...card._dadosOriginais.itemInicialOrigem };
   return obj;
 }
 function coletarMunicoes() { return [...document.querySelectorAll("#listaMunicoes .item-card[data-tipo='municao']")].map(obterCamposMunicao); }
@@ -63,6 +64,10 @@ function criarIconeMunicao(caminho, classe = "") {
 }
 function criarCardMunicao(dados = {}) {
   const card = document.createElement("article"); card.className = "item-card fechado municao-card"; card.dataset.tipo = "municao"; card.dataset.id = String(dados.id || (typeof gerarId === "function" ? gerarId() : `mun_${Date.now()}_${Math.random().toString(36).slice(2,7)}`));
+  if (dados.itemInicialOrigem && typeof dados.itemInicialOrigem === "object") {
+    card._dadosOriginais = { itemInicialOrigem: { ...dados.itemInicialOrigem } };
+    card.dataset.itemInicialOrigem = JSON.stringify(dados.itemInicialOrigem);
+  }
   const valores = { municao_nome: dados.municao_nome || dados.outro_nome || "", municao_quantidade: dados.municao_quantidade ?? dados.outro_quantidade ?? 0, municao_descricao: dados.municao_descricao || dados.outro_descricao || "", municao_catalogo_id: dados.municao_catalogo_id || "", municao_quantidade_pacote: dados.municao_quantidade_pacote || 1, municao_peso_pacote: dados.municao_peso_pacote ?? 0, municao_preco_pacote: dados.municao_preco_pacote ?? dados.outro_preco ?? 0, municao_moeda: dados.municao_moeda || "po", municao_raridade: dados.municao_raridade || "comum", municao_magica: dados.municao_magica || "false", municao_bonus_ataque: dados.municao_bonus_ataque ?? 0, municao_bonus_dano: dados.municao_bonus_dano || "" };
   Object.entries(valores).forEach(([k,v]) => card.appendChild(criarCampoMunicao(k,v)));
   const resumo = document.createElement("div"); resumo.className = "arma-resumo municao-resumo";
@@ -113,6 +118,25 @@ function atualizarCardMunicao(card) {
   const max = pacote.quantidadePacote; const qty = Math.min(max, Math.max(0, Math.floor(Number(d.municao_quantidade) || 0))); const quantityField = card.querySelector('[data-campo="municao_quantidade"]'); const clamped = Number(d.municao_quantidade) !== qty; if (clamped) quantityField.value = String(qty); card.querySelector(".municao-card-nome").textContent = pacote.nomePacote; card.querySelector(".municao-card-head").setAttribute("aria-label", `Exibir ${pacote.nomePacote}`); card.querySelector(".municao-card-unidade").textContent = pacote.nomeUnidade; card.querySelector(".municao-card-capacidade").textContent = `Máx. ${max} ${pacote.nomeUnidade}`; const input = card.querySelector(".municao-quantidade"); input.max = String(max); input.value = qty; const peso = qty / max * (Number(d.municao_peso_pacote) || 0); renderizarMetaCardInventario(card.querySelector(".municao-card-meta"), `${Number(d.municao_preco_pacote || 0).toLocaleString("pt-BR")} ${String(d.municao_moeda || "po").toUpperCase()}`, formatoPesoMunicao(peso)); const tags = card.querySelector(".municao-card-tags"); tags.replaceChildren(); [d.municao_raridade || "comum", ...(d.municao_magica === "true" ? ["Mágico"] : [])].forEach(text => {const tag = document.createElement("span"); tag.className = "arma-cartao-tag"; tag.textContent = text; tags.appendChild(tag);}); if (clamped) { if (typeof atualizarTodasMunicoesArmas === "function") atualizarTodasMunicoesArmas(); if (typeof atualizarPesoAtualInventario === "function") atualizarPesoAtualInventario(); } atualizarResumoMunicoes(); }
 function atualizarResumoMunicoes() { const cards = [...document.querySelectorAll("#listaMunicoes .item-card[data-tipo='municao']")]; const count = document.getElementById("inventarioContagemMunicoes"); if (count) count.textContent = String(cards.length); }
 function adicionarMunicao(dados) { const card = criarCardMunicao(dados); if (typeof atualizarTodasMunicoesArmas === "function") atualizarTodasMunicoesArmas(); if (typeof atualizarSeletoresAtaqueEquipados === "function") atualizarSeletoresAtaqueEquipados(); if (typeof atualizarPesoAtualInventario === "function") atualizarPesoAtualInventario(); return card; }
+window.FichaDnDMunicoes = Object.freeze({
+  carregar: carregarCatalogoMunicoes,
+  obterPorId: (itemId) => estadoCatalogoMunicoes.itens?.find((item) => item.id === itemId || item.idLegado === itemId) || null,
+  adicionarPorId: async (itemId, quantidade = null) => {
+    const itens = await carregarCatalogoMunicoes();
+    const item = itens.find((registro) => registro.id === itemId || registro.idLegado === itemId);
+    if (!item) throw new Error(`Munição não encontrada no catálogo: ${itemId}`);
+    return adicionarMunicao({
+      municao_nome: item.nome,
+      municao_quantidade: quantidade == null ? item.quantidadePacote : quantidade,
+      municao_descricao: item.descricao,
+      municao_catalogo_id: item.id,
+      municao_quantidade_pacote: item.quantidadePacote,
+      municao_peso_pacote: item.pesoPacoteKg,
+      municao_preco_pacote: item.custo.valor,
+      municao_moeda: item.custo.moeda,
+    });
+  },
+});
 function removerCardMunicao(card) {
   if (!card || !confirm(`Excluir ${card.querySelector('[data-campo="municao_nome"]')?.value || "esta munição"}?`)) return false;
   const removedId = card.dataset.id; card.remove();
